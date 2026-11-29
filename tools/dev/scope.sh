@@ -17,7 +17,7 @@ mode=$1
 icons= # only --no-e2e sets it: never one from the environment
 case "$*" in
   --website)
-    ok='^(website/|docs/|CHANGELOG\.md$|CLAUDE\.md$|\.gitignore$|\.github/workflows/website\.yml$|tools/dev/|tests/dev/|tools/pm/|tests/pm/)'
+    ok='^(website/|docs/|CHANGELOG\.md$|CLAUDE\.md$|\.gitignore$|\.github/workflows/website\.yml$|tools/dev/|tests/dev/)'
     off="isn't a website-only file"
     ;;
   --no-e2e)

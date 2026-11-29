@@ -14,8 +14,8 @@ Linux (GNU `sed`); on macOS `checks.sh` runs without `flock` and `ionice`, and t
 | `scope.sh --no-e2e \| --website` | The guard `checks.sh` runs first for those two: every file changed since the merge base with `origin/main` (committed or not) must be on CLAUDE.md's list for the mode, or be a version file whose only change is `bump.py`'s line, committed (`version_only.py`). Names each file that isn't and exits 2. Runs no checks, so it's safe to try on its own. |
 | `e2e_spec.sh <spec>` | Formats, typechecks and lints `frontend/e2e`, builds once, runs one spec (`people.spec.ts`) and prints only failures. Read all of it before trusting a pass. |
 | `e2e_only.sh` | The browser suite alone, for a rerun after a failure that wasn't the PR's. |
-| `merge_main.sh` | Merges `origin/main` in. A roadmap conflict keeps both sides, then `roadmap_dedupe.py` leaves one line per task. **Then check `git diff origin/main -- docs/ROADMAP.yaml`**: a task done on main can come back as building or planned. |
-| `bump.py <task> "<entry>" "<title>" [minor]` | The version bump (patch, or minor): five version files, a CHANGELOG section with "(#PR)" appended, the task set `done`, `uv lock`, OpenAPI and types, commit, push, PR title. Run with `uv run python`. Never for a major. |
+| `merge_main.sh` | Merges `origin/main` in; any conflict is left for you. |
+| `bump.py "<entry>" "<title>" [minor]` | The version bump (patch, or minor): five version files, a CHANGELOG section with "(#PR)" appended, `uv lock`, OpenAPI and types, commit, push, PR title. Run with `uv run python`. Never for a major. The task's status is set on the board, not here. |
 | `merge.sh <pr>` | Waits for the PR to be mergeable, merges it (merge commit, branch deleted), retrying while GitHub rechecks. |
 | `ship.sh <version\|-> <pr> <worktree> [<branch>]` | From the main checkout after a merge: pull, remove the worktree and branch, tag and release the version (`-` for none), rebuild the frontend, check the tracker answers. |
 | `release_notes.py <version> <out>` | One version's CHANGELOG section with links made absolute (`ship.sh` uses it). |

@@ -119,11 +119,11 @@ def tzdata_only():
         zoneinfo.ZoneInfo.clear_cache()
 
 
-# Tests of maintainer-only tooling, which is never used to run the app: the PM dashboard (tools/pm), the maintainer
+# Tests of maintainer-only tooling, which is never used to run the app: the maintainer
 # scripts (tools/dev) and the i18n translate helpers (scripts/i18n/translate). Windows support leaves these tools out
 # (docs/rfc/windows.md §6), so their tests skip there and `uv run pytest` on Windows checks the app.
 _TESTS = Path(__file__).resolve().parent
-_MAINTAINER_TOOLING_TESTS = (_TESTS / "pm", _TESTS / "dev", _TESTS / "test_i18n_translate.py")
+_MAINTAINER_TOOLING_TESTS = (_TESTS / "dev", _TESTS / "test_i18n_translate.py")
 
 
 def pytest_collection_modifyitems(config, items):

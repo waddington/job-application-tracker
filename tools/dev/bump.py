@@ -1,11 +1,12 @@
 """Bump the version for this branch's PR, from the worktree root, after merging main.
 
-usage: uv run python tools/dev/bump.py <task id> "<changelog entry>" "<conventional PR title>" [minor]
+usage: uv run python tools/dev/bump.py "<changelog entry>" "<conventional PR title>" [minor]
 
 Patch by default, minor with `minor` (a major is never scripted: it needs Kai's yes, CLAUDE.md). It:
 sets the version in the five version files, adds a CHANGELOG section with the entry and "(#<PR>)" appended
-(so don't write the PR number yourself), marks the roadmap task done, runs uv lock, jat.openapi and
-gen:api, commits, pushes, and sets the PR title to "<title> (<version>)". The PR body is left alone.
+(so don't write the PR number yourself), runs uv lock, jat.openapi and gen:api, commits, pushes, and sets
+the PR title to "<title> (<version>)". The PR body is left alone, and so is the board: set the task done
+there yourself.
 """
 
 import os
@@ -53,10 +54,10 @@ def changelog_with(text: str, old: str, new: str, entry: str, pr: str, today: st
 
 
 def main() -> None:
-    if len(sys.argv) not in (4, 5) or (len(sys.argv) == 5 and sys.argv[4] != "minor"):
+    if len(sys.argv) not in (3, 4) or (len(sys.argv) == 4 and sys.argv[3] != "minor"):
         sys.exit(__doc__)
-    task, entry, title = sys.argv[1:4]
-    minor = len(sys.argv) == 5
+    entry, title = sys.argv[1:3]
+    minor = len(sys.argv) == 4
     if not (ROOT / "pyproject.toml").exists():
         sys.exit("Run this from the root of a checkout.")
     if run("git", "diff", "--name-only", "--diff-filter=U"):
@@ -84,12 +85,6 @@ def main() -> None:
         sys.exit("SiteHead.astro: softwareVersion not found")
     p = ROOT / "CHANGELOG.md"
     changes[p] = changelog_with(p.read_text(), old, new, entry, pr, str(date.today()))
-    p = ROOT / "docs/ROADMAP.yaml"
-    changes[p], n = re.subn(
-        rf"(id: {re.escape(task)}, .*?status: )(next|planned|building|done)", r"\1done", p.read_text(), count=1
-    )
-    if n != 1:
-        sys.exit(f"roadmap task {task} not found")
     for path, text in changes.items():
         path.write_text(text)
 
