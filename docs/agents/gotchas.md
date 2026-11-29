@@ -81,8 +81,9 @@ Each of these cost time once. Add a line when something new does.
 - **`gh pr edit` fails silently**: set title and body with `gh api -X PATCH …/pulls/N -f title=… -F body=@file`.
 - **`gh pr merge` right after a push** can fail (still rechecking) or 504; `tools/dev/merge.sh` retries. From the main
   checkout it prints "'main' is already used by worktree": harmless.
-- **Roadmap merges revert statuses**: `merge_main.sh` keeps the longer of two lines, so a `done` task can come back as
-  `building` or `planned`. Always check `git diff origin/main -- docs/ROADMAP.yaml` after merging main.
+- **Roadmap merges revert statuses** (on the board's task branches now): its `roadmap_dedupe.py` keeps the longer of
+  two lines, so a `done` task can come back as `building` or `planned`, and it can drop a task's `status:` field.
+  Always check `git diff origin/main -- docs/ROADMAP.yaml` there after merging its main, statuses included.
 - **Stacked PRs:** merging the lower PR with `--delete-branch` closes the upper one for good. Prefer one base, main.
 - **`merge.sh` stops on a stale "CONFLICTING DIRTY"** from `gh pr view` even when the branch is main plus commits
   (2026-11-13, #353, for minutes and across a new push). Check `gh api repos/<repo>/pulls/N --jq .mergeable_state`:
@@ -106,7 +107,6 @@ Each of these cost time once. Add a line when something new does.
 - **CI:** only the website builds on GitHub; `mergeStateStatus` is UNSTABLE until it passes.
 - **Carries merging in sequence:** the second takes main's version and re-bumps by hand (`bump.py` always adds a
   CHANGELOG entry), keeping main's CHANGELOG sections unchanged.
-- **`checks.sh --no-e2e` refuses `tools/pm` changes** (they aren't on the skip list): run the full checks.
 - **A PR touching the app and the website** runs `checks.sh` plus, with `pnpm --dir website`: `install
   --frozen-lockfile`, `format:check`, `check` and `build` (`checks.sh --website` refuses app changes; `--no-e2e`
   runs them itself when `website/` changed). Run the format check straight after editing an .astro file (#439's
@@ -243,11 +243,7 @@ Each of these cost time once. Add a line when something new does.
 - **`screenshots.py` only opens pages**: Insights tabs (local state; the rounds switch is localStorage
   `jat.insights.rounds`) and error toasts need a click or a failed save. Builders wrote throwaway helpers in `var/`;
   fake every non-GET request so the shared demo data never changes.
-- **`merge_main.sh` reverted a done task** again (`i18n-zh-cn-people` came back as `next`; on 2026-11-11/12 it put
-  three or four just-merged tasks back to `next` on #319, #323 and #324): check the roadmap diff after every merge of
-  main, statuses included (`git diff origin/main -- docs/ROADMAP.yaml | grep -o "id: [a-z0-9-]*\|status: [a-z]*"`). Its dedupe can also drop a task's `status:` field (`fix-offer-loading-says-none`), and then
-  `bump.py` fails: put the status back by hand. `bump.py` also needs `pnpm install` in the worktree first
-  ("openapi-typescript: not found").
+- **`bump.py` needs `pnpm install`** in the worktree first ("openapi-typescript: not found").
 - **Screenshot pixel diffs prove English didn't change**: `screenshots.py <url> <lang> layout en` before and after,
   then compare the PNGs with Pillow (`ImageChops.difference(...).getbbox()`); same size and no box means identical.
 

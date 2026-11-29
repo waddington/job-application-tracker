@@ -21,9 +21,9 @@ tells the session to read these by full path; in a fresh session, `CLAUDE.md` sa
 | For | Read |
 |---|---|
 | Any PR | `CLAUDE.md` *Git* and *Versions and releases*, `tools/dev/README.md` (checks, merge, bump, release) |
-| The roadmap and the PM dashboard | `docs/ROADMAP.yaml` (the header says each field), `tools/pm/` |
+| The roadmap and the PM dashboard | the board (`CLAUDE.md` *Project management*; path in `var/board-path`): its README, `docs/ROADMAP.yaml` (the header says each field), `tools/pm/` |
 | A feature | `docs/guide/using-the-app.md`, the module docstrings in `src/jat/domain/` and `src/jat/api/`, `CHANGELOG.md` (feature → PR) |
-| The product's intent | `docs/prd/tracker.md`, `docs/rfc/stack.md`, `docs/IDEAS.md` |
+| The product's intent | `docs/prd/tracker.md`, `docs/rfc/stack.md`, the board's `docs/IDEAS.md` |
 | UI text and translations | `CONTRIBUTING.md` *Text in the UI*, `docs/rfc/i18n.md` (incl. "Learned so far"), `docs/guide/adding-a-language.md` |
 | The Chinese translation | `docs/rfc/zh-cn.md`, the glossary `docs/i18n/zh-CN.md`, `scripts/i18n/translate/README.md`, `.claude/workflows/i18n-*.js` |
 | Browser tests | `frontend/e2e/fixtures.ts`, a neighbouring spec, [gotchas.md](gotchas.md) *Browser tests* |

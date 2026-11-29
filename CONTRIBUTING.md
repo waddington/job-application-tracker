@@ -58,7 +58,7 @@ pnpm --dir frontend dev                             # UI on http://127.0.0.1:517
 | `docs/guide/` | The user guide |
 | `website/` | The project website: one Astro landing page |
 | `scripts/` | Demo data (`seed_demo.py`), the README's demo GIF and the social preview card |
-| `docs/prd/`, `docs/rfc/`, `docs/ROADMAP.yaml` | The product plan, design decisions and roadmap |
+| `docs/prd/`, `docs/rfc/` | The product plan and design decisions |
 
 **Cards and lists that load their own data** go through `QueryState`
 (`frontend/src/components/QueryState.tsx`): skeleton lines while the query loads (or, through its
@@ -101,10 +101,6 @@ boxes side by side line up whether or not each has one; don't line them up by ha
 opens below the hint (the theme measures it), so don't pass your own `comboboxProps` or `popoverProps`
 offset. A `Textarea` keeps its hint above. A delete or other red action is `color="red"` with `variant="subtle"` or `"outline"` (or a red
 `Menu.Item`), which the theme draws in the red that reads at 4.5:1, not the pastel's ink.
-
-**Project dashboard.** `python3 -m tools.pm` (→ http://127.0.0.1:8767) shows the roadmap,
-progress and live PR status of the build itself. It needs nothing but Python; the
-[`gh` CLI](https://cli.github.com/) adds PR status.
 
 ## Checks
 
