@@ -834,8 +834,7 @@ test.describe("more permutations", () => {
     await expect(page.getByText("No offer yet.")).toBeHidden();
   });
 
-  // KNOWN BUG (fix-offer-plurals on the roadmap): expected to fail until it is fixed.
-  test.fail("one of something isn't plural", async ({ page, request }) => {
+  test("one of something isn't plural", async ({ page, request }) => {
     const app = await application(request, "Singular Co");
     await addOffer(request, app.id, {
       employment_type: "fixed_term",
