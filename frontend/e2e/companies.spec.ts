@@ -1032,34 +1032,38 @@ test.describe("deleting an agency", () => {
     await openAgency(page, here.id, "Kept Agency");
     const writes = watchWrites(page);
     expect(await deleteAnswering(page, false)).toBe(
-      "Delete Kept Agency? Its recruiters and the roles it sent stay, without an agency.",
+      "Delete Kept Agency? It stays on the applications, roles and people it's linked to, marked (deleted).",
     );
     await expect(heading(page, "Kept Agency")).toBeVisible();
     expect(writes).toEqual([]);
   });
 
-  test("its recruiters stay, independent, and it's gone from Recruiters", async ({ page, request }) => {
+  test("its recruiters stay at it, and it leaves the Recruiters page's agencies", async ({
+    page,
+    request,
+  }) => {
     const here = await agency(request, "Doomed Agency");
-    const person = await contact(request, { name: "Agencyless Recruiter", agency_id: here.id });
+    const person = await contact(request, { name: "Kept On Recruiter", agency_id: here.id });
     await openAgency(page, here.id, "Doomed Agency");
-    await expect(page.getByRole("link", { name: "Agencyless Recruiter" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Kept On Recruiter" })).toBeVisible();
     await deleteAnswering(page, true);
     await expect(heading(page, "Recruiters")).toBeVisible();
     await expect(page).toHaveURL(/\/recruiters$/);
-    await expect(page.getByRole("link", { name: "Agencyless Recruiter" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Doomed Agency", exact: true })).toBeHidden();
+    await expect(page.getByRole("link", { name: "Kept On Recruiter" })).toBeVisible();
+    // Gone from the agency list, but their tile still names it (plain until the "(deleted)" mark).
     await expect(page.getByRole("link", { name: /^Doomed Agency:/ })).toBeHidden();
+    await expect(page.getByRole("link", { name: "Doomed Agency", exact: true })).toBeVisible();
     const saved = await getJson<Person>(request, `contacts/${person.id}`);
-    expect(saved).toMatchObject({ name: "Agencyless Recruiter", agency_id: null, company_id: null });
+    expect(saved).toMatchObject({ name: "Kept On Recruiter", agency_id: here.id, company_id: null });
     expect(await agencies(request, "Doomed Agency")).toHaveLength(0);
     await view(page, "Independent");
-    await expect(page.getByRole("link", { name: "Agencyless Recruiter" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Kept On Recruiter" })).toBeHidden();
     await page.goto(`/people/${person.id}`);
-    await expect(heading(page, "Agencyless Recruiter")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Doomed Agency" })).toBeHidden();
+    await expect(heading(page, "Kept On Recruiter")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Doomed Agency" }).first()).toBeVisible();
   });
 
-  test("someone who also has a company now shows at the company", async ({ page, request }) => {
+  test("someone who also has a company stays at the agency", async ({ page, request }) => {
     const here = await agency(request, "Doomed Both Agency");
     const co = await company(request, "Remaining Co");
     const person = await contact(request, {
@@ -1069,14 +1073,14 @@ test.describe("deleting an agency", () => {
     });
     await openAgency(page, here.id, "Doomed Both Agency");
     await deleteAnswering(page, true);
-    await expect(page.getByRole("link", { name: "Remaining Co", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Doomed Both Agency", exact: true })).toBeVisible();
     expect(await getJson<Person>(request, `contacts/${person.id}`)).toMatchObject({
-      agency_id: null,
+      agency_id: here.id,
       company_id: co.id,
     });
   });
 
-  test("an application with a recruiter stays through them, and can still be saved", async ({
+  test("an application with a recruiter keeps them and the agency, and can still be saved", async ({
     page,
     request,
   }) => {
@@ -1095,13 +1099,13 @@ test.describe("deleting an agency", () => {
     await expect(heading(page, "Recruiters")).toBeVisible();
     expect(await getJson<Application>(request, `applications/${made.id}`)).toMatchObject({
       route: "agency",
-      agency_id: null,
+      agency_id: here.id,
       recruiter_id: person.id,
     });
     await menu(page, "Applications").click();
     const row = applicationRow(page, "Recruiter Kept Role");
     await expect(row).toContainText("Stays On Recruiter");
-    await expect(row).not.toContainText("Doomed App Agency");
+    await expect(row).toContainText("Doomed App Agency");
     await page.goto(`/applications/${made.id}`);
     await page.getByLabel("Tags", { exact: true }).first().fill("kept");
     await page.keyboard.press("Enter");
@@ -1111,10 +1115,7 @@ test.describe("deleting an agency", () => {
     expect((await getJson<{ tags: string[] }>(request, `applications/${made.id}`)).tags).toContain("kept");
   });
 
-  test("an application with only the agency stays, labelled as through an agency", async ({
-    page,
-    request,
-  }) => {
+  test("an application with only the agency keeps it, still named", async ({ page, request }) => {
     const here = await agency(request, "Doomed Lone Firm");
     const made = await apply(request, {
       company_name: "Lone Route Client",
@@ -1127,12 +1128,13 @@ test.describe("deleting an agency", () => {
     await expect(heading(page, "Recruiters")).toBeVisible();
     expect(await getJson<Application>(request, `applications/${made.id}`)).toMatchObject({
       route: "agency",
-      agency_id: null,
+      agency_id: here.id,
       recruiter_id: null,
     });
     await menu(page, "Applications").click();
     const row = applicationRow(page, "Lone Route Role");
-    await expect(row.getByRole("cell").nth(1)).toHaveText("Agency");
+    // The plain name for now; the "(deleted)" mark comes with agency-soft-delete-ui.
+    await expect(row.getByRole("cell").nth(1)).toHaveText("Doomed Lone Firm");
     await page.goto(`/applications/${made.id}`);
     await expect(page.getByText("Lone Route Role").first()).toBeVisible();
   });
@@ -1168,14 +1170,61 @@ test.describe("deleting an agency", () => {
   });
 
   test("deleted already: it says so", async ({ page, request, problems }) => {
-    problems.allow(/404.*\/api\/v1\/agencies/);
+    problems.allow(/409.*\/api\/v1\/agencies/);
     const here = await agency(request, "Twice Gone Agency");
     await openAgency(page, here.id, "Twice Gone Agency");
     await request.delete(`${API}/agencies/${here.id}`);
     const refused = answered(page, "DELETE", /\/agencies\//);
     await deleteAnswering(page, true);
-    expect((await refused).status()).toBe(404);
+    expect((await refused).status()).toBe(409);
     await expect(notice(page, "Couldn't delete it")).toBeVisible();
+    await expect(notice(page, "Twice Gone Agency is already deleted.")).toBeVisible();
+  });
+
+  test("a deleted agency's page has no Edit or Delete", async ({ page, request }) => {
+    const here = await agency(request, "Read Only Agency");
+    await request.delete(`${API}/agencies/${here.id}`);
+    await openAgency(page, here.id, "Read Only Agency");
+    await expect(page.getByRole("link", { name: "Timeline for Read Only Agency" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Edit", exact: true })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Delete", exact: true })).toBeHidden();
+  });
+
+  test("a person's form keeps the deleted agency they're at, and saves", async ({ page, request }) => {
+    const here = await agency(request, "Kept Form Agency");
+    const person = await contact(request, { name: "Kept Form Recruiter", agency_id: here.id });
+    await request.delete(`${API}/agencies/${here.id}`);
+    await page.goto(`/people/${person.id}`);
+    await expect(heading(page, "Kept Form Recruiter")).toBeVisible();
+    await page.getByRole("button", { name: "Edit", exact: true }).first().click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByLabel("Agency").first()).toHaveValue("Kept Form Agency");
+    await dialog.getByLabel("Job title").fill("Director");
+    const saved = answered(page, "PATCH", /\/contacts\//);
+    await dialog.getByRole("button", { name: "Save", exact: true }).click();
+    expect((await saved).status()).toBe(200);
+    expect(await getJson<Person>(request, `contacts/${person.id}`)).toMatchObject({
+      title: "Director",
+      agency_id: here.id,
+    });
+  });
+
+  test("its Timeline button still filters to it", async ({ page, request }) => {
+    const here = await agency(request, "Timeline Kept Agency");
+    await apply(request, {
+      company_name: "Kept Timeline Client",
+      role_title: "Kept Timeline Role",
+      route: "agency",
+      agency_id: here.id,
+    });
+    await apply(request, { company_name: "Other Timeline Client", role_title: "Other Timeline Role" });
+    await request.delete(`${API}/agencies/${here.id}`);
+    await openAgency(page, here.id, "Timeline Kept Agency");
+    await page.getByRole("link", { name: "Timeline for Timeline Kept Agency" }).click();
+    await expect(page).toHaveURL(new RegExp(`about=agency(%3A|:)${here.id}`));
+    await expect(page.getByLabel("About", { exact: true }).first()).toHaveValue("Timeline Kept Agency");
+    await expect(page.getByText(/Kept Timeline Role/).first()).toBeVisible();
+    await expect(page.getByText(/Other Timeline Role/)).toBeHidden();
   });
 });
 
@@ -1195,15 +1244,18 @@ test.describe("agencies, as companies", () => {
   });
 
   test("deleted meanwhile: it says so, and the dialog stays", async ({ page, request, problems }) => {
-    problems.allow(/404.*\/api\/v1\/agencies/);
+    problems.allow(/409.*\/api\/v1\/agencies/);
     const here = await agency(request, "Gone Meanwhile Agency");
     await openAgency(page, here.id, "Gone Meanwhile Agency");
     const dialog = await editDialog(page, "Gone Meanwhile Agency");
     await request.delete(`${API}/agencies/${here.id}`);
     const refused = answered(page, "PATCH", /\/agencies\//);
     await dialog.getByRole("button", { name: "Save", exact: true }).click();
-    expect((await refused).status()).toBe(404);
+    expect((await refused).status()).toBe(409);
     await expect(notice(page, "That didn't work")).toBeVisible();
+    await expect(
+      notice(page, "Gone Meanwhile Agency was deleted. Restore it before changing it."),
+    ).toBeVisible();
     await expect(dialog).toBeVisible();
   });
 
@@ -1220,7 +1272,7 @@ test.describe("agencies, as companies", () => {
     expect(await agencies(request, "Taken Name Agency")).toHaveLength(1);
   });
 
-  test("the role it sent stays, with no agency named", async ({ page, request }) => {
+  test("the role it sent keeps its agency, still named", async ({ page, request }) => {
     const here = await agency(request, "Sent Role Firm");
     const who = await contact(request, { name: "Sent Role Recruiter", agency_id: here.id });
     const client = await company(request, "Sent Role Client");
@@ -1230,7 +1282,8 @@ test.describe("agencies, as companies", () => {
     await expect(heading(page, "Recruiters")).toBeVisible();
     await page.goto(`/roles/${made.id}`);
     await expect(page.getByRole("link", { name: "Sent Role Recruiter" }).first()).toBeVisible();
-    await expect(page.getByRole("link", { name: "Sent Role Firm" })).toBeHidden();
+    // The plain name for now; the "(deleted)" mark comes with agency-soft-delete-ui.
+    await expect(page.getByRole("link", { name: "Sent Role Firm" }).first()).toBeVisible();
   });
 
   test("a double click on New agency makes one", async ({ page, request }) => {
