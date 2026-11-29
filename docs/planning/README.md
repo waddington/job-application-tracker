@@ -25,3 +25,4 @@ Statuses for PRDs and RFCs are **Draft**, **Accepted**, **Implemented** and **Su
 |---|---|---|---|---|
 | Job application tracker | Draft (rev 2) | P1–P6 | [PRD](../prd/tracker.md) | — |
 | Stack and data format | Accepted | P0 `stack-rfc`, gate `stack-gate` | [PRD](../prd/tracker.md) | [RFC](../rfc/stack.md) |
+| Agencies soft-deleted, with Restore | Accepted | `agency-soft-delete-api`, `-ui`, `agency-restore-ui` | — | [RFC](../rfc/agency-soft-delete.md) |
