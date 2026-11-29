@@ -7,7 +7,7 @@ Numbers in brackets are pull requests.
 
 ## 1.24.56 (2026-11-29)
 
-- Tidied the docs and the maintainer tooling. (#451).
+- Tidied the docs and the maintainer tooling (#451).
 
 ## 1.24.55 (2026-11-24)
 
