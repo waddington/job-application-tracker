@@ -1,8 +1,8 @@
 # RFC: deleting an agency keeps it, marked "(deleted)"
 
-Status: **accepted** (2026-11-29), not built yet. Tasks: `agency-soft-delete-api`, `agency-soft-delete-ui` and
-`agency-restore-ui`; the same for people is `person-soft-delete`, planned. Fact-checked against main at `4353a3fe`
-before merging; §6 lists what's still Kai's call.
+Status: **accepted** (2026-11-29); PR 1 (`agency-soft-delete-api`) is being built. Tasks: `agency-soft-delete-api`,
+`agency-soft-delete-ui` and `agency-restore-ui`; the same for people is `person-soft-delete`, planned. Fact-checked
+against main at `4353a3fe` before merging; §6 records Kai's answers to its two questions.
 
 Kai, 2026-11-29, on `fix-company-page-blank-route` (a company's page shows a blank route once the application's agency
 is deleted): "if the agency is deleted it should be a soft delete so we can still show the agency name where relevant,
@@ -57,8 +57,8 @@ names no agency, and its recruiters become independent. Agencies deleted before 
 - **What's allowed:**
   - **an unchanged agency**: a person or application that already has the deleted agency saves as before, as the
     forms send it back with every save (`ContactFormModal`);
-  - **an agency that comes with its person** (this rests on §6, question 2: if Kai picks "refuse", each of these gets
-    the new refusal instead): `_check_route` fills an application's agency from
+  - **an agency that comes with its person** (§6, question 2: Kai chose "take it"): `_check_route` fills an
+    application's agency from
     its recruiter's (`routers.py:~668`), quick-add copies the recruiter's (`:752`), `_role_recruiter_changed` sets it
     from the role's new person (`:599-600`), applying from a role sends the role's agency (`Roles.tsx:437-438`), and merging people copies the merged-away
     person's agency (`domain/people.py:147-148`);
@@ -104,7 +104,7 @@ names no agency, and its recruiters become independent. Agencies deleted before 
 | PR | Task | What | Version |
 |---|---|---|---|
 | 1 | `agency-soft-delete-api` | §2.1 and §2.2, plus what the app needs so nothing breaks: `useAgencies` live only, `useAgencyLookup` where names are looked up by id, forms keeping a deleted value, the Timeline's About filter, a deleted agency's page without Edit or Delete (which the server now refuses), and the
-new delete confirmation without the restore clause (English and Chinese). Tests that assert a hard delete are rewritten here: the backend ones (`test_delete.py`, `test_api.py`, `test_error_codes_applications.py`, `test_validation_text.py`) and the browser ones, `companies.spec.ts`'s "deleting an agency" and "agencies, as companies" describes (the confirmation, recruiters made independent, `agency_id: null`, "Agency" in the list, the 404s on a second delete and on a patch, "the role it sent stays, with no agency named") and `insights.spec.ts` "a deleted agency leaves the scorecard". OpenAPI and types. Over 500 lines: the API and the tests that pin the old behaviour can't land apart. | §6, question 1 |
+new delete confirmation without the restore clause (English and Chinese). Tests that assert a hard delete are rewritten here: the backend ones (`test_delete.py`, `test_api.py`, `test_error_codes_applications.py`, `test_validation_text.py`) and the browser ones, `companies.spec.ts`'s "deleting an agency" and "agencies, as companies" describes (the confirmation, recruiters made independent, `agency_id: null`, "Agency" in the list, the 404s on a second delete and on a patch, "the role it sent stays, with no agency named") and `insights.spec.ts` "a deleted agency leaves the scorecard". OpenAPI and types. Over 500 lines: the API and the tests that pin the old behaviour can't land apart. | minor (§6, question 1) |
 | 2 | `agency-soft-delete-ui` | §2.3's mark: `agencyLabel` and `routeText` at every render site, English and Chinese; `fix-company-page-blank-route`'s `test.fail` is rewritten: the row now reads "Label Firm (deleted)", and a second
 case with no agency at all reads "Agency"; the guide | patch |
 | 3 | `agency-restore-ui` | the deleted agency's page: the date, Restore, and no adding notes, links, files or to-dos; the confirmation's restore clause; browser tests; the guide | minor (Restore is new) |
@@ -154,7 +154,10 @@ by `_row`/`_rows_query`, `routers.py:368-389`, feeding the list, duplicates, det
    for a deleted agency, and GET `/agencies` leaves deleted ones out. CLAUDE.md counts an endpoint "changed in
    meaning" as major and says to ask when unclear. Recommended: **major (2.0.0)**, as nothing outside the app calls the
    API yet (no MCP server) but the rule is clear; or minor with a note in the changelog, if Kai prefers.
+   **Answered (Kai, 2026-11-29): minor**, "not major, minor. its not breaking change".
 2. **An agency that comes with its person.** A recruiter whose agency was deleted is still at it in your data. When
    they're picked for a new application or a role, the application can take the deleted agency (shown marked), or be
    refused until the agency is restored or the person moved. Recommended: **take it**, as that's what your data says,
-   and it's marked wherever it shows.
+   and it's marked wherever it shows. **Answered (Kai, 2026-11-29): take it.** `_check_route`, quick-add copying the
+   recruiter's agency, `_role_recruiter_changed`, applying from a role and merging people all accept a deleted agency
+   that comes with the person; choosing it on its own is refused (`agency_id_deleted`).

@@ -250,7 +250,7 @@ The view, period and *About* are in the page's address, so a bookmark or **Back*
 `/timeline?view=lanes` opens straight into lanes, and the **Timeline** button on a person's,
 company's or agency's page opens `/timeline?about=contact:<id>&period=all` (or `company:`,
 `agency:`). Someone who's since been deleted or merged away is ignored, so the Timeline
-shows everything rather than nothing.
+shows everything rather than nothing. A deleted agency is kept, so its Timeline still filters to it.
 
 ## Applications: list and board
 
@@ -480,11 +480,18 @@ Companies, agencies, roles and people have **Delete** too:
 |---|---|---|
 | A company | its roles and their links | its people (no longer at a company), notes and files |
 | A role | nothing else | — |
-| An agency | nothing else | its recruiters and applications (no longer with an agency) |
+| An agency | nothing: it's kept, marked deleted | everything linked to it: its recruiters, applications and the roles it sent still name it, and its notes, links, files and to-dos stay |
 | A person | them from applications and interviews, and their calls and meetings | the applications, and the roles they mentioned (no longer linked to them) |
 
 A company or role that still has applications can't be deleted: delete or archive those
 first. Your data repo's history still has everything until you rewrite it.
+
+A deleted agency leaves the Recruiters page's agency chips, every agency picker and filter, and
+search, but it still shows wherever it's linked, and its page still opens (without **Edit** or
+**Delete**). A recruiter at a deleted agency is still at it, so picking them for a new
+application or role brings that agency with them; it can't be chosen for anything new on its own.
+A new agency can take a deleted one's name: they're separate agencies. To undo a delete for now,
+use the API: `POST /api/v1/agencies/<id>/restore`.
 
 ## People, recruiters and agencies
 
@@ -507,7 +514,7 @@ them.
   hiring manager or referrer on an application doesn't count, only its recruiter. On a phone, swipe along
   the row for the ones that don't fit.
 - **Agencies**: every agency as a chip with how many people and applications in progress it
-  has, including ones with nobody in them yet.
+  has, including ones with nobody in them yet (but not deleted ones).
 
 **Favourites.** Star the people you rate (a recruiter who's genuinely good to work with): the
 ☆ on their tile, or next to their name on their page. A favourite gets a gold star next to
