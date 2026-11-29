@@ -225,7 +225,7 @@ Each of these cost time once. Add a line when something new does.
   template literals with a leading space when hunting joins.
 - English must stay exactly the same in a text move: check with `tools/dev/i18n_snapshot.sh` ("0 view parts differ"). A
   run across the hour or midnight differs on default times: run it again. A bug found mid-move stays for its own task
-  (`fix-offer-plurals` keeps "1 months", or its `test.fail` goes green).
+  (`fix-offer-plurals` kept "1 months" through the offers move, or its `test.fail` would have gone green).
 - Check what the API sends as English (round, call and search titles and Sankey names did): build the words in the
   frontend from raw parts and keep the English field as the fallback.
 - A `*Text.test.tsx` pins what the snapshot can't reach (plurals, titles, errors); say "most of" unless a test covers all.
