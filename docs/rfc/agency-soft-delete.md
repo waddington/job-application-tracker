@@ -57,9 +57,11 @@ names no agency, and its recruiters become independent. Agencies deleted before 
 - **What's allowed:**
   - **an unchanged agency**: a person or application that already has the deleted agency saves as before, as the
     forms send it back with every save (`ContactFormModal`);
-  - **an agency that comes with its person** (see §6, question 2): `_check_route` fills an application's agency from
+  - **an agency that comes with its person** (this rests on §6, question 2: if Kai picks "refuse", each of these gets
+    the new refusal instead): `_check_route` fills an application's agency from
     its recruiter's (`routers.py:~668`), quick-add copies the recruiter's (`:752`), `_role_recruiter_changed` sets it
-    from the role's new person (`:599-600`), and applying from a role sends the role's agency (`Roles.tsx:437-438`);
+    from the role's new person (`:599-600`), applying from a role sends the role's agency (`Roles.tsx:437-438`), and merging people copies the merged-away
+    person's agency (`domain/people.py:147-148`);
   - notes, links, files and to-dos about a deleted agency, through the API (the app's page is read-only, §2.4).
 - **History stays as written:** event summaries froze the agency's name when they were saved (the event's params), so
   past timeline lines keep their words. New event lines written after the delete also use the bare name
@@ -77,7 +79,9 @@ names no agency, and its recruiters become independent. Agencies deleted before 
   name-by-id: the Recruiters page's chips, merge-people, and the Timeline's About filter (`TimelinePage.tsx:558-560`
   drops a value it can't find, so a deleted agency's Timeline button would show everything).
 - **A form keeps a deleted value it already has:** the person form's agency box and a to-do's About box show the
-  current deleted agency, marked, as their value; it isn't offered for anything else.
+  current deleted agency, marked, as their value; it isn't offered for anything else. A note's links are left as
+  they are: `NoteEditorModal` keeps a link it can't find as a hidden one, so a note about a deleted agency keeps the
+  link but shows no chip for it.
 - Every render site in §5 goes through `agencyLabel` or `routeText`.
 
 ### 2.4 What you see
@@ -90,7 +94,7 @@ names no agency, and its recruiters become independent. Agencies deleted before 
 - **Its page:** "This agency was deleted on 29 Nov 2026." with **Restore**; read-only until restored: no Edit or
   Delete, and its notes, links, files and to-dos can be read but not added to. Its Timeline button works.
 - **The delete confirmation:** "Delete Northwind Talent? It stays on the applications, roles and people it's linked to,
-  marked (deleted), and you can restore it from its page."
+  marked (deleted)." From PR 3, when Restore exists, it adds "You can restore it from its page."
 - A new agency may reuse a deleted one's name; it's a separate agency. Restoring one whose name a live agency now has
   is allowed today, as two live agencies can already share a name; when `fix-duplicate-agency-name` adds a check, it
   covers restore too.
@@ -99,11 +103,14 @@ names no agency, and its recruiters become independent. Agencies deleted before 
 
 | PR | Task | What | Version |
 |---|---|---|---|
-| 1 | `agency-soft-delete-api` | §2.1 and §2.2, plus what the app needs so nothing breaks: `useAgencies` live only, `useAgencyLookup` where names are looked up by id, forms keeping a deleted value, the Timeline's About filter, and the new delete confirmation (English and Chinese). Tests that assert a hard delete are rewritten here: the backend ones (`test_delete.py`, `test_api.py`, `test_error_codes_applications.py`, `test_validation_text.py`) and the browser ones, `companies.spec.ts`'s "deleting an agency" and "agencies, as companies" describes (the confirmation, recruiters made independent, `agency_id: null`, "Agency" in the list, the 404s on a second delete and on a patch, "the role it sent stays, with no agency named") and `insights.spec.ts` "a deleted agency leaves the scorecard". OpenAPI and types. Over 500 lines: the API and the tests that pin the old behaviour can't land apart. | §6, question 1 |
-| 2 | `agency-soft-delete-ui` | §2.3's mark: `agencyLabel` and `routeText` at every render site, English and Chinese; `fix-company-page-blank-route`'s `test.fail` becomes a test; the guide | patch |
-| 3 | `agency-restore-ui` | the deleted agency's page: the date, Restore, read-only; browser tests; the guide | minor (Restore is new) |
+| 1 | `agency-soft-delete-api` | §2.1 and §2.2, plus what the app needs so nothing breaks: `useAgencies` live only, `useAgencyLookup` where names are looked up by id, forms keeping a deleted value, the Timeline's About filter, a deleted agency's page without Edit or Delete (which the server now refuses), and the
+new delete confirmation without the restore clause (English and Chinese). Tests that assert a hard delete are rewritten here: the backend ones (`test_delete.py`, `test_api.py`, `test_error_codes_applications.py`, `test_validation_text.py`) and the browser ones, `companies.spec.ts`'s "deleting an agency" and "agencies, as companies" describes (the confirmation, recruiters made independent, `agency_id: null`, "Agency" in the list, the 404s on a second delete and on a patch, "the role it sent stays, with no agency named") and `insights.spec.ts` "a deleted agency leaves the scorecard". OpenAPI and types. Over 500 lines: the API and the tests that pin the old behaviour can't land apart. | §6, question 1 |
+| 2 | `agency-soft-delete-ui` | §2.3's mark: `agencyLabel` and `routeText` at every render site, English and Chinese; `fix-company-page-blank-route`'s `test.fail` is rewritten: the row now reads "Label Firm (deleted)", and a second
+case with no agency at all reads "Agency"; the guide | patch |
+| 3 | `agency-restore-ui` | the deleted agency's page: the date, Restore, and no adding notes, links, files or to-dos; the confirmation's restore clause; browser tests; the guide | minor (Restore is new) |
 
-After PR 1, a deleted agency's name shows everywhere it's linked, unmarked, until PR 2. PR 1 says in its body that an
+After PR 1, a deleted agency's name shows everywhere it's linked, unmarked, until PR 2; until PR 3 its page can still
+take notes, links, files and to-dos (the API allows them, §2.2). PR 1 says in its body that an
 agent would want restore over MCP, with delete, once `mcp-write` exists.
 
 ## 4. Later
