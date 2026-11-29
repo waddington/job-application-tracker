@@ -66,21 +66,26 @@ export function AgencyPage() {
         </Group>
         <Group gap="xs">
           <TimelineButton kind="agency" id={agency.id} name={agency.name} />
-          <Button
-            variant="default"
-            size="xs"
-            leftSection={<IconPencil size={14} />}
-            onClick={() => setEditingName(true)}
-          >
-            {t("places.edit")}
-          </Button>
-          <DeleteButton
-            kind="agency"
-            id={agency.id}
-            name={agency.name}
-            confirm={t("agency.deleteConfirm", { name: agency.name })}
-            onDeleted={() => router.history.push("/recruiters")}
-          />
+          {/* A deleted agency can't be edited or deleted again (the server refuses): restore it first. */}
+          {!agency.deleted_at && (
+            <>
+              <Button
+                variant="default"
+                size="xs"
+                leftSection={<IconPencil size={14} />}
+                onClick={() => setEditingName(true)}
+              >
+                {t("places.edit")}
+              </Button>
+              <DeleteButton
+                kind="agency"
+                id={agency.id}
+                name={agency.name}
+                confirm={t("agency.deleteConfirm", { name: agency.name })}
+                onDeleted={() => router.history.push("/recruiters")}
+              />
+            </>
+          )}
         </Group>
         {editingName && (
           <EditNameModal

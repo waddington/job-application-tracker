@@ -39,7 +39,7 @@ import { ReplyHabit } from "../components/ReplyHabit";
 import { ScrollingViews } from "../components/SideScroll";
 import type { Contact } from "../api/client";
 import { FavouriteMark, FavouriteToggle, GhostMark } from "../components/GhostMark";
-import { useAgencies, useApplications, useCompanies, useContacts } from "../api/hooks";
+import { useAgencyLookup, useApplications, useCompanies, useContacts } from "../api/hooks";
 import { useRoleSummaries } from "../api/roleHooks";
 import { useCreateAgency } from "../api/peopleHooks";
 import { contactHref } from "../components/ContactCard";
@@ -272,7 +272,8 @@ type Show = "all" | "agency" | "company" | "independent" | "inProgress" | "favou
 export function RecruitersPage() {
   const { t } = useTranslation("people");
   const queries = [
-    useAgencies(),
+    // Deleted agencies too: their people stay at them. The page's agency list leaves them out.
+    useAgencyLookup(),
     useContacts(),
     useApplications({}),
     useCompanies(),
@@ -343,9 +344,9 @@ export function RecruitersPage() {
     if (a.agency_id && a.stage_kind === "active")
       activeByAgency.set(a.agency_id, (activeByAgency.get(a.agency_id) ?? 0) + 1);
   }
-  const agencyList = [...(agencies ?? [])].sort((a, b) =>
-    a.name.localeCompare(b.name, undefined, { sensitivity: "base" }),
-  );
+  const agencyList = (agencies ?? [])
+    .filter((a) => !a.deleted_at)
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
 
   return (
     <Page>
