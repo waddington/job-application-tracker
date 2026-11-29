@@ -34,6 +34,9 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
   one star, separate from ghosted, listed first.
 - Reply times: recorded when waiting ends with a reply or a move that isn't yours; chasing and Ghosted aren't replies;
   weekdays only; no guessing at PATCH "undos". Merging people keeps replies.
+- Deleting an agency keeps it, marked deleted, with Restore (`docs/rfc/agency-soft-delete.md`). Kai, 2026-11-29: its
+  first PR is a minor ("not major, minor. its not breaking change"), and an agency that comes with its person is taken
+  ("take it"): picking a recruiter at a deleted agency brings that agency; choosing it on its own is refused.
 
 ## Interviews, calls and offers
 

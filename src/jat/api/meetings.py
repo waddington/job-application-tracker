@@ -10,6 +10,7 @@ from pydantic import AwareDatetime
 from sqlalchemy import select
 from sqlalchemy.orm import Session, aliased
 
+from ..db import agency_ref
 from ..db.models import Agency, Application, Company, Contact, Meeting, MeetingMove, Role, Todo
 from ..db.types import utcnow
 from ..domain import applications as app_svc
@@ -70,7 +71,7 @@ def outs(session: Session, found) -> list[S.MeetingOut]:
             label=label(m, contact.name),
             contact_name=contact.name,
             agency_id=agency.id if agency else None,
-            agency_name=agency.name if agency else None,
+            **agency_ref.fields(agency),
             company_id=company.id if company else None,
             company_name=company.name if company else None,
             role_title=role_title,

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
 import type { Contact } from "../api/client";
-import { useAgencies, useCompanies, useContacts } from "../api/hooks";
+import { useAgencyLookup, useCompanies, useContacts } from "../api/hooks";
 import { useMergeContact } from "../api/peopleHooks";
 
 /** An email address or LinkedIn profile, written the way the server compares them. */
@@ -39,7 +39,7 @@ export function likelyDuplicates(person: Contact, everyone: Contact[]): { contac
 }
 
 function useWhere() {
-  const { data: agencies } = useAgencies();
+  const { data: agencies } = useAgencyLookup(); // a deleted agency still names where they are
   const { data: companies } = useCompanies();
   const agency = new Map((agencies ?? []).map((a) => [a.id, a.name]));
   const company = new Map((companies ?? []).map((c) => [c.id, c.name]));

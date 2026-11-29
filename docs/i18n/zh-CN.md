@@ -21,7 +21,8 @@ open an issue or a pull request.*
 - Edit：编辑
 - Save：保存
 - Cancel：取消
-- Delete：删除（永久删除数据）
+- Delete：删除（永久删除数据）。猎头公司例外：删除后仍保留，在关联处标为“（已删除）”，可以恢复
+- Restore：恢复（撤销对猎头公司的删除）
 - Remove：移除（只解除关联，数据仍在）。Delete 和 Remove 必须区分。
 - Undo：撤销
 - Open：打开

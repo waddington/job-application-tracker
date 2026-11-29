@@ -20,7 +20,7 @@ import dayjs from "dayjs";
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useAgencies, useApplications, useCompanies, useContacts } from "../api/hooks";
+import { useAgencyLookup, useApplications, useCompanies, useContacts } from "../api/hooks";
 import { useRoleSummaries } from "../api/roleHooks";
 import {
   todoPath,
@@ -178,12 +178,16 @@ export function TodoLine({ todo, showAbout = true }: { todo: Todo; showAbout?: b
   );
 }
 
-/** Everything a to-do can be about, grouped, as "type:id" options. */
-function useAboutOptions() {
+/**
+ * Everything a to-do can be about, grouped, as "type:id" options. A deleted agency only when it's
+ * `current`, what the to-do is already about, so the box keeps showing it.
+ */
+function useAboutOptions(current: string | null) {
   const { t } = useTranslation("todos");
   const { data: contacts } = useContacts();
   const { data: companies } = useCompanies();
-  const { data: agencies } = useAgencies();
+  const { data: allAgencies } = useAgencyLookup();
+  const agencies = allAgencies?.filter((a) => !a.deleted_at || current === `agency:${a.id}`);
   const { data: roles } = useRoleSummaries({});
   const { data: applications } = useApplications({});
   const byName = (a: { label: string }, b: { label: string }) => a.label.localeCompare(b.label);
@@ -225,7 +229,7 @@ function useAboutOptions() {
 
 function AboutSelect({ value, onChange }: { value: string | null; onChange: (v: string | null) => void }) {
   const { t } = useTranslation("todos");
-  const options = useAboutOptions();
+  const options = useAboutOptions(value);
   return (
     <Select
       size="xs"

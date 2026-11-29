@@ -50,7 +50,8 @@ job-search-data/
   (title, what it's attached to, dates). You can edit them in any editor while the app is
   running; it picks up changes the next time it lists notes.
 - **Files are kept as they were uploaded**, under `files/YYYY/MM/`. Deleting something in
-  the app detaches its files rather than deleting them.
+  the app detaches its files rather than deleting them; a deleted agency is kept, so its files
+  stay attached to it.
 
 ## Snapshots: automatic local history
 

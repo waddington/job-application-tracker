@@ -19,6 +19,7 @@ from datetime import datetime
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from jat.db import agency_ref
 from jat.db.models import (
     Agency,
     Application,
@@ -65,6 +66,7 @@ class Candidate:
     subkind: str | None = None
     done: bool = False  # a to-do that's done (its subtitle says so in English)
     event_data: object = None  # a timeline entry's saved `data`, for its message. Matching stays on the English.
+    agency_deleted: bool = False  # an application whose agency (in the subtitle) was deleted
 
 
 @dataclass
@@ -83,6 +85,7 @@ class Hit:
     subkind: str | None = None
     done: bool = False
     event_data: object = None
+    agency_deleted: bool = False
 
 
 class Md(str):
@@ -208,6 +211,7 @@ def match(candidate: Candidate, words: list[str]) -> Hit | None:
         candidate.subkind,
         candidate.done,
         candidate.event_data,
+        candidate.agency_deleted,
     )
 
 
@@ -247,12 +251,15 @@ class Places:
 
 def _applications(session: Session, places: Places) -> Iterator[Candidate]:
     rows = session.execute(
-        select(Application, Role.title, Role.location, Role.description, Company.name, Agency.name)
+        select(
+            Application, Role.title, Role.location, Role.description, Company.name, Agency.name, agency_ref.deleted()
+        )
         .join(Role, Application.role_id == Role.id)
         .join(Company, Role.company_id == Company.id)
         .outerjoin(Agency, Application.agency_id == Agency.id)
     )
-    for app, role_title, location, description, company, agency in rows:
+    # The application's agency, deleted or not: it's what the application went through.
+    for app, role_title, location, description, company, agency, agency_deleted in rows:
         recruiter = places.contacts.get(app.recruiter_id or "")
         yield Candidate(
             "application",
@@ -263,6 +270,7 @@ def _applications(session: Session, places: Places) -> Iterator[Candidate]:
             fields=[location or "", " ".join(app.tags or []), Md(description or "")],
             updated=app.updated_at,
             archived=app.archived,
+            agency_deleted=bool(agency_deleted),
         )
 
 
@@ -278,7 +286,7 @@ def _companies(session: Session, places: Places) -> Iterator[Candidate]:
             fields=[c.website or "", c.description or ""],
             updated=c.updated_at,
         )
-    for a in session.scalars(select(Agency)):
+    for a in session.scalars(agency_ref.live_agencies()):  # a deleted agency isn't found
         yield Candidate("agency", a.id, a.name, f"/agencies/{a.id}", fields=[a.website or ""], updated=a.updated_at)
     # Roles, by title and what you noted about them. Their company's name isn't searched here,
     # or "contoso" would list every Contoso role as well as every application.

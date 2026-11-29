@@ -28,7 +28,7 @@ import { PersonName } from "../components/GhostMark";
 import { QueryState } from "../components/QueryState";
 import { SideScroll } from "../components/SideScroll";
 import { timelineDetail, timelineTitle } from "../components/timelineTitle";
-import { useAgencies, useCompanies, useContacts } from "../api/hooks";
+import { useAgencyLookup, useCompanies, useContacts } from "../api/hooks";
 import {
   CATEGORIES,
   categoryOf,
@@ -536,7 +536,8 @@ export function TimelinePage() {
   const { view, period, about: asked, set } = useTimelineSearch();
   const [categories, setCategories] = useState<string[]>(DEFAULT_CATEGORIES);
   const { data: companies } = useCompanies();
-  const { data: agencies } = useAgencies();
+  // Deleted agencies too, so a deleted agency's Timeline button still filters; only that one is offered.
+  const { data: agencies } = useAgencyLookup();
   const { data: contacts } = useContacts();
 
   const aboutOptions = [
@@ -546,7 +547,9 @@ export function TimelinePage() {
     },
     {
       group: t("about.agencies"),
-      items: (agencies ?? []).map((a) => ({ value: `agency:${a.id}`, label: a.name })),
+      items: (agencies ?? [])
+        .filter((a) => !a.deleted_at || asked === `agency:${a.id}`)
+        .map((a) => ({ value: `agency:${a.id}`, label: a.name })),
     },
     {
       group: t("about.people"),

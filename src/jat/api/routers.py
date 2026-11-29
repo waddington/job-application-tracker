@@ -9,6 +9,7 @@ from fastapi import APIRouter, HTTPException, Query, Request, Response
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, aliased
 
+from ..db import agency_ref
 from ..db.models import (
     Agency,
     Application,
@@ -29,6 +30,8 @@ from ..domain import replies as reply_svc
 from ..domain.workflow import Workflow, WorkflowError
 from ..textfold import folded_contains
 from . import schemas as S
+from .agencies import check_chosen as _check_agency_chosen
+from .agencies import router as agencies_router
 from .crud import crud_router, values
 from .deps import SessionDep, WorkflowDep, get_or_404, get_workflow, require
 from .documents import sent_documents
@@ -100,19 +103,7 @@ router.include_router(
         before_delete=_before_company_delete,
     )
 )
-router.include_router(
-    crud_router(
-        model=Agency,
-        schema_in=S.AgencyIn,
-        schema_patch=S.AgencyPatch,
-        schema_out=S.AgencyOut,
-        prefix="/agencies",
-        tag="agencies",
-        in_use="agencies_in_use",
-        order_by=func.lower(Agency.name),
-        search_column=Agency.name,
-    )
-)
+router.include_router(agencies_router)  # deleting one keeps it, marked: its own rules
 router.include_router(
     crud_router(
         model=Role,
@@ -199,8 +190,10 @@ def _set_details(session: Session, contact: Contact, details: list[S.ContactDeta
         session.add(ContactDetail(contact_id=contact.id, position=position, **d.model_dump()))
 
 
-def _validate_contact(session: Session, data: dict) -> None:
+def _validate_contact(session: Session, data: dict, contact: Contact | None = None) -> None:
     require(session, Agency, data.get("agency_id"), "agency_id")
+    # A deleted agency only if they're already at it (the person form sends it back with every save).
+    _check_agency_chosen(session, data.get("agency_id"), contact.agency_id if contact else None)
     require(session, Company, data.get("company_id"), "company_id")
 
 
@@ -248,7 +241,7 @@ def create_contact(body: S.ContactIn, session: SessionDep):
 def update_contact(contact_id: str, body: S.ContactPatch, session: SessionDep):
     contact = get_or_404(session, Contact, contact_id)
     data = body.model_dump(mode="json", exclude_unset=True, exclude={"details"})
-    _validate_contact(session, data)
+    _validate_contact(session, data, contact)
     if body.details is not None:
         _unique_details(session, body.details, contact)
     for key in ("awaiting_reply_since", "reply_to_read_since", "chased_on", "closed_on"):
@@ -370,7 +363,7 @@ def _row(
         role_title=role.title,
         company_id=company.id,
         company_name=company.name,
-        agency_name=agency.name if agency else None,
+        **agency_ref.fields(agency),
         recruiter_name=recruiter.name if recruiter else None,
         stage_name=name,
         stage_kind=kind,
@@ -529,10 +522,16 @@ def list_applications(
     return rows
 
 
-def _check_refs(session: Session, data: dict) -> None:
+def _check_refs(session: Session, data: dict, app: Application | None = None) -> None:
+    """The ids exist. A deleted agency is refused unless the application already has it, or it
+    comes with the recruiter (their agency, still theirs in your data)."""
     require(session, Role, data.get("role_id"), "role_id")
     require(session, Agency, data.get("agency_id"), "agency_id")
     require(session, Contact, data.get("recruiter_id"), "recruiter_id")
+    recruiter_id = data.get("recruiter_id", app.recruiter_id if app else None)
+    recruiter = session.get(Contact, recruiter_id) if recruiter_id else None
+    if not (recruiter is not None and recruiter.agency_id == data.get("agency_id")):
+        _check_agency_chosen(session, data.get("agency_id"), app.agency_id if app else None)
 
 
 def _name(session: Session, model, id_: str | None) -> str | None:
@@ -692,8 +691,10 @@ def create_app_(body: S.ApplicationIn, session: SessionDep, workflow: WorkflowDe
 
 
 def _by_name(session: Session, model, name: str, **where):
-    """Case-insensitive exact name match (optionally scoped); returns the match if exactly one."""
-    stmt = select(model).where(func.lower(model.name) == name.strip().lower())
+    """Case-insensitive exact name match (optionally scoped); returns the match if exactly one.
+    Agencies: live ones only, so a deleted agency's name makes a new agency."""
+    stmt = agency_ref.live_agencies() if model is Agency else select(model)
+    stmt = stmt.where(func.lower(model.name) == name.strip().lower())
     for column, value in where.items():
         stmt = stmt.where(getattr(model, column) == value)
     found = session.scalars(stmt.limit(2)).all()
@@ -729,6 +730,9 @@ def quick_create(body: S.QuickApplicationIn, session: SessionDep, workflow: Work
         agency = None
         if body.agency_id:
             agency = get_or_404(session, Agency, body.agency_id)
+            picked = session.get(Contact, body.recruiter_id) if body.recruiter_id else None
+            if picked is None or picked.agency_id != agency.id:  # a deleted one only with its person
+                _check_agency_chosen(session, agency.id)
         elif (body.agency_name or "").strip():
             agency = _by_name(session, Agency, body.agency_name or "")
             if agency is None:
@@ -822,7 +826,7 @@ def get_app(app_id: str, session: SessionDep, workflow: WorkflowDep):
 def update_app(app_id: str, body: S.ApplicationPatch, session: SessionDep, workflow: WorkflowDep):
     app = get_or_404(session, Application, app_id)
     data = values(body, partial=True)
-    _check_refs(session, data)
+    _check_refs(session, data, app)
     current = {"route": app.route, "agency_id": app.agency_id, "recruiter_id": app.recruiter_id}
     # Check the route only when this save sets it: a later person move or delete can leave the stored
     # values failing the rules, and that mustn't stop saving tags, dates or the archive switch.
@@ -1099,7 +1103,7 @@ def contact_summary(contact_id: str, session: SessionDep, workflow: WorkflowDep)
     company = session.get(Company, contact.company_id) if contact.company_id else None
     return S.ContactSummary(
         contact=_contact_out(session, contact),
-        agency_name=agency.name if agency else None,
+        **agency_ref.fields(agency),
         company_name=company.name if company else None,
         applications=[
             S.PersonApplication(**r.model_dump(), relations=list(dict.fromkeys(relations[r.id]))) for r in rows

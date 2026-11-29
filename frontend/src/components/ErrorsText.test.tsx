@@ -20,7 +20,16 @@ const coded = (code: ErrorCode, params: Record<string, string | number> = {}) =>
 
 // Keyed by code, so a code with no row fails the type check.
 const TEXT: Record<ErrorCode, [Record<string, string | number>, string]> = {
-  agencies_in_use: [{ id: "x1" }, "agencies x1 is still in use"],
+  agency_already_deleted: [{ name: "Northwind Talent" }, "Northwind Talent is already deleted."],
+  agency_deleted_no_change: [
+    { name: "Northwind Talent" },
+    "Northwind Talent was deleted. Restore it before changing it.",
+  ],
+  agency_id_deleted: [
+    { id: "x1", name: "Northwind Talent" },
+    "Northwind Talent was deleted. Restore it first, or choose another agency.",
+  ],
+  agency_not_deleted: [{ name: "Northwind Talent" }, "Northwind Talent isn't deleted."],
   application_link_not_found: [{}, "link not found on this application"],
   attachment_entity_incomplete: [{}, "Give both entity_type and entity_id, or neither"],
   attachment_entity_type_invalid: [{ kinds: "role, agency" }, "entity_type must be one of role, agency"],

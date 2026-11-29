@@ -270,7 +270,8 @@ export default {
   agency: {
     loadFailed: "Couldn't load this agency.",
     all: "All recruiters",
-    deleteConfirm: "Delete {{name}}? Its recruiters and the roles it sent stay, without an agency.",
+    deleteConfirm:
+      "Delete {{name}}? It stays on the applications, roles and people it's linked to, marked (deleted).",
     rolesThrough: "Roles through {{name}}",
     nothingYet: "Nothing yet.",
     archived: "Archived",

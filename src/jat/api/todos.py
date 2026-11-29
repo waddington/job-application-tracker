@@ -10,6 +10,7 @@ from fastapi import APIRouter, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from ..db import agency_ref
 from ..db.models import Agency, Application, Company, Contact, Role, Todo
 from ..db.types import utcnow
 from . import schemas as S
@@ -35,7 +36,10 @@ def out(session: Session, todo: Todo) -> S.TodoOut:
     elif isinstance(target, Role):
         result.about = _role_label(session, target)
         result.company_id = target.company_id
-    elif isinstance(target, Company | Agency | Contact):
+    elif isinstance(target, Agency):
+        fields = agency_ref.fields(target)
+        result.about, result.about_deleted = fields["agency_name"], fields["agency_deleted"]
+    elif isinstance(target, Company | Contact):
         result.about = target.name
     return result
 

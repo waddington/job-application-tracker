@@ -6,7 +6,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { mockApi, mockApiAnswering, todo } from "../test/mockApi";
-import { dueLabel, TodosCard } from "./Todos";
+import { AddTodo, dueLabel, TodosCard } from "./Todos";
 
 function renderCard() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -133,5 +133,48 @@ describe("to-dos: loading and failed", () => {
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(await screen.findByText("Reply to their message")).toBeInTheDocument();
     expect(screen.queryByText("Couldn't load this.")).toBeNull();
+  });
+});
+
+describe("what a new to-do is about", () => {
+  it("offers live agencies only, and keeps one picked that's deleted meanwhile", async () => {
+    let deleted = false;
+    mockApi({
+      "/api/v1/contacts": [],
+      "/api/v1/companies": [],
+      "/api/v1/applications": [],
+      "/api/v1/role-summaries": [],
+      "/api/v1/agencies": () => [
+        {
+          id: "ag1",
+          name: "Northwind Talent",
+          website: null,
+          deleted_at: deleted ? "2026-11-29T09:00:00Z" : null,
+        },
+        { id: "ag9", name: "Gone Talent", website: null, deleted_at: "2026-11-28T09:00:00Z" },
+      ],
+    });
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <MantineProvider>
+        <QueryClientProvider client={qc}>
+          <AddTodo />
+        </QueryClientProvider>
+      </MantineProvider>,
+    );
+    const box = screen.getByLabelText("About", { selector: "input:not([type=hidden])" });
+    fireEvent.click(box);
+    const option = await screen.findByRole("option", { name: "Northwind Talent", hidden: true });
+    expect(screen.queryByRole("option", { name: "Gone Talent", hidden: true })).toBeNull();
+    fireEvent.click(option);
+    await waitFor(() => expect(box).toHaveValue("Northwind Talent"));
+    deleted = true; // deleted in another tab: the box keeps it
+    await qc.invalidateQueries({ queryKey: ["agencies"] });
+    await waitFor(() => expect(qc.isFetching()).toBe(0));
+    expect(box).toHaveValue("Northwind Talent");
+    // It's still the box's option (its current value), while the other deleted one still isn't.
+    fireEvent.click(box);
+    expect(screen.getByRole("option", { name: "Northwind Talent", hidden: true })).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "Gone Talent", hidden: true })).toBeNull();
   });
 });

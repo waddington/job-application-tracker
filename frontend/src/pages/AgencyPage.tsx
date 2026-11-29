@@ -66,21 +66,26 @@ export function AgencyPage() {
         </Group>
         <Group gap="xs">
           <TimelineButton kind="agency" id={agency.id} name={agency.name} />
-          <Button
-            variant="default"
-            size="xs"
-            leftSection={<IconPencil size={14} />}
-            onClick={() => setEditingName(true)}
-          >
-            {t("places.edit")}
-          </Button>
-          <DeleteButton
-            kind="agency"
-            id={agency.id}
-            name={agency.name}
-            confirm={t("agency.deleteConfirm", { name: agency.name })}
-            onDeleted={() => router.history.push("/recruiters")}
-          />
+          {/* A deleted agency can't be edited or deleted again (the server refuses): restore it first. */}
+          {!agency.deleted_at && (
+            <>
+              <Button
+                variant="default"
+                size="xs"
+                leftSection={<IconPencil size={14} />}
+                onClick={() => setEditingName(true)}
+              >
+                {t("places.edit")}
+              </Button>
+              <DeleteButton
+                kind="agency"
+                id={agency.id}
+                name={agency.name}
+                confirm={t("agency.deleteConfirm", { name: agency.name })}
+                onDeleted={() => router.history.push("/recruiters")}
+              />
+            </>
+          )}
         </Group>
         {editingName && (
           <EditNameModal
@@ -169,14 +174,17 @@ export function AgencyPage() {
             <TodosCard entityType="agency" entityId={agency.id} />
             <Group justify="space-between">
               <Title order={4}>{t("agency.recruiters")}</Title>
-              <Button
-                size="xs"
-                variant="light"
-                leftSection={<IconPlus size={14} />}
-                onClick={() => setEditing(null)}
-              >
-                {t("agency.addRecruiter")}
-              </Button>
+              {/* No one new can join a deleted agency (the server refuses it). */}
+              {!agency.deleted_at && (
+                <Button
+                  size="xs"
+                  variant="light"
+                  leftSection={<IconPlus size={14} />}
+                  onClick={() => setEditing(null)}
+                >
+                  {t("agency.addRecruiter")}
+                </Button>
+              )}
             </Group>
             {recruiters.map((c) => (
               <ContactCard key={c.id} contact={c} onEdit={() => setEditing(c)} />

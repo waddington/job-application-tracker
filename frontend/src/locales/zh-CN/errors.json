@@ -15,7 +15,10 @@
     "removeLink": "无法移除链接"
   },
   "codes": {
-    "agencies_in_use": "猎头公司 {{id}} 仍在使用中",
+    "agency_already_deleted": "{{name}} 已经删除了。",
+    "agency_deleted_no_change": "{{name}} 已删除。先恢复它，再修改。",
+    "agency_id_deleted": "{{name}} 已删除。先恢复它，或选择另一家猎头公司。",
+    "agency_not_deleted": "{{name}} 没有被删除。",
     "application_link_not_found": "这位联系人没有关联到这份申请",
     "attachment_entity_incomplete": "entity_type 和 entity_id 要么都给，要么都不给",
     "attachment_entity_type_invalid": "entity_type 必须是 {{kinds}} 之一",
