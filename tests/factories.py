@@ -39,7 +39,8 @@ def populate(session) -> dict[str, str]:
     """One row in every exported table, with unicode, JSON, booleans, dates and nulls."""
     company = Company(name="Contoso Ltd", website="https://contoso.example.com")
     agency = Agency(name="Northwind Talent")
-    session.add_all([company, agency])
+    gone = Agency(name="Fabrikam Talent", deleted_at=datetime(2026, 10, 6, 12, 0, tzinfo=UTC))  # kept, marked
+    session.add_all([company, agency, gone])
     session.flush()
     recruiter = Contact(
         name="Alex Recruiter",

@@ -81,6 +81,17 @@ def test_a_round_needing_a_new_time_survives_export_and_restore(data_dir, tmp_pa
     )
 
 
+def test_a_deleted_agency_survives_export_and_restore(data_dir, tmp_path):
+    export_data_dir(data_dir)
+    fresh = tmp_path / "fresh"
+    init_data_dir(fresh, commit=False)
+    shutil.copytree(data_dir / "export", fresh / "export", dirs_exist_ok=True)
+    restore_data_dir(fresh)
+    export_data_dir(fresh)
+    rows = {row["name"]: row["deleted_at"] for row in _rows(fresh, "agencies")}
+    assert rows == {"Northwind Talent": None, "Fabrikam Talent": "2026-10-06T12:00:00Z"}
+
+
 def test_an_export_from_before_rounds_needed_new_times_restores(data_dir, tmp_path):
     """An export written at 0014 has none of the three columns: restore builds it there, then migrates."""
     export_data_dir(data_dir)
