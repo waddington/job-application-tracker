@@ -204,8 +204,8 @@ for the salary band*.
 - **Edit** (the pencil) changes the words or the date; the bin deletes it (with **Undo** too).
 - Overdue to-dos are marked in red, today's in orange. Each one links to what it's about (a
   role's opens its company).
-- Deleting what a to-do is about keeps the to-do, about nothing in particular. Search finds
-  to-dos too.
+- Deleting what a to-do is about keeps the to-do, about nothing in particular; a deleted agency is
+  kept, so its to-dos stay about it. Search finds to-dos too.
 
 ## Timeline
 

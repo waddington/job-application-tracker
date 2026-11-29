@@ -91,7 +91,15 @@ def test_what_its_linked_to_stays(client, seeded):
     app = _agency_app(client, seeded, recruiter_id=seeded["recruiter"]["id"])
     link = post(client, "/api/v1/links", {"entity_type": "agency", "entity_id": agency, "url": "https://example.com"})
     todo = post(client, "/api/v1/todos", {"text": "Ask about rates", "entity_type": "agency", "entity_id": agency})
+    upload = client.post(
+        "/api/v1/attachments",
+        files={"file": ("terms.pdf", b"%PDF-1.4 x", "application/pdf")},
+        data={"entity_type": "agency", "entity_id": agency},
+    )
+    assert upload.status_code == 201, upload.text
     _delete(client, agency)
+    files = client.get("/api/v1/attachments", params={"entity_type": "agency", "entity_id": agency}).json()
+    assert [f["id"] for f in files] == [upload.json()["id"]]
 
     assert client.get(f"{APPS}/{app['id']}").json()["agency_id"] == agency
     assert client.get(f"/api/v1/contacts/{seeded['recruiter']['id']}").json()["agency_id"] == agency
@@ -110,7 +118,7 @@ def test_a_deleted_agency_cant_be_chosen_for_someone_new_to_it(client, seeded):
     refused = _code(
         client.post("/api/v1/contacts", json={"name": "Sam Example", "agency_id": agency}), 422, "agency_id_deleted"
     )
-    assert refused["detail"] == "agency_id: Northwind Talent was deleted. Restore it first, or choose another agency."
+    assert refused["detail"] == "Northwind Talent was deleted. Restore it first, or choose another agency."
     assert refused["params"] == {"id": agency, "name": "Northwind Talent"}
     other = post(client, "/api/v1/contacts", {"name": "Sam Example"})
     _code(client.patch(f"/api/v1/contacts/{other['id']}", json={"agency_id": agency}), 422, "agency_id_deleted")
@@ -171,6 +179,14 @@ def test_quick_add_refuses_a_deleted_agency_by_id_and_makes_a_new_one_by_name(cl
     _delete(client, agency)
     quick = {"company_id": seeded["company"]["id"], "role_title": "Platform Engineer", "route": "agency"}
     _code(client.post(f"{APPS}/quick", json={**quick, "agency_id": agency}), 422, "agency_id_deleted")
+    # A recruiter who isn't at it doesn't bring it: one at another agency, or an independent.
+    other = post(client, AGENCIES, {"name": "Fabrikam Talent"})["id"]
+    elsewhere = post(client, "/api/v1/contacts", {"name": "Sam Elsewhere", "agency_id": other})["id"]
+    alone = post(client, "/api/v1/contacts", {"name": "Robin Freelance"})["id"]
+    for who in (elsewhere, alone):
+        body = {**quick, "agency_id": agency, "recruiter_id": who}
+        _code(client.post(f"{APPS}/quick", json=body), 422, "agency_id_deleted")
+    client.delete(f"{AGENCIES}/{other}").raise_for_status()  # out of the way of the list check below
     # By name, a deleted agency isn't found: a new one of the same name is made.
     made = post(client, f"{APPS}/quick", {**quick, "agency_name": "northwind talent"})
     assert made["agency_id"] != agency and made["agency_deleted"] is False

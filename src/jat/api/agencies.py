@@ -32,7 +32,7 @@ def check_chosen(session: Session, agency_id: str | None, had: str | None = None
     if agency is not None and agency.deleted_at is not None:
         raise CodedError(
             422,
-            f"agency_id: {agency.name} was deleted. Restore it first, or choose another agency.",
+            f"{agency.name} was deleted. Restore it first, or choose another agency.",
             "agency_id_deleted",
             {"id": agency.id, "name": agency.name},
         )

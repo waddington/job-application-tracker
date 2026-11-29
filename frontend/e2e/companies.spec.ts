@@ -1181,13 +1181,14 @@ test.describe("deleting an agency", () => {
     await expect(notice(page, "Twice Gone Agency is already deleted.")).toBeVisible();
   });
 
-  test("a deleted agency's page has no Edit or Delete", async ({ page, request }) => {
+  test("a deleted agency's page has no Edit, Delete or Add recruiter", async ({ page, request }) => {
     const here = await agency(request, "Read Only Agency");
     await request.delete(`${API}/agencies/${here.id}`);
     await openAgency(page, here.id, "Read Only Agency");
     await expect(page.getByRole("link", { name: "Timeline for Read Only Agency" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Edit", exact: true })).toBeHidden();
     await expect(page.getByRole("button", { name: "Delete", exact: true })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Add recruiter" })).toBeHidden();
   });
 
   test("a person's form keeps the deleted agency they're at, and saves", async ({ page, request }) => {

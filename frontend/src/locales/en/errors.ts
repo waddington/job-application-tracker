@@ -13,7 +13,7 @@ type PluralCode = Codes<
 const codes = {
   agency_already_deleted: "{{name}} is already deleted.",
   agency_deleted_no_change: "{{name}} was deleted. Restore it before changing it.",
-  agency_id_deleted: "agency_id: {{name}} was deleted. Restore it first, or choose another agency.",
+  agency_id_deleted: "{{name}} was deleted. Restore it first, or choose another agency.",
   agency_not_deleted: "{{name}} isn't deleted.",
   application_link_not_found: "link not found on this application",
   attachment_entity_incomplete: "Give both entity_type and entity_id, or neither",

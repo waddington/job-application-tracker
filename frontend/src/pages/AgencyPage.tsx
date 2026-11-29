@@ -174,14 +174,17 @@ export function AgencyPage() {
             <TodosCard entityType="agency" entityId={agency.id} />
             <Group justify="space-between">
               <Title order={4}>{t("agency.recruiters")}</Title>
-              <Button
-                size="xs"
-                variant="light"
-                leftSection={<IconPlus size={14} />}
-                onClick={() => setEditing(null)}
-              >
-                {t("agency.addRecruiter")}
-              </Button>
+              {/* No one new can join a deleted agency (the server refuses it). */}
+              {!agency.deleted_at && (
+                <Button
+                  size="xs"
+                  variant="light"
+                  leftSection={<IconPlus size={14} />}
+                  onClick={() => setEditing(null)}
+                >
+                  {t("agency.addRecruiter")}
+                </Button>
+              )}
             </Group>
             {recruiters.map((c) => (
               <ContactCard key={c.id} contact={c} onEdit={() => setEditing(c)} />

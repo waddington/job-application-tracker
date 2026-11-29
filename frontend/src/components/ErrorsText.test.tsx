@@ -27,7 +27,7 @@ const TEXT: Record<ErrorCode, [Record<string, string | number>, string]> = {
   ],
   agency_id_deleted: [
     { id: "x1", name: "Northwind Talent" },
-    "agency_id: Northwind Talent was deleted. Restore it first, or choose another agency.",
+    "Northwind Talent was deleted. Restore it first, or choose another agency.",
   ],
   agency_not_deleted: [{ name: "Northwind Talent" }, "Northwind Talent isn't deleted."],
   application_link_not_found: [{}, "link not found on this application"],
