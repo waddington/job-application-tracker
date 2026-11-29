@@ -5,17 +5,17 @@ process.
 
 ```
 idea ──► roadmap task ──► PRD ──► RFC ──► build PR(s)
-IDEAS.md  ROADMAP.yaml    docs/prd  docs/rfc  worktree-<task-id>
+  the maintainer's board  docs/prd  docs/rfc  worktree-<task-id>
 ```
 
-1. **Idea:** it comes from Kai, or lands in `docs/IDEAS.md`.
-2. **Roadmap task:** added to `docs/ROADMAP.yaml` with an `id`, `status: planned`,
-   `estimate_h` and `depends`. The PM dashboard shows it straight away.
+1. **Idea:** it comes from Kai, or from an issue.
+2. **Roadmap task:** added to the maintainer's board, which is kept outside this repo, with an `id`,
+   an estimate and what it depends on. PRDs, RFCs, branches and commits refer to tasks by that `id`.
 3. **PRD** (`docs/prd/<slug>.md`): the *what* and *why*. Needed for big or unclear work only.
 4. **RFC** (`docs/rfc/<slug>.md`): the *how*. Architecture, data model, tests and
    alternatives.
 5. **Build PR:** one worktree and PR per task, on branch `worktree-<task-id>`, so the
-   dashboard can link the branch and PR to the task.
+   board can link the branch and PR to the task.
 
 Statuses for PRDs and RFCs are **Draft**, **Accepted**, **Implemented** and **Superseded**.
 

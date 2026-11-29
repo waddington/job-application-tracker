@@ -214,8 +214,8 @@ the [releases](https://github.com/waddington/job-application-tracker/releases) a
 
 </details>
 
-The full plan is in the [product requirements](docs/prd/tracker.md) and the
-[roadmap](docs/ROADMAP.yaml), which includes Windows support and a one-command install.
+The full plan is in the [product requirements](docs/prd/tracker.md). Windows support and a one-command
+install are planned.
 
 ## 🌐 Languages
 
@@ -299,7 +299,7 @@ separate from the code. Nothing is uploaded anywhere.
 **Does it use AI?** No. Nothing in it calls an AI service or sends your data anywhere.
 
 **Does it run on Windows?** Not yet: it runs on Linux and macOS. Windows support and a
-one-command install are on the [roadmap](docs/ROADMAP.yaml).
+one-command install are planned.
 
 **Does it scrape LinkedIn or job boards?** No. By design, it tracks the applications you
 make and doesn't search for jobs.
@@ -346,7 +346,6 @@ test"), and the board shows the current one.
 Issues, ideas and PRs are welcome: [CONTRIBUTING.md](CONTRIBUTING.md) covers setting up for
 development, the checks and the website. [Report a bug](https://github.com/waddington/job-application-tracker/issues/new?template=bug_report.yml)
 or [suggest a feature](https://github.com/waddington/job-application-tracker/issues/new?template=feature_request.yml).
-The roadmap in [`docs/ROADMAP.yaml`](docs/ROADMAP.yaml) shows what's next, and
 [`docs/planning/README.md`](docs/planning/README.md) explains how work is planned. Please use
 made-up data in issues, tests and screenshots.
 

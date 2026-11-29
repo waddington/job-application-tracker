@@ -158,7 +158,7 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
 - Windows counts as supported without git snapshots (Kai, 2026-11-15: "yes we can say we support windows even without
   the snapshots"): the data is on disk either way; Download a backup is the backup there. `windows-snapshots` (#365)
   is on hold ("dont review/merge 365 yet"); when it's picked up it updates the docs that say snapshots are off.
-- The maintainer tooling (`tools/dev`, `tools/pm`) is outside Windows support: its tests skip on Windows (#373), and
+- The maintainer tooling (`tools/dev`, and the board's dashboard) is outside Windows support: its tests skip on Windows (#373), and
   making it work there is separate backlog, `windows-dev-tooling` ("the new roadmap item is not part of the current
   windows support plan").
 

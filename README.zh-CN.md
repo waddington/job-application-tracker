@@ -176,7 +176,7 @@
 
 </details>
 
-完整计划见[产品需求](docs/prd/tracker.md)和[路线图](docs/ROADMAP.yaml)（均为英文），其中包括 Windows 支持和一条命令安装。
+完整计划见[产品需求](docs/prd/tracker.md)（英文）。Windows 支持和一条命令安装都在计划中。
 
 ## 🌐 语言
 
@@ -246,7 +246,7 @@ uv run jat serve            # → http://127.0.0.1:8770（保持运行）
 
 **它用 AI 吗？** 不用。它不会调用任何 AI 服务，也不会把你的数据发送到任何地方。
 
-**能在 Windows 上运行吗？** 暂时不能：它运行在 Linux 和 macOS 上。Windows 支持和一条命令安装都在[路线图](docs/ROADMAP.yaml)（英文）上。
+**能在 Windows 上运行吗？** 暂时不能：它运行在 Linux 和 macOS 上。Windows 支持和一条命令安装都在计划中。
 
 **它会抓取 LinkedIn 或招聘网站吗？** 不会。它的设计就是记录你投出的申请，不会替你搜索职位。
 
@@ -270,7 +270,7 @@ uv run jat serve            # → http://127.0.0.1:8770（保持运行）
 
 ## 🤝 参与贡献
 
-欢迎提交 issue、想法和 PR：[CONTRIBUTING.md](CONTRIBUTING.md)（英文）介绍了如何搭建开发环境、要跑哪些检查，以及网站相关的内容。[报告 bug](https://github.com/waddington/job-application-tracker/issues/new?template=bug_report.yml) 或[提议新功能](https://github.com/waddington/job-application-tracker/issues/new?template=feature_request.yml)。[`docs/ROADMAP.yaml`](docs/ROADMAP.yaml)（英文）里的路线图列出了接下来要做的事，[`docs/planning/README.md`](docs/planning/README.md)（英文）说明了工作是怎么规划的。在 issue、测试和截图里请使用虚构的数据。
+欢迎提交 issue、想法和 PR：[CONTRIBUTING.md](CONTRIBUTING.md)（英文）介绍了如何搭建开发环境、要跑哪些检查，以及网站相关的内容。[报告 bug](https://github.com/waddington/job-application-tracker/issues/new?template=bug_report.yml) 或[提议新功能](https://github.com/waddington/job-application-tracker/issues/new?template=feature_request.yml)。[`docs/planning/README.md`](docs/planning/README.md)（英文）说明了工作是怎么规划的。在 issue、测试和截图里请使用虚构的数据。
 
 如果你觉得它有用，请**⭐ 给仓库点个 Star**，这能帮更多求职者找到它。
 

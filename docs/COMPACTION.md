@@ -47,7 +47,7 @@ those files: the next context is told to read them.
 
 **End with:**
 1. "Resume: read docs/agents/README.md, now.md, working-with-kai.md, gotchas.md and decisions.md first (the
-   after-compaction hook says so too). Then run `gh pr list`, `git worktree list` and
+   after-compaction hook says so too). Then run `gh pr list` (here and in the board, `var/board-path`), `git worktree list` and
    `git log --oneline -5`, check the PM dashboard (8767) and Kai's tracker (8770), and finish any open PR before new
    work."
 2. One line: "Next action: …", Kai's latest instruction if it's unfinished, otherwise the next item in
@@ -60,8 +60,8 @@ those files: the next context is told to read them.
 1. Read `docs/agents/README.md` and the four files it lists, as the hook's message says. `CLAUDE.md` wins
    on any conflict.
 2. Check the state: `gh pr list`, `git worktree list`, `git branch -a`, `git log --oneline -5`; the dashboard
-   (`curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8767/board`, restart `python3 -m tools.pm` from the main
-   checkout if it's down); Kai's tracker (`…/api/v1/health` on 8770: if it answers, leave it alone).
+   (`curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8767/board`, restart `python3 -m tools.pm` from the board's main
+   checkout, `var/board-path`, if it's down); Kai's tracker (`…/api/v1/health` on 8770: if it answers, leave it alone).
 3. Finish open PRs and unfinished worktrees, then Kai's latest request, then [now.md](agents/now.md)'s *Next*.
 4. Need a detail the summary dropped? `grep` the transcript it names for a quote, PR number or file name; `gh pr view N`
    for what a PR did and why.

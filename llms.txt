@@ -89,7 +89,6 @@ The JSON API is documented at http://127.0.0.1:8770/api/docs; insights live unde
   backups, restore, second computer, every page, customising stages, commands, troubleshooting
 - [Product requirements](docs/prd/tracker.md): goals, user stories, functional requirements
 - [Stack RFC](docs/rfc/stack.md): architecture and data format
-- [Roadmap](docs/ROADMAP.yaml): phases P0–P7 with task status
 - [Changelog](CHANGELOG.md): what's built so far, with pull request numbers
 - [Planning process](docs/planning/README.md)
 - [Contributing](CONTRIBUTING.md): development setup, checks, the website (`website/`, Astro)

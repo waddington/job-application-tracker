@@ -45,7 +45,9 @@ where things run. Quotes are Kai's words.
   `worktree-agent-*` branch right after each merge, and throwaway branches (concepts, `pr-shots/*`) once their PR closes.
 - **PM dashboard:** "keep the PM dashboard up to date, or even backfill items if they were not added". Every task gets a
   roadmap entry (P7, or P8 for i18n; id = branch minus `worktree-`), `building` while its PR is open, `done` just before
-  merging. Pull main after every merge, roadmap-only ones too, or the dashboard goes stale.
+  merging. Since 2026-11-29 the roadmap is on the board (CLAUDE.md *Project management*): the entry goes on the
+  board's `worktree-<id>` branch and PR, merged with this repo's. Pull both mains after every merge, or the dashboard
+  goes stale. Kai, 2026-11-29: work in the board's repo the same way as here, with no `CLAUDE.md` of its own.
 - **Roadmap words:** a request to build is `next` (or `building` in its own PR); an idea or "add a roadmap item" is
   `planned` (Backlog) unless Kai says to build it. With nothing up next: report the backlog and wait.
 - **Docs:** "ensure docs are up to date, readme, images, etc". **Images and GIFs go to Kai before they're applied:** "i
@@ -133,9 +135,12 @@ where things run. Quotes are Kai's words.
 - **Kai's tracker:** http://127.0.0.1:8770, run by Kai in their own terminal (`uv run jat serve` in the main checkout,
   data folder from `.env`). Never stop it. Check: `curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8770/api/v1/health`.
   If it's down, say so and offer to start it as a background job from the main checkout.
-- **PM dashboard:** http://127.0.0.1:8767, `python3 -m tools.pm` from the main checkout as a background job of the
-  session. Restart it when gone (a session restart stops it) and after a `tools/pm` change. Preview a branch's with
-  `python3 -m tools.pm --port 8768 --root <main checkout>`.
+- **The board:** a separate repo of Kai's with the roadmap, ideas list and PM dashboard; its checkout's path is in
+  the main checkout's git-ignored `var/board-path`. Don't name it, its repo or its location in anything committed here.
+- **PM dashboard:** http://127.0.0.1:8767, `python3 -m tools.pm` from the board's main checkout as a background job
+  of the session (it finds this repo's main checkout beside it; `--project` to say otherwise). Restart it when gone
+  (a session restart stops it) and after a `tools/pm` change. Preview a board branch's with
+  `python3 -m tools.pm --port 8768 --project <this repo's main checkout>` from that branch's worktree.
 - **Demo servers:** seed with `uv run python scripts/seed_demo.py <new dir>`, serve with
   `uv run jat --data-dir <dir> serve --port 88xx` (one port per server and reviewer). The zh-CN demo API is on 8891.
 - **Node for pnpm:** `/home/kai/.nvm/versions/node/v22.23.5/bin` (the website needs >= 22.23.4) first on PATH, with `/home/kai/.local/bin` (uv) kept.

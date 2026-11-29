@@ -1,8 +1,8 @@
 # Now: state and live plan
 
 Snapshot 2026-11-23, after #446 (main at `ada4c8e8`, v1.24.52), written before a compaction. Refresh this file before
-each compaction. Before trusting it, check `gh pr list`, `git worktree list`, `git log --oneline -5` and
-`docs/ROADMAP.yaml`.
+each compaction. Before trusting it, check `gh pr list` (here and on the board), `git worktree list`,
+`git log --oneline -5` and the board's roadmap.
 
 ## Kai's current request
 
@@ -59,8 +59,13 @@ state in a few lines, recommend the first item, and wait.
   - **#359** (`windows-support`): on hold until its author updates it. When they push: review it fully, carry it, walk
     its PowerShell steps on the VM. A minor bump.
   - **#365** (`windows-snapshots`): on hold (Kai).
+- **The board moved out of this repo on 2026-11-29** (Kai): the roadmap, ideas list and PM dashboard are on the board
+  (CLAUDE.md *Project management*).
+- **A reminder, 3 Dec 2026:** check #359 for the author's update (they said they'd pick it up; Kai gave them about a
+  week, or to switch it back to a draft). Report only, then wait for Kai. The session's timer for it dies with the
+  session, so a new session sets it again.
 - **Running:** the PM dashboard on 8767 (a background job of the session: restart it after a session restart, from the
-  main checkout, `python3 -m tools.pm`); Kai's tracker on 8770 (Kai runs it in their terminal, never stop it). No demo or
+  board's main checkout, `python3 -m tools.pm`); Kai's tracker on 8770 (Kai runs it in their terminal, never stop it). No demo or
   preview servers, no agents. Port 8778 is another project of Kai's: leave it.
 - **Kept from the redesign:** #354's concept screenshots in the main checkout's git-ignored `var/app-redesign-concepts/`.
 - **Dependabot alerts:** one open, build-time only, no patched version when evaluated (#33 `minimatch`). Left open.
@@ -86,7 +91,7 @@ Internal: #440 and #445 (skip-list additions), #443 (the redesign wrapped up). E
   fix commit re-reviewed. The review runs beside the checks, on a frozen copy of the build.
 - The lead bumps, runs the cheap checks (format included) before the long run, runs the full checks once on the final
   commit (or `--no-e2e` where the skip list allows), reads their FAIL and `failed` lines, then merges and ships.
-  Roadmap-only PRs: `uv run pytest -q tests/pm`.
+  Board PRs: the board's tests (its README).
 - Prove a new test catches the bug by breaking the code and watching it fail (gotchas.md, *Other*).
 - Images: options on a local compare page, Kai directs in rounds, DAST before each round (and a fresh-eyes DAST
   reviewer), nothing committed until approved. Kai may hold a PR for a whole-page review ("dont merge until ive
@@ -135,7 +140,7 @@ Internal: #440 and #445 (skip-list additions), #443 (the redesign wrapped up). E
 - The quick view's summary grows 28 px when a later request answers (CLS 0.031, seen in #401).
 - A CNY role's pay reads "2800 CNY/天": `formatMoney` has symbols only for GBP, USD and EUR (now `generic-money`).
 - Ghost and star marks are missing in the Timeline *About* select and to-do "about" text.
-- `tools/pm/yamlish.py` and `scripts/i18n/translate/pages.json` aren't formatter-clean (neither is in the checks).
+- `scripts/i18n/translate/pages.json` isn't formatter-clean (it isn't in the checks).
 - A failed startup write of `.gitattributes` is silent (no log); snapshots report it where they run.
 - The two text folds differ on a few non-Latin scripts and Greek's final sigma (`jat/textfold.py` says where); nothing
   compares across them today.

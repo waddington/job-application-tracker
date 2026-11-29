@@ -1,14 +1,15 @@
 # Brief for a bug-fix builder
 
-Give this to a subagent (started in its own worktree, no `name`) with the bug id. It fixes ONE bug from
-`docs/ROADMAP.yaml` (phase B). The lead session reviews, bumps, merges and releases; the builder never does.
+Give this to a subagent (started in its own worktree, no `name`) with the bug id and the bug's line from the
+board (its `detail`, and `root_cause`, `fix_outline`, `pinned_by`, `related_bugs` where present). It fixes ONE bug.
+The lead session keeps the board, reviews, bumps, merges and releases; the builder never does.
 
-Read first: `CLAUDE.md`, then your bug's line in `docs/ROADMAP.yaml` (`detail`, and `root_cause`, `fix_outline`,
-`pinned_by`, `related_bugs` where present), then `docs/agents/gotchas.md` (browser tests and harness sections).
+Read first: `CLAUDE.md`, then your bug's line as given, then `docs/agents/gotchas.md` (browser tests and harness
+sections).
 
 ## Setup
 - Fetch, make sure you're on the latest `origin/main`, and rename your branch: `git branch -m worktree-<bug id>` (the
-  PM dashboard reads this name).
+  board reads this name).
 - Run commands from the worktree root. Never `cd` to the main checkout, and don't use `git -C`.
 - Put Node first on PATH for pnpm (`source tools/dev/env.sh` does it), then `pnpm --dir frontend install --frozen-lockfile --silent`.
 - Set the bug's `status:` to `building`, commit, push with `-u`, and open a draft PR straight away:

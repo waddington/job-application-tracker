@@ -52,8 +52,8 @@ website_checks() {
   check website-build pnpm --dir website build
 }
 if [ "$1" = "--website" ]; then
-  check pm-and-dev-tests uv run pytest -q tests/pm tests/dev
-  check ruff uv run ruff check tools tests/dev tests/pm
+  check dev-tests uv run pytest -q tests/dev
+  check ruff uv run ruff check tools tests/dev
   website_checks
   echo "SKIP pytest, frontend checks, unit and e2e (--website: only website, docs, tooling and version lines changed)"
   echo "ALL DONE fail=$fail"
