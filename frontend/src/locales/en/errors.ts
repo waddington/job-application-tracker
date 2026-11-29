@@ -11,7 +11,10 @@ type PluralCode = Codes<
 // gone, fails the type check. This English matches the API's `detail` today; if they drift, the app
 // shows this text and nothing breaks.
 const codes = {
-  agencies_in_use: "agencies {{id}} is still in use",
+  agency_already_deleted: "{{name}} is already deleted.",
+  agency_deleted_no_change: "{{name}} was deleted. Restore it before changing it.",
+  agency_id_deleted: "agency_id: {{name}} was deleted. Restore it first, or choose another agency.",
+  agency_not_deleted: "{{name}} isn't deleted.",
   application_link_not_found: "link not found on this application",
   attachment_entity_incomplete: "Give both entity_type and entity_id, or neither",
   attachment_entity_type_invalid: "entity_type must be one of {{kinds}}",

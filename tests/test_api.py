@@ -127,8 +127,8 @@ def test_crud_and_search(client, seeded):
     )
     agency_id = seeded["agency"]["id"]
     assert client.delete(f"/api/v1/agencies/{agency_id}").status_code == 204
-    # Deleting an agency unlinks its recruiters rather than deleting them.
-    assert client.get(f"/api/v1/contacts/{seeded['recruiter']['id']}").json()["agency_id"] is None
+    # Deleting an agency only marks it: its recruiters stay at it (test_agency_soft_delete.py).
+    assert client.get(f"/api/v1/contacts/{seeded['recruiter']['id']}").json()["agency_id"] == agency_id
 
 
 def test_workflow_endpoint(client):

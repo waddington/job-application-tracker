@@ -91,6 +91,18 @@
             "title": "Created At",
             "type": "string"
           },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
           "id": {
             "title": "Id",
             "type": "string"
@@ -245,6 +257,11 @@
       },
       "ApplicationDetail": {
         "properties": {
+          "agency_deleted": {
+            "default": false,
+            "title": "Agency Deleted",
+            "type": "boolean"
+          },
           "agency_id": {
             "anyOf": [
               {
@@ -756,6 +773,11 @@
       "ApplicationRow": {
         "description": "An application with the names the list and board need.",
         "properties": {
+          "agency_deleted": {
+            "default": false,
+            "title": "Agency Deleted",
+            "type": "boolean"
+          },
           "agency_id": {
             "anyOf": [
               {
@@ -2210,6 +2232,11 @@
       "ContactSummary": {
         "description": "Everything about one person: who they are and what they've been part of.",
         "properties": {
+          "agency_deleted": {
+            "default": false,
+            "title": "Agency Deleted",
+            "type": "boolean"
+          },
           "agency_name": {
             "anyOf": [
               {
@@ -2422,6 +2449,11 @@
       },
       "ConversationPerson": {
         "properties": {
+          "agency_deleted": {
+            "default": false,
+            "title": "Agency Deleted",
+            "type": "boolean"
+          },
           "agency_id": {
             "anyOf": [
               {
@@ -3862,6 +3894,11 @@
       "DuplicateOut": {
         "description": "Another application that looks like the same job: same company, same or similar title.",
         "properties": {
+          "agency_deleted": {
+            "default": false,
+            "title": "Agency Deleted",
+            "type": "boolean"
+          },
           "agency_id": {
             "anyOf": [
               {
@@ -4218,7 +4255,10 @@
             "anyOf": [
               {
                 "enum": [
-                  "agencies_in_use",
+                  "agency_already_deleted",
+                  "agency_deleted_no_change",
+                  "agency_id_deleted",
+                  "agency_not_deleted",
                   "application_link_not_found",
                   "attachment_entity_incomplete",
                   "attachment_entity_type_invalid",
@@ -6123,6 +6163,11 @@
       },
       "MeetingOut": {
         "properties": {
+          "agency_deleted": {
+            "default": false,
+            "title": "Agency Deleted",
+            "type": "boolean"
+          },
           "agency_id": {
             "anyOf": [
               {
@@ -8192,6 +8237,11 @@
       },
       "PersonApplication": {
         "properties": {
+          "agency_deleted": {
+            "default": false,
+            "title": "Agency Deleted",
+            "type": "boolean"
+          },
           "agency_id": {
             "anyOf": [
               {
@@ -9899,6 +9949,11 @@
       "RoleSummary": {
         "description": "A role with where it came from and where it stands: still to decide, applied, or passed.",
         "properties": {
+          "agency_deleted": {
+            "default": false,
+            "title": "Agency Deleted",
+            "type": "boolean"
+          },
           "agency_id": {
             "anyOf": [
               {
@@ -10884,6 +10939,11 @@
             "title": "Active",
             "type": "integer"
           },
+          "agency_deleted": {
+            "default": false,
+            "title": "Agency Deleted",
+            "type": "boolean"
+          },
           "agency_id": {
             "anyOf": [
               {
@@ -10999,6 +11059,11 @@
       },
       "SearchHit": {
         "properties": {
+          "agency_deleted": {
+            "default": false,
+            "title": "Agency Deleted",
+            "type": "boolean"
+          },
           "archived": {
             "title": "Archived",
             "type": "boolean"
@@ -11728,6 +11793,11 @@
       },
       "TimelineItem": {
         "properties": {
+          "agency_deleted": {
+            "default": false,
+            "title": "Agency Deleted",
+            "type": "boolean"
+          },
           "agency_id": {
             "anyOf": [
               {
@@ -12599,6 +12669,11 @@
             ],
             "title": "About"
           },
+          "about_deleted": {
+            "default": false,
+            "title": "About Deleted",
+            "type": "boolean"
+          },
           "company_id": {
             "anyOf": [
               {
@@ -12940,7 +13015,8 @@
   "paths": {
     "/api/v1/agencies": {
       "get": {
-        "operationId": "list_items_api_v1_agencies_get",
+        "description": "Live agencies, by name. `include_deleted` adds deleted ones (with `deleted_at`), for naming\nwhat something is linked to; pickers leave it off.",
+        "operationId": "list_agencies_api_v1_agencies_get",
         "parameters": [
           {
             "in": "query",
@@ -12956,6 +13032,16 @@
                 }
               ],
               "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_deleted",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Include Deleted",
+              "type": "boolean"
             }
           },
           {
@@ -12987,7 +13073,7 @@
                   "items": {
                     "$ref": "#/components/schemas/AgencyOut"
                   },
-                  "title": "Response List Items Api V1 Agencies Get",
+                  "title": "Response List Agencies Api V1 Agencies Get",
                   "type": "array"
                 }
               }
@@ -13005,13 +13091,13 @@
             "description": "An error, with a code when people can see it"
           }
         },
-        "summary": "List Items",
+        "summary": "List Agencies",
         "tags": [
           "agencies"
         ]
       },
       "post": {
-        "operationId": "create_item_api_v1_agencies_post",
+        "operationId": "create_agency_api_v1_agencies_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -13044,7 +13130,7 @@
             "description": "An error, with a code when people can see it"
           }
         },
-        "summary": "Create Item",
+        "summary": "Create Agency",
         "tags": [
           "agencies"
         ]
@@ -13094,7 +13180,8 @@
     },
     "/api/v1/agencies/{item_id}": {
       "delete": {
-        "operationId": "delete_item_api_v1_agencies__item_id__delete",
+        "description": "Marks it deleted. Everything linked to it keeps it (applications, people, notes, links, files\nand to-dos), and it leaves every list of agencies. Refused (409) if it's already deleted.",
+        "operationId": "delete_agency_api_v1_agencies__item_id__delete",
         "parameters": [
           {
             "in": "path",
@@ -13121,13 +13208,14 @@
             "description": "An error, with a code when people can see it"
           }
         },
-        "summary": "Delete Item",
+        "summary": "Delete Agency",
         "tags": [
           "agencies"
         ]
       },
       "get": {
-        "operationId": "get_item_api_v1_agencies__item_id__get",
+        "description": "An agency, deleted or not: a deleted one has `deleted_at`.",
+        "operationId": "get_agency_api_v1_agencies__item_id__get",
         "parameters": [
           {
             "in": "path",
@@ -13161,13 +13249,14 @@
             "description": "An error, with a code when people can see it"
           }
         },
-        "summary": "Get Item",
+        "summary": "Get Agency",
         "tags": [
           "agencies"
         ]
       },
       "patch": {
-        "operationId": "update_item_api_v1_agencies__item_id__patch",
+        "description": "Refused (409) for a deleted agency: restore it first.",
+        "operationId": "update_agency_api_v1_agencies__item_id__patch",
         "parameters": [
           {
             "in": "path",
@@ -13211,7 +13300,50 @@
             "description": "An error, with a code when people can see it"
           }
         },
-        "summary": "Update Item",
+        "summary": "Update Agency",
+        "tags": [
+          "agencies"
+        ]
+      }
+    },
+    "/api/v1/agencies/{item_id}/restore": {
+      "post": {
+        "description": "Undoes a delete: the agency is live again, back in lists. Refused (409) if it isn't deleted.",
+        "operationId": "restore_agency_api_v1_agencies__item_id__restore_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "schema": {
+              "title": "Item Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error, with a code when people can see it"
+          }
+        },
+        "summary": "Restore Agency",
         "tags": [
           "agencies"
         ]

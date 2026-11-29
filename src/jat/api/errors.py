@@ -15,7 +15,10 @@ from pydantic import BaseModel
 
 # Underscores, not dots: a dot would split the key in the frontend's text files.
 ErrorCode = Literal[
-    "agencies_in_use",
+    "agency_already_deleted",
+    "agency_deleted_no_change",
+    "agency_id_deleted",
+    "agency_not_deleted",
     "application_link_not_found",
     "attachment_entity_incomplete",
     "attachment_entity_type_invalid",

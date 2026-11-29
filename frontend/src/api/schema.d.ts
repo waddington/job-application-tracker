@@ -11,11 +11,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Items */
-        get: operations["list_items_api_v1_agencies_get"];
+        /**
+         * List Agencies
+         * @description Live agencies, by name. `include_deleted` adds deleted ones (with `deleted_at`), for naming
+         *     what something is linked to; pickers leave it off.
+         */
+        get: operations["list_agencies_api_v1_agencies_get"];
         put?: never;
-        /** Create Item */
-        post: operations["create_item_api_v1_agencies_post"];
+        /** Create Agency */
+        post: operations["create_agency_api_v1_agencies_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -46,16 +50,46 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get Item */
-        get: operations["get_item_api_v1_agencies__item_id__get"];
+        /**
+         * Get Agency
+         * @description An agency, deleted or not: a deleted one has `deleted_at`.
+         */
+        get: operations["get_agency_api_v1_agencies__item_id__get"];
         put?: never;
         post?: never;
-        /** Delete Item */
-        delete: operations["delete_item_api_v1_agencies__item_id__delete"];
+        /**
+         * Delete Agency
+         * @description Marks it deleted. Everything linked to it keeps it (applications, people, notes, links, files
+         *     and to-dos), and it leaves every list of agencies. Refused (409) if it's already deleted.
+         */
+        delete: operations["delete_agency_api_v1_agencies__item_id__delete"];
         options?: never;
         head?: never;
-        /** Update Item */
-        patch: operations["update_item_api_v1_agencies__item_id__patch"];
+        /**
+         * Update Agency
+         * @description Refused (409) for a deleted agency: restore it first.
+         */
+        patch: operations["update_agency_api_v1_agencies__item_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/agencies/{item_id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore Agency
+         * @description Undoes a delete: the agency is live again, back in lists. Refused (409) if it isn't deleted.
+         */
+        post: operations["restore_agency_api_v1_agencies__item_id__restore_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/applications": {
@@ -1502,6 +1536,8 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /** Deleted At */
+            deleted_at?: string | null;
             /** Id */
             id: string;
             /** Name */
@@ -1552,6 +1588,11 @@ export interface components {
         };
         /** ApplicationDetail */
         ApplicationDetail: {
+            /**
+             * Agency Deleted
+             * @default false
+             */
+            agency_deleted: boolean;
             /** Agency Id */
             agency_id: string | null;
             /** Agency Name */
@@ -1688,6 +1729,11 @@ export interface components {
          * @description An application with the names the list and board need.
          */
         ApplicationRow: {
+            /**
+             * Agency Deleted
+             * @default false
+             */
+            agency_deleted: boolean;
             /** Agency Id */
             agency_id: string | null;
             /** Agency Name */
@@ -2142,6 +2188,11 @@ export interface components {
          * @description Everything about one person: who they are and what they've been part of.
          */
         ContactSummary: {
+            /**
+             * Agency Deleted
+             * @default false
+             */
+            agency_deleted: boolean;
             /** Agency Name */
             agency_name: string | null;
             /** Applications */
@@ -2233,6 +2284,11 @@ export interface components {
         };
         /** ConversationPerson */
         ConversationPerson: {
+            /**
+             * Agency Deleted
+             * @default false
+             */
+            agency_deleted: boolean;
             /** Agency Id */
             agency_id: string | null;
             /** Agency Name */
@@ -2755,6 +2811,11 @@ export interface components {
          * @description Another application that looks like the same job: same company, same or similar title.
          */
         DuplicateOut: {
+            /**
+             * Agency Deleted
+             * @default false
+             */
+            agency_deleted: boolean;
             /** Agency Id */
             agency_id: string | null;
             /** Agency Name */
@@ -2883,7 +2944,7 @@ export interface components {
          */
         ErrorOut: {
             /** Code */
-            code?: ("agencies_in_use" | "application_link_not_found" | "attachment_entity_incomplete" | "attachment_entity_type_invalid" | "attachment_entity_type_required" | "companies_in_use" | "duplicates_needs_company" | "roles_in_use" | "time_zone_unknown" | "todo_entity_incomplete" | "application_document_not_found" | "attachment_file_missing" | "attachment_not_found" | "document_not_found" | "document_version_not_found" | "attachment_is_version_file" | "agency_id_not_found" | "agency_needs_agency_route" | "agency_not_found" | "agency_route_needs_agency" | "application_contact_not_found" | "application_id_not_found" | "application_not_found" | "backup_add_failed" | "backup_commit_failed" | "backup_detached_head" | "backup_git_timeout" | "backup_git_unavailable" | "backup_lock_failed" | "backup_mid_rebase" | "backup_no_remote" | "backup_not_a_repo" | "backup_push_failed" | "backup_shut_down" | "backup_snapshot_failed" | "backup_snapshots_off" | "backup_snapshots_off_windows" | "cv_file_applications_invalid" | "cv_file_document_required" | "cv_file_missing" | "cv_file_not_found" | "document_sent" | "document_version_id_not_found" | "file_is_symlink" | "file_locked" | "file_outside_files" | "file_too_large" | "note_changed" | "note_link_agency_not_found" | "note_link_application_not_found" | "note_link_company_not_found" | "note_link_contact_not_found" | "note_link_document_not_found" | "note_link_interview_not_found" | "note_link_invalid" | "note_link_role_not_found" | "note_not_found" | "note_path_invalid" | "note_unreadable" | "version_already_sent" | "version_label_required" | "version_sent" | "call_ends_before_start" | "company_has_applications" | "company_id_not_found" | "company_not_found" | "contact_detail_taken" | "contact_id_not_found" | "contact_not_found" | "data_conflict" | "direct_has_agency" | "direct_recruiter_has_agency" | "interview_not_found" | "interviewer_not_found" | "entity_agency_not_found" | "entity_application_not_found" | "entity_company_not_found" | "entity_contact_not_found" | "entity_document_not_found" | "entity_interview_not_found" | "link_not_found" | "entity_role_not_found" | "meeting_id_not_found" | "merge_same_person" | "meeting_not_found" | "move_not_allowed" | "move_not_allowed_none" | "offer_not_found" | "recruiter_id_not_found" | "recruiter_other_agency" | "referral_has_recruiter" | "rejection_feedback_not_rejected" | "rejection_feedback_wrong_stage" | "role_call_other_person" | "role_has_applications" | "role_id_not_found" | "role_not_found" | "round_not_booked" | "round_application_closed" | "round_needs_new_time_already" | "round_needs_new_time_not" | "call_not_booked" | "call_application_closed" | "call_person_closed" | "call_needs_new_time_already" | "call_needs_new_time_not" | "stage_unknown" | "todo_not_found" | "todo_text_required" | "undo_inconsistent" | "undo_nothing" | "workflow_invalid") | null;
+            code?: ("agency_already_deleted" | "agency_deleted_no_change" | "agency_id_deleted" | "agency_not_deleted" | "application_link_not_found" | "attachment_entity_incomplete" | "attachment_entity_type_invalid" | "attachment_entity_type_required" | "companies_in_use" | "duplicates_needs_company" | "roles_in_use" | "time_zone_unknown" | "todo_entity_incomplete" | "application_document_not_found" | "attachment_file_missing" | "attachment_not_found" | "document_not_found" | "document_version_not_found" | "attachment_is_version_file" | "agency_id_not_found" | "agency_needs_agency_route" | "agency_not_found" | "agency_route_needs_agency" | "application_contact_not_found" | "application_id_not_found" | "application_not_found" | "backup_add_failed" | "backup_commit_failed" | "backup_detached_head" | "backup_git_timeout" | "backup_git_unavailable" | "backup_lock_failed" | "backup_mid_rebase" | "backup_no_remote" | "backup_not_a_repo" | "backup_push_failed" | "backup_shut_down" | "backup_snapshot_failed" | "backup_snapshots_off" | "backup_snapshots_off_windows" | "cv_file_applications_invalid" | "cv_file_document_required" | "cv_file_missing" | "cv_file_not_found" | "document_sent" | "document_version_id_not_found" | "file_is_symlink" | "file_locked" | "file_outside_files" | "file_too_large" | "note_changed" | "note_link_agency_not_found" | "note_link_application_not_found" | "note_link_company_not_found" | "note_link_contact_not_found" | "note_link_document_not_found" | "note_link_interview_not_found" | "note_link_invalid" | "note_link_role_not_found" | "note_not_found" | "note_path_invalid" | "note_unreadable" | "version_already_sent" | "version_label_required" | "version_sent" | "call_ends_before_start" | "company_has_applications" | "company_id_not_found" | "company_not_found" | "contact_detail_taken" | "contact_id_not_found" | "contact_not_found" | "data_conflict" | "direct_has_agency" | "direct_recruiter_has_agency" | "interview_not_found" | "interviewer_not_found" | "entity_agency_not_found" | "entity_application_not_found" | "entity_company_not_found" | "entity_contact_not_found" | "entity_document_not_found" | "entity_interview_not_found" | "link_not_found" | "entity_role_not_found" | "meeting_id_not_found" | "merge_same_person" | "meeting_not_found" | "move_not_allowed" | "move_not_allowed_none" | "offer_not_found" | "recruiter_id_not_found" | "recruiter_other_agency" | "referral_has_recruiter" | "rejection_feedback_not_rejected" | "rejection_feedback_wrong_stage" | "role_call_other_person" | "role_has_applications" | "role_id_not_found" | "role_not_found" | "round_not_booked" | "round_application_closed" | "round_needs_new_time_already" | "round_needs_new_time_not" | "call_not_booked" | "call_application_closed" | "call_person_closed" | "call_needs_new_time_already" | "call_needs_new_time_not" | "stage_unknown" | "todo_not_found" | "todo_text_required" | "undo_inconsistent" | "undo_nothing" | "workflow_invalid") | null;
             /** Detail */
             detail: string | components["schemas"]["ValidationIssue"][];
             /** Params */
@@ -3280,6 +3341,11 @@ export interface components {
         };
         /** MeetingOut */
         MeetingOut: {
+            /**
+             * Agency Deleted
+             * @default false
+             */
+            agency_deleted: boolean;
             /** Agency Id */
             agency_id?: string | null;
             /** Agency Name */
@@ -3916,6 +3982,11 @@ export interface components {
         };
         /** PersonApplication */
         PersonApplication: {
+            /**
+             * Agency Deleted
+             * @default false
+             */
+            agency_deleted: boolean;
             /** Agency Id */
             agency_id: string | null;
             /** Agency Name */
@@ -4439,6 +4510,11 @@ export interface components {
          * @description A role with where it came from and where it stands: still to decide, applied, or passed.
          */
         RoleSummary: {
+            /**
+             * Agency Deleted
+             * @default false
+             */
+            agency_deleted: boolean;
             /** Agency Id */
             agency_id?: string | null;
             /** Agency Name */
@@ -4802,6 +4878,11 @@ export interface components {
         ScoreOut: {
             /** Active */
             active: number;
+            /**
+             * Agency Deleted
+             * @default false
+             */
+            agency_deleted: boolean;
             /** Agency Id */
             agency_id?: string | null;
             /** Agency Name */
@@ -4834,6 +4915,11 @@ export interface components {
         };
         /** SearchHit */
         SearchHit: {
+            /**
+             * Agency Deleted
+             * @default false
+             */
+            agency_deleted: boolean;
             /** Archived */
             archived: boolean;
             /**
@@ -4957,6 +5043,11 @@ export interface components {
         };
         /** TimelineItem */
         TimelineItem: {
+            /**
+             * Agency Deleted
+             * @default false
+             */
+            agency_deleted: boolean;
             /** Agency Id */
             agency_id?: string | null;
             /** Agency Name */
@@ -5102,6 +5193,11 @@ export interface components {
         TodoOut: {
             /** About */
             about?: string | null;
+            /**
+             * About Deleted
+             * @default false
+             */
+            about_deleted: boolean;
             /** Company Id */
             company_id?: string | null;
             /**
@@ -5220,10 +5316,11 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    list_items_api_v1_agencies_get: {
+    list_agencies_api_v1_agencies_get: {
         parameters: {
             query?: {
                 q?: string | null;
+                include_deleted?: boolean;
                 limit?: number;
                 offset?: number;
             };
@@ -5253,7 +5350,7 @@ export interface operations {
             };
         };
     };
-    create_item_api_v1_agencies_post: {
+    create_agency_api_v1_agencies_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -5317,7 +5414,7 @@ export interface operations {
             };
         };
     };
-    get_item_api_v1_agencies__item_id__get: {
+    get_agency_api_v1_agencies__item_id__get: {
         parameters: {
             query?: never;
             header?: never;
@@ -5348,7 +5445,7 @@ export interface operations {
             };
         };
     };
-    delete_item_api_v1_agencies__item_id__delete: {
+    delete_agency_api_v1_agencies__item_id__delete: {
         parameters: {
             query?: never;
             header?: never;
@@ -5377,7 +5474,7 @@ export interface operations {
             };
         };
     };
-    update_item_api_v1_agencies__item_id__patch: {
+    update_agency_api_v1_agencies__item_id__patch: {
         parameters: {
             query?: never;
             header?: never;
@@ -5391,6 +5488,37 @@ export interface operations {
                 "application/json": components["schemas"]["AgencyPatch"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgencyOut"];
+                };
+            };
+            /** @description An error, with a code when people can see it */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    restore_agency_api_v1_agencies__item_id__restore_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {

@@ -342,6 +342,7 @@ class ScoreOut(BaseModel):
     name: str
     agency_id: str | None = None  # for a recruiter: their agency
     agency_name: str | None = None
+    agency_deleted: bool = False  # that agency was deleted: still named, marked
     roles: int  # applications they put you forward for
     interviewed: int  # of those, how many got an interview round (not cancelled)
     active: int
@@ -363,6 +364,7 @@ def _score_out(s: score_svc.Score) -> ScoreOut:
         name=s.name,
         agency_id=s.agency_id,
         agency_name=s.agency_name,
+        agency_deleted=s.agency_deleted,
         roles=s.roles,
         interviewed=s.interviewed,
         active=s.active,
@@ -547,6 +549,7 @@ class ConversationPerson(ConversationTally):
     name: str
     agency_id: str | None
     agency_name: str | None
+    agency_deleted: bool = False  # that agency was deleted: still named, marked
     company_name: str | None  # an in-house recruiter's company
     closed_as: str | None  # ghosted | not_interested
 
@@ -657,6 +660,7 @@ def recruiter_conversations(
                 name=p.name,
                 agency_id=p.agency_id,
                 agency_name=p.agency_name,
+                agency_deleted=p.agency_deleted,
                 company_name=p.company_name,
                 closed_as=p.closed_as,
             )
