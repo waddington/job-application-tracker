@@ -184,7 +184,7 @@ wheels = [
 
 [[package]]
 name = "job-application-tracker"
-version = "1.24.56"
+version = "1.24.57"
 source = { editable = "." }
 dependencies = [
     { name = "alembic" },

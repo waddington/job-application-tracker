@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.24.57 (2026-11-29)
+
+- Offers say 1 month, 1 day and 1 day's holiday rather than 1 months, 1 days and 1 days' holiday (#452).
+
 ## 1.24.56 (2026-11-29)
 
 - Tidied the docs and the maintainer tooling (#451).
