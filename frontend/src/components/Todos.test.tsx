@@ -172,5 +172,9 @@ describe("what a new to-do is about", () => {
     await qc.invalidateQueries({ queryKey: ["agencies"] });
     await waitFor(() => expect(qc.isFetching()).toBe(0));
     expect(box).toHaveValue("Northwind Talent");
+    // It's still the box's option (its current value), while the other deleted one still isn't.
+    fireEvent.click(box);
+    expect(screen.getByRole("option", { name: "Northwind Talent", hidden: true })).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "Gone Talent", hidden: true })).toBeNull();
   });
 });
