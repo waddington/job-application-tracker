@@ -462,6 +462,16 @@ test.describe("to-dos", () => {
 
   test("deleting one removes it, and Undo adds it back", async ({ page }) => {
     const todos = await add(page, "Throw this away");
+    // fix-deletes-no-confirm: it asks first, and Cancel keeps it.
+    let asked = "";
+    page.once("dialog", (dialog) => {
+      asked = dialog.message();
+      void dialog.dismiss();
+    });
+    await todos.getByRole("button", { name: "Delete to-do: Throw this away" }).click();
+    await expect.poll(() => asked).toBe('Delete the to-do "Throw this away"?');
+    await expect(box(page, "Throw this away")).toBeVisible();
+    page.once("dialog", (dialog) => void dialog.accept());
     await todos.getByRole("button", { name: "Delete to-do: Throw this away" }).click();
     await expect(box(page, "Throw this away")).toBeHidden();
     await page

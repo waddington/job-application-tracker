@@ -201,7 +201,7 @@ for the salary band*.
 - **Tick it off** with its checkbox; **Undo** in the message that pops up brings it back. It
   leaves Today; on its page it stays ticked (the last three), and
   **Done recently** under Today's to-dos lists the last ten, so you can untick one.
-- **Edit** (the pencil) changes the words or the date; the bin deletes it (with **Undo** too).
+- **Edit** (the pencil) changes the words or the date; the bin deletes it once you say yes (with **Undo** too).
 - Overdue to-dos are marked in red, today's in orange. Each one links to what it's about (a
   role's opens its company).
 - Deleting what a to-do is about keeps the to-do, about nothing in particular; a deleted agency is
@@ -379,11 +379,13 @@ screen they stack one under the other, in that order.
 - **Notes**, **Links** (job ads, Google Docs, repos) and **Files** (PDFs, images, exported
   emails). **Files** also lists the role's files (the job description) under *From the role*;
   the *Role* card's title opens the [role's page](#roles-to-decide).
-- **Documents sent**: which version of your CV and cover letter went with it.
+- **Documents sent**: which version of your CV and cover letter went with it. The bin takes one
+  off the list once you say yes; the document itself stays.
 - **People**: who's involved, and as what (agency recruiter, internal recruiter / talent,
   hiring manager, interviewer, referrer, other). Pick someone you already have and **Link
   person**, or **New person** to add someone and link them in one go (they start at the
-  application's company).
+  application's company). The bin beside someone unlinks them once you say yes; they stay in
+  People.
 - **Log activity**: record a call, email, message or anything else on the timeline.
 - **Timeline**: every stage move, activity, interview change and offer, in order.
 

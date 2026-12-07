@@ -73,6 +73,13 @@ describe("to-dos", () => {
       ]),
     );
 
+    // fix-deletes-no-confirm: Delete asks first, and Cancel sends nothing.
+    const confirm = vi.fn(() => false);
+    vi.stubGlobal("confirm", confirm);
+    fireEvent.click(screen.getByRole("button", { name: "Delete to-do: Send my CV" }));
+    expect(confirm).toHaveBeenCalledWith('Delete the to-do "Send my CV"?');
+    expect(calls.some((c) => c.method === "DELETE")).toBe(false);
+    confirm.mockReturnValue(true);
     fireEvent.click(screen.getByRole("button", { name: "Delete to-do: Send my CV" }));
     await waitFor(() => expect(calls.some((c) => c.method === "DELETE")).toBe(true));
     // Undo adds it back as it was: same words, same subject, still done.

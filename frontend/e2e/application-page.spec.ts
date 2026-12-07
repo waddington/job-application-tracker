@@ -441,6 +441,17 @@ test.describe("people", () => {
     await expect
       .poll(async () => (await app.read()).contacts)
       .toEqual([expect.objectContaining({ contact_id: alex.id, relation: "hiring_manager" })]);
+    // fix-app-person-remove-no-confirm: it asks first, and Cancel keeps them linked.
+    let asked = "";
+    page.once("dialog", (dialog) => {
+      asked = dialog.message();
+      void dialog.dismiss();
+    });
+    await people(page).getByRole("button", { name: "Remove Alex Morgan" }).click();
+    await expect.poll(() => asked).toBe("Remove Alex Morgan from this application? They stay in People.");
+    await expect(people(page).getByRole("link", { name: "Alex Morgan" })).toBeVisible();
+    expect((await app.read()).contacts).toHaveLength(1);
+    page.once("dialog", (dialog) => void dialog.accept());
     await people(page).getByRole("button", { name: "Remove Alex Morgan" }).click();
     await expect(people(page).getByRole("link", { name: "Alex Morgan" })).toBeHidden();
     await expect.poll(async () => (await app.read()).contacts).toEqual([]);
@@ -488,7 +499,23 @@ test.describe("documents sent", () => {
           sent_on: "2026-02-04",
         }),
       ]);
-    await documents(page).getByRole("button", { name: "Remove Backend CV v3 (impact first)" }).click();
+    // fix-deletes-no-confirm: it asks first, and Cancel keeps it.
+    let asked = "";
+    page.once("dialog", (dialog) => {
+      asked = dialog.message();
+      void dialog.dismiss();
+    });
+    const remove = documents(page).getByRole("button", { name: "Remove Backend CV v3 (impact first)" });
+    await remove.click();
+    await expect
+      .poll(() => asked)
+      .toBe(
+        "Remove Backend CV v3 (impact first) from what you sent with this application? The document stays.",
+      );
+    await expect(documents(page).getByText("CV · sent 4 Feb 2026")).toBeVisible();
+    expect((await app.read()).documents).toHaveLength(1);
+    page.once("dialog", (dialog) => void dialog.accept());
+    await remove.click();
     await expect.poll(async () => (await app.read()).documents).toEqual([]);
   });
 
@@ -693,6 +720,7 @@ test.describe("editing one with everything attached", () => {
     await expect(page.getByText(app.role).first()).toBeVisible();
 
     await page.goto(`/applications/${app.id}`);
+    page.once("dialog", (dialog) => void dialog.accept());
     await people.getByRole("button", { name: "Remove Sam Patel" }).click();
     await expect.poll(async () => (await app.read()).contacts).toEqual([]);
     expect(contacts.map((c) => c.id)).toContain(sam.id);
