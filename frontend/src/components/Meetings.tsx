@@ -105,7 +105,7 @@ export function MeetingFormModal({
   contactId?: string;
   status?: Status;
 }) {
-  const { t } = useTranslation(["calls", "common"]);
+  const { t } = useTranslation(["calls", "common", "today"]);
   const { data: contacts } = useContacts();
   const { data: apps } = useApplications({});
   const save = useSaveMeeting();
@@ -118,6 +118,7 @@ export function MeetingFormModal({
     },
   });
   const done = form.values.status === "done";
+  const cancelled = form.values.status === "cancelled";
 
   const submit = form.onSubmit((v) => {
     const body = {
@@ -233,6 +234,15 @@ export function MeetingFormModal({
               autosize
               minRows={3}
               data-autofocus
+              {...form.getInputProps("notes")}
+            />
+          )}
+          {cancelled && (
+            <Textarea
+              label={t("today:outcome.whatHappened")}
+              placeholder={t("today:outcome.callPlaceholder")}
+              autosize
+              minRows={2}
               {...form.getInputProps("notes")}
             />
           )}

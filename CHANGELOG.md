@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.25.4 (2026-12-07)
+
+- Fix: editing a call that didn't happen shows its notes again, so what you wrote about it can be changed (#458).
+
 ## 1.25.3 (2026-12-07)
 
 - Fix: removing a link, deleting a to-do, taking a document off Documents sent and unlinking a person from an application now ask first, like every other delete (#455).
