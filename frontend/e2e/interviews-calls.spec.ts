@@ -1120,8 +1120,7 @@ test.describe("what's left behind by an edit", () => {
     },
   );
 
-  // KNOWN BUG (fix-didnt-happen-notes-hidden on the roadmap): expected to fail until it is fixed.
-  test.fail("what you wrote about a call that didn't happen can be edited", async ({ page, request }) => {
+  test("what you wrote about a call that didn't happen can be edited", async ({ page, request }) => {
     const who = await person(request, "Editable Notes Person");
     await addCall(request, who.id, { title: "Off call", status: "cancelled", notes: "They cancelled" });
     await openPerson(page, who.id);
