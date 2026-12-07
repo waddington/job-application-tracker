@@ -129,7 +129,8 @@ export function InterviewFormModal({
       questions: blank(v.questions),
       task_instructions: blank(v.taskInstructions),
       // A hidden repo link that isn't a link is left out (an edit keeps the saved one); a real one is kept.
-      task_repo_url: !isTask && v.taskRepoUrl && !LINK.test(v.taskRepoUrl) ? undefined : blank(v.taskRepoUrl),
+      task_repo_url:
+        !isTaskOf(v) && v.taskRepoUrl && !LINK.test(v.taskRepoUrl) ? undefined : blank(v.taskRepoUrl),
     };
     save.mutate(interview ? { id: interview.id, body } : { applicationId, body }, { onSuccess: onClose });
   });
