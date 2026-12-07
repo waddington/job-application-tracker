@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.25.2 (2026-12-07)
+
+- Fix: after Heard back or They've replied, a done round no longer still says it's waiting to hear back, and a card with a reply to read no longer shows both badges (#456).
+
 ## 1.25.1 (2026-12-07)
 
 - Fix: from 768 to 991 px wide the header no longer wraps onto a second row and hides New application under the side menu; it uses the compact header there (#457).
