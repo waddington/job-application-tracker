@@ -502,12 +502,21 @@ test.describe("more of the frame", () => {
           await page.setViewportSize({ width, height: 800 });
           const controls = page.locator("header").locator("a, button, input").filter({ visible: true });
           await expect(async () => {
+            expect(await controls.count()).toBeGreaterThan(0);
+            let free = 0; // where the one before it ends: side by side, none over another
             for (const box of await Promise.all((await controls.all()).map((el) => el.boundingBox()))) {
               expect(box!.y + box!.height).toBeLessThanOrEqual(56);
-              expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+              expect(box!.x).toBeGreaterThanOrEqual(free - 0.5);
+              free = box!.x + box!.width;
+              expect(free).toBeLessThanOrEqual(width);
             }
+            expect((await page.getByRole("search").boundingBox())!.width).toBeGreaterThanOrEqual(84);
           }).toPass({ timeout: 5000 });
         }
+        // At 1000 px (from 992) the full header is back: New application as a button with its words.
+        await expect(
+          page.locator("header").getByText(lang === "en" ? "New application" : "新建申请", { exact: true }),
+        ).toBeVisible();
         await page.setViewportSize({ width: 800, height: 800 });
         const add = page
           .locator("header")
