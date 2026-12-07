@@ -118,6 +118,7 @@ export function MeetingFormModal({
     },
   });
   const done = form.values.status === "done";
+  const cancelled = form.values.status === "cancelled";
 
   const submit = form.onSubmit((v) => {
     const body = {
@@ -236,7 +237,7 @@ export function MeetingFormModal({
               {...form.getInputProps("notes")}
             />
           )}
-          {form.values.status === "cancelled" && (
+          {cancelled && (
             <Textarea
               label={t("today:outcome.whatHappened")}
               placeholder={t("today:outcome.callPlaceholder")}

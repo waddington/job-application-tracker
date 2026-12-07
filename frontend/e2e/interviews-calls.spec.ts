@@ -1125,11 +1125,13 @@ test.describe("what's left behind by an edit", () => {
     await addCall(request, who.id, { title: "Off call", status: "cancelled", notes: "They cancelled" });
     await openPerson(page, who.id);
     await callMenu(page, "Call with Editable Notes Person: Off call", "Edit");
-    await expect(theDialog(page).locator("textarea").first()).toBeVisible();
-    const boxes = await theDialog(page)
-      .locator("textarea")
-      .evaluateAll((all) => all.map((box) => (box as HTMLTextAreaElement).value));
-    expect(boxes).toContain("They cancelled");
+    const dialog = theDialog(page);
+    const notes = dialog.getByLabel("What happened?", { exact: true });
+    await expect(notes).toHaveValue("They cancelled");
+    await notes.fill("They cancelled, moved to next week");
+    await save(dialog);
+    const [saved] = await callsOf(request, who.id);
+    expect(saved).toMatchObject({ status: "cancelled", notes: "They cancelled, moved to next week" });
   });
 
   test("a whole-number round: 1.5 gets a clear answer", async ({ page, request, problems }) => {
