@@ -466,6 +466,7 @@ test.describe("what was sent, across pages", () => {
     await openDocuments(page);
     await expect(page.getByRole("button", { name: "Delete freed", exact: true })).toBeDisabled();
     await page.goto(`/applications/${app.id}`);
+    page.once("dialog", (dialog) => void dialog.accept());
     await card(page, "Documents sent").getByRole("button", { name: "Remove Freed Doc freed" }).click();
     await expect(card(page, "Documents sent").getByText(/Record which CV/)).toBeVisible();
     await menu(page, "Documents").click();

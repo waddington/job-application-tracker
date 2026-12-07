@@ -174,7 +174,13 @@ function PeopleCard({ app }: { app: ApplicationDetail }) {
                 variant="subtle"
                 color="gray"
                 aria-label={person ? t("people.remove", { name: person.name }) : t("people.removeUnknown")}
-                onClick={() => unlink.mutate({ appId: app.id, linkId: l.id })}
+                onClick={() =>
+                  window.confirm(
+                    person
+                      ? t("people.removeConfirm", { name: person.name })
+                      : t("people.removeUnknownConfirm"),
+                  ) && unlink.mutate({ appId: app.id, linkId: l.id })
+                }
               >
                 <IconTrash size={16} />
               </ActionIcon>

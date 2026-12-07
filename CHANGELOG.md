@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.25.3 (2026-12-07)
+
+- Fix: removing a link, deleting a to-do, taking a document off Documents sent and unlinking a person from an application now ask first, like every other delete (#455).
+
 ## 1.25.2 (2026-12-07)
 
 - Fix: after Heard back or They've replied, a done round no longer still says it's waiting to hear back, and a card with a reply to read no longer shows both badges (#456).
