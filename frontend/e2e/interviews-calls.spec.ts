@@ -23,6 +23,7 @@ interface Round {
   debrief: string | null;
   questions: string | null;
   task_instructions: string | null;
+  task_repo_url: string | null;
   interviewer_ids: string[];
   rescheduled_count: number | null;
   rescheduled_from: string | null;
@@ -264,20 +265,19 @@ test.describe("adding a round", () => {
     });
   });
 
-  // KNOWN BUG (fix-hidden-link-blocks-save on the roadmap): expected to fail until it is fixed.
-  test.fail(
-    "a bad repo link on a field that's since been hidden doesn't stop the save",
-    async ({ page, request }) => {
-      const app = await application(request, "Hidden Link Round Co");
-      await openApplication(page, app.id);
-      const dialog = await newRound(page);
-      await pick(page, dialog, "Type", "Coding task");
-      await dialog.getByLabel("Repo or platform link").fill("not a link");
-      await pick(page, dialog, "Type", "Technical");
-      await dialog.getByRole("button", { name: "Add round", exact: true }).click();
-      await expect.poll(() => roundsOf(request, app.id).then((r) => r.length), { timeout: 3_000 }).toBe(1);
-    },
-  );
+  test("a bad repo link on a field that's since been hidden doesn't stop the save", async ({
+    page,
+    request,
+  }) => {
+    const app = await application(request, "Hidden Link Round Co");
+    await openApplication(page, app.id);
+    const dialog = await newRound(page);
+    await pick(page, dialog, "Type", "Coding task");
+    await dialog.getByLabel("Repo or platform link").fill("not a link");
+    await pick(page, dialog, "Type", "Technical");
+    await dialog.getByRole("button", { name: "Add round", exact: true }).click();
+    await expect.poll(() => roundsOf(request, app.id).then((r) => r.length), { timeout: 3_000 }).toBe(1);
+  });
 
   test("already done, or cancelled, it's on record but not coming up", async ({ page, request }) => {
     const app = await application(request, "Past Round Co");
@@ -467,6 +467,24 @@ test.describe("editing a round", () => {
     await save(dialog);
     await expect(section(page, "Interviews").getByText("Not booked yet")).toBeVisible();
     expect((await roundsOf(request, app.id))[0]?.deadline_at).toBeNull();
+  });
+
+  test("a bad repo link on a task made ordinary keeps the saved link", async ({ page, request }) => {
+    const app = await application(request, "Hidden Repo Edit Co");
+    await addRound(request, app.id, {
+      title: "Kept repo",
+      kind: "coding_task",
+      task_repo_url: "https://git.example.com/kept",
+    });
+    await openApplication(page, app.id);
+    const dialog = await editRound(page, "Round 1 · Kept repo");
+    await dialog.getByLabel("Repo or platform link").fill("not a link");
+    await pick(page, dialog, "Type", "Technical");
+    await save(dialog);
+    expect((await roundsOf(request, app.id))[0]).toMatchObject({
+      kind: "technical",
+      task_repo_url: "https://git.example.com/kept",
+    });
   });
 
   test("an interviewer taken off comes off their page too", async ({ page, request }) => {
@@ -838,19 +856,37 @@ test.describe("booking and logging a call", () => {
     expect(writes).toEqual([]);
   });
 
-  // KNOWN BUG (fix-hidden-link-blocks-save on the roadmap): expected to fail until it is fixed.
-  test.fail(
-    "a bad link on a field that's since been hidden doesn't stop the save",
-    async ({ page, request }) => {
-      const who = await person(request, "Hidden Link Person");
-      await openPerson(page, who.id);
-      const dialog = await newCall(page);
-      await dialog.getByLabel("Link (optional)").fill("not a link");
-      await dialog.getByText("In person", { exact: true }).click();
-      await dialog.getByRole("button", { name: "Book call" }).click();
-      await expect.poll(() => callsOf(request, who.id).then((c) => c.length), { timeout: 3_000 }).toBe(1);
-    },
-  );
+  test("a bad link on a field that's since been hidden doesn't stop the save", async ({ page, request }) => {
+    const who = await person(request, "Hidden Link Person");
+    await openPerson(page, who.id);
+    const dialog = await newCall(page);
+    await dialog.getByLabel("Link (optional)").fill("not a link");
+    await dialog.getByText("In person", { exact: true }).click();
+    await dialog.getByRole("button", { name: "Book call" }).click();
+    await expect.poll(() => callsOf(request, who.id).then((c) => c.length), { timeout: 3_000 }).toBe(1);
+  });
+
+  test("an edit's bad link on a field that's since been hidden keeps the saved link", async ({
+    page,
+    request,
+  }) => {
+    const who = await person(request, "Hidden Edit Person");
+    await addCall(request, who.id, {
+      title: "Kept link",
+      kind: "video",
+      meeting_url: "https://meet.example.com/kept",
+    });
+    await openPerson(page, who.id);
+    await callMenu(page, "Video call with Hidden Edit Person: Kept link", "Edit");
+    const dialog = theDialog(page);
+    await dialog.getByLabel("Meeting link").fill("not a link");
+    await dialog.getByText("In person", { exact: true }).click();
+    await save(dialog);
+    expect((await callsOf(request, who.id))[0]).toMatchObject({
+      kind: "in_person",
+      meeting_url: "https://meet.example.com/kept",
+    });
+  });
 
   test("Cancel books nothing", async ({ page, request }) => {
     const who = await person(request, "No Call Person");

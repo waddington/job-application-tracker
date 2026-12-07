@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.25.5 (2026-12-07)
+
+- Fix: a bad link in a field that's since been hidden (a call changed to in person, a round no longer a task) no longer stops the save without a word (#459).
+
 ## 1.25.4 (2026-12-07)
 
 - Fix: editing a call that didn't happen shows its notes again, so what you wrote about it can be changed (#458).
