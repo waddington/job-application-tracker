@@ -65,6 +65,8 @@ interface Values {
 const PICKER = "YYYY-MM-DD HH:mm:ss";
 const blank = (s: string) => s.trim() || null;
 const LINK = /^https?:\/\//;
+/** In person shows a place instead of the link. */
+const showsLink = (kind: Values["kind"]) => kind !== "in_person";
 
 /** Next whole hour, as a sensible default time for a call you're booking. */
 const nextHour = () => dayjs().add(1, "hour").startOf("hour").format(PICKER);
@@ -105,7 +107,7 @@ export function MeetingFormModal({
   contactId?: string;
   status?: Status;
 }) {
-  const { t } = useTranslation(["calls", "common"]);
+  const { t } = useTranslation(["calls", "common", "today"]);
   const { data: contacts } = useContacts();
   const { data: apps } = useApplications({});
   const save = useSaveMeeting();
@@ -114,10 +116,12 @@ export function MeetingFormModal({
     validate: {
       contactId: (v) => (v ? null : t("form.whoError")),
       startsAt: (v) => (v ? null : t("form.whenError")),
-      meetingUrl: (v) => (!v || LINK.test(v) ? null : t("form.linkError")),
+      // The link is checked only when it shows.
+      meetingUrl: (v, values) => (!showsLink(values.kind) || !v || LINK.test(v) ? null : t("form.linkError")),
     },
   });
   const done = form.values.status === "done";
+  const cancelled = form.values.status === "cancelled";
 
   const submit = form.onSubmit((v) => {
     const body = {
@@ -127,7 +131,9 @@ export function MeetingFormModal({
       status: v.status,
       starts_at: dayjs(v.startsAt).toISOString(),
       location: blank(v.location),
-      meeting_url: blank(v.meetingUrl),
+      // A hidden link that isn't a link is left out (an edit keeps the saved one); a real one is kept.
+      meeting_url:
+        !showsLink(v.kind) && v.meetingUrl && !LINK.test(v.meetingUrl) ? undefined : blank(v.meetingUrl),
       application_id: v.applicationId,
       agenda: blank(v.agenda),
       notes: blank(v.notes),
@@ -192,17 +198,17 @@ export function MeetingFormModal({
               {...form.getInputProps("status")}
             />
           </div>
-          {form.values.kind === "in_person" ? (
-            <TextInput
-              label={t("form.where")}
-              placeholder={t("form.wherePlaceholder")}
-              {...form.getInputProps("location")}
-            />
-          ) : (
+          {showsLink(form.values.kind) ? (
             <TextInput
               label={form.values.kind === "video" ? t("form.meetingLink") : t("form.linkOptional")}
               placeholder={t("form.linkPlaceholder")}
               {...form.getInputProps("meetingUrl")}
+            />
+          ) : (
+            <TextInput
+              label={t("form.where")}
+              placeholder={t("form.wherePlaceholder")}
+              {...form.getInputProps("location")}
             />
           )}
           <Select
@@ -233,6 +239,15 @@ export function MeetingFormModal({
               autosize
               minRows={3}
               data-autofocus
+              {...form.getInputProps("notes")}
+            />
+          )}
+          {cancelled && (
+            <Textarea
+              label={t("today:outcome.whatHappened")}
+              placeholder={t("today:outcome.callPlaceholder")}
+              autosize
+              minRows={2}
               {...form.getInputProps("notes")}
             />
           )}
