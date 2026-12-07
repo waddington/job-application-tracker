@@ -157,6 +157,16 @@ export function ContactFormModal({
     return id;
   }
 
+  /**
+   * + Add in a box: makes it and notes it at once, so a save clicked as the button stops loading, before the box has
+   * cleared its typed name and the list has refreshed, links the person to it instead of making a second one.
+   */
+  async function addFromBox(kind: "agency" | "company", name: string): Promise<string> {
+    const { id } = await (kind === "agency" ? createAgency : createCompany).mutateAsync({ name });
+    made.current[kind] = { name, id };
+    return id;
+  }
+
   async function saveWith(values: Values) {
     if (busy.current) return;
     // Until the lists have loaded, a typed name can't be matched: don't make a second of one.
@@ -242,7 +252,7 @@ export function ContactFormModal({
               items={agencyItems}
               value={form.values.agencyId}
               onChange={(v) => form.setFieldValue("agencyId", v)}
-              onCreate={async (name) => (await createAgency.mutateAsync({ name })).id}
+              onCreate={(name) => addFromBox("agency", name)}
               onTypedChange={setTypedAgency}
               creating={createAgency.isPending}
             />
@@ -254,7 +264,7 @@ export function ContactFormModal({
               items={(companies ?? []).map((c) => ({ value: c.id, label: c.name }))}
               value={form.values.companyId}
               onChange={(v) => form.setFieldValue("companyId", v)}
-              onCreate={async (name) => (await createCompany.mutateAsync({ name })).id}
+              onCreate={(name) => addFromBox("company", name)}
               onTypedChange={setTypedCompany}
               creating={createCompany.isPending}
             />

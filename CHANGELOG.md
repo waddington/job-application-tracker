@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.25.6 (2026-12-07)
+
+- Fix: saving a person straight after adding their new company or agency from the dialog no longer, now and then, makes a second one with the same name and links them to that (#460).
+
 ## 1.25.5 (2026-12-07)
 
 - Fix: a bad link in a field that's since been hidden (a call changed to in person, a round no longer a task) no longer stops the save without a word (#459).
