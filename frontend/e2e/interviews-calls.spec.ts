@@ -264,20 +264,19 @@ test.describe("adding a round", () => {
     });
   });
 
-  // KNOWN BUG (fix-hidden-link-blocks-save on the roadmap): expected to fail until it is fixed.
-  test.fail(
-    "a bad repo link on a field that's since been hidden doesn't stop the save",
-    async ({ page, request }) => {
-      const app = await application(request, "Hidden Link Round Co");
-      await openApplication(page, app.id);
-      const dialog = await newRound(page);
-      await pick(page, dialog, "Type", "Coding task");
-      await dialog.getByLabel("Repo or platform link").fill("not a link");
-      await pick(page, dialog, "Type", "Technical");
-      await dialog.getByRole("button", { name: "Add round", exact: true }).click();
-      await expect.poll(() => roundsOf(request, app.id).then((r) => r.length), { timeout: 3_000 }).toBe(1);
-    },
-  );
+  test("a bad repo link on a field that's since been hidden doesn't stop the save", async ({
+    page,
+    request,
+  }) => {
+    const app = await application(request, "Hidden Link Round Co");
+    await openApplication(page, app.id);
+    const dialog = await newRound(page);
+    await pick(page, dialog, "Type", "Coding task");
+    await dialog.getByLabel("Repo or platform link").fill("not a link");
+    await pick(page, dialog, "Type", "Technical");
+    await dialog.getByRole("button", { name: "Add round", exact: true }).click();
+    await expect.poll(() => roundsOf(request, app.id).then((r) => r.length), { timeout: 3_000 }).toBe(1);
+  });
 
   test("already done, or cancelled, it's on record but not coming up", async ({ page, request }) => {
     const app = await application(request, "Past Round Co");
@@ -838,19 +837,15 @@ test.describe("booking and logging a call", () => {
     expect(writes).toEqual([]);
   });
 
-  // KNOWN BUG (fix-hidden-link-blocks-save on the roadmap): expected to fail until it is fixed.
-  test.fail(
-    "a bad link on a field that's since been hidden doesn't stop the save",
-    async ({ page, request }) => {
-      const who = await person(request, "Hidden Link Person");
-      await openPerson(page, who.id);
-      const dialog = await newCall(page);
-      await dialog.getByLabel("Link (optional)").fill("not a link");
-      await dialog.getByText("In person", { exact: true }).click();
-      await dialog.getByRole("button", { name: "Book call" }).click();
-      await expect.poll(() => callsOf(request, who.id).then((c) => c.length), { timeout: 3_000 }).toBe(1);
-    },
-  );
+  test("a bad link on a field that's since been hidden doesn't stop the save", async ({ page, request }) => {
+    const who = await person(request, "Hidden Link Person");
+    await openPerson(page, who.id);
+    const dialog = await newCall(page);
+    await dialog.getByLabel("Link (optional)").fill("not a link");
+    await dialog.getByText("In person", { exact: true }).click();
+    await dialog.getByRole("button", { name: "Book call" }).click();
+    await expect.poll(() => callsOf(request, who.id).then((c) => c.length), { timeout: 3_000 }).toBe(1);
+  });
 
   test("Cancel books nothing", async ({ page, request }) => {
     const who = await person(request, "No Call Person");

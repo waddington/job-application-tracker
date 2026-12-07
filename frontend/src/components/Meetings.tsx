@@ -114,7 +114,9 @@ export function MeetingFormModal({
     validate: {
       contactId: (v) => (v ? null : t("form.whoError")),
       startsAt: (v) => (v ? null : t("form.whenError")),
-      meetingUrl: (v) => (!v || LINK.test(v) ? null : t("form.linkError")),
+      // In person shows a place instead of the link, so the link is checked only when it shows.
+      meetingUrl: (v, values) =>
+        values.kind === "in_person" || !v || LINK.test(v) ? null : t("form.linkError"),
     },
   });
   const done = form.values.status === "done";
@@ -127,7 +129,9 @@ export function MeetingFormModal({
       status: v.status,
       starts_at: dayjs(v.startsAt).toISOString(),
       location: blank(v.location),
-      meeting_url: blank(v.meetingUrl),
+      // A hidden link that isn't a link is left out (an edit keeps the saved one); a real one is kept.
+      meeting_url:
+        v.kind === "in_person" && v.meetingUrl && !LINK.test(v.meetingUrl) ? undefined : blank(v.meetingUrl),
       application_id: v.applicationId,
       agenda: blank(v.agenda),
       notes: blank(v.notes),
