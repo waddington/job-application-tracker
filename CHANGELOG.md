@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.25.1 (2026-12-07)
+
+- Fix: from 768 to 991 px wide the header no longer wraps onto a second row and hides New application under the side menu; it uses the compact header there (#457).
+
 ## 1.25.0 (2026-11-29)
 
 - Deleting an agency keeps it: everything linked to it (applications, roles, its recruiters, to-dos, files) keeps it, it leaves the agency lists, pickers and search, and its page can't be edited. For the API: DELETE /agencies/{id} now sets a deleted date instead of removing the row; a second DELETE, or a PATCH of a deleted agency, is refused (409) where it was 404; GET /agencies leaves deleted ones out unless include_deleted is set, and GET /agencies/{id} still answers for one; POST /agencies/{id}/restore undoes it; responses that name an agency say whether it's deleted (agency_deleted, about_deleted, deleted_at); the agencies_in_use error code is gone, as nothing could raise it (#454).
