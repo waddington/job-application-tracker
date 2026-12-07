@@ -489,4 +489,36 @@ test.describe("more of the frame", () => {
       });
     }
   });
+
+  test.describe("at tablet width", () => {
+    // From 768 px the side menu is there, under the header: a second row of controls would sit on it. Headless
+    // Chrome hides the scrollbar, so 955 stands for a 970 px window with one.
+    for (const lang of ["en", "zh-CN"]) {
+      test(`the header is one row, and New application isn't under the menu (${lang})`, async ({ page }) => {
+        await page.addInitScript((code) => localStorage.setItem("jat.language", code), lang);
+        await page.goto("/applications");
+        await expect(page.locator("main h2").first()).toBeVisible();
+        for (const width of [768, 800, 900, 955, 1000]) {
+          await page.setViewportSize({ width, height: 800 });
+          const controls = page.locator("header").locator("a, button, input").filter({ visible: true });
+          await expect(async () => {
+            for (const box of await Promise.all((await controls.all()).map((el) => el.boundingBox()))) {
+              expect(box!.y + box!.height).toBeLessThanOrEqual(56);
+              expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+            }
+          }).toPass({ timeout: 5000 });
+        }
+        await page.setViewportSize({ width: 800, height: 800 });
+        const add = page
+          .locator("header")
+          .getByRole("button", { name: lang === "en" ? "New application" : "新建申请" });
+        // Its middle is the button itself, not the menu beside or over it.
+        const hit = await add.filter({ visible: true }).evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+        });
+        expect(hit).toBe(true);
+      });
+    }
+  });
 });
