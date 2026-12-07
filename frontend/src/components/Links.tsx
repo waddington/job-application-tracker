@@ -196,7 +196,7 @@ function LinkRow({ link }: { link: LinkItem }) {
                 variant="subtle"
                 color="gray"
                 loading={remove.isPending}
-                onClick={() => remove.mutate(link.id)}
+                onClick={() => window.confirm(t("links.removeConfirm", { label })) && remove.mutate(link.id)}
                 aria-label={t("links.removeNamed", { label })}
               >
                 <IconTrash size={16} />

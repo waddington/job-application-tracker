@@ -61,7 +61,10 @@ export function SentDocumentsCard({ app }: { app: ApplicationDetail }) {
               <ActionIcon
                 variant="subtle"
                 color="gray"
-                onClick={() => unsend.mutate(d.id)}
+                onClick={() =>
+                  window.confirm(t("sent.removeConfirm", { document: d.document_name, version: d.version_label })) &&
+                  unsend.mutate(d.id)
+                }
                 aria-label={t("sent.remove", { document: d.document_name, version: d.version_label })}
               >
                 <IconTrash size={16} />

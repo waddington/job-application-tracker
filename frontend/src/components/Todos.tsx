@@ -167,7 +167,7 @@ export function TodoLine({ todo, showAbout = true }: { todo: Todo; showAbout?: b
             color="gray"
             size="sm"
             loading={remove.isPending}
-            onClick={() => remove.mutate(todo)}
+            onClick={() => window.confirm(t("deleteConfirm", { text: todo.text })) && remove.mutate(todo)}
             aria-label={t("deleteWho", { text: todo.text })}
           >
             <IconTrash size={14} />

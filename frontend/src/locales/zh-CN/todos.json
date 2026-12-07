@@ -12,6 +12,7 @@
   "editWho": "编辑待办：{{text}}",
   "delete": "删除",
   "deleteWho": "删除待办：{{text}}",
+  "deleteConfirm": "删除待办“{{text}}”？",
   "about": {
     "label": "关联对象",
     "placeholder": "关联对象（可选）",
