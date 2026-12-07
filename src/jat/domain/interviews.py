@@ -130,7 +130,8 @@ def waiting_to_hear_back(session: Session, current: dict[str, Interview], stages
         (a move that was undone, or moved away and back, leaves it the same, so it still waits);
         a rejection, a withdrawal and an accepted offer are moves too;
       - an offer recorded after the round;
-      - a later round, even a cancelled one (a booked one would be the current round instead).
+      - a later round, even a cancelled one (a booked one would be the current round instead);
+      - a reply recorded at or after the round: Heard back or They've replied (`_is_reply`).
     `stages` is each application's stage now, by id. An application whose current round isn't done
     (booked, not booked yet, or waiting for a new time) is never in the result.
     """
@@ -144,11 +145,16 @@ def waiting_to_hear_back(session: Session, current: dict[str, Interview], stages
         .options(
             load_only(Event.application_id, Event.occurred_at, Event.seq, Event.from_stage, Event.to_stage, Event.data)
         )
-        .where(Event.application_id.in_(ids), Event.kind.in_((svc.STAGE_CHANGE, "interview")))
+        .where(Event.application_id.in_(ids), Event.kind.in_((svc.STAGE_CHANGE, "interview", "manual")))
         .order_by(Event.occurred_at, Event.seq)
     )
     rounds: dict[str, list[Event]] = {}  # the rounds' own timeline entries
+    replies: dict[str, list[datetime]] = {}  # when they replied (Heard back, They've replied)
     for event in session.scalars(stmt):
+        if event.kind == "manual":
+            if _is_reply(event):
+                replies.setdefault(event.application_id, []).append(event.occurred_at)
+            continue
         into = moves if event.kind == svc.STAGE_CHANGE else rounds
         into.setdefault(event.application_id, []).append(event)
     offers: dict[str, list[datetime]] = {}
@@ -170,12 +176,21 @@ def waiting_to_hear_back(session: Session, current: dict[str, Interview], stages
         at = _happened_at(interview, rounds.get(app_id, []))
         if any(created > at for created in offers.get(app_id, [])):
             continue
+        if any(replied >= at for replied in replies.get(app_id, [])):
+            continue
         if any(_order(other) > _order(interview) for other in cancelled.get(app_id, [])):
             continue
         if _stage_at(moves.get(app_id, []), at) not in (None, stages[app_id]):
             continue
         out.add(app_id)
     return out
+
+
+def _is_reply(event: Event) -> bool:
+    """A timeline entry saying they got back to you: Heard back (a wait ended) or They've replied (a
+    reply to read). "I've replied, waiting" and "Read it" are yours, not theirs."""
+    data = event.data or {}
+    return data.get("awaiting_reply") is False or data.get("reply_to_read") is True
 
 
 def _stage_at(moves: list[Event], at: datetime) -> str | None:

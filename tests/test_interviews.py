@@ -471,6 +471,38 @@ def test_an_offer_after_the_round_is_a_decision(client, seeded):
     assert _waiting(client, app["id"]) is False
 
 
+def test_hearing_back_after_the_round_is_a_decision(client, seeded):
+    # Heard back: marking the round done started the wait, and pressing Heard back ends it.
+    app = _app(client, seeded)
+    chat = post(client, f"/api/v1/applications/{app['id']}/interviews", {"title": "Chat", "starts_at": _iso(-1)})
+    client.patch(f"/api/v1/interviews/{chat['id']}", json={"status": "done"})
+    assert client.get(f"/api/v1/applications/{app['id']}").json()["awaiting_reply_since"] is not None
+    assert _waiting(client, app["id"]) is True
+    client.patch(f"/api/v1/applications/{app['id']}", json={"awaiting_reply_since": None})
+    assert _waiting(client, app["id"]) is False
+    # They've replied: a reply to read is hearing back too, so the card doesn't also say it's waiting;
+    # reading it later doesn't undo that.
+    other = _app(client, seeded)
+    _done_round(client, other["id"])
+    today = datetime.now(UTC).date().isoformat()
+    client.patch(f"/api/v1/applications/{other['id']}", json={"reply_to_read_since": today})
+    assert _waiting(client, other["id"]) is False
+    client.patch(f"/api/v1/applications/{other['id']}", json={"reply_to_read_since": None})
+    assert _waiting(client, other["id"]) is False
+
+
+def test_a_reply_before_the_round_is_not_a_decision(client, seeded):
+    app = _app(client, seeded)
+    today = datetime.now(UTC).date().isoformat()
+    client.patch(f"/api/v1/applications/{app['id']}", json={"reply_to_read_since": today})
+    client.patch(f"/api/v1/applications/{app['id']}", json={"reply_to_read_since": None})
+    with client.app.state.sessions.begin() as session:  # they replied, and you read it, last week
+        for event in session.scalars(select(Event).where(Event.application_id == app["id"])):
+            event.occurred_at -= timedelta(days=7)
+    _done_round(client, app["id"])
+    assert _waiting(client, app["id"]) is True
+
+
 def test_a_later_round_is_a_decision(client, seeded):
     app = _app(client, seeded)
     _done_round(client, app["id"])
