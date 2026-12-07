@@ -90,15 +90,51 @@ test("a done round with nothing since says it's waiting to hear back", async ({ 
   });
   await expect(glance.getByText("Waiting to hear back", { exact: true })).toBeVisible();
   await expect(glance.getByText(`${name}: waiting to hear back`)).toHaveCount(0);
-  // Heard back ends that wait; with nothing decided since, the round still says it's waiting
-  // (fix-round-waiting-after-heard-back on the roadmap: it shouldn't).
+  // Heard back ends that wait, and it's hearing back for the round too: nothing says waiting.
   await patch(request, `applications/${appId}`, { awaiting_reply_since: null });
   await page.reload();
-  await expect(glance.getByText(`${name}: waiting to hear back`)).toBeVisible();
-
-  // Moved on a stage since: they've decided, so it's just the round, with nothing beside it.
-  await post(request, `applications/${appId}/move`, { to_stage: "applied" });
+  await expect(glance.getByRole("heading", { name: "At a glance" })).toBeVisible();
+  await expect(glance.getByText("Waiting to hear back", { exact: true })).toHaveCount(0);
+  await expect(glance.getByText(`${name}: waiting to hear back`)).toHaveCount(0);
   await page.goto("/applications?view=board");
   await expect(roundPill(page, name)).toBeVisible();
   await expect(stateOf(roundPill(page, name))).toHaveCount(0);
+});
+
+test("a done round with a stage move since is just the round", async ({ page, request }) => {
+  const { appId, roundId } = await withRound(request, "Moved Pill Co", {
+    title: "Pill moved chat",
+    starts_at: inDays(-2),
+  });
+  await patch(request, `interviews/${roundId}`, { status: "done" });
+  const name = "Round 1 · Pill moved chat";
+  await page.goto("/applications?view=board");
+  await expect(stateOf(roundPill(page, name))).toHaveText("Waiting to hear back");
+
+  // Moved on a stage since: they've decided, so it's just the round, with nothing beside it.
+  await post(request, `applications/${appId}/move`, { to_stage: "applied" });
+  await page.reload();
+  await expect(roundPill(page, name)).toBeVisible();
+  await expect(stateOf(roundPill(page, name))).toHaveCount(0);
+});
+
+test("a reply to read after a done round isn't also waiting to hear back", async ({ page, request }) => {
+  const { appId, roundId } = await withRound(request, "Replied Pill Co", {
+    kind: "coding_task",
+    title: "Pill take-home",
+    deadline_at: inDays(-1),
+  });
+  await patch(request, `interviews/${roundId}`, { status: "done" });
+  // They've replied: the card says there's a reply to read, and the round no longer says waiting.
+  const today = new Date().toISOString().slice(0, 10);
+  await patch(request, `applications/${appId}`, { reply_to_read_since: today });
+  const name = "Round 1 · Pill take-home";
+
+  await page.goto("/applications?view=board");
+  const card = page.getByLabel("Replied Pill Co: Pill Role");
+  const pill = roundPill(card, name);
+  await expect(pill).toBeVisible();
+  await expect(card).toContainText("Reply to read");
+  await expect(stateOf(pill)).toHaveCount(0);
+  await expect(card).not.toContainText("Waiting to hear back");
 });

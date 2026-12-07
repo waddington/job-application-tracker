@@ -282,8 +282,8 @@ for (on a narrow card it goes on the next line):
 - **Not booked yet**: it has no time or deadline yet;
 - **Needs a new time**: it can't go ahead at its time (its old day isn't shown);
 - **Waiting to hear back**: you marked it done and nothing has been heard since. Something heard is
-  a stage move since the round (a move you undid doesn't count), an offer added since, or a later
-  round (even one cancelled); then there's just the round's badge. A booked later round is the
+  a stage move since the round (a move you undid doesn't count), an offer added since, a reply
+  since (**Heard back** or **They've replied**), or a later round (even one cancelled); then there's just the round's badge. A booked later round is the
   current round instead. A round without a time counts from when you marked it done, and editing it
   afterwards doesn't change that. An archived application isn't waiting.
 
