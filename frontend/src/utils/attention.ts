@@ -191,7 +191,7 @@ export function glance({ app, stage, interviews, offers, todos, today, now }: Gl
     }
 
     // Its latest round is done and nothing has been heard since, as its badge says (the server's rule:
-    // no stage move, offer or later round since). Said once: the application's own "Waiting to hear
+    // no stage move, offer, reply or later round since, and no reply to read). Said once: the application's own "Waiting to hear
     // back" below covers it when you're already waiting on a reply.
     const last = app.current_round;
     if (last?.status === "done" && last.waiting_to_hear_back && !app.awaiting_reply_since) {

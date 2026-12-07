@@ -7,7 +7,7 @@ export default {
   // The round badge on cards and rows, when it's booked: "Round 2 · Technical · Thu 2 Oct".
   badgeWhen: "{{label}} · {{when}}",
   // A small badge beside the round badge for a round marked done with nothing heard since (no stage
-  // move, offer or later round). The same words as Today's Waiting to hear back. Its neighbours for a
+  // move, offer, reply or later round). The same words as Today's Waiting to hear back. Its neighbours for a
   // round not booked yet and one needing a new time are notBooked and needsNewTime.badge.
   waitingToHearBack: "Waiting to hear back",
   // A round with no description goes by its kind ("other" reads "Interview" here).

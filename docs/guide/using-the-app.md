@@ -15,6 +15,9 @@ the top, on every page:
 - the [language](#language) switch;
 - light/dark mode.
 
+In a window narrower than 992 pixels (a phone or a tablet) they stay on one row: **New application**
+is a **+**, and the language switch shows just its globe.
+
 At the bottom of the sidebar (on a phone, at the bottom of **More**'s sheet, and More gets a red
 dot when the app is offline or the versions differ): whether the app is
 connected, **Download a backup**, and the version you're running, written like *v1.0.0*. The version
@@ -282,10 +285,12 @@ for (on a narrow card it goes on the next line):
 - **Not booked yet**: it has no time or deadline yet;
 - **Needs a new time**: it can't go ahead at its time (its old day isn't shown);
 - **Waiting to hear back**: you marked it done and nothing has been heard since. Something heard is
-  a stage move since the round (a move you undid doesn't count), an offer added since, or a later
-  round (even one cancelled); then there's just the round's badge. A booked later round is the
-  current round instead. A round without a time counts from when you marked it done, and editing it
-  afterwards doesn't change that. An archived application isn't waiting.
+  a stage move since the round (a move you undid doesn't count), an offer added since, a reply
+  since (**Heard back** or **They've replied**), or a later round (even one cancelled); then there's
+  just the round's badge. A booked later round is the current round instead. A round without a
+  time counts from when you marked it done, and editing it afterwards doesn't change that. An
+  archived application isn't waiting, and nor is one with a reply to read: it says *Reply to read*
+  instead, and once you've read a reply from before the round, the round waits again.
 
 The list's *Route* column and each board card name the application's recruiter. Through an agency,
 the list shows "Alex Morgan · Northwind Talent" and the card "Alex Morgan". Applied directly
@@ -980,7 +985,7 @@ type a date into a date box, written the same way the box shows it.
 ## Language
 
 The language button at the top right (beside light/dark mode, showing a globe and your current
-language's name) lists the languages the app
+language's name, or the globe alone in a window narrower than 992 pixels) lists the languages the app
 comes in, each by its own name: English and 简体中文 (Simplified Chinese), with *More coming soon*.
 Your choice is kept in this browser; until you pick one, the app follows your browser's language
 if it has it, and English otherwise. A browser set to Simplified Chinese in any form (`zh`,
