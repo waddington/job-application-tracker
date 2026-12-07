@@ -15,6 +15,9 @@ the top, on every page:
 - the [language](#language) switch;
 - light/dark mode.
 
+In a window narrower than 992 pixels (a phone or a tablet) they stay on one row: **New application**
+is a **+**, and the language switch shows just its globe.
+
 At the bottom of the sidebar (on a phone, at the bottom of **More**'s sheet, and More gets a red
 dot when the app is offline or the versions differ): whether the app is
 connected, **Download a backup**, and the version you're running, written like *v1.0.0*. The version
@@ -977,7 +980,7 @@ type a date into a date box, written the same way the box shows it.
 ## Language
 
 The language button at the top right (beside light/dark mode, showing a globe and your current
-language's name) lists the languages the app
+language's name, or the globe alone in a window narrower than 992 pixels) lists the languages the app
 comes in, each by its own name: English and 简体中文 (Simplified Chinese), with *More coming soon*.
 Your choice is kept in this browser; until you pick one, the app follows your browser's language
 if it has it, and English otherwise. A browser set to Simplified Chinese in any form (`zh`,
