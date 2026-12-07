@@ -60,7 +60,7 @@
   margin-top: 9px;
 }
 
-/* A phone (utils/usePhone.ts): room for the bottom bar, and a header of one row. */
+/* A phone (utils/usePhone.ts): room for the bottom bar. */
 @media not all and (min-width: 48em) {
   .main {
     --app-shell-footer-offset: var(--jat-bar-space); /* AppShell's own room for something along the bottom */
@@ -69,7 +69,13 @@
   .main:focus {
     outline: none;
   }
+}
 
+/*
+ * A header of one row below md (992 px), on a phone and on a tablet, where the side menu sits under it: New
+ * application and the language as icons (HeaderButtons.tsx), and the search taking what's left.
+ */
+@media not all and (min-width: 62em) {
   .header .headerRow {
     flex-wrap: nowrap;
     gap: 6px;
@@ -80,11 +86,10 @@
     justify-content: flex-end;
     gap: 6px;
   }
-  /* The search takes what's left, up to the width it has had on phones. */
   .search {
     flex: 1;
     min-width: 0;
-    max-width: 160px;
+    max-width: 280px;
   }
   .search input {
     text-overflow: ellipsis; /* the placeholder, where it doesn't fit */
@@ -103,5 +108,11 @@
   }
   .header .languageSection[data-position="right"] {
     display: none;
+  }
+}
+/* On a phone, the search up to the width it has always had there (after the rule above, so it wins). */
+@media not all and (min-width: 48em) {
+  .search {
+    max-width: 160px;
   }
 }

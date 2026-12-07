@@ -45,7 +45,7 @@ export function HeaderSearch() {
         rightSection={phone ? null : <Kbd size="xs">/</Kbd>} // no room for the hint on a phone
         value={value}
         onChange={(e) => setValue(e.currentTarget.value)}
-        w={{ base: "100%", sm: 280 }}
+        w={{ base: "100%", md: 280 }}
       />
     </form>
   );
