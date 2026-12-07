@@ -669,7 +669,7 @@ class CurrentRound(RoundSummary):
 
     # It's done and nothing has been heard since: no stage move, offer, reply or later round after it
     # (`waiting_to_hear_back` in domain/interviews.py has the rule). Only worked out while the
-    # application is open (an active stage, not archived); false otherwise. Servers before this
+    # application is open (an active stage, not archived) with no reply to read; false otherwise. Servers before this
     # leave it out. Not on InterviewOut: a round by itself can't tell.
     waiting_to_hear_back: bool = False
 

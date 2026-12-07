@@ -71,7 +71,7 @@ const STATE_TEXT = {
  * - not booked (no time or deadline, still to happen): "Not booked yet";
  * - done with nothing heard since: "Waiting to hear back". The server works that out
  *   (`waiting_to_hear_back`, see `waiting_to_hear_back` in domain/interviews.py): no stage move,
- *   offer, reply (Heard back, They've replied) or later round since it happened;
+ *   offer, reply (Heard back, They've replied) or later round since it happened, and no reply to read;
  * - otherwise (booked, or done and something has happened since) no state.
  */
 export function roundBadge(round: CurrentRound): {

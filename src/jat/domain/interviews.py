@@ -132,8 +132,10 @@ def waiting_to_hear_back(session: Session, current: dict[str, Interview], stages
       - an offer recorded after the round;
       - a later round, even a cancelled one (a booked one would be the current round instead);
       - a reply recorded at or after the round: Heard back or They've replied (`_is_reply`).
-    `stages` is each application's stage now, by id. An application whose current round isn't done
-    (booked, not booked yet, or waiting for a new time) is never in the result.
+    `stages` is each application's stage now, by id, for the applications that can wait: the
+    API leaves out one that isn't open or has a reply to read (`_with_rounds`). An application
+    whose current round isn't done (booked, not booked yet, or waiting for a new time) is never in
+    the result.
     """
     done = {app_id: i for app_id, i in current.items() if i.status == "done" and app_id in stages}
     if not done:
