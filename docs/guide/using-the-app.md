@@ -378,7 +378,8 @@ screen they stack one under the other, in that order.
 - **Offer**: pay and terms, and revised offers (see [Offers](#offers)).
 - **Notes**, **Links** (job ads, Google Docs, repos) and **Files** (PDFs, images, exported
   emails). **Files** also lists the role's files (the job description) under *From the role*;
-  the *Role* card's title opens the [role's page](#roles-to-decide).
+  the *Role* card's title opens the [role's page](#roles-to-decide). The bin beside a link deletes it once you
+  say yes.
 - **Documents sent**: which version of your CV and cover letter went with it. The bin takes one
   off the list once you say yes; the document itself stays.
 - **People**: who's involved, and as what (agency recruiter, internal recruiter / talent,
