@@ -1,12 +1,11 @@
 # RFC: running the tracker on Windows
 
-**Status:** in progress (2026-11-05). Built: `windows-time-zones`, `windows-starts`, `static-file-types`,
-`utf8-everywhere`, `data-gitattributes`, `windows-testing`, `locked-file-retry`. The tracker starts on
-Windows, but is supported on Linux and macOS only until `windows-support`.
-**Roadmap:** `windows-starts`, `utf8-everywhere`, `windows-time-zones`, `static-file-types`,
-`data-gitattributes`, `locked-file-retry` and `windows-testing`, then `windows-support`; later,
-`windows-snapshots`. `windows-starts` is planned first, but the small fixes don't depend on it
-and can land in any order. Each is one small pull request.
+**Status:** implementation complete; review is pending in PRs #359 and #365 (2026-12-15). Built:
+`windows-starts`, `utf8-everywhere`,
+`windows-time-zones`, `static-file-types`, `data-gitattributes`, `locked-file-retry`,
+`windows-testing`, `windows-support` and `windows-snapshots`.
+**Roadmap:** the Windows support steps are complete. The small fixes landed in separate pull
+requests; Windows snapshots followed after the `msvcrt` lock was ready.
 **Raised in:** [issue #230](https://github.com/waddington/job-application-tracker/issues/230).
 
 This is the path to Windows support: why the tracker doesn't run there today, what has to
@@ -14,7 +13,7 @@ change, in what order, and the decisions already made.
 
 ## 1. Why it doesn't run on Windows today
 
-Every `jat` command fails straight away, even `jat --help`:
+Before `windows-starts`, every `jat` command failed straight away, even `jat --help`:
 
 ```
 ModuleNotFoundError: No module named 'fcntl'
@@ -30,8 +29,8 @@ Lines, then commits `export/`, `notes/`, `files/`, `config.toml`, `.gitignore` a
 It never pushes; that's `jat push`. The lock makes sure two processes (the running app and a
 `jat snapshot` or `jat push` in another terminal) never snapshot at the same moment.
 
-That file imports `fcntl` at the top, and the CLI, the app, the backup API and the archive
-download all import that file, so the whole program stops before it starts.
+The lock now lives in `src/jat/platform.py`. That module imports `fcntl` only where available and
+uses the standard-library `msvcrt` lock on Windows, so importing the CLI and app works there.
 
 ## 2. What else differs on Windows
 
@@ -74,22 +73,8 @@ lock would guard against is two backups in different processes at once (a downlo
 app while `jat archive` runs in a terminal), so letting it do nothing on Windows is safe. On
 Linux and macOS nothing changes.
 
-**A switch to turn snapshots on for testing.** Setting `JAT_WINDOWS_SNAPSHOTS=1` turns
-everything in that list back on on Windows, except the `fcntl` lock: automatic snapshots, `jat
-snapshot`, `jat push` and `jat init`'s commit. The sidebar's status dot then says backups are
-on, as it does elsewhere.
-- It's an environment variable, or a line in the `.env` file in the folder you start the
-  tracker from, which it already reads for its other `JAT_` settings.
-- It's off by default, so nobody gets snapshots on Windows without asking for them.
-- It's an environment variable rather than a setting in `config.toml`, so it isn't left on in
-  someone's data folder after testing.
-
-It's for testing only, on a test data folder, not your real one:
-- Until step 2 adds a Windows lock, there's no lock between processes. While `jat serve` is
-  running, don't run `jat snapshot`, `jat push` or `jat archive`: two processes writing
-  `export/` at once can commit or zip a mix of two moments.
-
-When the switch is set, the app says at startup that Windows snapshots are experimental.
+The temporary `JAT_WINDOWS_SNAPSHOTS` testing switch was removed when Windows snapshots became
+supported. Snapshots are enabled by default on every platform and use the platform's process lock.
 
 ### Small fixes, in any order
 
@@ -126,18 +111,16 @@ supported, with Download a backup as the backup.
 
 ### Step 2: git snapshots on Windows
 
-**`windows-snapshots`:** automatic git snapshots turned back on for Windows, with a Windows
-lock. Python's `msvcrt` module ships with Python on Windows, so this adds no dependency. The
-lock has to:
+**`windows-snapshots`:** automatic git snapshots are enabled on Windows with a Windows lock.
+Python's `msvcrt` module ships with Python on Windows, so this adds no dependency. The lock:
 
 - wait for as long as the Linux lock does: `msvcrt`'s blocking call gives up after about ten
   seconds, while zipping a large data folder or a slow commit can take longer;
 - not empty the lock file when it opens it.
 
-It needs `utf8-everywhere` and `data-gitattributes` first, so snapshots on Windows don't
-change line endings or misread git's output. The lock is built and tested with
-`JAT_WINDOWS_SNAPSHOTS=1`; once it works, snapshots are on by default on Windows, as they are
-elsewhere, and the switch goes.
+It follows `utf8-everywhere` and `data-gitattributes`, so snapshots on Windows don't change line
+endings or misread git's output. The Windows lock waits until the lock is available and opens the
+lock file without truncating it. Snapshots are on by default, as on Linux and macOS.
 
 ## 4. Decisions
 
@@ -145,8 +128,8 @@ elsewhere, and the switch goes.
   globaly disable the parts that would be an issue after isolating them and minimising the
   problematic surface, that as a first step". The snapshot lock guards the commits of real
   data, so it isn't the first thing to port.
-- **A switch to test snapshots on Windows while they're off.** Kai agreed to
-  `JAT_WINDOWS_SNAPSHOTS=1`, off by default, as an environment variable (section 3, step 1).
+- **Snapshots on Windows.** They were initially off until the Windows lock and the encoding and
+  line-ending fixes were ready; they are now enabled by default on Windows.
 - **`tzdata` on every platform.** It's a new runtime dependency, which Kai approved: "this is
   reasonable to include and then use same dependency on all platforms". It's data only, about
   350 KB, maintained by the Python core team.

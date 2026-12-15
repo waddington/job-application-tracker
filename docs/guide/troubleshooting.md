@@ -2,10 +2,9 @@
 
 ## Windows
 
-Windows isn't supported yet: the tracker runs on Linux and macOS. Support is being built in
-steps. The tracker now starts on Windows, with git snapshots turned off there (the sidebar's
-connection tooltip says "snapshots off on Windows"), but other parts still need work, so don't
-use it for your real data on Windows yet.
+Windows is supported. When your data folder is a git repository, automatic snapshots use the
+Windows `msvcrt` lock and are enabled by default, like on Linux and macOS. If a save reports that
+a file is open in another program, close it there and retry.
 
 If you are helping test Windows, the
 [Windows test-run checklist](install.md#checking-a-windows-test-run) lists what to try.
