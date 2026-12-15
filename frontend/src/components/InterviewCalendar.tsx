@@ -8,7 +8,6 @@ import {
   Paper,
   Progress,
   SegmentedControl,
-  SimpleGrid,
   Stack,
   Text,
   Title,
@@ -54,6 +53,8 @@ import { joinList } from "../utils/list";
 import { roundLabel } from "../utils/rounds";
 import { useNow, useToday } from "../utils/useToday";
 import text from "../text.module.css";
+import { barColor } from "../theme";
+import look from "../theme.module.css";
 import classes from "./InterviewCalendar.module.css";
 import { roundStatus } from "./Interviews";
 import { RecruiterLine } from "./RecruiterLine";
@@ -73,7 +74,7 @@ const FORMATS = {
 /** A round's time on the calendar: its start, else its deadline. */
 const whenOf = (r: Interview) => (r.starts_at ?? r.deadline_at)!;
 
-const dotColor = (color: string) => ({ "--dot": `var(--mantine-color-${color}-filled)` }) as CSSProperties;
+const dotColor = (color: string) => ({ "--dot": `var(--jat-day-${color})` }) as CSSProperties;
 
 /**
  * A day's colour, the status badges' colours, from the same sums as its label (so both use one clock):
@@ -233,7 +234,9 @@ function PeriodSummary({
       <Group gap="lg" style={{ rowGap: 8 }}>
         {stats.map((s) => (
           <div key={s.id} className={classes.stat} data-stat={s.id}>
-            {s.color && <span className={classes.statDot} style={dotColor(s.color)} />}
+            {s.color && (
+              <span className={look.keyDot} style={{ "--key-dot": barColor(s.color) } as CSSProperties} />
+            )}
             <span className={classes.statNumber}>{now[s.id]}</span>
             <Text span size="sm" c="dimmed">
               {t(s.key, { count: now[s.id] })}
@@ -241,7 +244,7 @@ function PeriodSummary({
           </div>
         ))}
       </Group>
-      <Progress.Root size={6} aria-hidden>
+      <Progress.Root size={6} className={look.segments} aria-hidden>
         {bar.map((s) => (
           <Progress.Section key={s.id} value={(now[s.id] / now.total) * 100} color={s.color!} />
         ))}
@@ -344,7 +347,7 @@ function MonthStats({ s }: { s: Summary }) {
         label={t("calendar.counts.held", { count: s.held })}
       />
       <IconStat
-        icon={<IconHourglassHigh size={15} stroke={1.8} color="var(--mantine-color-orange-filled)" />}
+        icon={<IconHourglassHigh size={15} stroke={1.8} color="var(--jat-day-orange)" />}
         n={s.awaiting}
         label={t("calendar.counts.awaiting", { count: s.awaiting })}
       />
@@ -542,7 +545,9 @@ export function InterviewCalendar({ rounds }: { rounds: Interview[] }) {
     view === "month" ? (
       <DotMonth month={first} days={days} today={today} now={now} chosen={day} onChoose={choose} large />
     ) : (
-      <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing={36} verticalSpacing={36}>
+      // The small months take columns by the calendar's own width (InterviewCalendar.module.css), since Still
+      // to book can sit beside it.
+      <div className={classes.yearGrid}>
         {months.map((m) => (
           <DotMonth
             key={m.month}
@@ -556,7 +561,7 @@ export function InterviewCalendar({ rounds }: { rounds: Interview[] }) {
             stats={m.stats}
           />
         ))}
-      </SimpleGrid>
+      </div>
     );
   const panel = (
     <div className={classes.panel}>
@@ -567,7 +572,8 @@ export function InterviewCalendar({ rounds }: { rounds: Interview[] }) {
   const panelFirst = !!phone && view === "year";
 
   return (
-    <Card withBorder padding="lg" className={classes.root}>
+    // The period on the root, so the page can lay out around a month and a year differently.
+    <Card withBorder padding="lg" className={classes.root} data-period={view}>
       <Stack gap="md">
         <Group justify="space-between" gap="sm">
           <Group gap={6} wrap="nowrap">

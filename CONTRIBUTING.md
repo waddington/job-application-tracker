@@ -58,17 +58,49 @@ pnpm --dir frontend dev                             # UI on http://127.0.0.1:517
 | `docs/guide/` | The user guide |
 | `website/` | The project website: one Astro landing page |
 | `scripts/` | Demo data (`seed_demo.py`), the README's demo GIF and the social preview card |
-| `docs/prd/`, `docs/rfc/`, `docs/ROADMAP.yaml` | The product plan, design decisions and roadmap |
+| `docs/prd/`, `docs/rfc/` | The product plan and design decisions |
 
 **Cards and lists that load their own data** go through `QueryState`
-(`frontend/src/components/QueryState.tsx`): skeleton lines while the query loads, "Couldn't load
-this." with Retry when it fails, and the empty text only for a list that loaded empty. Never default
+(`frontend/src/components/QueryState.tsx`): skeleton lines while the query loads (or, through its
+`skeleton` prop, a skeleton in the list's own shape, as Timeline and Weekly activity have), "Couldn't
+load this." with Retry when it fails, and the empty text only for a list that loaded empty. Never default
 query data to `[]` (`data ?? []`) before deciding it's empty: a list still loading, or one that
-failed, would say there's nothing there. Whole-page loads keep their `Loader`.
+failed, would say there's nothing there. A card that shows two queries' lists waits for both through
+`bothQueries` in the same file (the Files card and the files it inherits), and one that shows more
+through `allQueries` (Recruiters).
 
-**Project dashboard.** `python3 -m tools.pm` (→ http://127.0.0.1:8767) shows the roadmap,
-progress and live PR status of the build itself. It needs nothing but Python; the
-[`gh` CLI](https://cli.github.com/) adds PR status.
+**Pages show a skeleton, not a spinner, while they load.** The page's heading and toolbar show at once,
+inside `Page`; where its list goes, a skeleton shaped like it (a table's rows, a grid of tiles, cards)
+and as tall as the real rows, so nothing jumps when they come. The pieces are in
+`frontend/src/components/PageSkeleton.tsx`; `Pending` (in `QueryState.tsx`) shows one while the query
+loads and the failed line when it fails, for a page that decides its loaded and empty states itself. A
+page with its own error text keeps it, showing the skeleton through `Loading` (Today, Insights). A
+record's page shows its own shape under its `BackLink` while the record loads, the back link staying on a
+failed load too: a role, person, company or agency through `RecordSkeleton` (its header's name, lines
+under it and action buttons, then its first cards in the page's own columns, each as tall as the real
+ones); an application, whose header is its summary card, from the smaller pieces (`ColumnsSkeleton` with
+its `top` set to `ApplicationSummarySkeleton`, which the quick view's skeleton shares). The same goes for
+a card or panel that loads on its own outside `QueryState`: Insights' parts keep their own failed text
+and show a skeleton of their content through `Loading`; one without failed text (the Offer and Notes
+cards, an opened note, where a document was used) goes through `Pending`, so a failed load says so with
+Retry. Keep `Loader` for small in-place spinners, such as a refetch beside the filters.
+
+**Every page's outer wrapper is `Page`** (`frontend/src/components/Page.tsx`): full width beside the
+menu, up to 2,400 px, from the left. Don't give a page its own narrower `maw`. Its title is a
+`<Title order={2}>`, which the theme makes the big display title.
+
+**Cards take their padding and radius from the theme** (`theme.ts`, `theme.module.css`): roomy on the
+page, compact inside another card. Leave `padding` and `radius` off unless a card really needs its own.
+A card that holds cards (a board column, an application's Interviews) is a soft well of the page's tint:
+`variant="well"` on its `Card` or `Paper`. A bar made of parts (the pipeline on Today) adds
+`className={look.segments}` from `theme.module.css`.
+
+**Dialogs and forms take their look from the theme too.** A `Modal` gets its radius, padding, title and
+overlay there: leave those props off. A one-line box's `description` (its hint) shows under the box, so
+boxes side by side line up whether or not each has one; don't line them up by hand. A dropdown or calendar
+opens below the hint (the theme measures it), so don't pass your own `comboboxProps` or `popoverProps`
+offset. A `Textarea` keeps its hint above. A delete or other red action is `color="red"` with `variant="subtle"` or `"outline"` (or a red
+`Menu.Item`), which the theme draws in the red that reads at 4.5:1, not the pastel's ink.
 
 ## Checks
 
@@ -92,10 +124,12 @@ other maintainer scripts (merging main, the version bump, merging and releasing)
 every file you changed is in this list, skip it, run the rest, and say so in the pull request: a
 draft language's text (`frontend/src/locales/<code>/` for a language in `DRAFT_LANGUAGES`, which only
 a dev server loads, and its glossary `docs/i18n/<code>.md`), `scripts/i18n/`, `scripts/demo_gif/`,
-`scripts/social_preview/`, `.claude/workflows/`, `.claude/settings.json`, the maintainer scripts
-(`tools/dev/`), Python tests (`tests/`) and docs. Anything else
-needs it, including `scripts/seed_demo.py` (the browser tests' demo data), `frontend/e2e/`, any
-config or lockfile, `frontend/src/i18n/` (adding a draft or switching one on), and `DRAFT_LANGUAGES`.
+`scripts/social_preview/`, `scripts/readme_art/`, `.claude/workflows/`, `.claude/settings.json`, the maintainer scripts
+(`tools/dev/`), Python tests (`tests/`), `website/` (run its own checks instead, with
+`pnpm --dir website`: `install --frozen-lockfile`, `format:check`, `check` and `build`), the app's two icon files
+(`frontend/public/favicon.svg` and `apple-touch-icon.png`, changed but not deleted) and docs.
+Anything else needs it, including `scripts/seed_demo.py` (the browser tests' demo data),
+`frontend/e2e/`, any config or lockfile outside `website/`, `frontend/src/i18n/` (adding a draft or switching one on), and `DRAFT_LANGUAGES`.
 
 **Test runs stay out of your way.** `pnpm test` and `pnpm e2e` use half your CPU threads
 (6 where there are 12; each browser-test worker also runs its own app server and Chrome), at the

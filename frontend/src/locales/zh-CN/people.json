@@ -230,7 +230,7 @@
   "agency": {
     "loadFailed": "无法加载这家猎头公司。",
     "all": "全部招聘顾问",
-    "deleteConfirm": "删除 {{name}}？该猎头公司的招聘顾问和推荐过的职位会保留，只是不再关联任何猎头公司。",
+    "deleteConfirm": "删除 {{name}}？它会继续显示在关联的申请、职位和联系人上，并标为“（已删除）”。",
     "rolesThrough": "{{name}} 推荐的职位",
     "nothingYet": "还没有职位。",
     "archived": "已归档",

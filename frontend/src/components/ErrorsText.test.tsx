@@ -20,7 +20,16 @@ const coded = (code: ErrorCode, params: Record<string, string | number> = {}) =>
 
 // Keyed by code, so a code with no row fails the type check.
 const TEXT: Record<ErrorCode, [Record<string, string | number>, string]> = {
-  agencies_in_use: [{ id: "x1" }, "agencies x1 is still in use"],
+  agency_already_deleted: [{ name: "Northwind Talent" }, "Northwind Talent is already deleted."],
+  agency_deleted_no_change: [
+    { name: "Northwind Talent" },
+    "Northwind Talent was deleted. Restore it before changing it.",
+  ],
+  agency_id_deleted: [
+    { id: "x1", name: "Northwind Talent" },
+    "Northwind Talent was deleted. Restore it first, or choose another agency.",
+  ],
+  agency_not_deleted: [{ name: "Northwind Talent" }, "Northwind Talent isn't deleted."],
   application_link_not_found: [{}, "link not found on this application"],
   attachment_entity_incomplete: [{}, "Give both entity_type and entity_id, or neither"],
   attachment_entity_type_invalid: [{ kinds: "role, agency" }, "entity_type must be one of role, agency"],
@@ -158,6 +167,10 @@ const TEXT: Record<ErrorCode, [Record<string, string | number>, string]> = {
   ],
   document_version_id_not_found: [{ id: "abc" }, "document_version_id: abc not found"],
   file_is_symlink: [{ path: "2026/10/x.pdf" }, "2026/10/x.pdf is a symlink"],
+  file_locked: [
+    {},
+    "A file is open in another program (an editor, antivirus or OneDrive). Close it there and try again.",
+  ],
   file_outside_files: [{ path: "../x.pdf" }, "../x.pdf isn't under files/"],
   file_too_large: [{ count: 50 }, "files can be up to 50 MB"],
   note_changed: [{}, "This note changed since you opened it (maybe in another editor). Reload it first."],

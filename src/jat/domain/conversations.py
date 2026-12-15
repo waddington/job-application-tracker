@@ -34,7 +34,8 @@ from statistics import median
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from jat.db.models import Agency, Application, Company, Contact, Event, Interview, Meeting, MeetingMove, Offer, Role
+from jat.db import agency_ref
+from jat.db.models import Application, Company, Contact, Event, Interview, Meeting, MeetingMove, Offer, Role
 
 from .applications import STAGE_CHANGE
 from .insights import role_progress, stage_paths
@@ -75,6 +76,7 @@ class PersonTally(Tally):
     name: str = ""
     agency_id: str | None = None
     agency_name: str | None = None
+    agency_deleted: bool = False
     company_name: str | None = None
     closed_as: str | None = None  # ghosted | not_interested
 
@@ -129,7 +131,8 @@ def conversations(
     total = Tally()
     people: dict[str, PersonTally] = {}
     contacts = {c.id: c for c in session.scalars(select(Contact))}
-    agency_names = dict(session.execute(select(Agency.id, Agency.name)).all())
+    # Every agency names a person's (marked if deleted); only live ones make the agency list.
+    agencies_by_id = agency_ref.refs(session)
     company_names = dict(session.execute(select(Company.id, Company.name)).all())
 
     def person(contact_id: str) -> PersonTally:
@@ -139,7 +142,7 @@ def conversations(
                 id=c.id,
                 name=c.name,
                 agency_id=c.agency_id,
-                agency_name=agency_names.get(c.agency_id) if c.agency_id else None,
+                **agency_ref.fields(agencies_by_id.get(c.agency_id) if c.agency_id else None),
                 company_name=company_names.get(c.company_id) if c.company_id else None,
                 closed_as=c.closed_as,
             )
@@ -258,7 +261,7 @@ def conversations(
 
     agencies: dict[str, AgencyTally] = {}
     for p in people.values():
-        if p.agency_id is None:
+        if p.agency_id is None or p.agency_deleted:  # a deleted agency leaves the list, not its people
             continue
         a = agencies.setdefault(p.agency_id, AgencyTally(id=p.agency_id, name=p.agency_name or ""))
         a.people += 1

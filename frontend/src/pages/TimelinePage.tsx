@@ -9,6 +9,7 @@ import {
   Loader,
   SegmentedControl,
   Select,
+  Skeleton,
   Stack,
   Text,
   Title,
@@ -21,10 +22,13 @@ import type { TFunction } from "i18next";
 import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { Page } from "../components/Page";
 import { movedRoundText, moveLine } from "../components/eventText";
 import { PersonName } from "../components/GhostMark";
+import { QueryState } from "../components/QueryState";
+import { SideScroll } from "../components/SideScroll";
 import { timelineDetail, timelineTitle } from "../components/timelineTitle";
-import { useAgencies, useCompanies, useContacts } from "../api/hooks";
+import { useAgencyLookup, useCompanies, useContacts } from "../api/hooks";
 import {
   CATEGORIES,
   categoryOf,
@@ -33,7 +37,9 @@ import {
   type TimelineFilters,
   type TimelineItem,
 } from "../api/timelineHooks";
+import look from "../theme.module.css";
 import { formatDay } from "../utils/format";
+import classes from "./TimelinePage.module.css";
 
 const PERIODS = [
   { value: "30", label: "timeline:period.days30" },
@@ -51,6 +57,9 @@ const LANE_BY = [
   { value: "company", label: "timeline:lanes.by.company", empty: "timeline:lanes.empty.company" },
   { value: "agency", label: "timeline:lanes.by.agency", empty: "timeline:lanes.empty.agency" },
 ] as const satisfies readonly { value: LaneBy; label: string; empty: string }[];
+
+/** A kind's dot in the lanes and their key (tokens.css), else Mantine's middle shade. */
+const laneColor = (color: string) => `var(--jat-dot-${color}, var(--mantine-color-${color}-6))`;
 
 // Companies, agencies and people being added is bookkeeping: off unless you ask for it.
 const DEFAULT_CATEGORIES = CATEGORIES.filter((c) => c.value !== "added").map((c) => c.value as string);
@@ -188,7 +197,7 @@ function ListView({ items, now }: { items: TimelineItem[]; now: string }) {
   return (
     <Stack gap="md">
       {ahead.length > 0 && (
-        <Card withBorder padding="md">
+        <Card withBorder>
           <Title order={3} size="h5" mb={4}>
             {t("comingUp")}
           </Title>
@@ -197,16 +206,21 @@ function ListView({ items, now }: { items: TimelineItem[]; now: string }) {
           ))}
         </Card>
       )}
-      {[...days].map(([day, dayItems]) => (
-        <Box key={day}>
-          <Title order={3} size="h6" c="dimmed" mb={2}>
-            {dayHeading(day, t, i18n.language)}
-          </Title>
-          {dayItems.map((item) => (
-            <TimelineRow key={item.id} item={item} />
+      {days.size > 0 && (
+        // Everything that's happened on one soft card, each day under a small mono heading.
+        <Card withBorder className={classes.days}>
+          {[...days].map(([day, dayItems]) => (
+            <Box key={day}>
+              <Title order={3} size="h6" className={look.eyebrow} mb={4}>
+                {dayHeading(day, t, i18n.language)}
+              </Title>
+              {dayItems.map((item) => (
+                <TimelineRow key={item.id} item={item} />
+              ))}
+            </Box>
           ))}
-        </Box>
-      ))}
+        </Card>
+      )}
     </Stack>
   );
 }
@@ -310,119 +324,121 @@ function LanesView({ items, now, since }: { items: TimelineItem[]; now: string; 
           {i18n.t(LANE_BY.find((b) => b.value === by)!.empty)}
         </Text>
       ) : (
-        <Card withBorder padding="sm" style={{ overflowX: "auto" }}>
-          <Box style={{ minWidth: 640 }}>
-            <Box style={{ display: "flex" }}>
-              <Box w={label} style={{ flexShrink: 0 }} />
-              <Box style={{ position: "relative", flex: 1, height: 18 }}>
-                {ticks.map((tick) => (
-                  <Text
-                    key={tick.valueOf()}
-                    size="xs"
-                    c="dimmed"
-                    style={{
-                      position: "absolute",
-                      left: `${pct(tick.toISOString())}%`,
-                      transform: "translateX(-50%)",
-                    }}
-                  >
-                    {formatDay(tick, short ? "dayMonth" : "monthYear", lang)}
-                  </Text>
-                ))}
-              </Box>
-            </Box>
-            {shown.map((lane) => {
-              const first = lane.items.at(-1)!;
-              const last = lane.items[0]!;
-              return (
-                <Box key={lane.key} style={{ display: "flex", alignItems: "center", minHeight: 28 }}>
-                  <Anchor
-                    component={Link}
-                    to={lane.href}
-                    size="sm"
-                    w={label}
-                    pr="sm"
-                    truncate
-                    style={{ flexShrink: 0 }}
-                    title={lane.label}
-                  >
-                    {lane.personId ? (
-                      <PersonName id={lane.personId} name={lane.label} size={12} />
-                    ) : (
-                      lane.label
-                    )}
-                  </Anchor>
-                  <Box style={{ position: "relative", flex: 1, height: 28 }}>
-                    <Box
+        // On a soft card; on a phone the lanes scroll sideways inside it, with a fade where there's more.
+        <Card withBorder padding="md">
+          <SideScroll>
+            {/* Room on the right for a dot at the very end (now, or the latest), so it isn't cut or faded. */}
+            <Box style={{ minWidth: 640, paddingRight: 8 }}>
+              <Box style={{ display: "flex" }}>
+                <Box w={label} style={{ flexShrink: 0 }} />
+                <Box style={{ position: "relative", flex: 1, height: 18 }}>
+                  {ticks.map((tick) => (
+                    <Text
+                      key={tick.valueOf()}
+                      size="xs"
+                      c="dimmed"
                       style={{
                         position: "absolute",
-                        top: 13,
-                        height: 2,
-                        left: `${pct(first.at)}%`,
-                        width: `${Math.max(pct(last.at) - pct(first.at), 0)}%`,
-                        background: "var(--mantine-color-default-border)",
+                        left: `${pct(tick.toISOString())}%`,
+                        transform: "translateX(-50%)",
                       }}
-                    />
-                    <Box
-                      aria-hidden
-                      style={{
-                        position: "absolute",
-                        top: 0,
-                        bottom: 0,
-                        left: `${pct(now)}%`,
-                        borderLeft: "1px dashed var(--mantine-color-red-5)",
-                      }}
-                    />
-                    <Box
-                      component="ul"
-                      aria-label={lane.label}
-                      style={{ position: "absolute", inset: 0, margin: 0, padding: 0, listStyle: "none" }}
                     >
-                      {lane.items.map((item) => {
-                        const cat = categoryOf(item.category);
-                        const date = formatDay(dayOf(item), "dayMonthYear", lang);
-                        const when = item.all_day
-                          ? date
-                          : t("dateTime", { date, time: timeOf(item, t, lang) });
-                        const title = timelineTitle(item);
-                        return (
-                          <li key={item.id}>
-                            <Tooltip label={t("lanes.dotHover", { when, title })} withArrow>
-                              <Box
-                                component="button"
-                                aria-label={t("lanes.dot", {
-                                  when,
-                                  kind: i18n.t(cat.one),
-                                  title,
-                                })}
-                                onClick={() => router.history.push(hrefOf(item))}
-                                style={{
-                                  position: "absolute",
-                                  top: 8,
-                                  left: `calc(${pct(item.at)}% - 6px)`,
-                                  width: 12,
-                                  height: 12,
-                                  padding: 0,
-                                  borderRadius: "50%",
-                                  border: isAhead(item, now)
-                                    ? `2px solid var(--mantine-color-${cat.color}-6)`
-                                    : "2px solid var(--mantine-color-body)",
-                                  background: isAhead(item, now)
-                                    ? "var(--mantine-color-body)"
-                                    : `var(--mantine-color-${cat.color}-6)`,
-                                  cursor: "pointer",
-                                }}
-                              />
-                            </Tooltip>
-                          </li>
-                        );
-                      })}
+                      {formatDay(tick, short ? "dayMonth" : "monthYear", lang)}
+                    </Text>
+                  ))}
+                </Box>
+              </Box>
+              {shown.map((lane) => {
+                const first = lane.items.at(-1)!;
+                const last = lane.items[0]!;
+                return (
+                  <Box key={lane.key} className={classes.lane}>
+                    <Anchor
+                      component={Link}
+                      to={lane.href}
+                      size="sm"
+                      w={label}
+                      pr="sm"
+                      truncate
+                      style={{ flexShrink: 0 }}
+                      title={lane.label}
+                    >
+                      {lane.personId ? (
+                        <PersonName id={lane.personId} name={lane.label} size={12} />
+                      ) : (
+                        lane.label
+                      )}
+                    </Anchor>
+                    <Box style={{ position: "relative", flex: 1, height: 28 }}>
+                      <Box
+                        style={{
+                          position: "absolute",
+                          top: 13,
+                          height: 2,
+                          left: `${pct(first.at)}%`,
+                          width: `${Math.max(pct(last.at) - pct(first.at), 0)}%`,
+                          background: "var(--mantine-color-default-border)",
+                        }}
+                      />
+                      <Box
+                        aria-hidden
+                        style={{
+                          position: "absolute",
+                          top: 0,
+                          bottom: 0,
+                          left: `${pct(now)}%`,
+                          borderLeft: "1px dashed var(--jat-chart-red)",
+                        }}
+                      />
+                      <Box
+                        component="ul"
+                        aria-label={lane.label}
+                        style={{ position: "absolute", inset: 0, margin: 0, padding: 0, listStyle: "none" }}
+                      >
+                        {lane.items.map((item) => {
+                          const cat = categoryOf(item.category);
+                          const date = formatDay(dayOf(item), "dayMonthYear", lang);
+                          const when = item.all_day
+                            ? date
+                            : t("dateTime", { date, time: timeOf(item, t, lang) });
+                          const title = timelineTitle(item);
+                          return (
+                            <li key={item.id}>
+                              <Tooltip label={t("lanes.dotHover", { when, title })} withArrow>
+                                <Box
+                                  component="button"
+                                  aria-label={t("lanes.dot", {
+                                    when,
+                                    kind: i18n.t(cat.one),
+                                    title,
+                                  })}
+                                  onClick={() => router.history.push(hrefOf(item))}
+                                  style={{
+                                    position: "absolute",
+                                    top: 8,
+                                    left: `calc(${pct(item.at)}% - 6px)`,
+                                    width: 12,
+                                    height: 12,
+                                    padding: 0,
+                                    borderRadius: "50%",
+                                    border: `2px solid ${isAhead(item, now) ? laneColor(cat.color) : "var(--jat-surface)"}`,
+                                    background: isAhead(item, now)
+                                      ? "var(--jat-surface)"
+                                      : laneColor(cat.color),
+                                    cursor: "pointer",
+                                  }}
+                                />
+                              </Tooltip>
+                            </li>
+                          );
+                        })}
+                      </Box>
                     </Box>
                   </Box>
-                </Box>
-              );
-            })}
-          </Box>
+                );
+              })}
+            </Box>
+          </SideScroll>
         </Card>
       )}
       {lanes.length > LANE_LIMIT && (
@@ -436,7 +452,12 @@ function LanesView({ items, now, since }: { items: TimelineItem[]; now: string; 
             <Box
               w={10}
               h={10}
-              style={{ borderRadius: "50%", background: `var(--mantine-color-${c.color}-6)` }}
+              // The card's ring, as the lanes' dots have: the key sits on the page's tint.
+              style={{
+                borderRadius: "50%",
+                background: laneColor(c.color),
+                boxShadow: "0 0 0 2px var(--jat-surface)",
+              }}
             />
             <Text size="xs" c="dimmed">
               {i18n.t(c.label)}
@@ -478,12 +499,45 @@ function useTimelineSearch() {
   return { view, period, about, set };
 }
 
+/** Stands in for the list (days of rows) or the lanes (rows of dots) while the timeline loads. */
+function TimelineSkeleton({ view }: { view: "list" | "lanes" }) {
+  if (view === "lanes")
+    return (
+      <Card withBorder padding="md">
+        <Skeleton height={12} width={160} ml={220} mb="sm" radius="sm" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <Group key={i} gap="sm" wrap="nowrap" h={28}>
+            <Skeleton height={14} width={180} radius="sm" />
+            <Skeleton height={8} style={{ flex: 1 }} radius="sm" />
+          </Group>
+        ))}
+      </Card>
+    );
+  return (
+    <Card withBorder className={classes.days}>
+      {[0, 1].map((day) => (
+        <Box key={day}>
+          <Skeleton height={12} width={120} mb={6} radius="sm" />
+          {[0, 1, 2].map((row) => (
+            <Group key={row} gap="sm" wrap="nowrap" py={6}>
+              <Skeleton height={12} width={52} radius="sm" />
+              <Skeleton height={18} width={112} radius="xl" />
+              <Skeleton height={14} width={`${60 - 12 * row}%`} radius="sm" />
+            </Group>
+          ))}
+        </Box>
+      ))}
+    </Card>
+  );
+}
+
 export function TimelinePage() {
   const { t, i18n } = useTranslation("timeline");
   const { view, period, about: asked, set } = useTimelineSearch();
   const [categories, setCategories] = useState<string[]>(DEFAULT_CATEGORIES);
   const { data: companies } = useCompanies();
-  const { data: agencies } = useAgencies();
+  // Deleted agencies too, so a deleted agency's Timeline button still filters; only that one is offered.
+  const { data: agencies } = useAgencyLookup();
   const { data: contacts } = useContacts();
 
   const aboutOptions = [
@@ -493,7 +547,9 @@ export function TimelinePage() {
     },
     {
       group: t("about.agencies"),
-      items: (agencies ?? []).map((a) => ({ value: `agency:${a.id}`, label: a.name })),
+      items: (agencies ?? [])
+        .filter((a) => !a.deleted_at || asked === `agency:${a.id}`)
+        .map((a) => ({ value: `agency:${a.id}`, label: a.name })),
     },
     {
       group: t("about.people"),
@@ -521,11 +577,11 @@ export function TimelinePage() {
     if (kind === "agency") filters.agency_id = id;
     if (kind === "contact") filters.contact_id = id;
   }
-  const { data, isLoading, isFetching } = useTimeline(filters, !nothingTicked);
-  const items = data?.items ?? [];
+  const timeline = useTimeline(filters, !nothingTicked);
+  const { isLoading, isFetching } = timeline;
 
   return (
-    <Stack>
+    <Page>
       <Group justify="space-between" align="flex-end">
         <div>
           <Title order={2}>{t("title")}</Title>
@@ -613,23 +669,32 @@ export function TimelinePage() {
         <Text c="dimmed" size="sm" py="xl" ta="center">
           {t("empty.nothingTicked")}
         </Text>
-      ) : isLoading ? (
-        <Loader />
-      ) : items.length === 0 ? (
-        <Stack align="center" gap="xs" py="xl">
-          <IconTimeline size={32} stroke={1.4} />
-          <Text fw={600}>{t("empty.title")}</Text>
-          <Text c="dimmed" size="sm">
-            {about || period !== "all" || categories.length < DEFAULT_CATEGORIES.length
-              ? t("empty.filtered")
-              : t("empty.start")}
-          </Text>
-        </Stack>
-      ) : view === "list" ? (
-        <ListView items={items} now={data!.now} />
       ) : (
-        <LanesView items={items} now={data!.now} since={since} />
+        <QueryState
+          query={timeline}
+          select={(d) => d.items}
+          skeleton={<TimelineSkeleton view={view} />}
+          empty={
+            <Stack align="center" gap="xs" py="xl">
+              <IconTimeline size={32} stroke={1.4} />
+              <Text fw={600}>{t("empty.title")}</Text>
+              <Text c="dimmed" size="sm">
+                {about || period !== "all" || categories.length < DEFAULT_CATEGORIES.length
+                  ? t("empty.filtered")
+                  : t("empty.start")}
+              </Text>
+            </Stack>
+          }
+        >
+          {(items) =>
+            view === "list" ? (
+              <ListView items={items} now={timeline.data!.now} />
+            ) : (
+              <LanesView items={items} now={timeline.data!.now} since={since} />
+            )
+          }
+        </QueryState>
       )}
-    </Stack>
+    </Page>
   );
 }

@@ -311,16 +311,13 @@ test.describe("not found", () => {
 test.describe("phone width", () => {
   test.use({ viewport: { width: 390, height: 800 } });
 
-  test("the menu is behind a button, and closes after choosing", async ({ page }) => {
+  test("the menu is a bar along the bottom (phone-nav.spec.ts has the rest)", async ({ page }) => {
     await opened(page);
-    const toggle = page.getByRole("button", { name: "Toggle navigation" });
-    await expect(toggle).toBeVisible();
-    await expect(item(page, "Notes")).not.toBeInViewport();
-    await toggle.click();
+    await expect(item(page, "Today")).toHaveAttribute("aria-current", "page");
     await expect(item(page, "Notes")).toBeInViewport();
     await item(page, "Notes").click();
     await expect(page.getByRole("heading", { name: "Notes", level: 2 })).toBeVisible();
-    await expect(item(page, "Notes")).not.toBeInViewport();
+    await expect(item(page, "Notes")).toHaveAttribute("aria-current", "page");
   });
 
   test("New application is a small button, and works", async ({ page }) => {
@@ -346,18 +343,85 @@ test.describe("phone width", () => {
       await page.goto(path);
       await expect(page.getByRole("heading", { name: heading }).first()).toBeVisible();
       await page.waitForLoadState("networkidle");
-      // KNOWN BUG (fix-phone-sideways-scroll on the roadmap): expected to fail until it is fixed.
-      test.fail(name === "Roles" || name === "Companies");
       await expect.poll(() => sideways(page)).toBeLessThanOrEqual(1);
     });
   }
 });
 
 test.describe("wide screens", () => {
-  test("the menu is always there, with no button for it", async ({ page }) => {
+  test("the side menu is always there from 768 px, with no bottom bar", async ({ page }) => {
     await opened(page);
-    await expect(item(page, "Notes")).toBeInViewport();
-    await expect(page.getByRole("button", { name: "Toggle navigation" })).toBeHidden();
+    for (const width of [1400, 768]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect(item(page, "Timeline")).toBeInViewport();
+      await expect(page.getByRole("button", { name: "More", exact: true })).toHaveCount(0);
+    }
+  });
+});
+
+test.describe("the page's width", () => {
+  // The page wrapper is the first thing in <main>; the menu is 230 px, with 28 px of space after it.
+  const box = async (page: Page) => (await page.locator("main > *").first().boundingBox())!;
+
+  test("fills the window beside the menu", async ({ page }) => {
+    await opened(page);
+    const { x, width } = await box(page);
+    expect(x).toBeCloseTo(230 + 28, 0);
+    expect(width).toBeCloseTo(1400 - 230 - 2 * 28, 0);
+  });
+
+  test.describe("on a very wide screen", () => {
+    test.use({ viewport: { width: 3000, height: 1000 } });
+    for (const [name, path, heading] of [MENU[0], MENU[8], MENU[9]]) {
+      test(`${name} stops at 2,400 px, from the left`, async ({ page }) => {
+        await page.goto(path);
+        await expect(page.getByRole("heading", { name: heading }).first()).toBeVisible();
+        const { x, width } = await box(page);
+        expect(x).toBeCloseTo(230 + 28, 0);
+        expect(width).toBe(2400);
+      });
+    }
+  });
+});
+
+test.describe("the background", () => {
+  // A moment a fifth of the way into the drift's ten-minute cycle: butter, then mint two minutes later.
+  const cycle = 600_000;
+  const butter = "rgb(252, 248, 234)";
+  const mint = "rgb(239, 248, 242)";
+  const background = (page: Page, selector: string) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+
+  test("drifts with the clock, the same behind the header and the menu, and a reload carries on", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.clock.install({ time: 2_000 * cycle + cycle / 5 });
+    await opened(page);
+    expect(await background(page, "body")).toBe(butter);
+    expect(await background(page, "header")).toBe(butter);
+    expect(await background(page, "nav")).toBe(butter);
+    await item(page, "Notes").click();
+    await expect(page.getByRole("heading", { name: "Notes", level: 2 })).toBeVisible();
+    expect(await background(page, "body")).toBe(butter);
+    await page.clock.runFor(cycle / 5);
+    await expect.poll(() => background(page, "body")).toBe(mint);
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "Notes", level: 2 })).toBeVisible();
+    expect(await background(page, "body")).toBe(mint);
+  });
+
+  test("stays lilac, or plum night, when motion is reduced", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.clock.install({ time: 2_000 * cycle + cycle / 5 });
+    await opened(page);
+    expect(await background(page, "body")).toBe("rgb(244, 241, 251)");
+    await page.getByRole("button", { name: "Switch to dark mode" }).click();
+    await expect.poll(() => background(page, "body")).toBe("rgb(23, 18, 31)");
+    expect(await background(page, "header")).toBe("rgb(23, 18, 31)");
   });
 });
 
@@ -398,21 +462,72 @@ test.describe("more of the frame", () => {
   test.describe("at phone width", () => {
     test.use({ viewport: { width: 390, height: 800 } });
 
-    // KNOWN BUG (fix-phone-header-overflow on the roadmap): expected to fail until it is fixed.
-    test.fail("the header's contents stay in the header", async ({ page }) => {
-      await opened(page);
-      // Whatever's there: a fix may fold some of them away.
-      const controls = page.locator("header").locator("a, button, input").filter({ visible: true });
-      expect(await controls.count()).toBeGreaterThan(0);
-      for (const box of await controls.evaluateAll((all) =>
-        all.map((el) => {
-          const { right, bottom } = el.getBoundingClientRect();
-          return { right, bottom };
-        }),
-      )) {
-        expect(box.bottom).toBeLessThanOrEqual(56);
-        expect(box.right).toBeLessThanOrEqual(390);
-      }
-    });
+    for (const lang of ["en", "zh-CN"]) {
+      test(`the header's contents stay in the header, clear of the title (${lang})`, async ({ page }) => {
+        await page.addInitScript((code) => localStorage.setItem("jat.language", code), lang);
+        for (const path of ["/interviews", "/applications"]) {
+          await page.goto(path);
+          await expect(page.locator("main h2").first()).toBeVisible();
+          for (const width of [305, 320, 375, 390, 600, 767]) {
+            await page.setViewportSize({ width, height: 800 }); // 305: 320 with a scrollbar
+            // Whatever's there: a fix may fold some of them away.
+            const controls = page.locator("header").locator("a, button, input").filter({ visible: true });
+            await expect(async () => {
+              expect(await controls.count()).toBeGreaterThan(0);
+              let free = 0; // where the one before it ends: side by side, none over another
+              for (const box of await Promise.all((await controls.all()).map((el) => el.boundingBox()))) {
+                expect(box!.y + box!.height).toBeLessThanOrEqual(56);
+                expect(box!.x).toBeGreaterThanOrEqual(free - 0.5);
+                free = box!.x + box!.width;
+                expect(free).toBeLessThanOrEqual(width);
+              }
+              expect((await page.locator("main h2").first().boundingBox())!.y).toBeGreaterThanOrEqual(56);
+              expect((await page.getByRole("search").boundingBox())!.width).toBeGreaterThanOrEqual(84); // 85 at 305
+            }).toPass({ timeout: 5000 });
+          }
+        }
+      });
+    }
+  });
+
+  test.describe("at tablet width", () => {
+    // From 768 px the side menu is there, under the header: a second row of controls would sit on it. Headless
+    // Chrome hides the scrollbar, so 955 stands for a 970 px window with one.
+    for (const lang of ["en", "zh-CN"]) {
+      test(`the header is one row, and New application isn't under the menu (${lang})`, async ({ page }) => {
+        await page.addInitScript((code) => localStorage.setItem("jat.language", code), lang);
+        await page.goto("/applications");
+        await expect(page.locator("main h2").first()).toBeVisible();
+        for (const width of [768, 800, 900, 955, 1000]) {
+          await page.setViewportSize({ width, height: 800 });
+          const controls = page.locator("header").locator("a, button, input").filter({ visible: true });
+          await expect(async () => {
+            expect(await controls.count()).toBeGreaterThan(0);
+            let free = 0; // where the one before it ends: side by side, none over another
+            for (const box of await Promise.all((await controls.all()).map((el) => el.boundingBox()))) {
+              expect(box!.y + box!.height).toBeLessThanOrEqual(56);
+              expect(box!.x).toBeGreaterThanOrEqual(free - 0.5);
+              free = box!.x + box!.width;
+              expect(free).toBeLessThanOrEqual(width);
+            }
+            expect((await page.getByRole("search").boundingBox())!.width).toBeGreaterThanOrEqual(84);
+          }).toPass({ timeout: 5000 });
+        }
+        // At 1000 px (from 992) the full header is back: New application as a button with its words.
+        await expect(
+          page.locator("header").getByText(lang === "en" ? "New application" : "新建申请", { exact: true }),
+        ).toBeVisible();
+        await page.setViewportSize({ width: 800, height: 800 });
+        const add = page
+          .locator("header")
+          .getByRole("button", { name: lang === "en" ? "New application" : "新建申请" });
+        // Its middle is the button itself, not the menu beside or over it.
+        const hit = await add.filter({ visible: true }).evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+        });
+        expect(hit).toBe(true);
+      });
+    }
   });
 });

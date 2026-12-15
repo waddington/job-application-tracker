@@ -57,6 +57,9 @@ class Agency(IdMixin, TimestampMixin, Base):
     __tablename__ = "agencies"
     name: Mapped[str] = mapped_column(String(200), index=True)
     website: Mapped[str | None] = mapped_column(String(500))
+    # Deleted, since then: kept so what it's linked to still names it (db/agency_ref.py), and
+    # left out of every list and lookup of agencies. Null while it's live.
+    deleted_at: Mapped[datetime | None]
 
 
 class Contact(IdMixin, TimestampMixin, Base):

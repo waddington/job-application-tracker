@@ -5,6 +5,195 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.25.6 (2026-12-07)
+
+- Fix: saving a person straight after adding their new company or agency from the dialog no longer, now and then, makes a second one with the same name and links them to that (#460).
+
+## 1.25.5 (2026-12-07)
+
+- Fix: a bad link in a field that's since been hidden (a call changed to in person, a round no longer a task) no longer stops the save without a word (#459).
+
+## 1.25.4 (2026-12-07)
+
+- Fix: editing a call that didn't happen shows its notes again, so what you wrote about it can be changed (#458).
+
+## 1.25.3 (2026-12-07)
+
+- Fix: removing a link, deleting a to-do, taking a document off Documents sent and unlinking a person from an application now ask first, like every other delete (#455).
+
+## 1.25.2 (2026-12-07)
+
+- Fix: after Heard back or They've replied, a done round no longer still says it's waiting to hear back, and a card with a reply to read no longer shows both badges (#456).
+
+## 1.25.1 (2026-12-07)
+
+- Fix: from 768 to 991 px wide the header no longer wraps onto a second row and hides New application under the side menu; it uses the compact header there (#457).
+
+## 1.25.0 (2026-11-29)
+
+- Deleting an agency keeps it: everything linked to it (applications, roles, its recruiters, to-dos, files) keeps it, it leaves the agency lists, pickers and search, and its page can't be edited. For the API: DELETE /agencies/{id} now sets a deleted date instead of removing the row; a second DELETE, or a PATCH of a deleted agency, is refused (409) where it was 404; GET /agencies leaves deleted ones out unless include_deleted is set, and GET /agencies/{id} still answers for one; POST /agencies/{id}/restore undoes it; responses that name an agency say whether it's deleted (agency_deleted, about_deleted, deleted_at); the agencies_in_use error code is gone, as nothing could raise it (#454).
+
+## 1.24.57 (2026-11-29)
+
+- Offers say 1 month, 1 day and 1 day's holiday rather than 1 months, 1 days and 1 days' holiday (#452).
+
+## 1.24.56 (2026-11-29)
+
+- Tidied the docs and the maintainer tooling (#451).
+
+## 1.24.55 (2026-11-24)
+
+- The phone bar's board-drag browser test picks the card up from the middle of the screen, so the sticky top bar can't catch the press. (#450).
+
+## 1.24.54 (2026-11-24)
+
+- Cancelling a board drag with Escape and then letting go of the mouse no longer opens the card's quick view (#449).
+
+## 1.24.53 (2026-11-24)
+
+- Rejection feedback now has its own card, right under the application's stage on its page and in the quick view, with Add or Edit feedback beside its heading (#448).
+
+## 1.24.52 (2026-11-23)
+
+- Every search box ignores accents and case: the Applications, Recruiters, Companies and Notes searches and every list you type into to pick something find José from jose, and the other way round (#446).
+
+## 1.24.51 (2026-11-22)
+
+- A shorter README in both languages, with new artwork: an animated hero and diagrams of how an application moves and where your data lives (#444).
+
+## 1.24.50 (2026-11-22)
+
+- The website shows the redesigned app: its screenshots are retaken and the animated demo at the top follows the new look (#442).
+
+## 1.24.49 (2026-11-22)
+
+- The app's icon is plum to violet, and the README's demo GIFs and the social card have the new look. The card now also says No internet needed (#439).
+
+## 1.24.48 (2026-11-22)
+
+- The README's screenshots show the app's new look, in English and Chinese, and their descriptions say what's in them (#438).
+
+## 1.24.47 (2026-11-22)
+
+- The app keeps loading and saving when your computer loses its network with the app open. It used to pause every request until the network came back, and a save still waiting was lost if you reloaded (#437).
+
+## 1.24.46 (2026-11-22)
+
+- The redesign's dark-mode and contrast pass: text, the marks that are a thing's only cue and keyboard focus rings are easier to see in light and dark, on every background tint. Today's faint buttons stay faint but read better, a picked segment and a switch that's off have a thin ring, and Weekly activity's colours are easier to tell apart (#436).
+
+## 1.24.45 (2026-11-22)
+
+- The app's new look, part twelve: on a phone a bottom bar has Today, Applications, Interviews, Notes and More in place of the menu button. More opens the other pages, with the connection, Download a backup and the version under them, and shows a dot when one of those needs attention. The header fits on one row on a phone, so its buttons no longer spill out of it or cover the page's title (#427).
+
+## 1.24.44 (2026-11-20)
+
+- The app's new look, part eleven: Notes and Documents as grids of cards that take more columns on a wider screen, Insights' charts in the new palette (checked for contrast and colour-blind separation in light and dark), and Search's results as soft rows at a reading width. Badges in Search and Insights keep their whole words on a phone (#425).
+
+## 1.24.43 (2026-11-20)
+
+- The app's new look, part ten: Interviews, Offers and the Timeline. On a wide screen Interviews puts Still to book beside a month (a year keeps the whole width, its months in more columns) and its list in two columns; a round's badges keep their whole words. Offers stays one comparison table with each offer's column at most about 420 px, and the Timeline sits on the new cards with its lanes scrolling inside theirs on a phone (#424).
+
+## 1.24.42 (2026-11-19)
+
+- The app's new look, part nine: the Roles, Recruiters and Companies lists. The companies table sits on one of the new cards and scrolls inside it on a phone, recruiters' tiles fill a wide screen (up to six across), and the views at the top of Roles and Recruiters scroll in their own row, so nothing pushes a phone's page sideways. A row or table with more past its edge fades there, here and on the Applications list (#423).
+
+## 1.24.41 (2026-11-18)
+
+- The app's new look, part eight (b): a person's, an agency's and a role's page use the same record layout as an application's and a company's, so all five lay their cards out by the room the page has. A stage badge in a record page's applications table now wraps rather than being cut short or pushing the table out of its card (#421).
+
+## 1.24.40 (2026-11-18)
+
+- The app's new look, part eight: an application's page and a company's page lay their cards out by the room the page has. On a wide page the main cards sit in two columns with the to-dos, role and people in a narrow column beside them (an application's summary across the top); with less room the main cards share one column beside that side column, and on a phone everything stacks (#415).
+
+## 1.24.39 (2026-11-18)
+
+- The app's new look, part seven: the Applications board fills the window beside the menu (or the quick view), its columns sharing the width from about 180 to 360 px each and holding still while you drag a card; the title, filters and the list stay at the usual width, and the list sits on one of the new soft cards (#413).
+
+## 1.24.38 (2026-11-18)
+
+- The app's new look, part six: Today lays out by the room the page has. On a wide page Your move, Coming up and Waiting on them sit in three columns with their cards level; with less room (or with the quick view open) Your move sits beside the other two, or they stack. A row's name no longer runs under its stage badge on a phone or in a narrow column (#412).
+
+## 1.24.37 (2026-11-18)
+
+- The app's new look, part five: an application's quick view docks beside the page on Applications (list and board), Today, a company's page and an agency's page, and the page makes room for it. It stays open while you scroll or click around, another row or card swaps what it shows, and Escape or × closes it with focus back where you were. Below 992 px wide it opens full screen over the page (#408).
+
+## 1.24.36 (2026-11-17)
+
+- The app's new look, part four: dialogs, forms and tables. Input outlines are easier to see, delete actions read red, a field's hint sits under its box so the boxes in a row line up (New application, the offer dialog and an application's dates), a dropdown opens below the hint, and the offer dialog's dates show in full (#403).
+
+## 1.24.35 (2026-11-17)
+
+- On a wide screen, the Interviews calendar's day numbers now sit just above their own dots instead of far to their left, under the day before (#405).
+
+## 1.24.34 (2026-11-17)
+
+- The app's new look, part three: roomier cards, a card that holds cards (a board column, interview rounds, notes, offers) as a soft well of the page's tint, stage badges as pills, the stage bars as separate pastel segments, and Today's rows standing out in dark mode (#402).
+
+## 1.24.33 (2026-11-17)
+
+- Insights' cards, the application quick view, the Offers and Notes cards, an opened note and Documents' where-used list show a skeleton instead of a spinner while they load, so Insights' tabs no longer jump; the Offers and Notes cards, an opened note and where-used say when they can't load, with Retry, instead of spinning for ever or showing nothing (#401).
+
+## 1.24.32 (2026-11-16)
+
+- An application's, role's, person's, company's and agency's page show a skeleton of their header and first cards instead of a spinner while they load, and a page that can't load keeps its back link (#399).
+
+## 1.24.31 (2026-11-16)
+
+- Ten list pages (Applications, Companies, Roles, Recruiters, Interviews, Offers, Notes, Documents, Today and Insights) show a skeleton shaped like the page instead of a spinner while they load, so the page no longer jumps when it arrives; a page that can't load says so with Retry instead of saying there's nothing there or spinning for ever (#396).
+
+## 1.24.30 (2026-11-16)
+
+- To-dos, interview rounds, files and links show a skeleton while they load, and "Couldn't load this." with Retry when they can't, instead of showing nothing; Add round waits until the rounds have loaded (#395).
+
+## 1.24.29 (2026-11-16)
+
+- Timeline and Insights' Weekly activity show a skeleton while they load, and "Couldn't load this." with a Retry button when they can't load, where Timeline used to say there was nothing here and Weekly activity spun for ever (#387).
+
+## 1.24.28 (2026-11-15)
+
+- The app's new look, part two: one background on every page that fades very slowly through five calm tints (still under reduced motion), pages that use the full width of the window up to a limit, and a restyled side menu and page titles. Notes and documents keep a readable line length (#384).
+
+## 1.24.27 (2026-11-15)
+
+- The app's new look, part one: plum as the main colour (lavender in dark mode), soft pastel stage colours, the Inter font with small mono labels on menu groups and table headers, soft rounded cards and pill buttons, and dark mode tinted plum. Nothing moves; layout changes come in later releases (#382).
+
+## 1.24.26 (2026-11-15)
+
+- The website is built with Astro 7.4.7, which fixes two security advisories (#356).
+
+## 1.24.25 (2026-11-15)
+
+- **Developers:** the notes and demo-data tests read the files the app writes as UTF-8, so they pass on Windows too, making the whole test suite pass there; the PM dashboard prints dates without `%-d`, which Windows rejects (#378, carrying #364).
+
+## 1.24.24 (2026-11-15)
+
+- **Fix:** on Windows, when another program (an editor, antivirus or OneDrive) has a note, an uploaded file or an export file open, saving or deleting a note, uploading a file or a CV version, or downloading a backup tries again for about a second and a half, then says the file is open in another program instead of failing with a server error, and nothing is half-saved. Deleting a file, a CV version or a document still goes through: a file that's open is left in `files/` and named in the server's log. `jat restore --force` puts your old database back if it can't swap in the restored one (even on Ctrl-C) and says to stop `jat serve`, instead of printing a traceback (#376, carrying #357).
+
+## 1.24.23 (2026-11-15)
+
+- **Guide:** a Windows test-run checklist for people helping test Windows, on a throwaway data folder (Windows still isn't supported) (#375, carrying #358).
+- **Developers:** tests that need symlinks are skipped, with a reason, where symlinks can't be made, as on Windows without Developer Mode (#375, carrying #358).
+
+## 1.24.22 (2026-11-15)
+
+- **Developers:** `/api/v1/health` has a typed response model, so the OpenAPI schema describes it, and the sidebar's connection status reads it through the typed API client (#374, carrying #361).
+
+## 1.24.21 (2026-11-15)
+
+- **Developers:** the tests of the maintainer-only tooling (the PM dashboard, the tools/dev scripts and the i18n translate helpers) skip on Windows, so `uv run pytest` there checks the app; Windows support leaves those tools out (#373).
+
+## 1.24.20 (2026-11-15)
+
+- **Developers:** the Insights clock-change test runs on the bundled tzdata package alone, through a shared tzdata_only fixture, so it behaves the same on Windows, macOS and Linux; a duplicate time-zone test goes (#371, carrying #360).
+
+## 1.24.19 (2026-11-15)
+
+- **Developers:** the encoding check also catches `codecs.open` without an encoding, `SpooledTemporaryFile` in a text mode, and subprocess calls with `errors=` but no `encoding=` (#370, carrying #363).
+
+## 1.24.18 (2026-11-15)
+
+- Scripts read and write text as UTF-8, so the translation and demo tools work on Windows (#368, carrying #362).
+
 ## 1.24.17 (2026-11-13)
 
 - Marking a round done moves its application to Waiting to hear back, from the day the round happened (#355).

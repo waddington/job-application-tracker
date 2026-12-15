@@ -10,7 +10,6 @@
 
 :where([data-mantine-color-scheme="dark"]) .root {
   --cal-empty: var(--mantine-color-dark-4);
-  --cal-ring: var(--mantine-color-indigo-4);
 }
 
 /* The figures for the period. */
@@ -25,14 +24,6 @@
   font-weight: 650;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-}
-
-.statDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--dot);
-  align-self: center;
 }
 
 .iconStat {
@@ -59,6 +50,39 @@
 
 .main {
   min-width: 0;
+  container-type: inline-size;
+}
+
+/* A year's twelve small months, a column for about every 230 px of the calendar's own width, in a count that
+   divides twelve: 1, 2 from 400 px, 3 from 680 (a 1,440 px window, as before), 4 from 1,000, 6 from 1,600. */
+.yearGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+}
+
+@container (min-width: 400px) {
+  .yearGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 680px) {
+  .yearGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 1000px) {
+  .yearGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 1600px) {
+  .yearGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 
 .panel {
@@ -124,15 +148,27 @@
   border: 2px solid var(--cal-ring);
 }
 
+/* Its wash alone is 1.3:1, so an edge at 3:1 shows which day it is. */
 .dotCell[data-chosen]::after {
   background: var(--mantine-primary-color-light);
+  box-shadow: inset 0 0 0 1px var(--jat-input-border);
   z-index: -1;
+}
+
+/*
+ * The day's number, centred over its dot so the two stay together however wide the cell; the month's
+ * cells keep a band at the top for it, and the dot, ring and disc centre in what's left.
+ */
+.month[data-large] .dotCell {
+  padding-top: 18px;
 }
 
 .cellNumber {
   position: absolute;
   top: 2px;
-  left: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
   font-size: var(--mantine-font-size-xs);
   color: var(--mantine-color-dimmed);
   font-variant-numeric: tabular-nums;
@@ -156,7 +192,7 @@
   height: var(--size);
   border-radius: 50%;
   background: var(--dot);
-  color: var(--mantine-color-white);
+  color: var(--jat-day-ink);
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
@@ -164,7 +200,6 @@
   align-items: center;
   justify-content: center;
   transition: transform 120ms ease;
-  text-shadow: 0 0 2px rgba(0, 0, 0, 0.35);
 }
 
 .bigDot[data-size="2"] {
@@ -186,18 +221,6 @@
 
 .month[data-large] .bigDot[data-size="3"] {
   --size: 38px;
-}
-
-/* Only cancelled rounds that day: a soft grey, with a dark number on it so the count still reads. */
-.bigDot[data-tone="gray"] {
-  background: var(--mantine-color-gray-3);
-  color: var(--mantine-color-gray-8);
-  text-shadow: none;
-}
-
-:where([data-mantine-color-scheme="dark"]) .bigDot[data-tone="gray"] {
-  background: var(--mantine-color-dark-3);
-  color: var(--mantine-color-dark-9);
 }
 
 /* The panel's heading takes focus when a day is picked: a ring only for the keyboard. */
@@ -244,7 +267,6 @@
 
   .cellNumber {
     top: 0;
-    left: 4px;
     font-size: 10px;
   }
 

@@ -1,4 +1,4 @@
-/* Today in every calendar: a ring in the primary colour, so you can see where you are. */
+/* Today in every calendar: a ring in the primary colour (lavender in dark mode), so you can see where you are. */
 .day[data-today][data-highlight-today]:not(
     [data-selected],
     [data-in-range],
@@ -8,14 +8,276 @@
   border: 2px solid var(--mantine-primary-color-filled);
   font-weight: 700;
 }
+/* A weekend in the red that reads as text, and the next or last month's days dimmed but not faded: you can
+   pick them, so they read at 4.5:1 too. */
+.day[data-weekend]:not([data-outside], [data-selected], [data-disabled], :disabled) {
+  color: var(--mantine-color-red-text);
+}
+.day[data-outside]:not([data-disabled], :disabled) {
+  opacity: 1;
+}
 
-/* A lighter indigo on the dark dropdown, for contrast. */
-:where([data-mantine-color-scheme="dark"])
-  .day[data-today][data-highlight-today]:not(
-    [data-selected],
-    [data-in-range],
-    [data-disabled],
-    [data-outside]
-  ) {
-  border-color: var(--mantine-color-indigo-4);
+/* A page's title: the website's big, light display type (its size in theme.ts, smaller on a phone). */
+.pageTitle {
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+:lang(zh) .pageTitle {
+  letter-spacing: 0;
+}
+
+/* Soft cards: no outline in light mode (the shadow lifts them), a faint one in dark. A card on the page is
+   roomy; a card inside another card or a well (a board column's) is compact, with a smaller radius. A card
+   outside one that should look like it (the board's card while you drag it) says so with data-nested. A
+   card's padding or radius passed as a prop still wins (theme.ts). */
+.card {
+  --jat-card-padding: 26px;
+  --jat-card-radius: var(--mantine-radius-xl);
+  border-color: transparent;
+}
+:is(.card, .well) .card,
+.card[data-nested] {
+  --jat-card-padding: 14px;
+  --jat-card-radius: 20px;
+}
+@media (max-width: 48em) {
+  .card {
+    --jat-card-padding: 20px; /* a phone keeps more room for what's in the card */
+  }
+}
+:where([data-mantine-color-scheme="dark"]) .card {
+  border-color: var(--jat-ink-faint);
+}
+
+/* A card that holds cards (a board column, the interviews on an application) is a soft well of the page's
+   tint, so the cards in it stand out. */
+.well[data-variant="well"] {
+  background-color: color-mix(in srgb, var(--jat-surface) 45%, transparent);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* A card's own title: a step bigger, light, and drawn in a little (not for Chinese, whose characters
+   would touch). */
+.card .cardTitle {
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+:lang(zh) .card .cardTitle {
+  letter-spacing: 0;
+}
+
+/* Filled buttons lift on a soft shadow; the plum one carries the website's gradient. */
+.button[data-variant="filled"]:not(:disabled, [data-disabled], [data-loading]) {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 10px 24px -12px rgb(var(--jat-shadow) / 0.55);
+}
+.plum:not(:disabled, [data-disabled], [data-loading]) {
+  background-image: var(--jat-plum-gradient);
+}
+@media (hover: hover) {
+  .plum:not(:disabled, [data-disabled], [data-loading]):hover {
+    background-image: var(--jat-plum-gradient-hover);
+  }
+}
+
+/* The website's eyebrow: mono capitals after a small square (nav group headings, table headers). A header
+   row that names records rather than labelling columns (Offers' companies) says so with data-records. */
+.eyebrow,
+thead:not([data-records]) .th {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: var(--jat-eyebrow-size);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--jat-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--mantine-color-dimmed);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow::before,
+thead:not([data-records]) .th:not(:empty)::before {
+  content: "";
+  flex: none;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+}
+thead:not([data-records]) .th:not(:empty)::before {
+  margin-inline-end: 8px;
+  vertical-align: 0.1em;
+}
+/* A header that sorts is a button: it reads as the label around it. */
+thead:not([data-records]) .th button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+/* Chinese has no capitals, and spaced-out characters read as broken: the tracking is for Latin text.
+   Its characters also need a little more size than mono capitals to read. */
+:lang(zh) .eyebrow,
+:lang(zh) thead:not([data-records]) .th {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Bars: deeper pastels with ink numbers, in both modes. */
+.progress {
+  --mantine-color-gray-filled: var(--jat-bar-gray);
+  --mantine-color-dark-filled: var(--jat-bar-dark);
+  --mantine-color-blue-filled: var(--jat-bar-blue);
+  --mantine-color-cyan-filled: var(--jat-bar-cyan);
+  --mantine-color-indigo-filled: var(--jat-bar-indigo);
+  --mantine-color-violet-filled: var(--jat-bar-violet);
+  --mantine-color-grape-filled: var(--jat-bar-grape);
+  --mantine-color-teal-filled: var(--jat-bar-teal);
+  --mantine-color-green-filled: var(--jat-bar-green);
+  --mantine-color-lime-filled: var(--jat-bar-lime);
+  --mantine-color-yellow-filled: var(--jat-bar-yellow);
+  --mantine-color-orange-filled: var(--jat-bar-orange);
+  --mantine-color-red-filled: var(--jat-bar-red);
+  --mantine-color-pink-filled: var(--jat-bar-pink);
+}
+.progressSection {
+  border-radius: 999px;
+}
+.progressLabel {
+  color: var(--jat-bar-ink);
+}
+/* A bar made of parts (the pipeline on Today, the interviews on the calendar): separate pills with a little
+   space between them, and no track behind. */
+.progress.segments {
+  gap: 3px;
+  background-color: transparent;
+}
+/* A bar's key: a dot in the bar's pastel, with a thin ring so a pale one still shows on white. */
+.keyDot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--key-dot);
+  box-shadow: 0 0 0 1px rgb(var(--jat-ring) / 0.45);
+  vertical-align: 0.05em;
+  align-self: center;
+}
+
+/* Text on the primary colour takes its contrast colour (white on plum, dark on lavender), where Mantine
+   writes white: the arrow-key option in a dropdown, the time picker's focused field and chosen value,
+   and a switch's thumb when it's on. */
+.option[data-combobox-selected],
+.timeField:focus,
+.timeField:focus::placeholder,
+.timeControl[data-active] {
+  color: var(--mantine-primary-color-contrast);
+}
+.switchInput:checked:not(:disabled, [data-disabled]) + * .switchThumb {
+  background-color: var(--mantine-primary-color-contrast);
+}
+/* The same for a switch's on-label and the native time box's focused hour or minute (neither used yet). */
+.switchInput:checked + .switchTrack {
+  --switch-text-color: var(--mantine-primary-color-contrast);
+}
+.timeInput::-webkit-datetime-edit-hour-field:focus,
+.timeInput::-webkit-datetime-edit-minute-field:focus,
+.timeInput::-webkit-datetime-edit-second-field:focus,
+.timeInput::-webkit-datetime-edit-ampm-field:focus {
+  color: var(--mantine-primary-color-contrast);
+}
+
+/* Boxes you type in or tick: an outline at 3:1 or more on a card and on the page (docs/rfc/app-redesign.md
+   §8), where Mantine's grey is about 1.4:1. A box with an error keeps its red; a focused one the primary. */
+[data-mantine-color-scheme] .input[data-variant="default"] {
+  --input-bd: var(--jat-input-border);
+}
+.tick:not(:checked, :indeterminate, :disabled, [data-error]) {
+  border-color: var(--jat-input-border);
+}
+/* A switch that's off is a pale track: a ring in the same outline shows where it is, and a darker one its
+   white thumb. */
+input:not(:checked, :disabled) + .switchTrack {
+  box-shadow: inset 0 0 0 1px var(--jat-input-border);
+}
+input:not(:checked, :disabled) + * .switchThumb {
+  box-shadow: inset 0 0 0 1px var(--jat-ink-soft);
+}
+/* The picked segment, else told only by a wash on its trough: the same outline. */
+[data-mantine-color-scheme] .picked {
+  box-shadow:
+    inset 0 0 0 1px var(--jat-input-border),
+    var(--sc-shadow, 0 0 #0000);
+}
+/* A picked option's tick in a dropdown, at 3:1 or more (Mantine fades it to 40%). */
+.option:not([data-combobox-selected]) > svg {
+  opacity: 0.56;
+}
+
+/* A toast's message as dimmed text (Mantine's grey is 3.3:1), and dimmed text on an alert's wash in dark mode a
+   step lighter. */
+.toastText[data-with-title] {
+  color: var(--mantine-color-dimmed);
+}
+:where([data-mantine-color-scheme="dark"]) .alert {
+  --mantine-color-dimmed: var(--mantine-color-dark-1);
+}
+
+/* A link in text that's cut short, or in an alert's message, has its focus ring inside it: the box around it
+   hides what's outside. */
+:is([data-truncate], [data-line-clamp], .alert) .link:focus-visible {
+  outline-offset: -2px;
+}
+/* So has what scrolls (Firefox stops at it with Tab) and a table's row that opens, which its scroller cuts. */
+.viewport:focus-visible,
+.table tr[tabindex]:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: -2px;
+}
+
+/* Dialogs (Modal, and the Drawer's header): a lifted card, roomy, under a see-through plum. A dialog's title
+   reads like a card's. */
+.dialog {
+  --jat-dialog-padding: 26px;
+  --jat-dialog-radius: var(--mantine-radius-xl);
+}
+@media (max-width: 48em) {
+  .dialog {
+    --jat-dialog-padding: 20px;
+    --jat-dialog-radius: var(--mantine-radius-lg);
+  }
+}
+/* In dark mode a faint edge, as cards have, so the dialog doesn't melt into the dimmed page. */
+:where([data-mantine-color-scheme="dark"]) .dialogContent {
+  border: 1px solid var(--jat-ink-faint);
+}
+.dialogTitle {
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+:lang(zh) .dialogTitle {
+  letter-spacing: 0;
+}
+
+/* Red menu items (Delete) in the red that reads on white and on the dark dropdown, not Mantine's paler
+   shade 6; theme.ts does the same for subtle and outline red buttons. */
+.menuItem {
+  --mantine-color-red-6: var(--mantine-color-red-text);
+  --mantine-color-red-light-hover: var(--jat-danger-hover);
+}
+
+/* Tables: soft lines, and the row you point at in the plum's wash. */
+.table {
+  --table-border-color: var(--jat-ink-faint);
+  --table-hover-color: var(--jat-row-hover);
+  --table-striped-color: color-mix(in srgb, var(--jat-row-hover) 45%, transparent);
 }

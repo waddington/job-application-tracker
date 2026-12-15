@@ -176,7 +176,7 @@ export default {
     noDate: "no date",
     replyToOffer: "Reply to the offer by {{date}}",
     notBooked: "{{label}}: not booked yet",
-    // Its latest round is done and nothing has happened since (no stage move, offer or later round),
+    // Its latest round is done and nothing has been heard since (no stage move, offer, reply or later round),
     // as its badge says: "Round 1 · First chat: waiting to hear back".
     roundWaiting: "{{label}}: waiting to hear back",
     howDidItGo: "How did {{label}} go?",

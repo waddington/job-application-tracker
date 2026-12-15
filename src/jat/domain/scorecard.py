@@ -26,7 +26,8 @@ from statistics import median
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from jat.db.models import Agency, Application, Contact, Event, Interview
+from jat.db import agency_ref
+from jat.db.models import Application, Contact, Event, Interview
 
 from .applications import STAGE_CHANGE, _effective_moves, is_call_move, is_implied
 from .workflow import Workflow
@@ -45,6 +46,7 @@ class Score:
     name: str
     agency_id: str | None = None
     agency_name: str | None = None
+    agency_deleted: bool = False
     roles: int = 0
     interviewed: int = 0
     active: int = 0
@@ -102,7 +104,8 @@ def scorecard(
             )
         )
 
-    agencies: dict[str, str] = {i: n for i, n in session.execute(select(Agency.id, Agency.name))} if apps else {}
+    # Every agency names a recruiter's (marked if deleted); only live ones are scored in the agency list.
+    agencies = agency_ref.refs(session) if apps else {}
     contacts = {c.id: c for c in session.scalars(select(Contact).where(Contact.id.in_({a.recruiter_id for a in apps})))}
     kinds = {s.id: s.kind for s in workflow.stages}
     ghost_stages = set(workflow.reopen_from)
@@ -117,13 +120,14 @@ def scorecard(
             c = contacts[app.recruiter_id]
             scores.append(
                 by_recruiter.setdefault(
-                    c.id, Score(id=c.id, name=c.name, agency_id=c.agency_id, agency_name=agencies.get(c.agency_id))
+                    c.id,
+                    Score(id=c.id, name=c.name, agency_id=c.agency_id, **agency_ref.fields(agencies.get(c.agency_id))),
                 )
             )
         recruiter = contacts.get(app.recruiter_id) if app.recruiter_id else None
         agency_id = app.agency_id or (recruiter.agency_id if recruiter else None)
-        if agency_id and agency_id in agencies:
-            scores.append(by_agency.setdefault(agency_id, Score(id=agency_id, name=agencies[agency_id])))
+        if agency_id and (agency := agencies.get(agency_id)) is not None and not agency.deleted:
+            scores.append(by_agency.setdefault(agency_id, Score(id=agency_id, name=agency.name)))
         history = events[app.id]
         added = _added_at(app.created_at, history)
         first = _first_update(added, history, closed, now)

@@ -2,7 +2,10 @@
 
 A tour of every page. The sidebar has them all, in groups: *Today* (the home page),
 *Your applications* (Roles, Applications, Interviews, Offers), *People and companies*, *Files
-and notes* and *Review* (Insights, Timeline). Along
+and notes* and *Review* (Insights, Timeline). On a phone (narrower than 768 pixels) a bar along
+the bottom takes the sidebar's place: Today, Applications, Interviews, Notes and **More**, which
+opens a sheet with the other seven pages. In a very short window (a phone on its side) the bar
+gets out of the way while you type. Along
 the top, on every page:
 
 - the name, which takes you back to [Today](#today-home);
@@ -12,11 +15,21 @@ the top, on every page:
 - the [language](#language) switch;
 - light/dark mode.
 
-At the bottom of the sidebar (behind the menu button on a phone): whether the app is
+In a window narrower than 992 pixels (a phone or a tablet) they stay on one row: **New application**
+is a **+**, and the language switch shows just its globe.
+
+At the bottom of the sidebar (on a phone, at the bottom of **More**'s sheet, and More gets a red
+dot when the app is offline or the versions differ): whether the app is
 connected, **Download a backup**, and the version you're running, written like *v1.0.0*. The version
 links to what changed in that release on GitHub, in a new tab. If the running tracker and the
 page are different versions, a sentence under it says so and what to do (see
 [Troubleshooting](troubleshooting.md#the-sidebar-says-the-server-and-this-page-are-different-versions)).
+
+Pages fill the window beside the sidebar, up to 2,400 pixels wide (the Applications board has no limit), so a
+wide screen is used whole. Behind
+every page, the background fades very slowly through five soft tints (lilac, butter, mint, sky and apricot,
+or darker twins in dark mode), once round every ten minutes; it carries on where it was when you change page
+or reload. If your system is set to reduce motion, it stays lilac.
 
 ## The basics: companies, roles and applications
 
@@ -87,6 +100,11 @@ Today, an application's *Role* card, search, the Timeline) to open its page:
   the role* (it's the same file, not a copy). A paperclip and count next to a role's name
   means it has files.
 
+Like an [application's page](#an-applications-page), a role's page is laid out by the room it has: on a
+wide screen *About the role* and your application in the first column, notes and links in the second, and
+to-dos and files in a narrower third; with a little less room the first two make one column beside the
+third, and on a smaller screen everything stacks.
+
 The **Roles** page shows roles *To decide* (the default), *Interested* (an application that
 hasn't got to *Applied* yet), *Applied* (one that got to *Applied* at some point, even if it
 was closed later; once every application for it has ended, its badge says how, e.g. *Rejected* or
@@ -94,7 +112,8 @@ was closed later; once every application for it has ended, its badge says how, e
 the person's and company's pages and under their calls),
 *Closed* (every application closed before any got to *Applied*: withdrawn, rejected or
 ghosted while only interested; the badge says how the latest one ended, e.g. *Withdrawn*, and
-the role links to that one), *Passed* or *All*. An application you record straight at a closed
+the role links to that one), *Passed* or *All* (on a phone, swipe along that row for the last ones).
+An application you record straight at a closed
 stage with an applied date (a past one that was rejected) counts as applied. Roles
 to decide also show under *Your move* on Today. On
 the Timeline you'll see who mentioned which role, and the ones you passed on. A role you
@@ -105,8 +124,11 @@ applied too.
 
 Everything that needs you, in one place, sorted by what you do about it. At the top, one line:
 active applications, interviews in the next two weeks and offers to answer (each opens its
-page), with the pipeline of active applications by stage underneath. Then three groups; on a
-wide screen *Your move* is on the left and the other two sit beside it:
+page), with the pipeline of active applications by stage underneath. Then three groups, laid out by
+the room the page has: on a wide screen they sit side by side as three columns; with a little less room,
+*Your move* is on the left and the other two are stacked beside it; on a smaller screen they stack one under
+the other. The [quick view](#applications-list-and-board) open beside the page takes some of that room, so
+with it open they stack on most screens, and only a very wide one keeps two or three columns:
 
 **Your move**: things to do now, in this order:
 
@@ -155,7 +177,8 @@ anything you're waiting on) the buttons stay faint until you point at the tile o
 on a touch screen they always show. On an application: set a follow-up date (tomorrow, in 3 days, next week), **snooze** it
 (3 days, 1 week, 2 weeks) so it stops nagging, or mark it **Ghosted**. A snoozed application,
 one with a follow-up date in the future, or one with an interview booked ahead never counts as
-gone quiet. Click an application's name for its quick view.
+gone quiet. Click an application's name for its quick view, a panel beside Today (see
+[Applications](#applications-list-and-board)).
 
 At the bottom, folded away: **Recent activity** (the last two weeks of the
 [Timeline](#timeline), leaving out companies, agencies and people being added) and **How it
@@ -181,11 +204,11 @@ for the salary band*.
 - **Tick it off** with its checkbox; **Undo** in the message that pops up brings it back. It
   leaves Today; on its page it stays ticked (the last three), and
   **Done recently** under Today's to-dos lists the last ten, so you can untick one.
-- **Edit** (the pencil) changes the words or the date; the bin deletes it (with **Undo** too).
+- **Edit** (the pencil) changes the words or the date; the bin deletes it once you say yes (with **Undo** too).
 - Overdue to-dos are marked in red, today's in orange. Each one links to what it's about (a
   role's opens its company).
-- Deleting what a to-do is about keeps the to-do, about nothing in particular. Search finds
-  to-dos too.
+- Deleting what a to-do is about keeps the to-do, about nothing in particular; a deleted agency is
+  kept, so its to-dos stay about it. Search finds to-dos too.
 
 ## Timeline
 
@@ -217,7 +240,8 @@ Archived applications are included.
   agencies and people added, other. Everything but *Companies, agencies and people added* is
   ticked to start with;
   **Everything**, **Usual** and **None** set them in one go.
-- **List** groups entries by day. **Lanes** draws rows against time: dots for what happened
+- **List** groups entries by day, on one card under *Coming up*. **Lanes** draws rows against time (on a
+  phone they scroll sideways inside their card): dots for what happened
   (hollow for what's ahead) and a dashed line for now. By default it's **one row per role**,
   so a role's whole story reads left to right: the call it came up on, the pitch, then its
   application's stage moves, interviews and offers, or passing on it. Switch to one row per
@@ -229,7 +253,7 @@ The view, period and *About* are in the page's address, so a bookmark or **Back*
 `/timeline?view=lanes` opens straight into lanes, and the **Timeline** button on a person's,
 company's or agency's page opens `/timeline?about=contact:<id>&period=all` (or `company:`,
 `agency:`). Someone who's since been deleted or merged away is ignored, so the Timeline
-shows everything rather than nothing.
+shows everything rather than nothing. A deleted agency is kept, so its Timeline still filters to it.
 
 ## Applications: list and board
 
@@ -237,9 +261,22 @@ The **list** has search (company, role, recruiter) and filters: stage, route, ag
 *Needs chasing*, and *Archived* (shows only archived applications). Click a row for a quick
 view; open the full page from there.
 
+**The quick view** is a panel beside the page, under the header. The page (the board too) moves
+over to make room rather than going under it, so you can keep scrolling, and clicking another row
+or card shows that one in the panel instead. Its **×**, or Escape while you're in it, closes it,
+and you're back on the row or card you opened it from (even if it has moved to another column; if
+it has gone from the page, on the page's title). In a window narrower than 992 pixels (a phone or a
+small tablet) it fills the screen instead. Today, a company's page and an agency's page open the
+same quick view.
+
 The **board** shows a column per stage. Drag a card to move it; the usual next stages are
 highlighted while you drag. Closed stages (Rejected, Withdrawn…) are hidden unless you
 switch on *Show closed stages*, but appear while you drag so you can drop a card on them. Cards show the current interview round.
+The board fills the window beside the sidebar (or beside the quick view, when it's open), and its
+columns share that width, from 180 to 360 pixels each; when they don't all fit at 180, it scrolls
+sideways, and dragging a card to the edge scrolls it along. While you drag, the columns stay as they
+were, and the closed stages come in after them. Press Escape to cancel a drag: the card stays where it was,
+and letting go of it afterwards doesn't open it.
 
 The round's purple badge, on board cards, list rows and the quick view, names the round, with its
 day once booked: "Round 2 · Technical · Thu 12 Nov" (still, once that day has passed, until you mark
@@ -248,10 +285,12 @@ for (on a narrow card it goes on the next line):
 - **Not booked yet**: it has no time or deadline yet;
 - **Needs a new time**: it can't go ahead at its time (its old day isn't shown);
 - **Waiting to hear back**: you marked it done and nothing has been heard since. Something heard is
-  a stage move since the round (a move you undid doesn't count), an offer added since, or a later
-  round (even one cancelled); then there's just the round's badge. A booked later round is the
-  current round instead. A round without a time counts from when you marked it done, and editing it
-  afterwards doesn't change that. An archived application isn't waiting.
+  a stage move since the round (a move you undid doesn't count), an offer added since, a reply
+  since (**Heard back** or **They've replied**), or a later round (even one cancelled); then there's
+  just the round's badge. A booked later round is the current round instead. A round without a
+  time counts from when you marked it done, and editing it afterwards doesn't change that. An
+  archived application isn't waiting, and nor is one with a reply to read: it says *Reply to read*
+  instead, and once you've read a reply from before the round, the round waits again.
 
 The list's *Route* column and each board card name the application's recruiter. Through an agency,
 the list shows "Alex Morgan · Northwind Talent" and the card "Alex Morgan". Applied directly
@@ -293,14 +332,14 @@ application where it was, with the card going back to its column.
 
 Only a move asks. Adding an application straight at Rejected (with **New application** or from
 a role) doesn't, and neither does **Undo last move** back to Rejected. For those, add the
-feedback from the *Rejection feedback* block (below).
+feedback from the *Rejection feedback* card (below).
 
 The feedback is kept exactly as you wrote it, line breaks and all, up to 10,000 characters.
 Near the limit a count shows under the box. Text over the limit isn't cut: the dialog says
 why it wasn't saved and keeps what you wrote.
 
-The feedback shows under *Rejection feedback* on the application's page and in the quick view, where
-**Add feedback** or **Edit feedback** changes it later. Emptying it there clears it.
+The feedback shows in its own *Rejection feedback* card, right under the application's stage, on its page
+and in the quick view. **Add feedback** or **Edit feedback**, beside the card's heading, changes it later. Emptying it there clears it.
 **Undo last move** and reopening the application keep it. If it's rejected again, the
 dialog opens with what's there, so you can add to it, replace it, or empty it to clear it.
 
@@ -310,10 +349,17 @@ doesn't ask (see [Customising](customising.md)).
 
 ## An application's page
 
-Everything about one application:
+Everything about one application. The summary (its stage, the buttons and the route) runs across the
+top. Under it, the cards are laid out by the room the page has: on a wide screen in three columns, with
+*At a glance*, *Details*, *Interviews* and *Offer* in the first, *Notes*, *Links*, *Files*, *Documents
+sent*, *Log activity* and the *Timeline* in the second, and *To-dos*, *Role* and *People* in a narrower
+third; with a little less room the first two make one column, with the narrow one beside it; on a smaller
+screen they stack one under the other, in that order.
 
-- **Move to…**, **Undo last move**, and its stage, current round and tags.
-- **Rejection feedback**, once it's been rejected (see [above](#rejection-feedback)).
+- Its stage, current round and tags.
+- **Rejection feedback**, once it's been rejected, or while feedback is kept after an undo or a reopening
+  (see [above](#rejection-feedback)).
+- **Move to…** and **Undo last move**.
 - **Route**: how it came about (through a recruiter at an agency, directly, a referral), with
   the recruiter, agency or company linked to their page.
 - **At a glance**: what this application needs, by the same rules as
@@ -334,15 +380,18 @@ Everything about one application:
   and take-home briefs and repos; *Rescheduled* on one that moved; **Done** on an open round,
   **Didn't happen** once its time has passed, and **Reschedule** on a booked one (see
   [Interviews](#interviews)).
-- **Documents sent**: which version of your CV and cover letter went with it.
 - **Offer**: pay and terms, and revised offers (see [Offers](#offers)).
 - **Notes**, **Links** (job ads, Google Docs, repos) and **Files** (PDFs, images, exported
   emails). **Files** also lists the role's files (the job description) under *From the role*;
-  the *Role* card's title opens the [role's page](#roles-to-decide).
+  the *Role* card's title opens the [role's page](#roles-to-decide). The bin beside a link deletes it once you
+  say yes.
+- **Documents sent**: which version of your CV and cover letter went with it. The bin takes one
+  off the list once you say yes; the document itself stays.
 - **People**: who's involved, and as what (agency recruiter, internal recruiter / talent,
   hiring manager, interviewer, referrer, other). Pick someone you already have and **Link
   person**, or **New person** to add someone and link them in one go (they start at the
-  application's company).
+  application's company). The bin beside someone unlinks them once you say yes; they stay in
+  People.
 - **Log activity**: record a call, email, message or anything else on the timeline.
 - **Timeline**: every stage move, activity, interview change and offer, in order.
 
@@ -439,16 +488,23 @@ Companies, agencies, roles and people have **Delete** too:
 |---|---|---|
 | A company | its roles and their links | its people (no longer at a company), notes and files |
 | A role | nothing else | — |
-| An agency | nothing else | its recruiters and applications (no longer with an agency) |
+| An agency | nothing: it's kept, marked deleted | everything linked to it: its recruiters, applications and the roles it sent still name it, and its notes, links, files and to-dos stay |
 | A person | them from applications and interviews, and their calls and meetings | the applications, and the roles they mentioned (no longer linked to them) |
 
 A company or role that still has applications can't be deleted: delete or archive those
 first. Your data repo's history still has everything until you rewrite it.
 
+A deleted agency leaves the Recruiters page's agency chips, every agency picker and filter, and
+search, but it still shows wherever it's linked, and its page still opens (without **Edit** or
+**Delete**). A recruiter at a deleted agency is still at it, so picking them for a new
+application or role brings that agency with them; it can't be chosen for anything new on its own.
+A new agency can take a deleted one's name: they're separate agencies. To undo a delete for now,
+use the API: `POST /api/v1/agencies/<id>/restore`.
+
 ## People, recruiters and agencies
 
 The **Recruiters** page lists everyone as small tiles, favourites first, then A to Z by name: agency recruiters,
-people at companies and independents. Each tile has their job title, a chip for their agency
+people at companies and independents. A wider window fits more tiles across (up to six), rather than wider ones. Each tile has their job title, a chip for their agency
 or company (click it to open that page), *Waiting* or *Reply to read* if that's where things
 stand (or *Ghosted* / *Not interested*, with a **×** to take it off; someone who ghosted you
 also gets a ghost before their name), what you have in progress with them (*2 applications in progress*,
@@ -463,9 +519,10 @@ them.
   an application with them as its recruiter that's still open (at any stage that isn't closed,
   *Interested* included, and not archived), or a role they pitched that you haven't decided on yet
   (it has no application). A pitched role you've started on counts once, as its application; a
-  hiring manager or referrer on an application doesn't count, only its recruiter.
+  hiring manager or referrer on an application doesn't count, only its recruiter. On a phone, swipe along
+  the row for the ones that don't fit.
 - **Agencies**: every agency as a chip with how many people and applications in progress it
-  has, including ones with nobody in them yet.
+  has, including ones with nobody in them yet (but not deleted ones).
 
 **Favourites.** Star the people you rate (a recruiter who's genuinely good to work with): the
 ☆ on their tile, or next to their name on their page. A favourite gets a gold star next to
@@ -490,7 +547,11 @@ them, your calls and meetings with them, the roles they've mentioned, every appl
 the interviews they were in, and your notes, links and files about them. Click a name anywhere to open it; **Timeline**,
 **Edit**, **Merge…** and **Delete** are at the top. **Timeline** opens the
 [Timeline](#timeline) filtered to them, over all time: calls, the roles they pitched, the
-applications and interviews they're on, and notes about them or those roles.
+applications and interviews they're on, and notes about them or those roles. The page is laid out by
+the room it has, as an [application's page](#an-applications-page) is: on a wide screen your calls and
+meetings in the first column, the roles they've mentioned, their applications, interviews and your notes in
+the second, and how to reach them, to-dos, links and files in a narrower third; with a little less room the
+first two make one column beside the third, and on a smaller screen everything stacks.
 
 **Two records of the same person?** On the one to keep, press **Merge…** and pick the other
 (people with the same name, email address or LinkedIn profile are listed first). Everything
@@ -545,18 +606,29 @@ meetings** on their page:
 Calls show under *Coming up* on Today, on the Timeline, and in
 search. Interview rounds for an application stay on the application's page.
 
-An **agency page** shows its recruiters and every role it put you forward for. Applications
+An **agency page** shows its recruiters and every role it put you forward for (click one for its
+[quick view](#applications-list-and-board) beside the page), with to-dos, notes, links and files. It's
+laid out like a [company's page](#companies): on a wide screen the roles it put you forward for in the first
+column, notes, links and files in the second, and to-dos and its recruiters in a narrower third; with less
+room (the quick view open beside it, say) the first two make one column beside the third, and on a smaller
+screen everything stacks. Applications
 for the same job through two routes (say, directly and via an agency) show a **duplicate
 warning**.
 
 ## Companies
 
-A list of companies with how many applications and how many need chasing. A **company
-page** has its applications, roles (with whether you've applied, passed or still have to
+A list of companies with how many applications and how many need chasing (on a phone, the table
+scrolls sideways inside its card for the website). A **company
+page** has its applications (click one for its [quick view](#applications-list-and-board) beside
+the page), roles (with whether you've applied, passed or still have to
 decide, and **Add role**), people (**Add person** for the people you talk to there),
 an *About* box, notes, links and files. **Edit** at the top renames it or sets its website,
 and **Timeline** opens the Timeline filtered to it, over all time (its applications, roles,
-the people there and notes); agencies have the same.
+the people there and notes); agencies have the same. Like an
+[application's page](#an-applications-page), a company's page is laid out by the room it has: on a wide
+screen its applications and *About* in the first column, notes, links and files in the second, and to-dos,
+roles and people in a narrower third; with less room (the quick view open beside it, say) the first two make
+one column beside the third, and on a smaller screen everything stacks.
 
 ## Interviews
 
@@ -565,15 +637,16 @@ Every interview round across all applications, as a **Calendar** (what the page 
 `/interviews?view=list` or `?view=calendar` opens one directly.
 
 **Calendar.** **Month** shows one month of dots, Monday first. **Year** shows the twelve months of
-the year, small, each with how many rounds were held, are awaiting their outcome, are coming up, and how many companies (hover
+the year, small (in as many columns as fit), each with how many rounds were held, are awaiting their outcome, are coming up, and how many companies (hover
 over a figure for its words). Your choice is remembered. The arrows go back or forward a month or a
 year, and **Today** comes back to now and today's rounds. Going from Year to Month opens the month
 of the day you chose.
 
 A quiet day is a small grey dot. A day with rounds has a bigger dot in its status's colour, the
 same as the status badges: orange if one is awaiting its outcome, else blue if one is coming up, else
-teal if held, light grey if they were all cancelled. With two or more rounds the dot is bigger and
-shows the number. Today has a ring. Hovering over a dot, or a screen reader, says the same in words:
+teal if held, grey if they were all cancelled (each deep enough to stand out on the card, and brighter
+in dark mode). With two or more rounds the dot is bigger and shows the number. Today has a ring, and
+the day you chose a soft disc with a thin edge. Hovering over a dot, or a screen reader, says the same in words:
 "Wednesday 12 June, today: 2 rounds, 1 coming up, 1 held". A round with only a deadline (a take-home)
 sits on its deadline's day.
 
@@ -586,11 +659,13 @@ Reschedule and edit buttons as the list.
 Above the calendar, the month's or year's figures: rounds held, awaiting outcome (if any), coming
 up, cancelled and rescheduled (if any), and how many companies they're with (not counting cancelled
 rounds). Under them, how the number of rounds that weren't cancelled compares with the month or year
-before. Under the calendar, **Still to book** lists the open rounds with no time yet and those that
-need a new time, with their buttons. On a phone the panel goes under the month, or above the year's
-twelve months.
+before. **Still to book** lists the open rounds with no time yet and those that need a new time, with their
+buttons: under the calendar, or beside a month on a wide screen (about 1,900 pixels across or more),
+where the calendar keeps its day panel beside it. A year always keeps the whole width. On a phone the panel goes under the month, or above the
+year's twelve months.
 
-**List.** What's coming up, then everything earlier or cancelled. On each row:
+**List.** What's coming up, then everything earlier or cancelled; on a wide screen the two sit side
+by side, with *Needs a new time* (if any) above what's coming up. On each row:
 
 - **Done** (an open round, booked or not, before or after its time, so a take-home handed in early counts) asks
   for the debrief and the questions asked, then marks it done; **Didn't happen** (once its time has
@@ -657,13 +732,18 @@ revised offer after negotiating: the newest one counts.
 
 The **Offers** page puts them side by side, best first, with a *worth a year* figure:
 salary + bonus + equity estimate + employer pension, or the day rate × 220 working days. It
-compares like with like only roughly: read the rows, not just the total.
+compares like with like only roughly: read the rows, not just the total. On a wide screen each offer's column stops at
+about 420 pixels; on a phone the table scrolls sideways inside its card.
 
 ## Documents
 
 Your CVs and cover letters, each with versions ("v3 (fintech)") and the file for each. The
 application page records which version you sent, and the Documents page shows where each
 version went. [Insights](#insights) compares how the versions do.
+
+Each document is a card with its versions and **Where it was used**, side by side with the
+others and with the *CV files you've attached* card when there is one: more columns the wider
+the window (up to four), one on a phone.
 
 **CV files you've attached.** If you've been attaching your CV as a plain file (to an
 application, to a role, or to a person, like the CV you sent a recruiter), the Documents page
@@ -705,6 +785,12 @@ waiting.
 Markdown notes, attached to an application, company, agency or person, or on their own.
 Each is a real `.md` file in your data folder (see [Your data](your-data.md#whats-in-the-folder)),
 so you can also write and edit them in any editor. Tables, checklists and links work.
+
+The Notes page shows every note as a card, side by side in a grid: more columns the wider the
+window (up to five), one on a phone. Each card has the note's title, when it was last changed
+and its first lines; click the title to read the whole note in its card, or the pencil to open
+it in the editor. The search box (titles and text) and **All notes** / **General only** (notes not
+attached to anything) narrow the list.
 
 ## Insights
 
@@ -885,17 +971,21 @@ documents, files, emails and links. Every word
 must match; case and accents don't matter. Under each result is the text around the match; from notes,
 role descriptions and call agendas and notes, it's plain text without their Markdown formatting.
 
+Case and accents don't matter in any other search box either: the search on Applications, Recruiters,
+Companies and Notes, and every list you can type into to pick something (a company, a person, a stage).
+Typing *jose* finds *José*, and *José* finds *Jose*.
+
 ## Picking dates
 
-Every calendar rings today in indigo, so you can see where you are. Weeks start on Monday. In
-English, dates read day, month, year ("31 Oct 2026", "30 Oct 2026, 19:25"), however your
-browser writes dates elsewhere; in Chinese they read the Chinese way ("2026年10月31日"). You can also
+Every calendar rings today in the app's plum (lavender in dark mode), so you can see where you
+are. Weeks start on Monday. In English, dates read day, month, year ("31 Oct 2026", "30 Oct 2026,
+19:25"), however your browser writes dates elsewhere; in Chinese they read the Chinese way ("2026年10月31日"). You can also
 type a date into a date box, written the same way the box shows it.
 
 ## Language
 
 The language button at the top right (beside light/dark mode, showing a globe and your current
-language's name) lists the languages the app
+language's name, or the globe alone in a window narrower than 992 pixels) lists the languages the app
 comes in, each by its own name: English and 简体中文 (Simplified Chinese), with *More coming soon*.
 Your choice is kept in this browser; until you pick one, the app follows your browser's language
 if it has it, and English otherwise. A browser set to Simplified Chinese in any form (`zh`,
@@ -908,4 +998,7 @@ on GitHub, in a new tab. It's an ordinary link: the app itself never fetches any
 
 ## Dark mode
 
-The moon/sun button at the top right.
+The moon/sun button at the top right. In dark mode the background's tints are dark ones too (a plum night
+when it isn't drifting), main buttons and focus rings turn lavender, and stage colours become light text on a
+faint wash of the colour. Charts, dots and stars have steps of their own for the dark cards, so a colour
+can be a little brighter or deeper than in light mode; what each one means is the same.

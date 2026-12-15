@@ -168,6 +168,10 @@ def test_deleting_the_agency_or_recruiter_doesnt_block_saving(client, seeded):
     through_agency = _application(client, seeded, route="agency", agency_id=agency)
     client.delete(f"/api/v1/agencies/{agency}").raise_for_status()
     _saves_still_work(client, through_agency["id"])
+    # It keeps the deleted agency, and a save that sends it back unchanged (as the form does) goes through.
+    url = f"/api/v1/applications/{through_agency['id']}"
+    assert client.patch(url, json={"route": "agency", "agency_id": agency}).status_code == 200
+    assert client.get(url).json()["agency_id"] == agency
 
     person = post(client, "/api/v1/contacts", {"name": "Robin Freelance"})["id"]
     through_person = _application(client, seeded, route="agency", recruiter_id=person)

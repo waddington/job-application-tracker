@@ -1,4 +1,4 @@
-import { Button, Group, Loader, SegmentedControl, Stack, TextInput, Title } from "@mantine/core";
+import { Button, Group, SegmentedControl, TextInput, Title } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconNotes, IconPlus, IconSearch } from "@tabler/icons-react";
 import { useState } from "react";
@@ -6,7 +6,10 @@ import { useTranslation } from "react-i18next";
 
 import { useNotes } from "../api/noteHooks";
 import { NoteEditorModal } from "../components/NoteEditorModal";
-import { NotesList } from "../components/Notes";
+import { NOTE_COLUMNS, NotesList } from "../components/Notes";
+import { Page } from "../components/Page";
+import { CardsSkeleton } from "../components/PageSkeleton";
+import { Pending } from "../components/QueryState";
 
 /** Every note: general ones and those attached to applications, companies and people. */
 export function NotesPage() {
@@ -15,13 +18,14 @@ export function NotesPage() {
   const [debouncedQ] = useDebouncedValue(q, 250);
   const [scope, setScope] = useState<"all" | "none">("all");
   const [adding, setAdding] = useState(false);
-  const { data: notes, isLoading } = useNotes({
+  const query = useNotes({
     q: debouncedQ.trim(),
     entity: scope === "none" ? "none" : undefined,
   });
+  const notes = query.data;
 
   return (
-    <Stack maw={900}>
+    <Page>
       <Group justify="space-between">
         <Group gap="sm">
           <IconNotes size={26} stroke={1.6} />
@@ -50,12 +54,15 @@ export function NotesPage() {
           ]}
         />
       </Group>
-      {isLoading || !notes ? (
-        <Loader />
+      {notes === undefined ? (
+        <Pending
+          query={query}
+          skeleton={<CardsSkeleton count={4} height={88} gap="sm" cols={NOTE_COLUMNS} type="container" />}
+        />
       ) : (
-        <NotesList notes={notes} empty={debouncedQ.trim() ? t("page.noMatches") : t("page.none")} />
+        <NotesList notes={notes} empty={debouncedQ.trim() ? t("page.noMatches") : t("page.none")} grid />
       )}
       {adding && <NoteEditorModal opened onClose={() => setAdding(false)} note={null} />}
-    </Stack>
+    </Page>
   );
 }

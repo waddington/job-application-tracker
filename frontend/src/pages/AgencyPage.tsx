@@ -1,19 +1,6 @@
-import {
-  Alert,
-  Anchor,
-  Badge,
-  Button,
-  Card,
-  Grid,
-  Group,
-  Loader,
-  Stack,
-  Table,
-  Text,
-  Title,
-} from "@mantine/core";
-import { IconArrowLeft, IconPencil, IconPlus, IconUsers } from "@tabler/icons-react";
-import { Link, useParams, useRouter } from "@tanstack/react-router";
+import { Alert, Anchor, Badge, Button, Card, Group, Table, Text, Title } from "@mantine/core";
+import { IconPencil, IconPlus, IconUsers } from "@tabler/icons-react";
+import { useParams, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -23,6 +10,9 @@ import { useAgencySummary } from "../api/detailHooks";
 import { stageLookup, useWorkflow } from "../api/hooks";
 import { useUpdateAgency } from "../api/peopleHooks";
 import { ApplicationDrawer } from "../components/ApplicationDrawer";
+import { BackLink, Page } from "../components/Page";
+import { RecordSkeleton } from "../components/PageSkeleton";
+import { RecordLayout } from "../components/RecordLayout";
 import { TimelineButton } from "../components/TimelineButton";
 import { AttachmentsCard } from "../components/Attachments";
 import { LinksCard } from "../components/Links";
@@ -38,7 +28,7 @@ import { ago } from "../utils/time";
 export function AgencyPage() {
   const { t } = useTranslation("people");
   const { agencyId } = useParams({ from: "/agencies/$agencyId" });
-  const { data, isLoading, isError } = useAgencySummary(agencyId);
+  const { data, isError } = useAgencySummary(agencyId);
   const { data: workflow } = useWorkflow();
   const stages = stageLookup(workflow);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -47,17 +37,23 @@ export function AgencyPage() {
   const [editingName, setEditingName] = useState(false);
   const updateAgency = useUpdateAgency();
 
-  if (isError) return <Alert color="red">{t("agency.loadFailed")}</Alert>;
-  if (isLoading || !data) return <Loader />;
+  const back = <BackLink to="/recruiters">{t("agency.all")}</BackLink>;
+  if (isError)
+    return (
+      <Page>
+        {back}
+        <Alert color="red">{t("agency.loadFailed")}</Alert>
+      </Page>
+    );
+  if (!data)
+    return (
+      <RecordSkeleton back={back} actions={3} main={[252]} second={[116, 175, 133]} side={[214, 30, 120]} />
+    );
   const { agency, recruiters, applications } = data;
 
   return (
-    <Stack maw={1200}>
-      <Anchor component={Link} to="/recruiters" size="sm">
-        <Group gap={4}>
-          <IconArrowLeft size={14} /> {t("agency.all")}
-        </Group>
-      </Anchor>
+    <Page>
+      {back}
       <Group justify="space-between" wrap="wrap">
         <Group gap="sm">
           <IconUsers size={26} stroke={1.6} />
@@ -70,21 +66,26 @@ export function AgencyPage() {
         </Group>
         <Group gap="xs">
           <TimelineButton kind="agency" id={agency.id} name={agency.name} />
-          <Button
-            variant="default"
-            size="xs"
-            leftSection={<IconPencil size={14} />}
-            onClick={() => setEditingName(true)}
-          >
-            {t("places.edit")}
-          </Button>
-          <DeleteButton
-            kind="agency"
-            id={agency.id}
-            name={agency.name}
-            confirm={t("agency.deleteConfirm", { name: agency.name })}
-            onDeleted={() => router.history.push("/recruiters")}
-          />
+          {/* A deleted agency can't be edited or deleted again (the server refuses): restore it first. */}
+          {!agency.deleted_at && (
+            <>
+              <Button
+                variant="default"
+                size="xs"
+                leftSection={<IconPencil size={14} />}
+                onClick={() => setEditingName(true)}
+              >
+                {t("places.edit")}
+              </Button>
+              <DeleteButton
+                kind="agency"
+                id={agency.id}
+                name={agency.name}
+                confirm={t("agency.deleteConfirm", { name: agency.name })}
+                onDeleted={() => router.history.push("/recruiters")}
+              />
+            </>
+          )}
         </Group>
         {editingName && (
           <EditNameModal
@@ -100,8 +101,8 @@ export function AgencyPage() {
           />
         )}
       </Group>
-      <Grid gap="lg">
-        <Grid.Col span={{ base: 12, md: 7 }}>
+      <RecordLayout
+        main={[
           <Card withBorder>
             <Title order={4} mb="sm">
               {t("agency.rolesThrough", { name: agency.name })}
@@ -119,6 +120,7 @@ export function AgencyPage() {
                       onClick={() => setOpenId(a.id)}
                       onKeyDown={(e) => e.key === "Enter" && setOpenId(a.id)}
                       tabIndex={0}
+                      data-panel-opener={a.id}
                       style={{ cursor: "pointer" }}
                     >
                       <Table.Td>
@@ -137,7 +139,12 @@ export function AgencyPage() {
                       </Table.Td>
                       <Table.Td>
                         <Group gap={4}>
-                          <StageBadge id={a.stage} stage={stages.get(a.stage)} fallback={a.stage_name} />
+                          <StageBadge
+                            id={a.stage}
+                            stage={stages.get(a.stage)}
+                            fallback={a.stage_name}
+                            whole
+                          />
                           {a.archived && (
                             <Badge size="sm" variant="outline" color="gray">
                               {t("agency.archived")}
@@ -155,21 +162,29 @@ export function AgencyPage() {
                 </Table.Tbody>
               </Table>
             )}
-          </Card>
-        </Grid.Col>
-        <Grid.Col span={{ base: 12, md: 5 }}>
-          <Stack>
+          </Card>,
+          <>
+            <NotesCard entity={`agency:${agency.id}`} />
+            <LinksCard entityType="agency" entityId={agency.id} />
+            <AttachmentsCard entityType="agency" entityId={agency.id} />
+          </>,
+        ]}
+        side={
+          <>
             <TodosCard entityType="agency" entityId={agency.id} />
             <Group justify="space-between">
               <Title order={4}>{t("agency.recruiters")}</Title>
-              <Button
-                size="xs"
-                variant="light"
-                leftSection={<IconPlus size={14} />}
-                onClick={() => setEditing(null)}
-              >
-                {t("agency.addRecruiter")}
-              </Button>
+              {/* No one new can join a deleted agency (the server refuses it). */}
+              {!agency.deleted_at && (
+                <Button
+                  size="xs"
+                  variant="light"
+                  leftSection={<IconPlus size={14} />}
+                  onClick={() => setEditing(null)}
+                >
+                  {t("agency.addRecruiter")}
+                </Button>
+              )}
             </Group>
             {recruiters.map((c) => (
               <ContactCard key={c.id} contact={c} onEdit={() => setEditing(c)} />
@@ -179,12 +194,9 @@ export function AgencyPage() {
                 {t("agency.noRecruiters")}
               </Text>
             )}
-            <NotesCard entity={`agency:${agency.id}`} />
-            <LinksCard entityType="agency" entityId={agency.id} />
-            <AttachmentsCard entityType="agency" entityId={agency.id} />
-          </Stack>
-        </Grid.Col>
-      </Grid>
+          </>
+        }
+      />
       <ApplicationDrawer id={openId} onClose={() => setOpenId(null)} />
       <ContactFormModal
         key={editing?.id ?? "new"}
@@ -193,6 +205,6 @@ export function AgencyPage() {
         defaultAgencyId={agency.id}
         onClose={() => setEditing(undefined)}
       />
-    </Stack>
+    </Page>
   );
 }

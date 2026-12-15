@@ -35,6 +35,7 @@ import {
   type EntityType,
   type LinkItem,
 } from "../api/linkHooks";
+import { QueryState } from "./QueryState";
 
 const ICONS: Record<string, typeof IconLink> = {
   google_doc: IconFileText,
@@ -195,7 +196,7 @@ function LinkRow({ link }: { link: LinkItem }) {
                 variant="subtle"
                 color="gray"
                 loading={remove.isPending}
-                onClick={() => remove.mutate(link.id)}
+                onClick={() => window.confirm(t("links.removeConfirm", { label })) && remove.mutate(link.id)}
                 aria-label={t("links.removeNamed", { label })}
               >
                 <IconTrash size={16} />
@@ -208,10 +209,13 @@ function LinkRow({ link }: { link: LinkItem }) {
   );
 }
 
+/** One skeleton row while the links load, a link's height (most cards hold none or one). */
+const ROW_HEIGHT = 37;
+
 /** External links on one thing: the job ad, a Google Doc brief, a take-home repo… */
 export function LinksCard({ entityType, entityId }: { entityType: EntityType; entityId: string }) {
   const { t } = useTranslation("files");
-  const { data: links } = useLinks(entityType, entityId);
+  const links = useLinks(entityType, entityId);
   const add = useAddLink();
   const form = useForm({
     initialValues: { url: "", title: "" },
@@ -230,28 +234,34 @@ export function LinksCard({ entityType, entityId }: { entityType: EntityType; en
     <Card withBorder>
       <Stack gap="sm">
         <Title order={4}>{t("links.title")}</Title>
-        {(links ?? []).map((link) => (
-          <LinkRow key={link.id} link={link} />
-        ))}
-        {links && !links.length && (
-          <Text size="sm" c="dimmed">
-            {t("links.empty")}
-          </Text>
-        )}
+        <QueryState
+          query={links}
+          rows={1}
+          rowHeight={ROW_HEIGHT}
+          empty={
+            <Text size="sm" c="dimmed">
+              {t("links.empty")}
+            </Text>
+          }
+        >
+          {(list) => list.map((link) => <LinkRow key={link.id} link={link} />)}
+        </QueryState>
         <form onSubmit={submit}>
-          <Group align="flex-start" gap="xs" wrap="nowrap">
+          {/* One row in a main column; in a narrow side one (a person's page) the link takes a line of its own,
+              rather than both fields being squeezed past their placeholders. */}
+          <Group align="flex-start" gap="xs" wrap="wrap">
             <TextInput
               size="xs"
               placeholder={t("links.urlPlaceholder")}
               aria-label={t("links.url")}
-              style={{ flex: 2 }}
+              style={{ flex: "2 1 12rem" }}
               {...form.getInputProps("url")}
             />
             <TextInput
               size="xs"
               placeholder={t("links.titlePlaceholder")}
               aria-label={t("links.titleOptional")}
-              style={{ flex: 1 }}
+              style={{ flex: "1 1 8rem" }}
               {...form.getInputProps("title")}
             />
             <Button size="xs" type="submit" variant="light" loading={add.isPending}>

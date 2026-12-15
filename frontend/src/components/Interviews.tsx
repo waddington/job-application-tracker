@@ -13,6 +13,7 @@ import { roundLabel } from "../utils/rounds";
 import { formatDateTime } from "../utils/time";
 import { InterviewFormModal } from "./InterviewFormModal";
 import { InterviewOutcome } from "./OutcomeNotes";
+import { QueryState } from "./QueryState";
 import { RescheduleButton, RescheduledBadge, RoundDaysMoved, wasText } from "./Reschedule";
 
 type RoundLike = {
@@ -70,7 +71,7 @@ const STATE_TEXT = {
  * - not booked (no time or deadline, still to happen): "Not booked yet";
  * - done with nothing heard since: "Waiting to hear back". The server works that out
  *   (`waiting_to_hear_back`, see `waiting_to_hear_back` in domain/interviews.py): no stage move,
- *   offer or later round since it happened;
+ *   offer, reply (Heard back, They've replied) or later round since it happened, and no reply to read;
  * - otherwise (booked, or done and something has happened since) no state.
  */
 export function roundBadge(round: CurrentRound): {
@@ -165,7 +166,7 @@ function InterviewItem({
         ? formatDateTime(when)
         : t("due", { when: formatDateTime(when) });
   return (
-    <Card withBorder padding="sm">
+    <Card withBorder>
       <Group justify="space-between" align="flex-start" wrap="nowrap">
         <Stack gap={4}>
           <Group gap="xs">
@@ -218,18 +219,23 @@ function InterviewItem({
   );
 }
 
+/** One skeleton block while the rounds load, a round's card's height. */
+const ROUND_HEIGHT = 100;
+
 /** Every interview round for one application, in round order, with add and edit. */
 export function InterviewsCard({ applicationId }: { applicationId: string }) {
   const { t } = useTranslation("interviews");
-  const { data: interviews } = useInterviews({ application_id: applicationId });
+  const interviews = useInterviews({ application_id: applicationId });
   const { data: contacts } = useContacts();
   const [editing, setEditing] = useState<Interview | null | undefined>(undefined); // undefined = closed, null = new
   const names = new Map((contacts ?? []).map((c) => [c.id, c.name]));
-  const rounds = [...(interviews ?? [])].sort((a, b) => (a.round ?? 0) - (b.round ?? 0));
+  const inOrder = (list: Interview[]) => [...list].sort((a, b) => (a.round ?? 0) - (b.round ?? 0));
+  const rounds = interviews.data ?? [];
   const nextRound = Math.max(0, ...rounds.map((i) => i.round ?? 0)) + 1;
 
   return (
-    <Card withBorder>
+    // A well: it holds a card per round.
+    <Card withBorder variant="well">
       <Stack gap="sm">
         <Group justify="space-between">
           <Title order={4}>{t("card.title")}</Title>
@@ -237,19 +243,30 @@ export function InterviewsCard({ applicationId }: { applicationId: string }) {
             size="xs"
             variant="light"
             leftSection={<IconPlus size={14} />}
+            // Until the rounds load it can't know the next round's number, and would offer round 1 again.
+            disabled={interviews.data === undefined}
             onClick={() => setEditing(null)}
           >
             {t("card.addRound", { round: nextRound })}
           </Button>
         </Group>
-        {rounds.map((i) => (
-          <InterviewItem key={i.id} interview={i} names={names} onEdit={() => setEditing(i)} />
-        ))}
-        {interviews && !rounds.length && (
-          <Text size="sm" c="dimmed">
-            {t("card.empty")}
-          </Text>
-        )}
+        <QueryState
+          query={interviews}
+          select={inOrder}
+          rows={1}
+          rowHeight={ROUND_HEIGHT}
+          empty={
+            <Text size="sm" c="dimmed">
+              {t("card.empty")}
+            </Text>
+          }
+        >
+          {(list) =>
+            list.map((i) => (
+              <InterviewItem key={i.id} interview={i} names={names} onEdit={() => setEditing(i)} />
+            ))
+          }
+        </QueryState>
       </Stack>
       {editing !== undefined && (
         <InterviewFormModal

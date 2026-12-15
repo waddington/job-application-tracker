@@ -4,21 +4,22 @@ import {
   Badge,
   Button,
   Card,
-  Grid,
   Group,
-  Loader,
   Stack,
   Table,
   Text,
   Textarea,
   Title,
 } from "@mantine/core";
-import { IconArrowLeft, IconBuilding, IconPencil, IconPlus } from "@tabler/icons-react";
+import { IconBuilding, IconPencil, IconPlus } from "@tabler/icons-react";
 import { Link, useParams, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { PersonMarks, PersonName } from "../components/GhostMark";
+import { BackLink, Page } from "../components/Page";
+import { RecordSkeleton } from "../components/PageSkeleton";
+import { RecordLayout } from "../components/RecordLayout";
 import { RecruiterLine } from "../components/RecruiterLine";
 import type { Schemas } from "../api/client";
 import { useCompanySummary, useUpdateCompany } from "../api/detailHooks";
@@ -78,7 +79,7 @@ function Description({ company }: { company: Schemas["CompanyOut"] }) {
 export function CompanyPage() {
   const { t } = useTranslation(["people", "applications"]);
   const { companyId } = useParams({ from: "/companies/$companyId" });
-  const { data, isLoading, isError } = useCompanySummary(companyId);
+  const { data, isError } = useCompanySummary(companyId);
   const { data: workflow } = useWorkflow();
   const stages = stageLookup(workflow);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -87,17 +88,21 @@ export function CompanyPage() {
   const update = useUpdateCompany();
   const router = useRouter();
 
-  if (isError) return <Alert color="red">{t("company.loadFailed")}</Alert>;
-  if (isLoading || !data) return <Loader />;
+  const back = <BackLink to="/companies">{t("company.all")}</BackLink>;
+  if (isError)
+    return (
+      <Page>
+        {back}
+        <Alert color="red">{t("company.loadFailed")}</Alert>
+      </Page>
+    );
+  if (!data)
+    return <RecordSkeleton back={back} actions={3} main={[148, 198]} second={[209, 176]} side={[219, 166]} />;
   const { company, applications, contacts } = data;
 
   return (
-    <Stack maw={1200}>
-      <Anchor component={Link} to="/companies" size="sm">
-        <Group gap={4}>
-          <IconArrowLeft size={14} /> {t("company.all")}
-        </Group>
-      </Anchor>
+    <Page>
+      {back}
       <Group justify="space-between" wrap="wrap">
         <Group gap="sm">
           <IconBuilding size={26} stroke={1.6} />
@@ -145,9 +150,9 @@ export function CompanyPage() {
           />
         )}
       </Group>
-      <Grid gap="lg">
-        <Grid.Col span={{ base: 12, md: 8 }}>
-          <Stack>
+      <RecordLayout
+        main={[
+          <>
             <Card withBorder>
               <Title order={4} mb="sm">
                 {t("company.applications")}
@@ -165,6 +170,7 @@ export function CompanyPage() {
                         onClick={() => setOpenId(a.id)}
                         onKeyDown={(e) => e.key === "Enter" && setOpenId(a.id)}
                         tabIndex={0}
+                        data-panel-opener={a.id}
                         style={{ cursor: "pointer" }}
                       >
                         <Table.Td>
@@ -194,7 +200,12 @@ export function CompanyPage() {
                         </Table.Td>
                         <Table.Td>
                           <Group gap={4}>
-                            <StageBadge id={a.stage} stage={stages.get(a.stage)} fallback={a.stage_name} />
+                            <StageBadge
+                              id={a.stage}
+                              stage={stages.get(a.stage)}
+                              fallback={a.stage_name}
+                              whole
+                            />
                             {a.archived && (
                               <Badge size="sm" variant="outline" color="gray">
                                 {t("company.archived")}
@@ -216,13 +227,15 @@ export function CompanyPage() {
             <Card withBorder>
               <Description key={company.id} company={company} />
             </Card>
+          </>,
+          <>
             <NotesCard entity={`company:${company.id}`} />
             <LinksCard entityType="company" entityId={company.id} />
             <AttachmentsCard entityType="company" entityId={company.id} />
-          </Stack>
-        </Grid.Col>
-        <Grid.Col span={{ base: 12, md: 4 }}>
-          <Stack>
+          </>,
+        ]}
+        side={
+          <>
             <TodosCard entityType="company" entityId={company.id} />
             <RolesCard
               title={t("places.roles")}
@@ -260,15 +273,15 @@ export function CompanyPage() {
                 )}
               </Stack>
             </Card>
-            <ContactFormModal
-              opened={addingPerson}
-              onClose={() => setAddingPerson(false)}
-              defaultCompanyId={company.id}
-            />
-          </Stack>
-        </Grid.Col>
-      </Grid>
+          </>
+        }
+      />
+      <ContactFormModal
+        opened={addingPerson}
+        onClose={() => setAddingPerson(false)}
+        defaultCompanyId={company.id}
+      />
       <ApplicationDrawer id={openId} onClose={() => setOpenId(null)} />
-    </Stack>
+    </Page>
   );
 }

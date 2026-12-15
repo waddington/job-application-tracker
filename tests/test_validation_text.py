@@ -67,7 +67,7 @@ def test_every_model_looked_up_has_a_code():
             name = getattr(called, "id", None) or getattr(called, "attr", None)
             if isinstance(node, ast.Call) and name == "crud_router":
                 crud_models |= {k.value.id for k in node.keywords if k.arg == "model"}
-    assert crud_models == {"Agency", "Company", "Role"}, "the scan found the crud routers"
+    assert crud_models == {"Company", "Role"}, "the scan found the crud routers"  # agencies have their own
     # A model passed as a variable is only checked here if it comes from crud_router.
     assert variables == {("crud.py", "model")}
     assert named | crud_models <= set(NOT_FOUND)
@@ -241,7 +241,7 @@ def test_not_found_and_shape_errors_carry_codes(client, seeded):
     ("prefix", "name", "code"),
     [
         ("companies", {"name": "Contoso Delete"}, "companies_in_use"),
-        ("agencies", {"name": "Northwind Delete"}, "agencies_in_use"),
+        # Agencies aren't here: deleting one only marks it (test_agency_soft_delete.py), so nothing refuses it.
     ],
 )
 def test_a_delete_the_database_refuses_has_a_code(client, seeded, monkeypatch, prefix, name, code):

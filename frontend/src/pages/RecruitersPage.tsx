@@ -5,10 +5,9 @@ import {
   Button,
   Card,
   Group,
-  Loader,
   Modal,
-  SegmentedControl,
   SimpleGrid,
+  Skeleton,
   Stack,
   Text,
   TextInput,
@@ -33,16 +32,21 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { Page } from "../components/Page";
+import { CardsSkeleton } from "../components/PageSkeleton";
+import { allQueries, Pending } from "../components/QueryState";
 import { ReplyHabit } from "../components/ReplyHabit";
+import { ScrollingViews } from "../components/SideScroll";
 import type { Contact } from "../api/client";
 import { FavouriteMark, FavouriteToggle, GhostMark } from "../components/GhostMark";
-import { useAgencies, useApplications, useCompanies, useContacts } from "../api/hooks";
+import { useAgencyLookup, useApplications, useCompanies, useContacts } from "../api/hooks";
 import { useRoleSummaries } from "../api/roleHooks";
 import { useCreateAgency } from "../api/peopleHooks";
 import { contactHref } from "../components/ContactCard";
 import { ContactFormModal } from "../components/ContactFormModal";
 import { closedLabel, UndoClosed } from "../components/PersonChase";
 import text from "../text.module.css";
+import { foldIncludes } from "../utils/fold";
 import { formatDate } from "../utils/time";
 
 const WEB_LINK = /^https?:\/\//;
@@ -259,18 +263,27 @@ function PersonTile({
   );
 }
 
+// Laid out by the list's own width, a column for about every 280 px up to six, so a wide page shows more
+// people rather than wider tiles: 4 at a 1,440 px window (as before), 5 at 1,920, 6 at 2,560.
+const TILE_COLUMNS = { base: 1, "540px": 2, "820px": 3, "1100px": 4, "1380px": 5, "1660px": 6 };
+
 type Show = "all" | "agency" | "company" | "independent" | "inProgress" | "favourites" | "ghosted";
 
 export function RecruitersPage() {
   const { t } = useTranslation("people");
-  const { data: agencies, isLoading: agenciesLoading } = useAgencies();
-  const { data: contacts } = useContacts();
-  const { data: apps } = useApplications({});
-  const { data: companies } = useCompanies();
-  const { data: roles } = useRoleSummaries({});
+  const queries = [
+    // Deleted agencies too: their people stay at them. The page's agency list leaves them out.
+    useAgencyLookup(),
+    useContacts(),
+    useApplications({}),
+    useCompanies(),
+    useRoleSummaries({}),
+  ] as const;
+  const [{ data: agencies }, { data: contacts }, { data: apps }, { data: companies }, { data: roles }] =
+    queries;
   // Wait for everyone, where they work and what's in progress with them, so no one shows as
   // Independent, or the In progress count as 0, for a moment.
-  const isLoading = agenciesLoading || !contacts || !companies || !apps || !roles;
+  const everything = allQueries(...queries);
 
   // What's in progress with each person, as their recruiter: applications through them still
   // open (not archived, at an active stage, Interested included), and roles they pitched with no
@@ -300,12 +313,12 @@ export function RecruitersPage() {
     if (company) return { kind: "company", id: company.id, name: company.name };
     return null;
   };
-  const needle = q.trim().toLowerCase();
-  // Name, title, agency or company, or any detail (an email, a phone number).
+  const needle = q.trim();
+  // Name, title, agency or company, or any detail (an email, a phone number); accents and case don't matter.
   const matches = (c: Contact) =>
     !needle ||
     [c.name, c.title ?? "", whereOf(c)?.name ?? "", ...c.details.map((d) => d.value)].some((v) =>
-      v.toLowerCase().includes(needle),
+      foldIncludes(v, needle),
     );
   const shown = (contacts ?? [])
     .filter((c) => {
@@ -331,12 +344,12 @@ export function RecruitersPage() {
     if (a.agency_id && a.stage_kind === "active")
       activeByAgency.set(a.agency_id, (activeByAgency.get(a.agency_id) ?? 0) + 1);
   }
-  const agencyList = [...(agencies ?? [])].sort((a, b) =>
-    a.name.localeCompare(b.name, undefined, { sensitivity: "base" }),
-  );
+  const agencyList = (agencies ?? [])
+    .filter((a) => !a.deleted_at)
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
 
   return (
-    <Stack>
+    <Page>
       <Group justify="space-between">
         <Group gap="sm">
           <IconUsers size={26} stroke={1.6} />
@@ -361,7 +374,8 @@ export function RecruitersPage() {
           maw="100%"
           aria-label={t("recruiters.searchLabel")}
         />
-        <SegmentedControl
+        {/* Seven views, longer in some languages: on a phone they scroll sideways in their own space. */}
+        <ScrollingViews
           size="xs"
           value={show}
           onChange={(v) => setShow(v as Show)}
@@ -421,8 +435,16 @@ export function RecruitersPage() {
           })}
         </Group>
       )}
-      {isLoading ? (
-        <Loader />
+      {everything.data === undefined ? (
+        <Pending
+          query={everything}
+          skeleton={
+            <>
+              <Skeleton height={17} width={220} radius="sm" mb={6} />
+              <CardsSkeleton count={8} height={181} cols={TILE_COLUMNS} type="container" gap="sm" />
+            </>
+          }
+        />
       ) : !shown.length ? (
         <Card withBorder p="xl">
           <Text ta="center" c="dimmed">
@@ -436,7 +458,7 @@ export function RecruitersPage() {
               ? t("recruiters.countFavourites", { count: shown.length })
               : t("recruiters.count", { count: shown.length })}
           </Text>
-          <SimpleGrid cols={{ base: 1, xs: 2, md: 3, xl: 4 }} spacing="sm" verticalSpacing="sm">
+          <SimpleGrid type="container" cols={TILE_COLUMNS} spacing="sm" verticalSpacing="sm">
             {shown.map((c) => (
               <PersonTile
                 key={c.id}
@@ -456,6 +478,6 @@ export function RecruitersPage() {
         contact={editing}
         onClose={() => setEditing(undefined)}
       />
-    </Stack>
+    </Page>
   );
 }

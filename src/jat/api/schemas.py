@@ -94,6 +94,8 @@ class AgencyOut(Out):
     id: str
     name: str
     website: str | None
+    # Deleted, since then: it stays on what it's linked to, marked, and out of lists. Null while live.
+    deleted_at: datetime | None = None
     created_at: datetime
     updated_at: datetime
 
@@ -244,6 +246,7 @@ class RoleSummary(RoleOut):
     contact_name: str | None = None
     agency_id: str | None = None  # the person's agency
     agency_name: str | None = None
+    agency_deleted: bool = False  # that agency was deleted: it's still named, marked
     meeting_label: str | None = None
     # What the frontend names the call from, in your language.
     meeting_kind: str | None = None
@@ -533,6 +536,7 @@ class TodoOut(Out):
     entity_type: str | None
     entity_id: str | None
     about: str | None = None  # what it's about: "Alex Morgan", "Contoso · Backend Engineer"
+    about_deleted: bool = False  # it's about an agency that was deleted: still named, marked
     company_id: str | None = None  # a role's company (roles have no page of their own)
     created_at: datetime
     updated_at: datetime
@@ -663,9 +667,9 @@ class RoundSummary(Out):
 class CurrentRound(RoundSummary):
     """An application's current round, with what only the application can tell."""
 
-    # It's done and nothing has been heard since: no stage move, offer or later round after it
+    # It's done and nothing has been heard since: no stage move, offer, reply or later round after it
     # (`waiting_to_hear_back` in domain/interviews.py has the rule). Only worked out while the
-    # application is open (an active stage, not archived); false otherwise. Servers before this
+    # application is open (an active stage, not archived) with no reply to read; false otherwise. Servers before this
     # leave it out. Not on InterviewOut: a round by itself can't tell.
     waiting_to_hear_back: bool = False
 
@@ -730,6 +734,7 @@ class ApplicationRow(ApplicationOut):
     company_id: str
     company_name: str
     agency_name: str | None
+    agency_deleted: bool = False  # the agency was deleted: it's still named, marked
     recruiter_name: str | None
     stage_name: str
     stage_kind: str
@@ -1436,6 +1441,7 @@ class ContactSummary(BaseModel):
 
     contact: ContactOut
     agency_name: str | None
+    agency_deleted: bool = False
     company_name: str | None
     applications: list[PersonApplication]
     interviews: list[InterviewOut]
@@ -1564,6 +1570,7 @@ class MeetingOut(Out):
     contact_name: str
     agency_id: str | None = None
     agency_name: str | None = None
+    agency_deleted: bool = False
     company_id: str | None = None
     company_name: str | None = None
     role_title: str | None = None  # the linked application's role
@@ -1648,3 +1655,16 @@ class OfferOut(BaseModel):
     recruiter_name: str | None = None
     created_at: datetime
     updated_at: datetime
+
+
+class HealthOut(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    status: str = "ok"
+    version: str
+    schema_: str | None = Field(default=None, alias="schema")
+    schema_head: str
+    data_dir: str
+    git_repo: bool
+    snapshots_enabled: bool
+    windows: bool

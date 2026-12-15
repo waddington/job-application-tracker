@@ -31,7 +31,7 @@ export const MARQUEE = [
     ".eml import",
     "Full-text search",
     "Duplicate warnings",
-    "Git snapshots",
+    "Git snapshots on Linux and macOS",
     "Roles to decide",
     "Recruiter scorecard",
   ],
@@ -92,7 +92,8 @@ export const QUICKSTART: { id: string; label: string; lines: QuickLine[] }[] = [
       { cmd: "git clone https://github.com/waddington/job-application-tracker.git" },
       { cmd: "cd job-application-tracker" },
       { cmd: "uv sync" },
-      { cmd: "pnpm --dir frontend install && pnpm --dir frontend build" },
+      { cmd: "pnpm --dir frontend install" },
+      { cmd: "pnpm --dir frontend build" },
       { out: "✓ built the web UI into frontend/dist" },
     ],
   },
@@ -160,7 +161,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Does it run on Windows?",
-    a: "Yes. It runs on Windows, Mac and Linux. On Windows, use Download a backup in the sidebar to keep a complete backup of your data.",
+    a: "Yes. It runs on Windows, Mac and Linux. Git snapshots are currently supported on Mac and Linux; on Windows, use Download a backup in the sidebar or run jat archive.",
   },
   {
     q: "Does it work on my phone?",
@@ -176,11 +177,11 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How do I back it up?",
-    a: "Download a backup from the sidebar: one zip file with everything you need to restore. If you're comfortable with git, the folder can also keep its own full history and copy it to a private repo you own.",
+    a: "Download a backup from the sidebar (on a phone, from More): one zip file with everything you need to restore. On Mac and Linux, if you're comfortable with git, the folder can also keep its own full history and copy it to a private repo you own. Git snapshots aren't supported on Windows yet.",
   },
   {
     q: "What do developers need to run it?",
-    a: "Python 3.12 to 3.14 with uv, Node.js 22.12+ with pnpm to build the web UI, and optionally git for automatic snapshots (`jat push` sends them to your private remote). The user guide covers a second computer and every command.",
+    a: "Python 3.12 to 3.14 with uv, Node.js 22.12+ with pnpm to build the web UI, and optionally git for automatic snapshots on Mac and Linux (`jat push` sends them to your private remote). The user guide covers Windows setup, a second computer and every command.",
   },
   {
     q: "Can I use it for non-software jobs?",

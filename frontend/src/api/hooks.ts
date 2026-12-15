@@ -182,10 +182,23 @@ export function useCompanies() {
   });
 }
 
+/** Live agencies, for pickers and lists: a deleted one isn't offered. */
 export function useAgencies() {
   return useQuery({
     queryKey: keys.agencies,
     queryFn: async () => unwrap(await api.GET("/api/v1/agencies")),
+  });
+}
+
+/**
+ * Every agency, deleted ones too (with `deleted_at`), for naming one by id: what a person,
+ * application or filter is linked to. Not for offering a choice; that's `useAgencies`.
+ */
+export function useAgencyLookup() {
+  return useQuery({
+    queryKey: [...keys.agencies, "lookup"],
+    queryFn: async () =>
+      unwrap(await api.GET("/api/v1/agencies", { params: { query: { include_deleted: true } } })),
   });
 }
 

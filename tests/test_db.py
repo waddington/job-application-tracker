@@ -400,6 +400,41 @@ def test_0016_leaves_every_call_as_it_was_and_never_moved(tmp_path):
     assert len(before) == 2 and moves == 0
 
 
+def test_0018_leaves_every_agency_live_and_as_it_was(tmp_path):
+    """0018 only adds an empty deleted_at: every agency there is live. Down again drops it."""
+    path = tmp_path / "old.sqlite3"
+    migrate(path, "0017")
+    eng = make_engine(path)
+    ts = "'2026-01-01T09:00:00Z'"
+    with eng.begin() as conn:
+        for agency_id, name in (("g1", "Northwind Talent"), ("g2", "Fabrikam Talent")):
+            conn.execute(
+                text(
+                    "INSERT INTO agencies (id, name, created_at, updated_at) "
+                    f"VALUES ('{agency_id}', '{name}', {ts}, {ts})"
+                )
+            )
+        before = conn.execute(text("SELECT * FROM agencies ORDER BY id")).mappings().all()
+    eng.dispose()
+    migrate(path)
+    eng = make_engine(path)
+    with eng.connect() as conn:
+        after = conn.execute(text("SELECT * FROM agencies ORDER BY id")).mappings().all()
+    eng.dispose()
+    assert [dict(row) for row in after] == [{**row, "deleted_at": None} for row in before]
+
+    from alembic import command
+
+    from jat.db.engine import alembic_config
+
+    command.downgrade(alembic_config(path), "0017")
+    eng = make_engine(path)
+    with eng.connect() as conn:
+        down = conn.execute(text("SELECT * FROM agencies ORDER BY id")).mappings().all()
+    eng.dispose()
+    assert [dict(row) for row in down] == [dict(row) for row in before]
+
+
 def test_0017_leaves_every_application_as_it_was_with_no_feedback(tmp_path):
     """Applications at every kind of stage, with history: 0017 only adds an empty column."""
     path = tmp_path / "old.sqlite3"

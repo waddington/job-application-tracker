@@ -4,9 +4,7 @@ import {
   Button,
   Card,
   Divider,
-  Grid,
   Group,
-  Loader,
   Select,
   SimpleGrid,
   Stack,
@@ -16,7 +14,7 @@ import {
   Title,
 } from "@mantine/core";
 import { DateInput } from "@mantine/dates";
-import { IconArrowLeft, IconPlus, IconTrash } from "@tabler/icons-react";
+import { IconPlus, IconTrash } from "@tabler/icons-react";
 import { Link, useParams, useRouter } from "@tanstack/react-router";
 import dayjs from "dayjs";
 import { useState } from "react";
@@ -29,12 +27,17 @@ import { useApplication, useContacts, useRoles, useUpdateApplication } from "../
 import {
   ApplicationLoadError,
   ApplicationSummary,
+  ApplicationSummarySkeleton,
   ApplicationTimeline,
   LogActivity,
 } from "../components/ApplicationDrawer";
 import { AtAGlance } from "../components/AtAGlance";
 import { AttachmentsCard } from "../components/Attachments";
 import { LinksCard } from "../components/Links";
+import { BackLink, Page } from "../components/Page";
+import { ButtonsSkeleton, ColumnsSkeleton } from "../components/PageSkeleton";
+import { Loading } from "../components/QueryState";
+import { RecordLayout } from "../components/RecordLayout";
 import { TodosCard } from "../components/Todos";
 import { NotesCard } from "../components/Notes";
 import { relationLabel, relationOptions, type Relation } from "../api/peopleHooks";
@@ -117,6 +120,11 @@ function DetailsCard({ app }: { app: ApplicationDetail }) {
   );
 }
 
+/** A control in a wrapping row: they share the row equally, down to 11rem each, then take a line each. In the side
+ * column (at most 420 px, 366 px inside the card) that's always a line each, since "Choose a contact" needs it; side
+ * by side only when the page stacks. */
+const SHARE = { flex: "1 1 11rem" };
+
 function PeopleCard({ app }: { app: ApplicationDetail }) {
   const { t } = useTranslation("applications");
   const { data: contacts } = useContacts();
@@ -166,7 +174,13 @@ function PeopleCard({ app }: { app: ApplicationDetail }) {
                 variant="subtle"
                 color="gray"
                 aria-label={person ? t("people.remove", { name: person.name }) : t("people.removeUnknown")}
-                onClick={() => unlink.mutate({ appId: app.id, linkId: l.id })}
+                onClick={() =>
+                  window.confirm(
+                    person
+                      ? t("people.removeConfirm", { name: person.name })
+                      : t("people.removeUnknownConfirm"),
+                  ) && unlink.mutate({ appId: app.id, linkId: l.id })
+                }
               >
                 <IconTrash size={16} />
               </ActionIcon>
@@ -174,8 +188,10 @@ function PeopleCard({ app }: { app: ApplicationDetail }) {
           );
         })}
         <Divider />
-        <Group grow align="flex-end">
+        {/* Side by side when the card has room; in a narrow side column, one per line rather than cut short. */}
+        <Group wrap="wrap" align="flex-end">
           <Select
+            style={SHARE}
             label={t("people.add")}
             placeholder={t("people.choose")}
             searchable
@@ -184,6 +200,7 @@ function PeopleCard({ app }: { app: ApplicationDetail }) {
             onChange={setContactId}
           />
           <Select
+            style={SHARE}
             label={t("people.as")}
             data={relationOptions()}
             value={relation}
@@ -191,8 +208,9 @@ function PeopleCard({ app }: { app: ApplicationDetail }) {
             allowDeselect={false}
           />
         </Group>
-        <Group grow>
+        <Group wrap="wrap">
           <Button
+            style={SHARE}
             variant="light"
             disabled={!contactId || !relation}
             loading={link.isPending}
@@ -200,7 +218,12 @@ function PeopleCard({ app }: { app: ApplicationDetail }) {
           >
             {t("people.link")}
           </Button>
-          <Button variant="default" leftSection={<IconPlus size={14} />} onClick={() => setCreating(true)}>
+          <Button
+            style={SHARE}
+            variant="default"
+            leftSection={<IconPlus size={14} />}
+            onClick={() => setCreating(true)}
+          >
             {t("people.newPerson")}
           </Button>
         </Group>
@@ -266,18 +289,14 @@ function RoleCard({ app }: { app: ApplicationDetail }) {
 export function ApplicationPage() {
   const { t } = useTranslation("applications");
   const { appId } = useParams({ from: "/applications/$appId" });
-  const { data: app, isLoading, isError, error } = useApplication(appId);
+  const { data: app, isError, error } = useApplication(appId);
   const router = useRouter();
 
   return (
-    <Stack maw={1200}>
+    <Page>
       <Group justify="space-between">
-        <Anchor component={Link} to="/applications" size="sm">
-          <Group gap={4}>
-            <IconArrowLeft size={14} /> {t("page.back")}
-          </Group>
-        </Anchor>
-        {app && (
+        <BackLink to="/applications">{t("page.back")}</BackLink>
+        {app ? (
           <DeleteButton
             kind="application"
             id={app.id}
@@ -285,23 +304,40 @@ export function ApplicationPage() {
             confirm={t("page.deleteConfirm", { company: app.company_name, role: app.role_title })}
             onDeleted={() => router.history.push("/applications")}
           />
+        ) : (
+          // Delete's place, so the row doesn't grow when it comes; busy like the skeleton below it.
+          !isError && (
+            <Loading>
+              <ButtonsSkeleton count={1} />
+            </Loading>
+          )
         )}
       </Group>
       {isError ? (
         <ApplicationLoadError error={error} />
-      ) : isLoading || !app ? (
-        <Loader />
+      ) : !app ? (
+        <Loading gap="md">
+          {/* The summary (role, company, badges, buttons, route lines), then the first cards. */}
+          <ColumnsSkeleton
+            top={<ApplicationSummarySkeleton />}
+            main={[250, 287]}
+            second={[209, 176]}
+            side={[219, 163, 450]}
+          />
+        </Loading>
       ) : (
-        <Grid gap="lg">
-          <Grid.Col span={{ base: 12, md: 8 }}>
-            <Stack>
-              <ApplicationSummary app={app} />
+        <RecordLayout
+          summary={<ApplicationSummary app={app} />}
+          // Where it stands and what happens next, then what's kept with it and what's happened.
+          main={[
+            <>
               <AtAGlance app={app} />
               {/* keyed by id, not updated_at: other changes (archive, moves) keep unsaved edits */}
               <DetailsCard key={app.id} app={app} />
               <InterviewsCard applicationId={app.id} />
-              <SentDocumentsCard app={app} />
               <OffersCard applicationId={app.id} roleId={app.role_id} />
+            </>,
+            <>
               <NotesCard entity={`application:${app.id}`} />
               <LinksCard entityType="application" entityId={app.id} />
               <AttachmentsCard
@@ -309,6 +345,7 @@ export function ApplicationPage() {
                 entityId={app.id}
                 inherited={{ entityType: "role", entityId: app.role_id, label: t("page.fromRole") }}
               />
+              <SentDocumentsCard app={app} />
               <Card withBorder>
                 <Stack gap="sm">
                   <Title order={4}>{t("log.title")}</Title>
@@ -321,17 +358,17 @@ export function ApplicationPage() {
                   <ApplicationTimeline app={app} />
                 </Stack>
               </Card>
-            </Stack>
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, md: 4 }}>
-            <Stack>
+            </>,
+          ]}
+          side={
+            <>
               <TodosCard entityType="application" entityId={app.id} />
               <RoleCard app={app} />
               <PeopleCard app={app} />
-            </Stack>
-          </Grid.Col>
-        </Grid>
+            </>
+          }
+        />
       )}
-    </Stack>
+    </Page>
   );
 }

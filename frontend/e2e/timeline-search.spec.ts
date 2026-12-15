@@ -44,7 +44,10 @@ const yesterdayNoon = () => {
 /** Until the page stops loading, its retries included, however it ends up answering. */
 const settled = async (page: Page) => {
   await page.waitForTimeout(500);
-  await expect(page.locator(".mantine-Loader-root")).toHaveCount(0, { timeout: 25_000 });
+  // A spinner, or a page's or list's skeleton (loading-state-page-skeletons).
+  await expect(page.locator(".mantine-Loader-root, [data-testid=query-loading]")).toHaveCount(0, {
+    timeout: 25_000,
+  });
 };
 const theDialog = (page: Page) => page.locator(".mantine-Modal-content");
 const menu = (page: Page, name: string) =>
@@ -340,9 +343,12 @@ test.describe("Timeline: lanes", () => {
     await rowsBy(page, "Person");
     const dot = page.getByRole("list", { name: "Hollow Person" }).getByRole("button");
     await expect(dot).toHaveAttribute("aria-label", /Call: Call with Hollow Person: Hollow call/);
+    // Hollow: filled with the colour of the card the lanes sit on (the page behind it is tinted).
     const fill = await dot.evaluate((el) => getComputedStyle(el).backgroundColor);
-    const page_ = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(fill).toBe(page_);
+    const card = await dot.evaluate(
+      (el) => getComputedStyle(el.closest(".mantine-Card-root")!).backgroundColor,
+    );
+    expect(fill).toBe(card);
   });
 
   test("with only what isn't linked, it says so", async ({ page, request }) => {
@@ -371,15 +377,23 @@ test.describe("Timeline: lanes", () => {
     await expect(lanes).toHaveCount(30);
   });
 
-  // KNOWN BUG (fix-timeline-load-error-silent on the roadmap): expected to fail until it is fixed.
-  test.fail("if it can't load, it says so rather than that there's nothing", async ({ page, problems }) => {
+  // fix-timeline-load-error-silent: a failed load used to say there was nothing here.
+  test("if it can't load, it says so rather than that there's nothing", async ({ page, problems }) => {
     problems.allow(/500.*\/api\/v1\/timeline/);
-    await page.route(/\/api\/v1\/timeline/, (route) =>
+    const timeline = /\/api\/v1\/timeline/;
+    await page.route(timeline, (route) =>
       route.fulfill({ status: 500, json: { detail: "Failed for the test" } }),
     );
     await openTimeline(page);
-    await settled(page);
+    // A skeleton while it loads (its retries take a few seconds), never the empty text.
+    await expect(page.getByTestId("query-loading")).toBeVisible();
+    const failed = page.getByRole("status").filter({ hasText: "Couldn't load this." });
+    await expect(failed).toBeVisible({ timeout: 20_000 });
     await expect(page.getByText("Nothing here yet")).toHaveCount(0);
+    await page.unroute(timeline);
+    await failed.getByRole("button", { name: "Retry" }).click();
+    await expect(failed).toBeHidden();
+    await expect(page.getByRole("heading", { level: 3 }).first()).toBeVisible();
   });
 });
 

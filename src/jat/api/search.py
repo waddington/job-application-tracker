@@ -34,6 +34,8 @@ class SearchHit(BaseModel):
     subkind: str | None = None  # an interview's or a call's kind
     done: bool = False  # a to-do that's done
     msg: EventMsg | None = None  # a timeline entry's saved message; it's found by its English `title`
+    # An application whose agency, the subtitle's first part, was deleted: it's still named, marked.
+    agency_deleted: bool = False
 
 
 @router.get("/search", response_model=list[SearchHit])
@@ -71,6 +73,7 @@ def search(
             subkind=h.subkind,
             done=h.done,
             msg=read_event_msg(h.event_data),
+            agency_deleted=h.agency_deleted,
         )
         for h in svc.search(session, q, notes=notes, limit=limit)
     ]

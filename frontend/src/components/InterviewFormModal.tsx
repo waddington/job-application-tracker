@@ -56,6 +56,7 @@ const toPicker = (iso: string | null | undefined) => (iso ? dayjs(iso).format(PI
 const toIso = (local: string | null) => (local ? dayjs(local).toISOString() : null);
 const blank = (s: string) => s.trim() || null;
 const LINK = /^https?:\/\//;
+const isTaskOf = (v: Pick<Values, "kind" | "format">) => v.kind === "coding_task" || v.format === "take_home";
 
 function fromInterview(interview: Interview | null, nextRound: number): Values {
   return {
@@ -105,10 +106,11 @@ export function InterviewFormModal({
     validate: {
       round: (v) => (Number(v) >= 1 && Number(v) <= 99 ? null : t("form.roundError")),
       meetingUrl: isLink,
-      taskRepoUrl: isLink,
+      // The repo link shows only for a task, so it's checked only then.
+      taskRepoUrl: (v, values) => (isTaskOf(values) ? isLink(v) : null),
     },
   });
-  const isTask = form.values.kind === "coding_task" || form.values.format === "take_home";
+  const isTask = isTaskOf(form.values);
 
   const submit = form.onSubmit((v) => {
     const body = {
@@ -126,7 +128,9 @@ export function InterviewFormModal({
       debrief: blank(v.debrief),
       questions: blank(v.questions),
       task_instructions: blank(v.taskInstructions),
-      task_repo_url: blank(v.taskRepoUrl),
+      // A hidden repo link that isn't a link is left out (an edit keeps the saved one); a real one is kept.
+      task_repo_url:
+        !isTaskOf(v) && v.taskRepoUrl && !LINK.test(v.taskRepoUrl) ? undefined : blank(v.taskRepoUrl),
     };
     save.mutate(interview ? { id: interview.id, body } : { applicationId, body }, { onSuccess: onClose });
   });

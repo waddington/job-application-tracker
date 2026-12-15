@@ -30,8 +30,10 @@ def test_deleting_an_agency_or_recruiter_keeps_their_applications(client, seeded
     assert client.delete(f"/api/v1/contacts/{recruiter}").status_code == 204
     assert client.get(f"/api/v1/applications/{app['id']}").json()["recruiter_id"] is None
     assert client.delete(f"/api/v1/agencies/{agency}").status_code == 204
+    # The agency is only marked deleted: the application keeps it, named and flagged.
     after = client.get(f"/api/v1/applications/{app['id']}").json()
-    assert (after["agency_id"], after["route"]) == (None, "agency")
+    assert (after["agency_id"], after["route"]) == (agency, "agency")
+    assert (after["agency_name"], after["agency_deleted"]) == ("Northwind Talent", True)
 
 
 def test_deleting_an_application_takes_its_history_with_it(client, seeded):

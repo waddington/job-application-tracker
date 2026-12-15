@@ -19,6 +19,7 @@ import { Trans, useTranslation } from "react-i18next";
 
 import { useAdoptCvFile, useCvFiles, useDocuments, type CvFile } from "../api/documentHooks";
 import { humanSize } from "./Attachments";
+import { READING_WIDTH } from "./Page";
 
 const NOT_A_CV = "jat.notACv";
 
@@ -169,7 +170,8 @@ function CvFileRow({ file, onDismiss }: { file: CvFile; onDismiss: () => void })
   const elsewhere = file.sources.filter((x) => x.kind !== "application");
   return (
     <Group justify="space-between" wrap="wrap" gap="xs" align="flex-start">
-      <div style={{ minWidth: 0, flex: 1 }}>
+      {/* At least about 16 rem: in a narrow card the buttons go under it rather than squeezing it to a word a line. */}
+      <div style={{ minWidth: 0, flex: "1 1 16rem" }}>
         <Text size="sm" fw={600}>
           {file.name}{" "}
           <Text span size="xs" c="dimmed" fw={400}>
@@ -264,10 +266,10 @@ export function CvFilesCard() {
         <IconFileCv size={18} />
         <Title order={4}>{t("cvFiles.title")}</Title>
       </Group>
-      <Text size="sm" c="dimmed" mb="md">
+      <Text size="sm" c="dimmed" mb="md" maw={READING_WIDTH}>
         {t("cvFiles.intro")}
       </Text>
-      <Stack gap="sm">
+      <Stack gap="sm" maw={READING_WIDTH}>
         {shown.map((f) => (
           <CvFileRow key={f.sha256} file={f} onDismiss={() => dismiss(f.sha256)} />
         ))}

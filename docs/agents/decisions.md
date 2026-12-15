@@ -34,6 +34,9 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
   one star, separate from ghosted, listed first.
 - Reply times: recorded when waiting ends with a reply or a move that isn't yours; chasing and Ghosted aren't replies;
   weekdays only; no guessing at PATCH "undos". Merging people keeps replies.
+- Deleting an agency keeps it, marked deleted, with Restore (`docs/rfc/agency-soft-delete.md`). Kai, 2026-11-29: its
+  first PR is a minor ("not major, minor. its not breaking change"), and an agency that comes with its person is taken
+  ("take it"): picking a recruiter at a deleted agency brings that agency; choosing it on its own is refused.
 
 ## Interviews, calls and offers
 
@@ -67,8 +70,13 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
 ## Product and positioning
 
 - "No AI. No cloud. No account. No tracking." in that order (Kai, 2026-11-03). Not "no external dependencies"; "plain
-  files" only with the SQLite caveat; git backups are optional. The app never calls out to the web. No coined phrase.
-  Keep the repo name `job-application-tracker`.
+  files" only with the SQLite caveat; git backups are optional. The app never calls out to the web (except the opt-in
+  update check below). No coined phrase. Keep the repo name `job-application-tracker`.
+- One opt-in exception, planned (`update-check`): a check for a newer release, off by default, switched on by a setting in
+  `config.toml` and later in the Settings page (`settings-page`) (Kai, 2026-11-16: "lets make it an opt-in settng that
+  will be in a config file and later in the settings page"). It only asks GitHub for the latest release and shows a notice;
+  it never downloads or installs. When it ships, both READMEs, the website, llms.txt and the guide say "never calls out to the web
+  unless you turn on update checks".
 - Scope cuts: no job searching or scraping, no quick-add from URLs, no `.ics` export, no Google Analytics, no CI
   test workflow. Search Console is in (Kai, 2026-11-12: "can i add search console to the webste"): verified by a meta
   tag in `SiteHead.astro`, which adds no script or cookie, so the footer's "no cookies, analytics or trackers" stays
@@ -77,7 +85,14 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
   to developers. Docker is for self-hosters (shelved, `docs/rfc/docker.md`); the lay-person path is a one-command
   install, then Windows support, then a desktop app.
 - Promotion: Claude drafts posts and Kai posts them; posts say it's built with Claude Code.
-- Search: every word must match, accent- and case-insensitive.
+- Search: every word must match, accent- and case-insensitive. Every search box and typeable list, not just the header
+  search (Kai, 2026-11-23: "search should work with both accent and no-accent version of letter"; #446): one fold,
+  `jat/textfold.py` (a SQL function too) and `frontend/src/utils/fold.ts` (the theme's default options filter).
+- The README (#444, Kai's picks over four rounds, 2026-11-22): short, with eight one-line highlights and the full
+  feature table folded under "Every feature"; an animated hero (HA2: a recruiter's pitch becoming an application, then
+  an interview, "Track every application, recruiter and interview.") and two diagrams (the stages as board columns,
+  where the data lives), drawn by `scripts/readme_art/make_art.py`. Light only ("we will use light theme for all"),
+  the badges as they were ("badges b0").
 - English dates are day, month, year, through the dayjs patterns in `utils/format.ts`, never the browser's locale.
 
 ## Translations
@@ -99,6 +114,39 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
   stay. The website is English only.
 - The GitHub links show the star count, live (Kai, 2026-11-12): baked in at build, refreshed by the visitor's browser
   from `api.github.com` (GitHub again, which already hosts the site); no cookies, credentials or analytics.
+- The privacy promises are the app's, not the website's (Kai, 2026-11-12: "the privacy promises are just about the app,
+  not the static github pages site"). Even so, the site has Search Console only, no analytics ("i will stick to just
+  search console for now"); if that changes, a cookie-free counter (Umami, GoatCounter) or GA4 with a consent banner,
+  and the footer's "no cookies, analytics or trackers" changes with it.
+- Search words: "job application tracker" in the title and h1, "job search tracker" in the description (#352).
+
+## App redesign (P12)
+
+- **Concept 11 was picked, built task by task, and finished on 2026-11-22** (v1.24.50; Kai, 2026-11-15: "i like 11",
+  then "go for 11. plan it out, create the roadmap items"). The plan is `docs/rfc/app-redesign.md` (its "As built"
+  notes say what each part became); the tasks are P12. The concepts PR, #354, was never merged and is closed
+  (`git fetch origin pull/354/head` to read it). The app on main is the reference now.
+- What 11 is: round 1's 4 (calm soft cards); one background on every page that fades very slowly between calm tints,
+  a ten-minute cycle tied to the clock (it carries across page changes and reloads), static under reduced motion;
+  pages full width up to 2,400 px, starting right after the menu; Today in three columns; side panels that slide in and
+  dock from 992 px, pushing the page aside, and open full screen below that (the application panel on Applications list and board, Today, Company
+  and Agency); a board that fills the window, columns at least about 180 px; record pages (application, company,
+  person, agency, role) in two columns plus a narrow side column; Notes as a card grid; Documents as side-by-side cards;
+  Interviews with the calendar beside "still to book"; on phones (below 768 px) a bottom bar of Today, Applications,
+  Interviews, Notes and More (a sheet with the other seven pages, and the sidebar's footer at its bottom: the plan's
+  default, Kai can change it), panels full-screen there.
+- As built (the lead's calls, reported to Kai): layouts follow the page's own width, not the window's (container
+  queries), as the docked panel takes 440-540 px; so three columns start at about a 1,490 px window on Today. Board
+  columns are 180-360 px.
+- The social card (Kai's picks, 2026-11-22: "a4 with the files lst from c1 c2", "it can be a semi transparent
+  background graphic, part of th ebg", "E2"): light, the four No's and "No internet needed.", with the data folder's
+  file list faint in two corners. The icon is I2, the website's plum-to-violet logo; the GIFs follow the card's look.
+- The side menu on desktop ("on desktop i prefer side menu"), not a top bar. Concepts 1-3 are out ("overwhelming and
+  not calm"). Fonts: Inter and JetBrains Mono, as in the concepts.
+- After the dark pass (the lead's defaults, which Kai's "do docs" went ahead on, 2026-11-22): the picked segment keeps
+  its thin ring, and the side menu's current page stays a soft fill, with no edge.
+- The look changes, not what pages hold or do. Every image (README in both languages, demo GIFs, social card, the
+  website's captures) is retaken after the build, and Kai sees each before it's applied.
 
 ## Loading states
 
@@ -110,3 +158,16 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
 - Basic support first (`docs/rfc/windows.md`): the Windows-unsafe parts behind one is-Windows check and off there;
   `JAT_WINDOWS_SNAPSHOTS=1` for testing; `tzdata` on every platform; each Windows change is run on real
   Windows before merging, since 2026-11-11 in Kai's Windows VM driven by the agent (no CI job unless Kai asks).
+- Windows counts as supported without git snapshots (Kai, 2026-11-15: "yes we can say we support windows even without
+  the snapshots"): the data is on disk either way; Download a backup is the backup there. `windows-snapshots` (#365)
+  is on hold ("dont review/merge 365 yet"); when it's picked up it updates the docs that say snapshots are off.
+- The maintainer tooling (`tools/dev`, and the board's dashboard) is outside Windows support: its tests skip on Windows (#373), and
+  making it work there is separate backlog, `windows-dev-tooling` ("the new roadmap item is not part of the current
+  windows support plan").
+
+## Maintainer checks
+
+- `checks.sh --no-e2e` accepts a version-only bump alongside the skip list (#369, via `tools/dev/scope.sh`).
+- The skip list takes `website/` (its own checks run instead) and the app's two icon files by name (Kai, 2026-11-22:
+  "widen the skip list", after the card and icons PR waited on browser tests that don't touch them), and
+  `scripts/readme_art/` (Kai, 2026-11-22, after #444's art script ran them: "yes update the skiplist").
