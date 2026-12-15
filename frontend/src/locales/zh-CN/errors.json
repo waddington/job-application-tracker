@@ -15,7 +15,10 @@
     "removeLink": "无法移除链接"
   },
   "codes": {
-    "agencies_in_use": "猎头公司 {{id}} 仍在使用中",
+    "agency_already_deleted": "{{name}} 已经删除了。",
+    "agency_deleted_no_change": "{{name}} 已删除。先恢复它，再修改。",
+    "agency_id_deleted": "{{name}} 已删除。先恢复它，或选择另一家猎头公司。",
+    "agency_not_deleted": "{{name}} 没有被删除。",
     "application_link_not_found": "这位联系人没有关联到这份申请",
     "attachment_entity_incomplete": "entity_type 和 entity_id 要么都给，要么都不给",
     "attachment_entity_type_invalid": "entity_type 必须是 {{kinds}} 之一",
@@ -59,6 +62,7 @@
     "document_sent_other": "这个文档的某个版本随 {{count}} 份申请发送过；先把它从这些申请中移除。",
     "document_version_id_not_found": "document_version_id：找不到 {{id}}",
     "file_is_symlink": "{{path}} 是符号链接",
+    "file_locked": "有个文件正被其他程序（编辑器、杀毒软件或 OneDrive）占用。在那个程序里关闭它，然后重试。",
     "file_outside_files": "{{path}} 不在 files/ 目录下",
     "file_too_large_other": "文件最大 {{count}} MB",
     "note_changed": "这条笔记在你打开后已被修改（可能是在其他编辑器里）。先重新加载。",

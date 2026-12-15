@@ -4,11 +4,10 @@ import {
   Badge,
   Button,
   Divider,
-  Drawer,
   Group,
-  Loader,
   Menu,
   SegmentedControl,
+  Skeleton,
   Stack,
   Text,
   Textarea,
@@ -38,8 +37,11 @@ import { i18n } from "../i18n";
 import { stageName } from "../utils/stageName";
 import { ago, formatDate, formatDateTime } from "../utils/time";
 import { AtAGlance } from "./AtAGlance";
+import { DockedPanel } from "./DockedPanel";
 import { DuplicateWarning } from "./DuplicateWarning";
 import { RoundBadge } from "./Interviews";
+import { ButtonsSkeleton, LineSkeleton } from "./PageSkeleton";
+import { Loading } from "./QueryState";
 import { RejectionFeedback, useMoveAsking } from "./RejectionFeedback";
 import { RescheduleButton } from "./Reschedule";
 import { StageBadge } from "./StageBadge";
@@ -135,6 +137,25 @@ function LogActivity({ id }: { id: string }) {
   );
 }
 
+/** ApplicationSummary's shape while the application loads: role and company, badges, buttons, route lines. */
+export function ApplicationSummarySkeleton() {
+  return (
+    <Stack>
+      <div>
+        <LineSkeleton height={31} width="20rem" />
+        <LineSkeleton height={25} width="12rem" />
+      </div>
+      <LineSkeleton height={22} width="16rem" />
+      <ButtonsSkeleton count={4} />
+      <div>
+        {[0, 1, 2].map((i) => (
+          <LineSkeleton key={i} height={23} width="18rem" />
+        ))}
+      </div>
+    </Stack>
+  );
+}
+
 /** Title, company, badges, move/undo and key facts. Used by the drawer and the full page. */
 export function ApplicationSummary({
   app,
@@ -192,6 +213,8 @@ export function ApplicationSummary({
           </Badge>
         ))}
       </Group>
+      {/* Right under the stage: the Rejected badge it belongs to, or kept after an undo or a reopening. */}
+      <RejectionFeedback app={app} />
       <DuplicateWarning duplicates={app.duplicates} title={t("summary.alsoApplied")} />
 
       <Group gap="xs">
@@ -264,7 +287,6 @@ export function ApplicationSummary({
           </Text>
         )}
       </Stack>
-      <RejectionFeedback app={app} />
     </Stack>
   );
 }
@@ -313,15 +335,32 @@ export function ApplicationLoadError({ error }: { error: unknown }) {
 
 export { LogActivity };
 
+/**
+ * The quick view: an application in the panel docked beside the page, which makes room for it (a full-screen
+ * overlay on a phone). Opening another application while it's open swaps what it shows.
+ */
 export function ApplicationDrawer({ id, onClose }: { id: string | null; onClose: () => void }) {
   const { t } = useTranslation("applications");
   const { data: app, isLoading, isError, error } = useApplication(id);
   return (
-    <Drawer opened={!!id} onClose={onClose} position="right" size="lg" title={t("summary.drawerTitle")}>
+    <DockedPanel
+      opened={!!id}
+      onClose={onClose}
+      title={t("summary.drawerTitle")}
+      closeLabel={t("summary.closeDrawer")}
+      contentKey={id}
+    >
       {isError ? (
         <ApplicationLoadError error={error} />
       ) : isLoading || !app ? (
-        <Loader />
+        // The summary, At a glance, Open full page, then the activity form under its divider, as on the demo.
+        <Loading gap="md">
+          <ApplicationSummarySkeleton />
+          <Skeleton height={250} radius="xl" />
+          <Skeleton height={30} radius="xl" />
+          <LineSkeleton height={19} width="8rem" />
+          <Skeleton height={138} radius="md" />
+        </Loading>
       ) : (
         <Stack>
           <ApplicationSummary app={app} canReschedule />
@@ -342,7 +381,7 @@ export function ApplicationDrawer({ id, onClose }: { id: string | null; onClose:
           <ApplicationTimeline app={app} />
         </Stack>
       )}
-    </Drawer>
+    </DockedPanel>
   );
 }
 

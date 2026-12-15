@@ -11,7 +11,10 @@ type PluralCode = Codes<
 // gone, fails the type check. This English matches the API's `detail` today; if they drift, the app
 // shows this text and nothing breaks.
 const codes = {
-  agencies_in_use: "agencies {{id}} is still in use",
+  agency_already_deleted: "{{name}} is already deleted.",
+  agency_deleted_no_change: "{{name}} was deleted. Restore it before changing it.",
+  agency_id_deleted: "{{name}} was deleted. Restore it first, or choose another agency.",
+  agency_not_deleted: "{{name}} isn't deleted.",
   application_link_not_found: "link not found on this application",
   attachment_entity_incomplete: "Give both entity_type and entity_id, or neither",
   attachment_entity_type_invalid: "entity_type must be one of {{kinds}}",
@@ -59,6 +62,10 @@ const codes = {
     "A version of this document was sent with {{count}} application(s); remove it from them first.",
   document_version_id_not_found: "document_version_id: {{id}} not found",
   file_is_symlink: "{{path}} is a symlink",
+  // Windows: a note, file or export file another program kept open through every retry (locked-file-retry). Never
+  // names the file: the error can come from saving a note, uploading a file or downloading a backup.
+  file_locked:
+    "A file is open in another program (an editor, antivirus or OneDrive). Close it there and try again.",
   file_outside_files: "{{path}} isn't under files/",
   file_too_large_one: "files can be up to {{count}} MB",
   file_too_large_other: "files can be up to {{count}} MB",

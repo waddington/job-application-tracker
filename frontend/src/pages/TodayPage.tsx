@@ -4,10 +4,9 @@ import {
   Badge,
   Button,
   Card,
-  Grid,
   Group,
-  Loader,
   Progress,
+  Skeleton,
   Stack,
   Text,
   Title,
@@ -19,11 +18,12 @@ import { IconConfetti } from "@tabler/icons-react";
 import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import dayjs from "dayjs";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { InterviewOutcome } from "../components/OutcomeNotes";
 import { CallRescheduleButton, CallRescheduleDialog } from "../components/CallReschedule";
+import { Page } from "../components/Page";
 import {
   NeedsNewTimeBadge,
   RescheduleButton,
@@ -62,10 +62,12 @@ import { ChaseActions } from "../components/ChaseActions";
 import { NewApplicationButton } from "../components/HeaderButtons";
 import { HowItWorks } from "../components/HowItWorks";
 import { PersonChase, waitingOrChased } from "../components/PersonChase";
-import { QueryState } from "../components/QueryState";
+import { Loading, QueryState } from "../components/QueryState";
 import { StageBadge } from "../components/StageBadge";
 import { i18n } from "../i18n";
 import text from "../text.module.css";
+import { barColor } from "../theme";
+import look from "../theme.module.css";
 import { formatDay } from "../utils/format";
 import { roundLabel } from "../utils/rounds";
 import { stageName } from "../utils/stageName";
@@ -190,7 +192,9 @@ function AppLine({
       who={
         <UnstyledButton
           onClick={() => onOpen(row.id)}
-          style={{ display: "block", minWidth: 0 }}
+          data-panel-opener={row.id}
+          // A button shrinks to fit its text otherwise, so a long name ran under the status instead of truncating.
+          style={{ display: "block", width: "100%", minWidth: 0 }}
           aria-label={t("rows.open", { company: row.company_name })}
         >
           <Text fw={600} size="sm" truncate="end">
@@ -249,8 +253,9 @@ function Row({
   );
   return (
     <Stack gap={4}>
-      <Group justify="space-between" wrap="nowrap" align="flex-start" gap="sm">
-        <div style={{ minWidth: 0 }}>{who}</div>
+      {/* The status drops under the name when the column can't fit both with room for a name. */}
+      <Group justify="space-between" wrap="wrap" align="flex-start" gap="sm" style={{ rowGap: 2 }}>
+        <div style={{ flex: "1 1 10em", minWidth: 0 }}>{who}</div>
         <Group gap="xs" wrap="nowrap" style={{ flexShrink: 0 }}>
           {status}
         </Group>
@@ -465,7 +470,7 @@ function Bucket({
 }) {
   const { t } = useTranslation("today");
   return (
-    <Stack gap="sm" id={id} style={{ scrollMarginTop: 72 }}>
+    <Stack gap="sm" id={id} className={classes.bucket} style={{ scrollMarginTop: 72 }}>
       <Group justify="space-between" align="baseline" gap="xs">
         <Group gap="xs">
           <Title order={3}>{title}</Title>
@@ -484,7 +489,7 @@ function Bucket({
           {hint}
         </Text>
       </Group>
-      <Card withBorder padding="md">
+      <Card withBorder>
         <div className={classes.sections}>
           {count === 0 && empty}
           {children}
@@ -531,8 +536,33 @@ function RescheduleDialog({
   return <CallRescheduleDialog key={id} meeting={call} waiting={target.waiting} onClose={onClose} />;
 }
 
-/** A stage's colour, one shade darker, for its dot in the pipeline's legend. */
-const shade = (color: string) => `${color}.6`;
+/** Today's shape while it loads: the strip of numbers, then the groups of lists, laid out as the page's are. */
+function TodaySkeleton() {
+  return (
+    <Loading>
+      <Skeleton height={93} radius="md" mb={6} />
+      <div className={classes.groupsRoom}>
+        <div className={classes.groups}>
+          <div>
+            <Skeleton height={24} width={200} radius="sm" mb={12} />
+            <Skeleton height={600} radius="md" />
+          </div>
+          <div className={classes.ahead}>
+            {[0, 1].map((i) => (
+              <div key={i}>
+                <Skeleton height={24} width={200} radius="sm" mb={12} />
+                <Skeleton height={400} radius="md" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Loading>
+  );
+}
+
+/** A stage's dot in the pipeline's key, in its bar's pastel. */
+const dotStyle = (color: string) => ({ "--key-dot": barColor(color) }) as CSSProperties;
 
 /**
  * The home page: what's yours to do now, what's coming up and who you're waiting on, under a
@@ -686,7 +716,7 @@ export function TodayPage() {
   ].filter(Boolean);
 
   return (
-    <Stack maw={1600}>
+    <Page>
       <Group justify="space-between" align="flex-end">
         <div>
           <Title order={2}>{t("title")}</Title>
@@ -697,13 +727,13 @@ export function TodayPage() {
       </Group>
 
       {isLoading || waitForApps || settling ? (
-        <Loader />
+        <TodaySkeleton />
       ) : !data ? (
         <Text c="red" size="sm">
           {t("loadFailed")}
         </Text>
       ) : blank ? (
-        <Card withBorder padding="lg">
+        <Card withBorder>
           <Title order={3} size="h4" mb="xs">
             {t("gettingStarted.title")}
           </Title>
@@ -718,7 +748,7 @@ export function TodayPage() {
       ) : (
         <>
           {fresh && (
-            <Card withBorder padding="md">
+            <Card withBorder>
               <Group justify="space-between" wrap="wrap" gap="sm">
                 <div>
                   <Title order={3} size="h5">
@@ -737,7 +767,7 @@ export function TodayPage() {
           )}
 
           {rows && (
-            <Card withBorder padding="sm">
+            <Card withBorder>
               <Group gap="lg" wrap="wrap" mb={pipeline.length ? 8 : 0}>
                 <Anchor component={Link} to="/applications" size="sm" c="var(--mantine-color-text)">
                   <Trans t={t} i18nKey="numbers.active" count={active.length} components={{ b: <b /> }} />
@@ -751,7 +781,7 @@ export function TodayPage() {
               </Group>
               {pipeline.length > 0 && (
                 <>
-                  <Progress.Root size={16} aria-label={t("numbers.pipeline")}>
+                  <Progress.Root size={16} className={look.segments} aria-label={t("numbers.pipeline")}>
                     {pipeline.map(({ stage, count }) => (
                       <Tooltip
                         key={stage.id}
@@ -766,10 +796,8 @@ export function TodayPage() {
                   <Group gap="md" mt={6}>
                     {pipeline.map(({ stage, count }) => (
                       <Text key={stage.id} size="xs" c="dimmed">
-                        <Text span c={shade(stage.color)} fw={700}>
-                          ●
-                        </Text>{" "}
-                        {stageName(stage)} {count}
+                        <span className={look.keyDot} style={dotStyle(stage.color)} /> {stageName(stage)}{" "}
+                        {count}
                       </Text>
                     ))}
                   </Group>
@@ -778,14 +806,15 @@ export function TodayPage() {
             </Card>
           )}
 
-          {/* Wide screens: what to do now on the left, what's ahead and who you're waiting on beside it.
+          {/* What to do now, what's ahead and who you're waiting on: three columns when the page has room,
+              Your move beside the other two at mid widths, stacked when narrow (TodayPage.module.css).
               Dimmed, but still there and usable, while it shows yesterday's lists as a new day loads. */}
-          <Grid
-            gap="xl"
-            aria-busy={isPlaceholderData || undefined}
-            style={{ opacity: isPlaceholderData ? 0.6 : undefined, transition: "opacity 150ms" }}
-          >
-            <Grid.Col span={{ base: 12, lg: 7 }}>
+          <div className={classes.groupsRoom}>
+            <div
+              className={classes.groups}
+              aria-busy={isPlaceholderData || undefined}
+              style={{ opacity: isPlaceholderData ? 0.6 : undefined, transition: "opacity 150ms" }}
+            >
               <Bucket
                 id="your-move"
                 title={t("yourMove.title")}
@@ -907,7 +936,7 @@ export function TodayPage() {
                       onOpen={setOpenId}
                       detail={t("rows.followUpDue", { date: formatDate(r.follow_up_on) })}
                       action={
-                        <Group gap={4} wrap="nowrap">
+                        <Group gap={4} wrap="wrap">
                           <FollowedUpButton row={r} />
                           <ChaseActions row={r} />
                         </Group>
@@ -925,10 +954,8 @@ export function TodayPage() {
                   ))}
                 </Section>
               </Bucket>
-            </Grid.Col>
 
-            <Grid.Col span={{ base: 12, lg: 5 }}>
-              <Stack gap="xl">
+              <div className={classes.ahead}>
                 <Bucket
                   id="coming-up"
                   title={t("comingUp.title")}
@@ -971,7 +998,7 @@ export function TodayPage() {
                           </Text>
                         }
                         action={
-                          <Group gap={4} wrap="nowrap">
+                          <Group gap={4} wrap="wrap">
                             <ApplicationWaiting
                               id={r.id}
                               since={r.awaiting_reply_since}
@@ -1003,9 +1030,9 @@ export function TodayPage() {
                     ))}
                   </Section>
                 </Bucket>
-              </Stack>
-            </Grid.Col>
-          </Grid>
+              </div>
+            </div>
+          </div>
 
           <Accordion variant="contained" multiple>
             <Accordion.Item value="recent">
@@ -1042,6 +1069,6 @@ export function TodayPage() {
       {rescheduling && (
         <RescheduleDialog target={rescheduling} data={data} onClose={() => setRescheduling(null)} />
       )}
-    </Stack>
+    </Page>
   );
 }

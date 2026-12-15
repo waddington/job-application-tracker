@@ -3,8 +3,7 @@ import {
   Badge,
   Card,
   Group,
-  Loader,
-  Stack,
+  Skeleton,
   Switch,
   Table,
   Text,
@@ -19,7 +18,11 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { headline, money, OFFER_STATUS, useOffers, type Offer } from "../api/offerHooks";
+import { Page } from "../components/Page";
+import { TableSkeleton } from "../components/PageSkeleton";
+import { Pending } from "../components/QueryState";
 import { RecruiterLine } from "../components/RecruiterLine";
+import { SideScroll } from "../components/SideScroll";
 import { i18n } from "../i18n";
 import { formatDate } from "../utils/time";
 
@@ -93,7 +96,8 @@ function rows(t: TFunction<"offers">): { label: string; cell: (o: Offer) => Reac
 export function OffersPage() {
   const { t } = useTranslation("offers");
   const [showClosed, setShowClosed] = useState(false);
-  const { data, isLoading } = useOffers({});
+  const query = useOffers({});
+  const { data } = query;
   const offers = (data ?? [])
     .filter((o) => showClosed || o.status === "pending" || o.status === "accepted")
     .sort((a, b) => (b.annual_value ?? -1) - (a.annual_value ?? -1));
@@ -104,7 +108,7 @@ export function OffersPage() {
   const best = offers.find((o) => (o.currency ?? "") === main && o.annual_value != null);
 
   return (
-    <Stack maw={1200}>
+    <Page>
       <Group justify="space-between" wrap="wrap">
         <Group gap="sm">
           <IconCash size={26} stroke={1.6} />
@@ -116,8 +120,16 @@ export function OffersPage() {
           onChange={(e) => setShowClosed(e.currentTarget.checked)}
         />
       </Group>
-      {isLoading ? (
-        <Loader />
+      {data === undefined ? (
+        <Pending
+          query={query}
+          skeleton={
+            <Card withBorder>
+              <Skeleton height={17} width="60%" radius="sm" mb={24} />
+              <TableSkeleton rows={12} rowHeight={47} headHeight={66} />
+            </Card>
+          }
+        />
       ) : !offers.length ? (
         <Card withBorder>
           <Text c="dimmed" size="sm">
@@ -129,9 +141,17 @@ export function OffersPage() {
           <Text size="sm" c="dimmed" mb="sm">
             {t("page.explain")}
           </Text>
-          <Table.ScrollContainer minWidth={240 + 220 * offers.length}>
-            <Table withColumnBorders verticalSpacing="sm">
-              <Table.Thead>
+          {/* One table across the page, each offer's column at most about 420 px so a few don't stretch across a
+              wide screen; on a phone it scrolls sideways inside its card, never the page. */}
+          <SideScroll>
+            <Table
+              withColumnBorders
+              verticalSpacing="sm"
+              miw={240 + 220 * offers.length}
+              maw={160 + 420 * offers.length} // the labels take about 160 px, each offer about 420
+            >
+              {/* Each column is an offer, headed by its company and role: names, not labels. */}
+              <Table.Thead data-records>
                 <Table.Tr>
                   <Table.Th w={160}>
                     <VisuallyHidden>{t("page.detail")}</VisuallyHidden>
@@ -180,9 +200,9 @@ export function OffersPage() {
                 ))}
               </Table.Tbody>
             </Table>
-          </Table.ScrollContainer>
+          </SideScroll>
         </Card>
       )}
-    </Stack>
+    </Page>
   );
 }

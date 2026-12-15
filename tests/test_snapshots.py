@@ -12,7 +12,7 @@ from jat.db import db_path, make_engine, migrate
 from jat.platform import lock_path, snapshots_allowed
 from jat.snapshot.git import SnapshotError, SnapshotService, debounce_from_config
 
-# Snapshots are on by default everywhere with windows-snapshots (docs/rfc/windows.md step 2).
+# Snapshots are on by default everywhere, including Windows.
 
 
 def git(repo, *args):
@@ -22,7 +22,7 @@ def git(repo, *args):
 @pytest.fixture
 def data_repo(git_repo):
     (git_repo / "README.md").write_text("private notes\n")  # a user file the app must never stage
-    init_data_dir(git_repo, windows_snapshots=True)  # commit the layout on Windows too
+    init_data_dir(git_repo)  # commit the layout on Windows too
     migrate(db_path(git_repo))
     return git_repo
 
@@ -188,9 +188,9 @@ def windows(monkeypatch):
 
 def test_snapshots_allowed_everywhere(monkeypatch):
     monkeypatch.setattr("jat.platform.IS_WINDOWS", False)
-    assert snapshots_allowed() and snapshots_allowed(False) and snapshots_allowed(True)
+    assert snapshots_allowed()
     monkeypatch.setattr("jat.platform.IS_WINDOWS", True)
-    assert snapshots_allowed() and snapshots_allowed(False) and snapshots_allowed(True)
+    assert snapshots_allowed()
 
 
 def test_windows_snapshots_run_by_default(data_repo, windows):

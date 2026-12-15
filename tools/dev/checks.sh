@@ -1,8 +1,9 @@
 #!/bin/bash
 # Every check CLAUDE.md (Git) lists, on the current commit, printing PASS or FAIL for each.
 # usage: tools/dev/checks.sh [--no-e2e | --website]   (from the checkout's root; --no-e2e when every changed
-# file is on CLAUDE.md's browser-test skip list; --website for a website-only PR, see CLAUDE.md). Takes about
-# 10 minutes with e2e: run it in the background.
+# file is on CLAUDE.md's browser-test skip list, or is a version bump's own line; --website for a website-only PR,
+# see CLAUDE.md; both refuse otherwise). --no-e2e runs the website's checks too when website/ changed.
+# Takes about 11 minutes with e2e: run it in the background.
 source "$(dirname "$0")/env.sh"
 case "$*" in
   "" | --no-e2e | --website) ;;
@@ -10,42 +11,17 @@ case "$*" in
 esac
 need_root
 clean_env
-if [ "$1" = "--website" ]; then
-  # Only for a PR that changes the website and nothing the app is built from (Kai, 2026-11-12). Refuse
-  # otherwise (fail closed): every changed file, committed or not, must be under website/, docs/, the
-  # changelog, CLAUDE.md, the website's workflow or maintainer tooling; a version-bump file must equal main's
-  # copy with only its own version line changed (tools/dev/version_only.py), be a regular file and keep its mode.
-  command -v python3 >/dev/null || { echo "--website: needs python3" >&2; exit 2; }
-  git fetch -q origin main || echo "--website: couldn't fetch origin/main; checking against the last fetched one"
-  base=$(git merge-base HEAD origin/main) && [ -n "$base" ] || { echo "--website: no merge base with origin/main" >&2; exit 2; }
-  ver() { sed -n 's/^__version__ = "\(.*\)"$/\1/p'; }
-  old=$(git show "$base:src/jat/__init__.py" | ver)
-  new=$(ver < src/jat/__init__.py)
-  semver='^[0-9]+\.[0-9]+\.[0-9]+$'
-  [[ "$old" =~ $semver && "$new" =~ $semver ]] || { echo "--website: can't read the version" >&2; exit 2; }
-  # Out of scope: gitignored files (e.g. a local .env), which no PR can carry anyway.
-  bump='^(pyproject\.toml|uv\.lock|src/jat/__init__\.py|frontend/package\.json|frontend/openapi\.json|frontend/src/api/schema\.d\.ts)$'
-  ok='^(website/|docs/|CHANGELOG\.md$|CLAUDE\.md$|\.github/workflows/website\.yml$|tools/dev/|tests/dev/|tools/pm/|tests/pm/)'
-  names=$(mktemp)
-  trap 'rm -f "$names"' EXIT
-  { git diff --name-only -z --no-renames "$base" && git ls-files -z --others --exclude-standard; } > "$names" ||
-    { echo "--website: couldn't list the changed files" >&2; exit 2; }
-  bad=0
-  while IFS= read -r -d '' f; do
-    if [[ "$f" =~ $ok ]]; then continue; fi
-    if [[ "$f" =~ $bump ]]; then
-      if [ -f "$f" ] && [ ! -L "$f" ] && ! git diff --summary "$base" -- "$f" | grep -q "mode change" &&
-        git show "$base:$f" 2>/dev/null | python3 "$DEV/version_only.py" "$f" "$old" "$new"; then
-        continue
-      fi
-      echo "--website: $f changes more than its version line ($old → $new)"
-    else
-      echo "--website: $f isn't a website-only file"
-    fi
-    bad=1
-  done < "$names"
-  rm -f "$names"
-  [ $bad = 0 ] || { echo "Run the full checks instead." >&2; exit 2; }
+# --website and --no-e2e skip checks, so first make sure nothing they skip could be affected (fail closed):
+# tools/dev/scope.sh checks every changed file against CLAUDE.md's list for the mode.
+# It runs again after the re-run under the lock below: on purpose, so no inherited HEAVY_TESTS_LOCKED can skip it.
+site=0
+if [ -n "$1" ]; then
+  scoped=$(bash "$DEV/scope.sh" "$1")
+  rc=$?
+  if [ -n "$scoped" ]; then echo "$scoped"; fi
+  [ $rc = 0 ] || exit 2
+  # The words scope.sh prints (tests/dev/test_scope.py holds the two together).
+  case "$scoped" in *"the website's checks run too"*) site=1 ;; esac
 fi
 # One heavy run at a time across worktrees, at the lowest CPU and disk priority.
 # Without flock or ionice (macOS), it runs anyway: pnpm test and pnpm e2e still take their own lock.
@@ -69,13 +45,16 @@ check() {
     fail=1
   fi
 }
-if [ "$1" = "--website" ]; then
-  pnpm --dir website install --frozen-lockfile --silent
-  check pm-and-dev-tests uv run pytest -q tests/pm tests/dev
-  check ruff uv run ruff check tools tests/dev tests/pm
+website_checks() {
+  check website-install pnpm --dir website install --frozen-lockfile
   check website-format pnpm --dir website format:check
   check website-check pnpm --dir website check
   check website-build pnpm --dir website build
+}
+if [ "$1" = "--website" ]; then
+  check dev-tests uv run pytest -q tests/dev
+  check ruff uv run ruff check tools tests/dev
+  website_checks
   echo "SKIP pytest, frontend checks, unit and e2e (--website: only website, docs, tooling and version lines changed)"
   echo "ALL DONE fail=$fail"
   exit $fail
@@ -89,6 +68,7 @@ check typecheck pnpm --dir frontend typecheck
 check unit pnpm --dir frontend test
 if [ "$1" = "--no-e2e" ]; then
   echo "SKIP e2e (--no-e2e)"
+  if [ $site = 1 ]; then website_checks; fi
 else
   check e2e pnpm --dir frontend e2e
 fi

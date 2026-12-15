@@ -16,6 +16,7 @@ from fastapi import APIRouter, Query, Request
 from pydantic import AwareDatetime, BaseModel
 from sqlalchemy import select
 
+from ..db import agency_ref
 from ..db.models import (
     Agency,
     Application,
@@ -132,6 +133,7 @@ class TimelineItem(BaseModel):
     company_name: str | None = None
     agency_id: str | None = None
     agency_name: str | None = None
+    agency_deleted: bool = False  # the agency was deleted: still named, marked
     people: list[TimelinePerson] = []
     archived: bool = False  # on an archived application
     stage_move: TimelineStageMove | None = None
@@ -264,7 +266,7 @@ def timeline(
             company_id=c.id,
             company_name=c.name,
             agency_id=ag.id if ag else None,
-            agency_name=ag.name if ag else None,
+            **agency_ref.fields(ag),
             people=who,
             archived=a.archived,
             **fields,
@@ -276,7 +278,7 @@ def timeline(
             company_id=co.id if co else None,
             company_name=co.name if co else None,
             agency_id=ag.id if ag else None,
-            agency_name=ag.name if ag else None,
+            **agency_ref.fields(ag),
             people=[TimelinePerson(id=c.id, name=c.name)],
             **fields,
         )
@@ -434,7 +436,7 @@ def timeline(
             base |= dict(
                 people=[TimelinePerson(id=who.id, name=who.name)],
                 agency_id=ag.id if ag else None,
-                agency_name=ag.name if ag else None,
+                **agency_ref.fields(ag),
             )
             items.append(
                 TimelineItem(
@@ -497,7 +499,7 @@ def timeline(
                 kind="agency",
                 title=f"Added agency {ag.name}",
                 agency_id=ag.id,
-                agency_name=ag.name,
+                **agency_ref.fields(ag),
             )
         )
     for c in contacts.values():
@@ -600,7 +602,7 @@ def timeline(
                 company_id=co.id if co else None,
                 company_name=co.name if co else None,
                 agency_id=ag.id if ag else None,
-                agency_name=ag.name if ag else None,
+                **agency_ref.fields(ag),
                 people=who,
             )
         )

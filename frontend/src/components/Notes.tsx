@@ -3,7 +3,8 @@ import {
   Button,
   Card,
   Group,
-  Loader,
+  SimpleGrid,
+  Skeleton,
   Stack,
   Text,
   Title,
@@ -18,11 +19,18 @@ import { useDeleteNote, useNote, useNotes, type Note, type NoteSummary } from ".
 import { formatDateTime } from "../utils/time";
 import { Markdown } from "./Markdown";
 import { NoteEditorModal } from "./NoteEditorModal";
+import { Pending } from "./QueryState";
+
+/** A few lines of text while something loads: what the note's body or its list will be. */
+const lines = (count: number) =>
+  Array.from({ length: count }, (_, i) => <Skeleton key={i} height={20} radius="sm" />);
 
 function NoteBody({ id }: { id: string }) {
   const { t } = useTranslation("notes");
-  const { data } = useNote(id);
-  if (!data) return <Loader size="xs" />;
+  const query = useNote(id);
+  const { data } = query;
+  // Its text's first lines while it loads (the excerpt it replaces is two); the failed line with Retry.
+  if (!data) return <Pending query={query} skeleton={lines(3)} />;
   return data.body.trim() ? (
     <Markdown>{data.body}</Markdown>
   ) : (
@@ -38,7 +46,7 @@ function NoteItem({ note, onEdit }: { note: NoteSummary; onEdit: (id: string) =>
   const remove = useDeleteNote();
   const Chevron = open ? IconChevronDown : IconChevronRight;
   return (
-    <Card withBorder padding="sm">
+    <Card withBorder>
       <Group justify="space-between" align="flex-start" wrap="nowrap">
         <UnstyledButton
           onClick={() => setOpen((o) => !o)}
@@ -109,14 +117,44 @@ function EditExisting({ id, onClose }: { id: string; onClose: () => void }) {
   return <NoteEditorModal key={id} opened onClose={onClose} note={data as Note} />;
 }
 
-/** A list of notes, each expandable to its rendered Markdown, with edit and delete. */
-export function NotesList({ notes, empty }: { notes: NoteSummary[]; empty: string }) {
+/**
+ * The Notes page's grid, laid out by the list's own width (docs/rfc/app-redesign.md §2, Pages): a column for about
+ * every 400 px up to five, so 2 at a 1,440 px window, 4 at 1,920 and 5 at 2,560. Each card keeps its own height (an
+ * opened note grows alone) and a row's cards start level.
+ */
+export const NOTE_COLUMNS = { base: 1, "720px": 2, "1200px": 3, "1560px": 4, "2100px": 5 };
+
+/**
+ * A list of notes, each expandable to its rendered Markdown, with edit and delete: one under another, or as a grid
+ * of cards (`grid`, the Notes page), in the same order either way, row by row.
+ */
+export function NotesList({
+  notes,
+  empty,
+  grid = false,
+}: {
+  notes: NoteSummary[];
+  empty: string;
+  grid?: boolean;
+}) {
   const [editing, setEditing] = useState<string | null>(null);
+  const items = notes.map((n) => <NoteItem key={n.id} note={n} onEdit={setEditing} />);
   return (
     <Stack gap="xs">
-      {notes.map((n) => (
-        <NoteItem key={n.id} note={n} onEdit={setEditing} />
-      ))}
+      {grid && notes.length ? (
+        <SimpleGrid
+          type="container"
+          cols={NOTE_COLUMNS}
+          spacing="sm"
+          verticalSpacing="sm"
+          style={{ alignItems: "start" }}
+          data-notes-grid
+        >
+          {items}
+        </SimpleGrid>
+      ) : (
+        items
+      )}
       {!notes.length && (
         <Text size="sm" c="dimmed">
           {empty}
@@ -131,10 +169,12 @@ export function NotesList({ notes, empty }: { notes: NoteSummary[]; empty: strin
 /** Notes attached to one thing (an application, company, agency…), for its page. */
 export function NotesCard({ entity }: { entity: string }) {
   const { t } = useTranslation("notes");
-  const { data: notes } = useNotes({ entity });
+  const query = useNotes({ entity });
+  const notes = query.data;
   const [adding, setAdding] = useState(false);
   return (
-    <Card withBorder>
+    // A well: it holds a card per note.
+    <Card withBorder variant="well">
       <Stack gap="sm">
         <Group justify="space-between">
           <Title order={4}>{t("card.title")}</Title>
@@ -147,7 +187,12 @@ export function NotesCard({ entity }: { entity: string }) {
             {t("card.add")}
           </Button>
         </Group>
-        {notes ? <NotesList notes={notes} empty={t("card.none")} /> : <Loader size="sm" />}
+        {/* Most have none yet: the empty text's line while it loads. */}
+        {notes ? (
+          <NotesList notes={notes} empty={t("card.none")} />
+        ) : (
+          <Pending query={query} skeleton={lines(1)} />
+        )}
       </Stack>
       {adding && (
         <NoteEditorModal opened onClose={() => setAdding(false)} note={null} defaultLinks={[entity]} />

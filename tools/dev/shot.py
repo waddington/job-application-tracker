@@ -2,7 +2,7 @@
 
 usage: uv run --with playwright python tools/dev/shot.py <base url> <out prefix> <path>[@light][@375][@full] ...
 Dark at 1440 px by default; @light, @375 (phone width) and @full (whole page) change that.
-Works for the app (a demo server, never Kai's tracker on 8770) and the PM dashboard (8767).
+Works for the app (a demo server, never Kai's tracker on 8770) and any other local page.
 """
 
 import sys

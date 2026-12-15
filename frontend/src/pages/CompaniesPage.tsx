@@ -4,7 +4,6 @@ import {
   Button,
   Card,
   Group,
-  Loader,
   Modal,
   Stack,
   Table,
@@ -20,7 +19,12 @@ import { Trans, useTranslation } from "react-i18next";
 
 import { useCreateCompany } from "../api/detailHooks";
 import { useApplications, useCompanies } from "../api/hooks";
+import { Page } from "../components/Page";
+import { TableSkeleton } from "../components/PageSkeleton";
+import { Pending } from "../components/QueryState";
+import { SideScroll } from "../components/SideScroll";
 import text from "../text.module.css";
+import { foldIncludes } from "../utils/fold";
 
 const companyPath = (id: string) => `/companies/${id}`;
 const WEB_LINK = /^https?:\/\//;
@@ -76,7 +80,8 @@ function NewCompanyModal({ opened, onClose }: { opened: boolean; onClose: () => 
 
 export function CompaniesPage() {
   const { t } = useTranslation("people");
-  const { data: companies, isLoading } = useCompanies();
+  const companiesQuery = useCompanies();
+  const companies = companiesQuery.data;
   const { data: apps } = useApplications({});
   const [q, setQ] = useState("");
   const [creating, setCreating] = useState(false);
@@ -90,10 +95,10 @@ export function CompaniesPage() {
     if (a.stale) s.stale += 1;
     stats.set(a.company_id, s);
   }
-  const shown = (companies ?? []).filter((c) => c.name.toLowerCase().includes(q.trim().toLowerCase()));
+  const shown = (companies ?? []).filter((c) => foldIncludes(c.name, q));
 
   return (
-    <Stack>
+    <Page>
       <Group justify="space-between">
         <Group gap="sm">
           <IconBuilding size={26} stroke={1.6} />
@@ -114,10 +119,18 @@ export function CompaniesPage() {
         value={q}
         onChange={(e) => setQ(e.currentTarget.value)}
         w={300}
+        maw="100%"
         aria-label={t("companies.search")}
       />
-      {isLoading ? (
-        <Loader />
+      {companies === undefined ? (
+        <Pending
+          query={companiesQuery}
+          skeleton={
+            <Card padding="md">
+              <TableSkeleton rows={8} rowHeight={47} headHeight={37} />
+            </Card>
+          }
+        />
       ) : !shown.length ? (
         <Card withBorder p="xl">
           <Text ta="center" c="dimmed">
@@ -125,56 +138,61 @@ export function CompaniesPage() {
           </Text>
         </Card>
       ) : (
-        <Table highlightOnHover verticalSpacing="sm">
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th>{t("companies.company")}</Table.Th>
-              <Table.Th className={text.keepWords}>{t("companies.applications")}</Table.Th>
-              <Table.Th className={text.keepWords}>{t("companies.inProgress")}</Table.Th>
-              <Table.Th>{t("companies.website")}</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
-            {shown.map((c) => {
-              const s = stats.get(c.id);
-              const open = () => void navigate({ to: companyPath(c.id) });
-              return (
-                <Table.Tr
-                  key={c.id}
-                  onClick={open}
-                  onKeyDown={(e) => e.key === "Enter" && open()}
-                  tabIndex={0}
-                  style={{ cursor: "pointer" }}
-                  aria-label={t("companies.open", { name: c.name })}
-                >
-                  <Table.Td fw={600}>{c.name}</Table.Td>
-                  <Table.Td>{s?.total ?? 0}</Table.Td>
-                  <Table.Td>
-                    {s?.active ?? 0}
-                    {s?.stale ? (
-                      <Text span c="red" size="xs" ml={6} className={text.keepWords}>
-                        {t("companies.toChase", { count: s.stale })}
-                      </Text>
-                    ) : null}
-                  </Table.Td>
-                  <Table.Td>
-                    {c.website && (
-                      <Anchor
-                        href={c.website}
-                        target="_blank"
-                        rel="noreferrer"
-                        size="sm"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        {c.website.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-                      </Anchor>
-                    )}
-                  </Table.Td>
+        // On a soft card, as the Applications list is; on a phone the table scrolls sideways inside it.
+        <Card padding="md">
+          <SideScroll>
+            <Table highlightOnHover verticalSpacing="sm" miw={560}>
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th>{t("companies.company")}</Table.Th>
+                  <Table.Th className={text.keepWords}>{t("companies.applications")}</Table.Th>
+                  <Table.Th className={text.keepWords}>{t("companies.inProgress")}</Table.Th>
+                  <Table.Th>{t("companies.website")}</Table.Th>
                 </Table.Tr>
-              );
-            })}
-          </Table.Tbody>
-        </Table>
+              </Table.Thead>
+              <Table.Tbody>
+                {shown.map((c) => {
+                  const s = stats.get(c.id);
+                  const open = () => void navigate({ to: companyPath(c.id) });
+                  return (
+                    <Table.Tr
+                      key={c.id}
+                      onClick={open}
+                      onKeyDown={(e) => e.key === "Enter" && open()}
+                      tabIndex={0}
+                      style={{ cursor: "pointer" }}
+                      aria-label={t("companies.open", { name: c.name })}
+                    >
+                      <Table.Td fw={600}>{c.name}</Table.Td>
+                      <Table.Td>{s?.total ?? 0}</Table.Td>
+                      <Table.Td>
+                        {s?.active ?? 0}
+                        {s?.stale ? (
+                          <Text span c="red" size="xs" ml={6} className={text.keepWords}>
+                            {t("companies.toChase", { count: s.stale })}
+                          </Text>
+                        ) : null}
+                      </Table.Td>
+                      <Table.Td>
+                        {c.website && (
+                          <Anchor
+                            href={c.website}
+                            target="_blank"
+                            rel="noreferrer"
+                            size="sm"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            {c.website.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                          </Anchor>
+                        )}
+                      </Table.Td>
+                    </Table.Tr>
+                  );
+                })}
+              </Table.Tbody>
+            </Table>
+          </SideScroll>
+        </Card>
       )}
       <NewCompanyModal opened={creating} onClose={() => setCreating(false)} />
       <Text size="xs" c="dimmed">
@@ -184,6 +202,6 @@ export function CompaniesPage() {
           components={{ apps: <Anchor component={Link} to="/applications" /> }}
         />
       </Text>
-    </Stack>
+    </Page>
   );
 }

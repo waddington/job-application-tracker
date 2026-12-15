@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/screenshots/readme-hero.svg" width="100%" alt="Job Application Tracker: track every application, recruiter and interview. A recruiter pitched a role, you applied, an interview got booked. A job search tracker that runs on your own computer. No AI. No cloud. No account. No tracking.">
+
 # 🎯 Job Application Tracker
 
 English · [简体中文](README.zh-CN.md)
@@ -51,6 +53,8 @@ way tech hiring actually works:
   conversion and time per stage, direct vs recruiter outcomes and a scorecard for every
   recruiter and agency.
 
+<img src="docs/screenshots/readme-stages.svg" width="100%" alt="How an application moves: Interested, Applied, Screen, Interviewing, Final, Offer, Accepted; or it ends as Declined, Rejected, Withdrawn or Ghosted. Any stage to any stage, every move timestamped, with undo.">
+
 ## 🔒 Yours, and only yours
 
 - **No AI.** Nothing reads, summarises, scores or uploads your notes, CVs or emails.
@@ -64,32 +68,24 @@ way tech hiring actually works:
   automatically; `jat push` sends it to your own private remote. Or download a single zip.
 - **No scraping.** It tracks the applications *you* make; it's not a job-search engine.
 
+<img src="docs/screenshots/readme-data.svg" width="100%" alt="Where your data lives: your browser talks to the app on 127.0.0.1, which keeps everything in your folder (tracker.sqlite3, export/*.jsonl, notes/*.md, files/), all on your computer; jat push copies it to your private remote, only if you want it.">
+
 ## 📸 Screenshots
 
 *All names and companies below are made-up demo data (`scripts/seed_demo.py`).*
 
 ![A quick tour: the home page, what to chase, the Kanban board, a recruiter with calls and the roles they pitched, a role's page, offers side by side, the Sankey funnel, the Timeline and search](docs/screenshots/demo.gif)
 
-**Today, the home page.** Everything that needs you, sorted by what you do about it: **Your
-move** (replies to read, offers to answer, how did it go?, to-dos, follow-ups, roles to
-decide), **Coming up** (interviews, calls and dated to-dos) and **Waiting on them** (who
-you're waiting to hear back from, and what's gone quiet), under one line of numbers and the
-pipeline. Each item is a tile, and most keep their buttons faint until you point at them.
+**Today, the home page:** your move, what's coming up, and who you're waiting on.
 
-![Today: active applications, interviews and offers in one line with the pipeline; Your move with replies to read, offers, a call to mark, to-dos, a follow-up and roles to decide; Coming up; and Waiting on them](docs/screenshots/overview.png)
+![Today: active applications, interviews and offers in one line with the pipeline; Your move with replies to read, offers, a call to mark and to-dos; Coming up; and Waiting on them](docs/screenshots/overview.png)
 
-**Kanban board.** Drag applications between stages, see who's gone quiet (red) and which
-interview round each one is at.
-
-![Kanban board of job applications by stage, with interview round badges](docs/screenshots/board.png)
-
-**Insights: the whole picture.** One Sankey diagram of every role, from where it came from
-(through a recruiter, a referral, or you found it) to passing on it, deciding, or applying and
-how far it got, with what's still waiting just after each stage: deciding whether to apply,
-waiting to hear back, still interviewing, deciding on an offer. A second tab follows just
-applications, filtered by route. Date range and counts on hover for both.
-
-![Sankey diagram of a whole job search: roles through a recruiter, referred or found yourself, flowing through interested, applied, screen, interviewing, final and offer, to deciding whether to apply, waiting to hear back, still interviewing, deciding on the offer, decided not to apply, rejected, withdrawn and ghosted](docs/screenshots/insights.png)
+<table>
+<tr>
+<td width="50%"><b>Board</b>: drag between stages, see what's gone quiet<br><img src="docs/screenshots/board.png" width="100%" alt="Kanban board of job applications by stage, with interview round badges"></td>
+<td width="50%"><b>Insights</b>: your whole search in one picture<br><img src="docs/screenshots/insights.png" width="100%" alt="Sankey diagram of a whole job search: roles through a recruiter, referred or found yourself, flowing through interested, applied, screen, interviewing, final and offer, to deciding whether to apply, waiting to hear back, still interviewing, deciding on the offer, decided not to apply, rejected, withdrawn and ghosted"></td>
+</tr>
+</table>
 
 <details>
 <summary><b>More screenshots</b>: who you're waiting on, a recruiter's page, roles, the Timeline, an application, insights, CVs compared, offers and search</summary>
@@ -104,16 +100,16 @@ quiet. Heard back, follow up, snooze or mark Ghosted in one click.
 went, add the roles they mentioned, then apply, mark interested or pass on each. Every person has a page
 like this, and its **Timeline** button shows their calls, pitches, applications and notes over time.
 
-![A recruiter's page: where things stand with them, Timeline, Edit and Merge buttons, a booked video call with an agenda, a past call with the three roles it brought up, and the roles they've mentioned](docs/screenshots/person.png)
+![A recruiter's page: where things stand with them and how fast they usually reply, Timeline, Edit and Merge buttons, a booked video call with an agenda, a past call with the three roles it brought up, and the roles they've mentioned](docs/screenshots/person.png)
 
 **Roles to decide.** Everything you might go for, before you apply. **Apply** makes the
 application through whoever pitched it; **Interested** tracks it without applying yet; **Pass**
 keeps your reason. Each role has its own page:
 drop the job description on it and it follows the role onto your application.
 
-![Roles to decide: two pitched roles with pay, source and Apply or Pass buttons](docs/screenshots/roles.png)
+![Roles to decide: three pitched roles with their source, pay where known, and Apply, Interested or Pass buttons](docs/screenshots/roles.png)
 
-![A role's page: pay and terms, the recruiter and call it came from, notes, to-dos and the job description PDF](docs/screenshots/role.png)
+![A role's page: pay and terms, the recruiter and call it came from, notes, to-dos, files and links](docs/screenshots/role.png)
 
 **Timeline of everything.** Calls, roles pitched and passed, stage moves, messages,
 interviews, offers and notes, as a list by day or as lanes against time: one row per role, so
@@ -154,11 +150,11 @@ to applications, roles or recruiters as plain files? It spots identical ones and
 <td width="50%"><b>Recruiter CRM</b>: agencies, recruiters and every way to reach them<br><img src="docs/screenshots/recruiters.png" width="100%" alt="Recruiters as tiles, A to Z, with agency chips and contact details"></td>
 </tr>
 <tr>
-<td width="50%"><b>CV and cover-letter versions</b>, and where each one was sent<br><img src="docs/screenshots/documents.png" width="100%" alt="A CV with two versions, one sent"></td>
+<td width="50%"><b>CV and cover-letter versions</b>, and where each one was sent<br><img src="docs/screenshots/documents.png" width="100%" alt="Documents as cards: a CV with two versions, a cover letter, a portfolio, and CV files you've attached"></td>
 <td width="50%"><b>Offers side by side</b>: a salary package against a contract day rate, worth-a-year first<br><img src="docs/screenshots/offers.png" width="100%" alt="Two offers compared: a permanent salary package and a contract day rate"></td>
 </tr>
 <tr>
-<td width="50%"><b>Search everything</b> (press <kbd>/</kbd>): applications, people, notes, debriefs, calls, emails<br><img src="docs/screenshots/search.png" width="100%" alt="Search results for system design: an interview round, a timeline entry and a link"></td>
+<td width="50%"><b>Search everything</b> (press <kbd>/</kbd>): applications, people, notes, debriefs, calls, emails<br><img src="docs/screenshots/search.png" width="100%" alt="Search results for Alex: a person, a note, timeline entries, applications and a link"></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -170,6 +166,18 @@ to applications, roles or recruiters as plain files? It spots identical ones and
 Version 1.0: ready and in daily use for a real job search. See the [changelog](CHANGELOG.md),
 the [releases](https://github.com/waddington/job-application-tracker/releases) and the
 [user guide](docs/guide/README.md).
+
+- 📋 **Track and chase:** every application on a list or board, and who to chase today.
+- 💻 **Interviews:** rounds, take-home tasks, prep and debriefs, on a calendar.
+- 🧑‍💼 **Recruiters and people:** calls, the roles they pitched, how fast they reply.
+- 📝 **Notes and files:** Markdown notes, links, emails and every CV version you sent.
+- 📊 **Insights:** where your search goes, which CV works, which recruiters deliver.
+- 💷 **Offers:** salaries and day rates side by side, with what each is worth a year.
+- 🔒 **Private and backed up:** your own folder, git snapshots, a one-click zip.
+- 🌐 **Your language:** English and 简体中文.
+
+<details>
+<summary><b>Every feature</b>, in detail</summary>
 
 | | Feature |
 |---|---|
@@ -204,8 +212,10 @@ the [releases](https://github.com/waddington/job-application-tracker/releases) a
 | 🌐 | **Use it in your language**: English and 简体中文 (Simplified Chinese), from the language menu or your browser's language, with dates and numbers written the local way; your own data stays as you wrote it (see [Languages](#-languages)) |
 | 💾 | **Backups built in**: automatic git snapshots of your private data folder, readable JSON Lines export, a one-click zip of everything (or `jat archive`), one-command restore |
 
-The full plan is in the [product requirements](docs/prd/tracker.md) and the
-[roadmap](docs/ROADMAP.yaml): next up are Windows support, a one-command install and Docker.
+</details>
+
+The full plan is in the [product requirements](docs/prd/tracker.md). Windows support and a one-command
+install are planned.
 
 ## 🌐 Languages
 
@@ -288,8 +298,8 @@ separate from the code. Nothing is uploaded anywhere.
 
 **Does it use AI?** No. Nothing in it calls an AI service or sends your data anywhere.
 
-**Does it run on Windows?** Not yet: it runs on Linux and macOS. Windows support, a
-one-command install and Docker are on the [roadmap](docs/ROADMAP.yaml).
+**Does it run on Windows?** Not yet: it runs on Linux and macOS. Windows support and a
+one-command install are planned.
 
 **Does it scrape LinkedIn or job boards?** No. By design, it tracks the applications you
 make and doesn't search for jobs.
@@ -304,7 +314,7 @@ and rebuild the database from it with `jat restore`.
 
 **How do I back it up?** It's automatic if the data folder is a git repo: every change is
 snapshotted, and `jat push` sends it to your private remote. For a single file to keep
-anywhere, click *Download a backup* in the sidebar (or run `jat archive`): a zip with your
+anywhere, click *Download a backup* in the sidebar (on a phone, in *More*), or run `jat archive`: a zip with your
 data, notes and files. Unzip it and run `jat init` on the folder to get everything back.
 See [Your data](docs/guide/your-data.md).
 
@@ -336,7 +346,6 @@ test"), and the board shows the current one.
 Issues, ideas and PRs are welcome: [CONTRIBUTING.md](CONTRIBUTING.md) covers setting up for
 development, the checks and the website. [Report a bug](https://github.com/waddington/job-application-tracker/issues/new?template=bug_report.yml)
 or [suggest a feature](https://github.com/waddington/job-application-tracker/issues/new?template=feature_request.yml).
-The roadmap in [`docs/ROADMAP.yaml`](docs/ROADMAP.yaml) shows what's next, and
 [`docs/planning/README.md`](docs/planning/README.md) explains how work is planned. Please use
 made-up data in issues, tests and screenshots.
 

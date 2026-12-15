@@ -50,8 +50,8 @@ export function useDeleteEntity(kind: Deletable, onDeleted?: () => void) {
         ["meetings"],
         ["timeline"],
         ["role-summaries"],
-        ["todos"], // its to-dos stay, about nothing now
-        ["attachments"], // and its files, unattached
+        ["todos"], // its to-dos stay, about nothing now (a deleted agency's stay about it)
+        ["attachments"], // and its files, unattached (a deleted agency keeps them)
         ["documents"], // what was sent with it
         ["document"],
       ]) {

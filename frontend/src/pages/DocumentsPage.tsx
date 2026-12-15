@@ -2,13 +2,15 @@ import {
   ActionIcon,
   Anchor,
   Badge,
+  Box,
   Button,
   Card,
   FileButton,
   Group,
-  Loader,
   Modal,
   SegmentedControl,
+  SimpleGrid,
+  Skeleton,
   Stack,
   Text,
   TextInput,
@@ -43,6 +45,9 @@ import {
   type DocumentVersion,
 } from "../api/documentHooks";
 import { humanSize } from "../components/Attachments";
+import { Page, READING_WIDTH } from "../components/Page";
+import { CardsSkeleton } from "../components/PageSkeleton";
+import { Pending } from "../components/QueryState";
 import { stageName } from "../utils/stageName";
 import { formatDate } from "../utils/time";
 
@@ -151,12 +156,12 @@ function VersionRow({ version }: { version: DocumentVersion }) {
   return (
     <Group justify="space-between" wrap="nowrap">
       <div style={{ minWidth: 0 }}>
-        <Group gap={6} wrap="nowrap">
+        <Group gap={6}>
           <Text size="sm" fw={600}>
             {version.label}
           </Text>
           {version.used_in > 0 && (
-            <Badge size="xs" variant="light">
+            <Badge size="xs" variant="light" miw="max-content">
               {t("version.sentTimes", { times: version.used_in })}
             </Badge>
           )}
@@ -194,10 +199,24 @@ function VersionRow({ version }: { version: DocumentVersion }) {
   );
 }
 
-function WhereUsed({ id }: { id: string }) {
+function WhereUsed({ id, sent }: { id: string; sent: number }) {
   const { t } = useTranslation("documents");
-  const { data } = useDocument(id);
-  if (!data) return <Loader size="xs" />;
+  const query = useDocument(id);
+  const { data } = query;
+  // A line per application it went to (the button's count), or the line for none; the failed line with Retry.
+  if (!data)
+    return (
+      <Pending
+        query={query}
+        skeleton={
+          <Stack gap={4}>
+            {Array.from({ length: Math.max(sent, 1) }, (_, i) => (
+              <Skeleton key={i} height={22} radius="sm" />
+            ))}
+          </Stack>
+        }
+      />
+    );
   if (!data.used_in.length) {
     return (
       <Text size="sm" c="dimmed">
@@ -240,11 +259,12 @@ function DocumentCard({ doc }: { doc: DocumentItem }) {
   return (
     <Card withBorder>
       <Stack gap="sm">
-        <Group justify="space-between" wrap="nowrap">
+        {/* In a narrow card its buttons go under the name rather than squeezing it. */}
+        <Group justify="space-between" align="flex-start" gap="xs">
           <Group gap="xs">
             <IconFileText size={20} stroke={1.6} />
             <Title order={4}>{doc.name}</Title>
-            <Badge variant="light" color="gray">
+            <Badge variant="light" color="gray" miw="max-content">
               {documentKind(doc.kind)}
             </Badge>
           </Group>
@@ -272,9 +292,13 @@ function DocumentCard({ doc }: { doc: DocumentItem }) {
             </Tooltip>
           </Group>
         </Group>
-        {doc.versions.map((v) => (
-          <VersionRow key={v.id} version={v} />
-        ))}
+        {doc.versions.length > 0 && (
+          <Stack gap="sm" maw={READING_WIDTH}>
+            {doc.versions.map((v) => (
+              <VersionRow key={v.id} version={v} />
+            ))}
+          </Stack>
+        )}
         {!doc.versions.length && (
           <Text size="sm" c="dimmed">
             {t("card.noVersions")}
@@ -288,20 +312,28 @@ function DocumentCard({ doc }: { doc: DocumentItem }) {
             </Text>
           </Group>
         </UnstyledButton>
-        {showUsage && <WhereUsed id={doc.id} />}
+        {showUsage && <WhereUsed id={doc.id} sent={sent} />}
       </Stack>
       {adding && <AddVersionModal doc={doc} onClose={() => setAdding(false)} />}
     </Card>
   );
 }
 
+/**
+ * The CV files waiting to be sorted and each document as cards side by side (docs/rfc/app-redesign.md §2, Pages),
+ * laid out by the page's own width: a column for about every 520 px up to four, so 2 at a 1,440 px window, 3 at
+ * 1,920 and 4 at 2,560. Each card keeps its own height and a row's cards start level.
+ */
+const DOCUMENT_COLUMNS = { base: 1, "1000px": 2, "1560px": 3, "2100px": 4 };
+
 /** CVs and cover letters, with every version and where each was sent (PRD FR14). */
 export function DocumentsPage() {
   const { t } = useTranslation("documents");
-  const { data: documents, isLoading } = useDocuments();
+  const query = useDocuments();
+  const documents = query.data;
   const [creating, setCreating] = useState(false);
   return (
-    <Stack maw={900}>
+    <Page>
       <Group justify="space-between">
         <Group gap="sm">
           <IconFileText size={26} stroke={1.6} />
@@ -311,19 +343,31 @@ export function DocumentsPage() {
           {t("page.new")}
         </Button>
       </Group>
-      <CvFilesCard />
-      {isLoading || !documents ? (
-        <Loader />
-      ) : documents.length ? (
-        documents.map((doc) => <DocumentCard key={doc.id} doc={doc} />)
-      ) : (
-        <Card withBorder p="xl">
-          <Text ta="center" c="dimmed">
-            {t("page.empty")}
-          </Text>
-        </Card>
-      )}
+      <SimpleGrid
+        type="container"
+        cols={DOCUMENT_COLUMNS}
+        style={{ alignItems: "start" }}
+        data-documents-grid
+      >
+        <CvFilesCard />
+        {documents === undefined ? (
+          <Box style={{ gridColumn: "1 / -1" }}>
+            <Pending
+              query={query}
+              skeleton={<CardsSkeleton count={3} height={160} cols={DOCUMENT_COLUMNS} type="container" />}
+            />
+          </Box>
+        ) : documents.length ? (
+          documents.map((doc) => <DocumentCard key={doc.id} doc={doc} />)
+        ) : (
+          <Card withBorder p="xl" style={{ gridColumn: "1 / -1" }}>
+            <Text ta="center" c="dimmed">
+              {t("page.empty")}
+            </Text>
+          </Card>
+        )}
+      </SimpleGrid>
       {creating && <NewDocumentModal onClose={() => setCreating(false)} />}
-    </Stack>
+    </Page>
   );
 }

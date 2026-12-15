@@ -9,7 +9,7 @@ from pathlib import Path
 from .config import ConfigError, Settings, resolve_data_dir
 from .datadir import DataDirError, check_outside_code_repo, init_data_dir, is_git_repo
 from .db import MigrationError, current_revision, db_path, head_revision, make_engine, migrate
-from .platform import snapshots_allowed
+from .platform import FileLocked
 from .snapshot import ExportError, RestoreError, export_data_dir, restore_data_dir
 from .snapshot.export import META_FILE
 from .snapshot.git import SnapshotError
@@ -28,9 +28,8 @@ def _require_db(path: Path) -> None:
 
 
 def cmd_init(args) -> int:
-    settings = Settings()
     path = _data_dir(args)
-    report = init_data_dir(path, commit=not args.no_commit, windows_snapshots=settings.windows_snapshots)
+    report = init_data_dir(path, commit=not args.no_commit)
     print(f"Data directory: {report.path}")
     print("  created: " + (", ".join(report.created) or "nothing (already initialised)"))
     if report.gitignore_added:
@@ -38,10 +37,7 @@ def cmd_init(args) -> int:
     if report.gitattributes_added:
         print("  .gitattributes: added " + ", ".join(report.gitattributes_added))
     if report.is_git_repo:
-        if not snapshots_allowed(settings.windows_snapshots):
-            print("  git: snapshots are off on Windows")
-        else:
-            print("  git: " + ("committed the layout" if report.committed else "nothing to commit"))
+        print("  git: " + ("committed the layout" if report.committed else "nothing to commit"))
     else:
         print("  git: not a git repo, so snapshots will be disabled")
     # A fresh clone has export/ but no database: rebuild it rather than starting empty,
@@ -128,9 +124,7 @@ def _service(path: Path):
 
     _require_db(path)
     migrate(db_path(path))
-    return SnapshotService(
-        path, make_engine(db_path(path)), debounce_seconds=0, windows_snapshots=Settings().windows_snapshots
-    )
+    return SnapshotService(path, make_engine(db_path(path)), debounce_seconds=0)
 
 
 def cmd_snapshot(args) -> int:
@@ -188,7 +182,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return args.func(args)
-    except (ConfigError, DataDirError, RestoreError, ExportError, MigrationError, SnapshotError) as exc:
+    except (ConfigError, DataDirError, RestoreError, ExportError, MigrationError, SnapshotError, FileLocked) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 

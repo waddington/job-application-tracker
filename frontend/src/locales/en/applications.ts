@@ -79,9 +79,10 @@ export default {
       cancelled: "Cancelled. {{card}} stays where it was.",
     },
   },
-  // The quick view (a drawer) and the top of the application page.
+  // The quick view (a panel beside the page) and the top of the application page.
   summary: {
     drawerTitle: "Application",
+    closeDrawer: "Close", // the quick view's close button, for screen readers
     needsChasing: "Needs chasing",
     archived: "Archived",
     alsoApplied: "Also applied for this job",
@@ -195,6 +196,8 @@ export default {
     unknown: "Unknown contact",
     remove: "Remove {{name}}",
     removeUnknown: "Remove contact",
+    removeConfirm: "Remove {{name}} from this application? They stay in People.",
+    removeUnknownConfirm: "Remove this contact from this application? They stay in People.",
     // Under a person's name: "Interviewer · riley@example.com".
     relationEmail: "{{relation}} · {{email}}",
     add: "Add a person",
@@ -212,6 +215,8 @@ export default {
     kindSent: "{{kind}} · sent {{date}}",
     notSent: "Not sent with this one",
     remove: "Remove {{document}} {{version}}",
+    removeConfirm:
+      "Remove {{document}} {{version}} from what you sent with this application? The document stays.",
     none: "Record which CV and cover letter you sent, so you know what they've seen.",
     addFirst: "<docs>Add your CV on the Documents page</docs> first.",
     // The groups in the picker: "Main CV (CV)", and its versions "Main CV · v3".

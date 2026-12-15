@@ -8,7 +8,7 @@ roles. Each application moves through stages and statuses governed by a workflow
 machine. Kai needs an overview, a clear view of what to chase, and somewhere to keep details:
 notes on the role, interview and call notes (probably Markdown files or Google Doc links),
 PDFs and email exports. It runs locally. The product plan is `docs/prd/tracker.md`; the
-roadmap is `docs/ROADMAP.yaml`, shown by the PM dashboard (see "Project management").
+roadmap is on the board, with the PM dashboard (see "Project management").
 
 ## Ownership
 - Kai is hands-off on this repo. **Claude manages all PRs, merges and local state**, and Kai
@@ -47,9 +47,9 @@ roadmap is `docs/ROADMAP.yaml`, shown by the PM dashboard (see "Project manageme
   Conventional Commits.
 - **Commit and push small, frequent, logical units.**
 - **Open a draft PR early.** As soon as work is going to become a PR, push a first commit, however
-  minimal (the roadmap task set to `building` will do), and open it with
-  `gh pr create --draft --title … --body-file …`. The PM dashboard then shows the task as Building,
-  even one so far only on the branch's roadmap (marked "on its branch"), and as Review once the PR is ready. Keep pushing to it as work continues. Run `gh pr ready` when it's time for review, then follow the
+  minimal will do, and open it with `gh pr create --draft --title … --body-file …`. The task's roadmap change
+  goes on the board's branch of the same name (see "Project management"). The PM dashboard then shows the task
+  as Building, even one so far only on that branch (marked "on its branch"), and as Review once the PR is ready. Keep pushing to it as work continues. Run `gh pr ready` when it's time for review, then follow the
   review-fix cycle below.
 - **Don't quote Kai in PR descriptions or comments** (Kai, 2026-11-06). When Kai asks for work, the PR
   body says what was asked in your own words ("Adds a Done button to …", "Fixes the bug `fix-…`
@@ -68,22 +68,26 @@ roadmap is `docs/ROADMAP.yaml`, shown by the PM dashboard (see "Project manageme
   `frontend/` `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm e2e`
   (`tools/dev/checks.sh` runs them all; `tools/dev/README.md` lists the other maintainer scripts). Never
   merge on a failure. Merging main into the branch makes a new commit, so run them again. A PR that
-  only touches docs and planning files can skip these, and the PR says so; if it touches
-  `docs/ROADMAP.yaml`, run `uv run pytest -q tests/pm`.
+  only touches docs and planning files can skip these, and the PR says so.
 - **Browser tests only when the production build can change** (Kai, 2026-11-05). `pnpm e2e` tests a
   production build on demo data, so a PR whose every changed file is in this list skips it and runs
   every other check: a draft language's text (`frontend/src/locales/<code>/` for a code in
   `DRAFT_LANGUAGES`, which only a dev server loads, and its glossary `docs/i18n/<code>.md`),
-  `scripts/i18n/`, `scripts/demo_gif/`, `scripts/social_preview/`, `.claude/workflows/`, `.claude/settings.json`, `tools/dev/`,
-  Python tests (`tests/`), and docs. Anything else runs it, including `scripts/seed_demo.py` (the browser tests'
-  demo data), `frontend/e2e/`, any config or lockfile, `frontend/src/i18n/` and `DRAFT_LANGUAGES`
-  itself, and switching a draft on. The PR says it skipped and why.
+  `scripts/i18n/`, `scripts/demo_gif/`, `scripts/social_preview/`, `scripts/readme_art/` (Kai, 2026-11-22: "yes update
+  the skiplist"), `.claude/workflows/`, `.claude/settings.json`, `tools/dev/`,
+  Python tests (`tests/`), `website/` (it can't affect the app; its own checks run instead), the app's two icon files
+  (`frontend/public/favicon.svg` and `apple-touch-icon.png`, changed but not deleted) (both Kai, 2026-11-22: "widen
+  the skip list"), and docs. Anything else runs it, including `scripts/seed_demo.py` (the browser tests'
+  demo data), `frontend/e2e/`, any config or lockfile outside `website/`, `frontend/src/i18n/` and `DRAFT_LANGUAGES`
+  itself, and switching a draft on. A version bump's own change (the old version swapped for the new in the
+  version files) doesn't force it either. `tools/dev/checks.sh --no-e2e` checks the list and refuses otherwise.
+  The PR says it skipped and why.
 - **A website-only PR skips the app's checks** (Kai, 2026-11-12: "if we're changing only website files and
   theres no way it can affect the actual app then we can skip app tests"). When every changed file is under
-  `website/` or `docs/`, is `CHANGELOG.md`, `CLAUDE.md` or the website's workflow (`.github/workflows/website.yml`,
-  which only builds and publishes it), or is maintainer tooling (`tools/dev`, `tools/pm` and
-  their tests), plus the version bump's own change (the old version swapped for the new), run
-  `tools/dev/checks.sh --website`: the website's format check, `astro check` and build, and the PM and tooling
+  `website/` or `docs/`, is `CHANGELOG.md`, `CLAUDE.md`, `.gitignore` or the website's workflow (`.github/workflows/website.yml`,
+  which only builds and publishes it), or is maintainer tooling (`tools/dev` and its tests), plus the version
+  bump's own change (the old version swapped for the new), run
+  `tools/dev/checks.sh --website`: the website's format check, `astro check` and build, and the tooling
   tests, in place of pytest, the frontend checks, unit and browser tests. The script refuses if any other file
   changed, or a version file changed more than its version. The PR says so.
 - **Don't max out Kai's PC** (Kai, 2026-11-02). `pnpm test` and `pnpm e2e` limit their workers,
@@ -105,10 +109,9 @@ roadmap is `docs/ROADMAP.yaml`, shown by the PM dashboard (see "Project manageme
 ## Versions and releases
 The app follows [semantic versioning](https://semver.org/), from 1.0.0. **Every PR that changes
 what people get (the app, the website, the README or the guide) bumps the version in that
-PR.** PRs that only touch internal files (`CLAUDE.md`, `.claude/settings.json`, `docs/ROADMAP.yaml`,
-`docs/COMPACTION.md`, `docs/agents/`,
-`docs/IDEAS.md`, `var/`, the PM dashboard: `tools/pm`, `tests/pm`, and the maintainer scripts: `tools/dev`,
-`tests/dev`) don't, and so get no release.
+PR.** PRs that only touch internal files (`CLAUDE.md`, `.claude/settings.json`,
+`docs/COMPACTION.md`, `docs/agents/`, `var/`, and the maintainer scripts: `tools/dev`,
+`tests/dev`) don't, and so get no release. Nor do changes on the board.
 
 - **Patch (1.0.0 → 1.0.1): most PRs.** Fixes, wording, docs, screenshots, refactors, tests,
   tooling, small tweaks to something that already exists.
@@ -146,14 +149,22 @@ PR.** PRs that only touch internal files (`CLAUDE.md`, `.claude/settings.json`, 
   import) is opt-in and read-only unless Kai says otherwise.
 
 ## Project management
-- PM dashboard: `python3 -m tools.pm` (http://127.0.0.1:8767), run from the main checkout.
-  Standard library only. It reads `docs/ROADMAP.yaml`, adds the tasks a `worktree-*` branch has added to
-  its own copy (not `worktree-agent-*`, nor a branch whose PR merged or closed), and takes live task status
-  from `worktree-<task id>` branches and their PRs (via `gh`): a draft PR is Building, a ready one Review.
+- **The board** holds the roadmap (`docs/ROADMAP.yaml`, every task and bug), the ideas list (`docs/IDEAS.md`)
+  and the PM dashboard (`tools/pm`). It's a separate repo of Kai's, checked out beside this one: its path is in
+  the git-ignored `var/board-path` of the main checkout. Its README says how it works. Work in it as here: a
+  worktree and PR per change, the review-fix cycle, Conventional Commits.
+- PM dashboard: `python3 -m tools.pm` from the board's main checkout (http://127.0.0.1:8767). It reads the
+  roadmap there and this repo's branches, PRs, worktrees and code from this repo's main checkout. It takes live
+  task status from `worktree-<task id>` branches here and their PRs (via `gh`): a draft PR is Building, a ready
+  one Review.
+- **A task's roadmap change** (adding it, `building`, `done`, follow-ups) goes on a branch of the board with the
+  same name as its branch here, `worktree-<task id>`, in its own PR there, merged with this repo's PR. Until then
+  the dashboard shows what it adds as "on its branch". A bug recorded on its own goes the same way.
 - Not started is two statuses: `next` (Up next) is work Kai has asked for, queued to be built; `planned`
   (Backlog) is ideas and things to plan with Kai first.
-- Its tests run with the rest: `uv run pytest`.
-- After merging a PR that changes `tools/pm`, restart the dashboard so it loads the new code.
+- After merging a board PR that changes `tools/pm`, restart the dashboard so it loads the new code.
+- PRDs, RFCs, docs and commits here may name task ids from the board; that's fine. Don't copy the board's
+  plans, its location or its repo's name into this repo.
 
 ## README
 - The README is the project's shop window (Kai wants GitHub stars): catchy, easy for search
@@ -189,10 +200,11 @@ PR.** PRs that only touch internal files (`CLAUDE.md`, `.claude/settings.json`, 
   `uv run jat serve --dev` plus `pnpm --dir frontend dev` (http://127.0.0.1:5173, which proxies `/api`).
 - Frontend checks (run in `frontend/`): `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm e2e` (browser tests),
   `pnpm format:check`. TypeScript is pinned to 5.9 (typescript-eslint doesn't support TS 7 yet).
-- **Node >= 22.12** (`.nvmrc` says `22`; Node 22.23.3 is installed in nvm, alongside Kai's
-  22.5.1). Vite 8's native rolldown binary needs it, and `engine-strict` makes pnpm fail
-  loudly on older Node. In a non-interactive shell, put
-  `/home/kai/.nvm/versions/node/v22.23.3/bin` first on `PATH` before running pnpm.
+- **Node >= 22.12** for the app, and **>= 22.23.4 for the website**, whose Astro (7.4.2 and
+  later) exits on older Node (`.nvmrc` says `22`; Node 22.23.5 is installed in nvm, alongside
+  22.5.1 and others). Vite 8's native rolldown binary needs 22.12, and `engine-strict` makes
+  pnpm fail loudly on older Node. In a non-interactive shell, put
+  `/home/kai/.nvm/versions/node/v22.23.5/bin` first on `PATH` before running pnpm.
 - API changes: after changing routes or schemas run `uv run python -m jat.openapi` and
   `pnpm --dir frontend gen:api`, and commit `frontend/openapi.json` and `src/api/schema.d.ts`
   (`tests/test_openapi.py` fails on drift). Use the typed client in `frontend/src/api/client.ts`.
@@ -232,7 +244,7 @@ the call, note the assumption in the PR, and keep going.
 1. Unfinished work: open PRs, worktrees under `.claude/worktrees/` (check for uncommitted
    edits), and the "In flight" and follow-up lists in `var/RESUME.md`.
 2. Review follow-ups and `should_fix` items left over from merged PRs.
-3. `docs/ROADMAP.yaml`: the first task with status `next` whose `depends` are all `done` (earliest
+3. The board's roadmap: the first task with status `next` whose `depends` are all `done` (earliest
    phase first). Backlog (`planned`) tasks aren't started without Kai's go-ahead. Run independent
    tasks in parallel (worktree and PR each).
 4. `var/RESUME.md` "Next" items that aren't on the roadmap yet: add them to the roadmap first, as
@@ -247,7 +259,7 @@ the call, note the assumption in the PR, and keep going.
   update as `must_fix`. Put this requirement in every agent prompt.
 - The lead session merges (subagents can't). Then fast-forward main, restart anything running
   so it loads the new code, try the change for real, and fix anything that shows up.
-- Keep `docs/ROADMAP.yaml` honest: set a task to `done` when it merges, and add any follow-ups
+- Keep the board's roadmap honest: set a task to `done` when it merges, and add any follow-ups
   as new tasks. Work that comes from Kai's feedback goes on the roadmap as `next`, or `building`
   when its own PR adds it: the PR that builds it adds a task (in the latest feedback phase) whose
   id is the branch name minus `worktree-`, so the PM dashboard shows it while it's being built.
@@ -256,7 +268,7 @@ the call, note the assumption in the PR, and keep going.
 ### Bugs
 Every real bug found, however it's found (tests, a review, trying the app, or in passing while
 doing something else), goes on the roadmap straight away, like an issue in Jira:
-- **Where:** phase `B` in `docs/ROADMAP.yaml`, with `type: bug`, `severity: high | medium | low`, an
+- **Where:** phase `B` of the board's roadmap, with `type: bug`, `severity: high | medium | low`, an
   id named `fix-<what>`, a short `name`, what happens and how it was found in `detail`, `owner` and
   `estimate_h`. It then shows in the PM dashboard's Bugs column, the Bugs phase of the Roadmap and
   Open bugs on the Overview. A fix on `worktree-<id>` moves it along the board like any task,
@@ -271,7 +283,7 @@ doing something else), goes on the roadmap straight away, like an issue in Jira:
 ### When the roadmap runs out
 The roadmap has run out when no `next` task is left that isn't done or blocked on Kai. Then,
 without being asked, run an ideation round against Kai's brief above, deduplicate against
-`docs/IDEAS.md`, and add the survivors to `docs/ROADMAP.yaml` as a new phase in the backlog
+the board's ideas list, and add the survivors to its roadmap as a new phase in the backlog
 (`planned`). Then report and wait (Kai, 2026-11-02): tell Kai in a line or two what was added and
 why, report what's in the backlog, and wait for Kai to pick. Nothing from the backlog is started
 without Kai's go-ahead.

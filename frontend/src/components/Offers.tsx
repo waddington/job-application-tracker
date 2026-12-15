@@ -4,12 +4,12 @@ import {
   Button,
   Card,
   Group,
-  Loader,
   Modal,
   NumberInput,
   SegmentedControl,
   Select,
   SimpleGrid,
+  Skeleton,
   Stack,
   Text,
   Textarea,
@@ -37,6 +37,7 @@ import {
 import { useRoles } from "../api/hooks";
 import { i18n } from "../i18n";
 import { formatDate } from "../utils/time";
+import { Pending } from "./QueryState";
 
 type Kind = "permanent" | "contract" | "fixed_term";
 type Num = number | string;
@@ -240,7 +241,8 @@ export function OfferFormModal({
               )}
             </>
           )}
-          <SimpleGrid cols={{ base: 1, sm: 4 }}>
+          {/* Two a row: at four, a date beside its clear button was too narrow to show whole. */}
+          <SimpleGrid cols={{ base: 1, sm: 2 }}>
             <TextInput label={t("form.currency")} maxLength={3} {...form.getInputProps("currency")} />
             <DateInput label={t("form.received")} clearable {...form.getInputProps("receivedOn")} />
             <DateInput label={t("form.replyBy")} clearable {...form.getInputProps("respondBy")} />
@@ -294,14 +296,16 @@ export function offerFacts(o: Offer): string[] {
 /** Offers on an application, newest first; a revised offer goes on top. */
 export function OffersCard({ applicationId, roleId }: { applicationId: string; roleId: string }) {
   const { t } = useTranslation("offers");
-  const { data: offers, isPending } = useOffers({ application_id: applicationId, latest: false });
+  const query = useOffers({ application_id: applicationId, latest: false });
+  const offers = query.data;
   const { data: roles } = useRoles();
   // A new offer starts as the kind of job the role is.
   const defaultKind = (roles?.find((r) => r.id === roleId)?.employment_type as Kind | null) ?? "permanent";
   const remove = useDeleteOffer();
   const [editing, setEditing] = useState<Offer | "new" | null>(null);
   return (
-    <Card withBorder>
+    // A well: it holds a card per offer.
+    <Card withBorder variant="well">
       <Group justify="space-between" mb="sm">
         <Group gap="xs">
           <IconCash size={20} stroke={1.6} />
@@ -316,9 +320,10 @@ export function OffersCard({ applicationId, roleId }: { applicationId: string; r
           {offers?.length ? t("card.addRevised") : t("card.add")}
         </Button>
       </Group>
-      {/* Not loaded yet: a loader while pending, nothing if the load failed, never "no offer". */}
+      {/* Not loaded yet: a line's skeleton (most have no offer: its text's line), or the failed line with
+          Retry; never "no offer". */}
       {!offers ? (
-        isPending && <Loader size="sm" />
+        <Pending query={query} skeleton={<Skeleton height={20} radius="sm" />} />
       ) : !offers.length ? (
         <Text size="sm" c="dimmed">
           {t("card.empty")}
@@ -326,7 +331,8 @@ export function OffersCard({ applicationId, roleId }: { applicationId: string; r
       ) : (
         <Stack gap="sm">
           {offers.map((o, i) => (
-            <Card key={o.id} withBorder padding="sm" opacity={i === 0 ? 1 : 0.6}>
+            // An earlier offer sinks into the well rather than fading, so its text still reads at 4.5:1.
+            <Card key={o.id} withBorder variant={i === 0 ? undefined : "well"}>
               <Group justify="space-between" wrap="nowrap" align="flex-start">
                 <Stack gap={4}>
                   <Group gap="xs">

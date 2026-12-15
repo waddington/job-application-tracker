@@ -57,6 +57,25 @@ test.describe("the list", () => {
     await expect(row(page, ...ADVENTURE)).not.toContainText("needs chasing");
   });
 
+  // loading-state-page-skeletons: the list's shape under the page's heading and filters, not a spinner.
+  test("shows a skeleton of the list, not a spinner, while it loads", async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((ok) => (release = ok));
+    await page.route(/\/api\/v1\/applications(\?|$)/, async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "Applications", level: 2 })).toBeVisible();
+    await expect(page.getByTestId("query-loading")).toBeVisible();
+    await expect(page.getByRole("main").getByLabel("Search", { exact: true })).toBeVisible();
+    await expect(page.locator(".mantine-Loader-root")).toHaveCount(0);
+    await expect(page.getByText("No applications yet")).toHaveCount(0);
+    release();
+    await expect(row(page, ...CONTOSO)).toBeVisible();
+    await expect(page.getByTestId("query-loading")).toHaveCount(0);
+  });
+
   test("counts what it lists", async ({ page }) => {
     const shown = await page.locator("tbody tr").count();
     await expect(page.locator("main").locator(".mantine-Badge-root").first()).toHaveText(String(shown));
@@ -316,6 +335,50 @@ test.describe("New application", () => {
     await expect(dialog.getByText("Which company?")).toBeVisible();
     await expect(dialog.getByText("What's the role?")).toBeVisible();
     await expect(dialog).toBeVisible();
+  });
+
+  test("accents don't matter: the list's search and Company's list find Société from societe", async ({
+    page,
+    request,
+  }) => {
+    const data = { company_name: "Société Accentuée", role_title: "Ingénieur", route: "direct", tags: [] };
+    expect((await request.post("/api/v1/applications/quick", { data })).status()).toBeLessThan(300);
+    await page.reload();
+    const search = page.getByPlaceholder(/^Search company/);
+    await search.fill("societe accentuee");
+    await expect(row(page, "Ingénieur", "Société Accentuée")).toBeVisible();
+    await expect(row(page, ...CONTOSO)).toBeHidden();
+    await search.fill("");
+
+    const dialog = await open(page);
+    await dialog.getByLabel("Company").fill("SOCIETE");
+    await expect(page.getByRole("option", { name: "Société Accentuée", exact: true })).toBeVisible();
+  });
+
+  test("the Company and Role boxes line up, and Company's list opens under its hint", async ({ page }) => {
+    // fix-new-application-fields-misaligned: Company has a hint and Role hasn't.
+    const dialog = await open(page);
+    const company = dialog.getByLabel("Company");
+    const role = dialog.getByLabel("Role", { exact: true });
+    // Both boxes measured in the same frame, so the dialog's opening animation moves them alike.
+    const offset = async () =>
+      company.evaluate(
+        (box, other) => box.getBoundingClientRect().top - other.getBoundingClientRect().top,
+        await role.elementHandle(),
+      );
+    await expect.poll(offset).toBe(0);
+    await company.fill("Co");
+    const hint = dialog.getByText("New company: it's added for you");
+    await expect(hint).toBeVisible();
+    const list = page.getByRole("listbox");
+    await expect(list).toBeVisible();
+    await expect
+      .poll(async () => {
+        const [listBox, hintBox] = [(await list.boundingBox())!, (await hint.boundingBox())!];
+        return listBox.y - (hintBox.y + hintBox.height);
+      })
+      .toBeGreaterThanOrEqual(0);
+    await expect.poll(offset).toBe(0);
   });
 
   test("refuses a link that isn't one", async ({ page }) => {

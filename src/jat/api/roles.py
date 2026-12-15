@@ -9,6 +9,7 @@ from fastapi import APIRouter
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from ..db import agency_ref
 from ..db.models import Agency, Application, Company, Contact, Meeting, Role
 from ..domain.insights import before_applied, role_progress, stage_paths
 from ..domain.workflow import Workflow
@@ -110,7 +111,7 @@ def summaries(session: Session, *where, workflow: Workflow | None = None) -> lis
                 application_ids=apps[role.id],
                 contact_name=contact.name if contact else None,
                 agency_id=agency.id if agency else None,
-                agency_name=agency.name if agency else None,
+                **agency_ref.fields(agency),
                 **meetings.get(role.meeting_id or "", {}),
             )
         )

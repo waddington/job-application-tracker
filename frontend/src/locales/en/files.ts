@@ -35,5 +35,6 @@ export default {
     renameNamed: "Rename {{label}}",
     remove: "Remove",
     removeNamed: "Remove {{label}}",
+    removeConfirm: "Remove the link {{label}}?",
   },
 } as const;

@@ -13,6 +13,7 @@ export default {
   editWho: "Edit to-do: {{text}}",
   delete: "Delete",
   deleteWho: "Delete to-do: {{text}}",
+  deleteConfirm: 'Delete the to-do "{{text}}"?',
   // What a new to-do can be about, grouped in the picker.
   about: {
     label: "About",

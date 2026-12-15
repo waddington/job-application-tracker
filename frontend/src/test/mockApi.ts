@@ -29,6 +29,32 @@ export function mockApi(routes: Record<string, unknown | Handler>) {
   return calls;
 }
 
+/**
+ * mockApi, but a request whose path and query contain `path` hangs, fails (500) or gets its mocked answer,
+ * as `how(path and query)` says when it's sent: for a card's loading and failed states.
+ */
+export function mockApiAnswering(
+  routes: Record<string, unknown | Handler>,
+  path: string,
+  how: (sent: string) => "hang" | "fail" | "ok",
+) {
+  const calls = mockApi(routes);
+  const mocked = globalThis.fetch;
+  vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = new URL(input instanceof Request ? input.url : String(input), "http://localhost");
+    const sent = url.pathname + url.search;
+    if (!sent.includes(path)) return mocked(input, init);
+    const answer = how(sent);
+    if (answer === "hang") return new Promise<Response>(() => {});
+    if (answer === "fail")
+      return Promise.resolve(
+        new Response('{"detail":"Failed"}', { status: 500, headers: { "Content-Type": "application/json" } }),
+      );
+    return mocked(input, init);
+  });
+  return calls;
+}
+
 export const WORKFLOW = {
   initial: "interested",
   transitions: "configured",
@@ -98,6 +124,7 @@ export function row(overrides: Record<string, unknown> = {}) {
     company_id: "co1",
     company_name: "Contoso",
     agency_name: "Northwind Talent",
+    agency_deleted: false,
     recruiter_name: "Alex Recruiter",
     stage_name: "Applied",
     stage_kind: "active",
@@ -122,6 +149,7 @@ export const item = (overrides: Record<string, unknown> = {}) => ({
   company_name: "Contoso",
   agency_id: "ag1",
   agency_name: "Northwind Talent",
+  agency_deleted: false,
   people: [{ id: "c1", name: "Alex Recruiter" }],
   archived: false,
   ...overrides,
@@ -155,6 +183,7 @@ export const roleSummary = (overrides: Record<string, unknown> = {}) => ({
   contact_name: null,
   agency_id: null,
   agency_name: null,
+  agency_deleted: false,
   meeting_label: null,
   ...overrides,
 });
@@ -179,6 +208,7 @@ export const meeting = (overrides: Record<string, unknown> = {}) => ({
   contact_name: "Alex Morgan",
   agency_id: "ag1",
   agency_name: "Northwind Talent",
+  agency_deleted: false,
   company_id: null,
   company_name: null,
   role_title: null,

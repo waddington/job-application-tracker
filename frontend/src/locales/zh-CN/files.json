@@ -30,6 +30,7 @@
     "rename": "重命名",
     "renameNamed": "重命名链接：{{label}}",
     "remove": "删除",
-    "removeNamed": "删除链接：{{label}}"
+    "removeNamed": "删除链接：{{label}}",
+    "removeConfirm": "删除链接 {{label}}？"
   }
 }

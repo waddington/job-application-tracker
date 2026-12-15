@@ -1,0 +1,118 @@
+/*
+ * The frame (docs/rfc/app-redesign.md §2, Frame): one background on every page, behind the header and the side
+ * menu too. Its tint drifts through five colours over ten minutes (drift.ts sets --jat-drift-light and
+ * --jat-drift-dark from the clock); before it starts, and under reduced motion, it's still: lilac, or plum night.
+ * The body's background fills the window (the canvas takes it).
+ */
+:global(body),
+.header,
+.navbar {
+  background: var(--jat-drift-light, #f4f1fb);
+}
+:global(:root[data-mantine-color-scheme="dark"] body),
+:where([data-mantine-color-scheme="dark"]) .header,
+:where([data-mantine-color-scheme="dark"]) .navbar {
+  background: var(--jat-drift-dark, #17121f);
+}
+
+.header,
+.navbar {
+  border-color: transparent;
+}
+
+/* The app's name in the header: a little weight, a little tighter. */
+.brand {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* The menu: pills, the page you're on lifted onto a card's surface. */
+.navLink {
+  border-radius: 999px;
+  margin-bottom: 2px;
+}
+.navLink[data-active] {
+  background-color: var(--jat-surface);
+  color: var(--mantine-color-text);
+  font-weight: 600;
+  box-shadow: 0 8px 22px -12px rgb(var(--jat-shadow) / 0.35);
+}
+.navLink[data-active]:hover {
+  background-color: var(--jat-surface);
+}
+/*
+ * The dock (docs/rfc/app-redesign.md §2, Panels): where a side panel goes, under the header and beside the page,
+ * which makes room for it (AppShell pads the page by the dock's width, sliding both over 350 ms, at once under
+ * reduced motion). The page's background shows round the panel's card. While it's empty it's hidden, so an empty
+ * landmark isn't left about.
+ */
+.dock {
+  padding: 4px 12px 12px;
+  background: transparent;
+  border: none;
+}
+.dock:empty {
+  visibility: hidden;
+}
+
+/* Groups sit apart by space alone, no rule between them. */
+.group {
+  margin-top: 9px;
+}
+
+/* A phone (utils/usePhone.ts): room for the bottom bar. */
+@media not all and (min-width: 48em) {
+  .main {
+    --app-shell-footer-offset: var(--jat-bar-space); /* AppShell's own room for something along the bottom */
+  }
+  /* The More sheet puts focus on the page when it takes you to one: for where Tab goes next, not to show. */
+  .main:focus {
+    outline: none;
+  }
+}
+
+/*
+ * A header of one row below md (992 px), on a phone and on a tablet, where the side menu sits under it: New
+ * application and the language as icons (HeaderButtons.tsx), and the search taking what's left.
+ */
+@media not all and (min-width: 62em) {
+  .header .headerRow {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .header .headerActions {
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .search {
+    flex: 1;
+    min-width: 0;
+    max-width: 280px;
+  }
+  .search input {
+    text-overflow: ellipsis; /* the placeholder, where it doesn't fit */
+  }
+  .brand {
+    white-space: nowrap;
+  }
+  /* The globe alone, as wide as the buttons beside it. */
+  .header .language {
+    flex: none;
+    width: 34px;
+    padding-inline: 0;
+  }
+  .header .languageSection {
+    margin: 0;
+  }
+  .header .languageSection[data-position="right"] {
+    display: none;
+  }
+}
+/* On a phone, the search up to the width it has always had there (after the rule above, so it wins). */
+@media not all and (min-width: 48em) {
+  .search {
+    max-width: 160px;
+  }
+}

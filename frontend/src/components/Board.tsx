@@ -3,6 +3,7 @@ import {
   DragOverlay,
   KeyboardSensor,
   PointerSensor,
+  useDndMonitor,
   useDraggable,
   useDroppable,
   useSensor,
@@ -12,13 +13,14 @@ import {
   type Announcements,
   type UniqueIdentifier,
 } from "@dnd-kit/core";
-import { Anchor, Badge, Card, Group, Paper, ScrollArea, Stack, Switch, Text } from "@mantine/core";
+import { Anchor, Badge, Card, Group, Paper, ScrollArea, Skeleton, Stack, Switch, Text } from "@mantine/core";
 import { useLocalStorage } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
+import classes from "./Board.module.css";
 import { PersonMarks } from "./GhostMark";
 import type { ApplicationRow } from "../api/client";
 import { i18n } from "../i18n";
@@ -119,7 +121,13 @@ function CardBody({ row, link = true }: { row: ApplicationRow; link?: boolean })
         </Badge>
       )}
       <Group gap={6} mt={6} justify="space-between" wrap="nowrap">
-        <Text size="xs" c={row.stale ? "red" : "dimmed"} fw={row.stale ? 600 : undefined}>
+        {/* On one line in a narrow column; who it came through is cut short instead. */}
+        <Text
+          size="xs"
+          c={row.stale ? "red" : "dimmed"}
+          fw={row.stale ? 600 : undefined}
+          style={{ whiteSpace: "nowrap", flex: "none" }}
+        >
           {ago(row.days_since_activity)}
         </Text>
         {via && (
@@ -138,21 +146,60 @@ function CardBody({ row, link = true }: { row: ApplicationRow; link?: boolean })
 function DraggableCard({ row, onOpen }: { row: ApplicationRow; onOpen: (id: string) => void }) {
   const { t } = useTranslation("applications");
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: row.id, data: { row } });
+  // Letting go after a drag isn't a click that opens the card. dnd-kit only swallows that click while its
+  // drag is live: after Escape cancels one, the card copy under the pointer has gone, so letting go clicked
+  // the card and opened the quick view (fix-board-drag-width-race). Only that one click: the flag goes just
+  // after the drag's pointer is lifted (the click comes straight after it), and with the next press, so a later
+  // click without a press (a screen reader's, say) still opens the card.
+  const dragged = useRef(false);
+  const forgetting = useRef<number | undefined>(undefined);
+  const forget = () => {
+    window.clearTimeout(forgetting.current);
+    forgetting.current = window.setTimeout(() => (dragged.current = false), 100);
+  };
+  useDndMonitor({
+    // Not a keyboard drag: that ends with no click to swallow. A new drag outlives the last one's timer.
+    onDragStart: ({ active, activatorEvent }) => {
+      if (active.id !== row.id || activatorEvent instanceof KeyboardEvent) return;
+      window.clearTimeout(forgetting.current);
+      dragged.current = true;
+    },
+    // Dropped: the pointer has just been lifted.
+    onDragEnd: ({ active }) => {
+      if (active.id === row.id && dragged.current) forget();
+    },
+    // Cancelled (Escape): the pointer may still be down; forget once it's lifted. A cancel the browser makes
+    // (it takes over a touch, the tab is hidden) may come after the lift: then the next lift anywhere forgets it.
+    onDragCancel: ({ active }) => {
+      if (active.id === row.id && dragged.current)
+        window.addEventListener("pointerup", forget, { once: true, capture: true });
+    },
+  });
   return (
     <Card
       ref={setNodeRef}
       withBorder
-      padding="xs"
-      radius="md"
+      className={classes.draggable}
       style={{
         opacity: isDragging ? 0.4 : 1,
         cursor: "grab",
         borderLeft: row.stale ? "3px solid var(--mantine-color-red-6)" : undefined,
       }}
       aria-label={t("board.card", { company: row.company_name, role: row.role_title })}
+      data-panel-opener={row.id} // focus comes back here when the quick view closes, even after a move
       {...attributes}
       {...listeners}
-      onClick={() => onOpen(row.id)}
+      onPointerDown={(e: React.PointerEvent<HTMLDivElement>) => {
+        dragged.current = false;
+        listeners?.onPointerDown?.(e);
+      }}
+      onClick={() => {
+        if (dragged.current) {
+          dragged.current = false;
+          return;
+        }
+        onOpen(row.id);
+      }}
       // Enter opens the card; Space starts a keyboard drag (see KEYBOARD_CODES).
       onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
         if (e.key === "Enter") {
@@ -168,13 +215,19 @@ function DraggableCard({ row, onOpen }: { row: ApplicationRow; onOpen: (id: stri
   );
 }
 
+/** The width a closed stage's column comes in at when it only shows for a drag. */
+const REVEALED_WIDTH = 200;
+
 function StageColumn({
   column,
   dropState,
+  width,
   onOpen,
 }: {
   column: Column;
   dropState: "idle" | "suggested" | "allowed" | "blocked";
+  /** Set while a card is dragged: the column's width stays put (see Board.module.css). */
+  width?: number;
   onOpen: (id: string) => void;
 }) {
   const { t } = useTranslation("applications");
@@ -184,23 +237,29 @@ function StageColumn({
   // is set to configured transitions, when it's faded out).
   const border =
     dropState === "suggested"
-      ? `2px dashed var(--mantine-color-${isOver ? "teal" : "blue"}-5)`
+      ? `2px dashed var(--jat-chart-${isOver ? "teal" : "blue"})`
       : dropState === "allowed"
-        ? `1px dashed var(--mantine-color-${isOver ? "teal-5" : "gray-5"})`
-        : "1px solid var(--mantine-color-default-border)";
+        ? `1px dashed var(--jat-chart-${isOver ? "teal" : "gray"})`
+        : "1px solid transparent";
   return (
+    // A soft well of the page's tint, so its cards stand out.
     <Paper
       ref={setNodeRef}
-      w={closed ? 200 : 250}
-      miw={closed ? 200 : 250}
+      variant="well"
+      className={classes.column}
+      data-frozen={width !== undefined || undefined}
       p="xs"
-      radius="md"
-      bg="var(--mantine-color-default-hover)"
-      style={{ border, opacity: dropState === "blocked" ? 0.45 : 1, transition: "opacity 120ms" }}
+      radius="lg"
+      style={{
+        border,
+        opacity: dropState === "blocked" ? 0.45 : 1,
+        transition: "opacity 120ms",
+        ...(width !== undefined && ({ "--board-column-width": `${width}px` } as CSSProperties)),
+      }}
       aria-label={t("board.column", { title: columnTitle(column) })}
     >
       <Group justify="space-between" mb="xs" wrap="nowrap">
-        <Badge color={column.stage.color} variant={closed ? "outline" : "light"} radius="sm">
+        <Badge color={column.stage.color} variant={closed ? "outline" : "light"}>
           {columnTitle(column)}
         </Badge>
         <Text size="xs" c="dimmed">
@@ -227,6 +286,9 @@ export function Board({
 }) {
   const { t } = useTranslation("applications");
   const [active, setActive] = useState<ApplicationRow | null>(null);
+  // While dragging: the columns' widths when the card was picked up, and which columns were showing then.
+  const [frozen, setFrozen] = useState<{ width: number; shown: Set<string> } | null>(null);
+  const columnsRef = useRef<HTMLDivElement>(null);
   const [showClosed, setShowClosed] = useState(false);
   // Remembered: a column per interview round, or one per stage.
   const [byRound, setByRound] = useLocalStorage<boolean>({
@@ -251,11 +313,20 @@ export function Board({
     return column ? columnKey(column) : undefined;
   };
 
-  const onDragStart = (event: DragStartEvent) =>
+  const onDragStart = (event: DragStartEvent) => {
+    // Every column has the one flex rule (.column in Board.module.css: the same basis, minimum and maximum), so
+    // they are all the same width and the first one says what they all are.
+    const width = columnsRef.current?.firstElementChild?.getBoundingClientRect().width;
+    if (width) setFrozen({ width, shown: new Set(columns.map(columnKey)) });
     setActive((event.active.data.current?.row as ApplicationRow) ?? null);
+  };
+  const stopDragging = () => {
+    setActive(null);
+    setFrozen(null);
+  };
   const onDragEnd = (event: DragEndEvent) => {
     const row = event.active.data.current?.row as ApplicationRow | undefined;
-    setActive(null);
+    stopDragging();
     if (!row) return;
     const over = event.over ? String(event.over.id) : undefined;
     const plan = planDrop(workflow, row, over, ownColumn(row.id));
@@ -271,7 +342,7 @@ export function Board({
   };
 
   return (
-    <Stack gap="xs">
+    <Stack gap="xs" className={classes.board}>
       <Group gap="lg">
         <Switch
           label={t("board.showClosed")}
@@ -290,15 +361,22 @@ export function Board({
         sensors={sensors}
         onDragStart={onDragStart}
         onDragEnd={onDragEnd}
-        onDragCancel={() => setActive(null)}
+        onDragCancel={stopDragging}
         accessibility={{ announcements: announcements(rows, titles) }}
       >
-        <ScrollArea type="auto" offsetScrollbars>
-          <Group align="flex-start" wrap="nowrap" gap="sm" pb="sm">
+        <ScrollArea type="auto" offsetScrollbars="x" classNames={{ content: classes.scroller }}>
+          <Group ref={columnsRef} align="flex-start" wrap="nowrap" gap="sm" pb="sm">
             {columns.map((column) => (
               <StageColumn
                 key={columnKey(column)}
                 column={column}
+                width={
+                  !frozen
+                    ? undefined
+                    : frozen.shown.has(columnKey(column))
+                      ? frozen.width
+                      : Math.min(frozen.width, REVEALED_WIDTH)
+                }
                 onOpen={onOpen}
                 dropState={
                   !active || columnKey(column) === ownColumn(active.id)
@@ -317,7 +395,7 @@ export function Board({
         </ScrollArea>
         <DragOverlay dropAnimation={null}>
           {active && (
-            <Card withBorder padding="xs" radius="md" shadow="md" w={228}>
+            <Card withBorder mod="nested" shadow="md">
               <CardBody row={active} link={false} />
             </Card>
           )}
@@ -325,5 +403,16 @@ export function Board({
       </DndContext>
       {move.dialog}
     </Stack>
+  );
+}
+
+/** The board while it loads: columns that share the width as the real ones do. */
+export function BoardSkeleton() {
+  return (
+    <Group className={classes.board} gap="sm" wrap="nowrap" align="flex-start" style={{ overflow: "hidden" }}>
+      {Array.from({ length: 5 }, (_, i) => (
+        <Skeleton key={i} className={classes.column} height={420} radius="md" />
+      ))}
+    </Group>
   );
 }

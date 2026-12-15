@@ -1,5 +1,9 @@
 import os
 import subprocess
+import sys
+import tempfile
+import zoneinfo
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -9,6 +13,25 @@ from jat.datadir import init_data_dir
 from jat.db import db_path, migrate
 
 from .factories import post
+
+
+def _can_symlink() -> bool:
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            target = Path(td) / "target"
+            target.touch()
+            link = Path(td) / "link"
+            link.symlink_to(target)
+            return True
+    except OSError:
+        return False
+
+
+CAN_SYMLINK = _can_symlink()
+symlinks_only = pytest.mark.skipif(
+    not CAN_SYMLINK,
+    reason="can't make symlinks here (Windows needs Developer Mode or admin rights)",
+)
 
 
 @pytest.fixture
@@ -77,3 +100,37 @@ def git_repo(tmp_path, git_env):
     repo.mkdir()
     subprocess.run(["git", "init", "-q", "-b", "main", str(repo)], check=True)
     return repo
+
+
+@pytest.fixture
+def tzdata_only():
+    """Clear system TZPATH so zoneinfo is forced to use the tzdata package.
+
+    On Linux and macOS, system timezone files (/usr/share/zoneinfo) are normally
+    read first. Resetting TZPATH to empty forces resolution exclusively through
+    tzdata, ensuring identical behavior across OSs.
+    """
+    zoneinfo.reset_tzpath(to=[])
+    zoneinfo.ZoneInfo.clear_cache()
+    try:
+        yield
+    finally:
+        zoneinfo.reset_tzpath()
+        zoneinfo.ZoneInfo.clear_cache()
+
+
+# Tests of maintainer-only tooling, which is never used to run the app: the maintainer
+# scripts (tools/dev) and the i18n translate helpers (scripts/i18n/translate). Windows support leaves these tools out
+# (docs/rfc/windows.md §6), so their tests skip there and `uv run pytest` on Windows checks the app.
+_TESTS = Path(__file__).resolve().parent
+_MAINTAINER_TOOLING_TESTS = (_TESTS / "dev", _TESTS / "test_i18n_translate.py")
+
+
+def pytest_collection_modifyitems(config, items):
+    if sys.platform != "win32":
+        return
+    skip = pytest.mark.skip(reason="maintainer tooling; not part of Windows support (docs/rfc/windows.md §6)")
+    for item in items:
+        path = item.path.resolve()
+        if any(path == tooling or tooling in path.parents for tooling in _MAINTAINER_TOOLING_TESTS):
+            item.add_marker(skip)

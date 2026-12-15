@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/screenshots/zh-CN/readme-hero.svg" width="100%" alt="求职申请追踪器：申请、招聘顾问、面试，全都记在一处。招聘顾问推荐了一个职位，你投递了，约好了面试。一个运行在你自己电脑上的求职追踪器。不用 AI。不上云。无需账号。不追踪你。">
+
 # 🎯 Job Application Tracker
 
 [English](README.md) · 简体中文
@@ -39,6 +41,8 @@
 - ⏰ **事情常常没了下文。** 首页“今日”按你接下来该做什么来归类：“轮到你”（待读回复、到期的跟进、你的待办）、“即将进行”的事，以及“等待对方”的事，其中也包括停滞的申请。“时间线”展示所有公司、所有联系人发生过的每一件事。
 - 📊 **你想知道什么做法有效。** 桑基图展示申请的去向，还有各阶段的转化率和停留时间、直投与猎头的结果对比，以及每位招聘顾问和每家猎头公司的评分卡。
 
+<img src="docs/screenshots/zh-CN/readme-stages.svg" width="100%" alt="一份申请怎样推进：感兴趣、已投递、初筛、面试中、终面、已获 Offer、已接受；或者以已婉拒、未通过、已撤回或已失联结束。任意阶段之间都能移动，每次变动都记下时间，也能撤销。">
+
 ## 🔒 你的数据，只属于你
 
 - **不用 AI。** 不会有任何程序读取、总结、打分或上传你的笔记、简历和邮件。
@@ -48,23 +52,24 @@
 - **备份很简单。** 把这个文件夹设为 git 仓库，每次改动都会自动生成快照；`jat push` 会把它推送到你自己的私有远程仓库。也可以直接下载一个 zip 文件。
 - **不抓取数据。** 它记录的是**你**投出的申请，不是帮你找职位的搜索引擎。
 
+<img src="docs/screenshots/zh-CN/readme-data.svg" width="100%" alt="你的数据存在哪里：你的浏览器连接运行在 127.0.0.1 上的这个应用，所有内容都存在你的文件夹里（tracker.sqlite3、export/*.jsonl、notes/*.md、files/），全都在你的电脑上；需要时才用 jat push 复制到你的私有远程仓库。">
+
 ## 📸 截图
 
 *下面所有的人名和公司都是虚构的演示数据（`scripts/seed_demo.py --lang zh-CN`）。*
 
 ![快速浏览：首页、需要催问的事、看板、一位招聘顾问的通话和推荐的职位、一个职位的页面、Offer 并排对比、桑基漏斗图、时间线和搜索](docs/screenshots/zh-CN/demo.gif)
 
-**首页“今日”。** 所有需要你处理的事，按你接下来该做什么来归类：**轮到你**（待读回复、待答复的 Offer、“情况如何？”、待办、跟进、待决定的职位）、**即将进行**（面试、通话和有日期的待办）以及**等待对方**（你在等谁回复，哪些久无进展），上方是一行数字和按阶段分布的进行中申请。每一项都是一张卡片，大多数卡片的按钮平时颜色很淡，鼠标移上去才清楚显示。
+**首页“今日”：** 轮到你做什么、即将进行什么，以及你在等谁回复。
 
-![今日：进行中的申请、面试和 Offer 的数字排成一行，旁边是按阶段分布的申请；“轮到你”里有待读回复、Offer、一个待标记结果的通话、待办、一个跟进和待决定的职位；然后是“即将进行”和“等待对方”](docs/screenshots/zh-CN/overview.png)
+![今日：进行中的申请、面试和 Offer 的数字排成一行，旁边是按阶段分布的申请；“轮到你”里有待读回复、Offer、一个待标记结果的通话和待办；然后是“即将进行”和“等待对方”](docs/screenshots/zh-CN/overview.png)
 
-**看板。** 在阶段之间拖动申请，一眼看出哪些久无进展（红色），以及每份申请进行到了第几轮面试。
-
-![按阶段排列的求职申请看板，带面试轮次标记](docs/screenshots/zh-CN/board.png)
-
-**洞察：全貌。** 一张桑基图涵盖每一个职位：从它的来源（通过猎头、内推，或你自己找到的），到放弃、待决定，或者投递后走到了哪一步；每个阶段之后紧接着是仍在等待的部分：决定是否投递、等待回复、仍在面试、考虑 Offer。第二个标签页只看申请，可以按渠道筛选。两者都能选择日期范围，鼠标悬停即可看到数字。
-
-![整个求职过程的桑基图：职位来自猎头、内推或自己找到，流经感兴趣、已投递、初筛、面试中、终面和已获 Offer，最后流向决定是否投递、等待回复、仍在面试、考虑 Offer、决定不投递、未通过、已撤回和已失联](docs/screenshots/zh-CN/insights.png)
+<table>
+<tr>
+<td width="50%"><b>看板</b>：在阶段之间拖动，一眼看出哪些久无进展<br><img src="docs/screenshots/zh-CN/board.png" width="100%" alt="按阶段排列的求职申请看板，带面试轮次标记"></td>
+<td width="50%"><b>洞察</b>：一张图看清整个求职过程<br><img src="docs/screenshots/zh-CN/insights.png" width="100%" alt="整个求职过程的桑基图：职位来自猎头、内推或自己找到，流经感兴趣、已投递、初筛、面试中、终面和已获 Offer，最后流向决定是否投递、等待回复、仍在面试、考虑 Offer、决定不投递、未通过、已撤回和已失联"></td>
+</tr>
+</table>
 
 <details>
 <summary><b>更多截图</b>：等待对方、招聘顾问的页面、职位、时间线、一份申请、洞察、简历对比、Offer 和搜索</summary>
@@ -75,11 +80,11 @@
 
 **招聘顾问、和他们的通话，以及他们推荐的职位。** 约一次带议程的通话，记下聊得怎么样，添加对方提到的职位，然后逐个投递、标为感兴趣或放弃。每位联系人都有这样一个页面，页面上的**时间线**按钮会按时间顺序列出和对方的通话、推荐、申请和笔记。
 
-![一位招聘顾问的页面：和对方目前的进展，时间线、编辑和合并按钮，一个已预约、带议程的视频通话，一个提到三个职位的过往通话，以及对方提到过的职位](docs/screenshots/zh-CN/person.png)
+![一位招聘顾问的页面：和对方目前的进展以及对方通常多久回复，时间线、编辑和合并按钮，一个已预约、带议程的视频通话，一个提到三个职位的过往通话，以及对方提到过的职位](docs/screenshots/zh-CN/person.png)
 
 **待决定的职位。** 投递之前，所有你可能会考虑的职位。**投递**会通过推荐它的人创建申请；**感兴趣**先记录下来，暂不投递；**放弃**会保留你的理由。每个职位都有自己的页面：把职位描述拖到页面上，之后它会跟着这个职位进入你的申请。
 
-![待决定的职位：两个推荐来的职位，带薪资、来源以及投递和放弃按钮](docs/screenshots/zh-CN/roles.png)
+![待决定的职位：三个推荐来的职位，带来源、已知的薪资以及投递、感兴趣和放弃按钮](docs/screenshots/zh-CN/roles.png)
 
 ![一个职位的页面：薪资和条款、它来自哪位招聘顾问的哪次通话、一条待办，以及放笔记、文件和链接的地方](docs/screenshots/zh-CN/role.png)
 
@@ -109,11 +114,11 @@
 <td width="50%"><b>招聘顾问 CRM</b>：猎头公司、招聘顾问，以及联系他们的每一种方式<br><img src="docs/screenshots/zh-CN/recruiters.png" width="100%" alt="按名字排序的招聘顾问卡片，带猎头公司标签和联系方式"></td>
 </tr>
 <tr>
-<td width="50%"><b>简历和求职信的版本</b>，以及每个版本发给了哪里<br><img src="docs/screenshots/zh-CN/documents.png" width="100%" alt="一份有两个版本的简历，其中一个已发送"></td>
+<td width="50%"><b>简历和求职信的版本</b>，以及每个版本发给了哪里<br><img src="docs/screenshots/zh-CN/documents.png" width="100%" alt="卡片形式的文档：一份有两个版本的简历、一封求职信和一份作品集"></td>
 <td width="50%"><b>Offer 并排对比</b>：正式岗的薪资方案对比合同工的日薪，年度总值排在最前<br><img src="docs/screenshots/zh-CN/offers.png" width="100%" alt="两个 Offer 的对比：一个正式岗薪资方案和一个合同工日薪"></td>
 </tr>
 <tr>
-<td width="50%"><b>全局搜索</b>（按 <kbd>/</kbd>）：申请、联系人、笔记、复盘、通话、邮件<br><img src="docs/screenshots/zh-CN/search.png" width="100%" alt="搜索“系统设计”的结果：一个面试轮次、一条时间线记录和一个链接"></td>
+<td width="50%"><b>全局搜索</b>（按 <kbd>/</kbd>）：申请、联系人、笔记、复盘、通话、邮件<br><img src="docs/screenshots/zh-CN/search.png" width="100%" alt="搜索“支付”的结果：一份申请、公司、一条待办、一条笔记和一次通话"></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -123,6 +128,18 @@
 ## ✨ 功能
 
 1.0 版：已可正式使用，正在一次真实的求职中每天使用。另见[更新日志](CHANGELOG.md)、[发布版本](https://github.com/waddington/job-application-tracker/releases)和[用户指南](docs/guide/README.md)（均为英文）。
+
+- 📋 **追踪与催问：** 所有申请都在列表或看板上，今天该催问谁一目了然。
+- 💻 **面试：** 轮次、离线作业、准备和复盘，都在日历上。
+- 🧑‍💼 **招聘顾问与联系人：** 通话、对方推荐的职位、通常多久回复。
+- 📝 **笔记与文件：** Markdown 笔记、链接、邮件，以及你发出的每一版简历。
+- 📊 **洞察：** 求职走向如何、哪份简历有效、哪些招聘顾问靠谱。
+- 💷 **Offer：** 年薪和日薪并排对比，算出各自的年度总值。
+- 🔒 **私密且有备份：** 你自己的文件夹、git 快照、一键打包 zip。
+- 🌐 **你的语言：** English 和简体中文。
+
+<details>
+<summary><b>全部功能</b>详解</summary>
 
 | | 功能 |
 |---|---|
@@ -157,7 +174,9 @@
 | 🌐 | **用你的语言**：English 和简体中文，可以在语言菜单里切换，也可以跟随浏览器语言，日期和数字按当地习惯显示；你自己录入的数据保持原样（见[语言](#-语言)） |
 | 💾 | **内置备份**：私有数据文件夹的自动 git 快照、可读的 JSON Lines 导出、一键打包所有内容的 zip（或 `jat archive`），以及一条命令就能恢复 |
 
-完整计划见[产品需求](docs/prd/tracker.md)和[路线图](docs/ROADMAP.yaml)（均为英文）：接下来是 Windows 支持、一条命令安装和 Docker。
+</details>
+
+完整计划见[产品需求](docs/prd/tracker.md)（英文）。Windows 支持和一条命令安装都在计划中。
 
 ## 🌐 语言
 
@@ -227,7 +246,7 @@ uv run jat serve            # → http://127.0.0.1:8770（保持运行）
 
 **它用 AI 吗？** 不用。它不会调用任何 AI 服务，也不会把你的数据发送到任何地方。
 
-**能在 Windows 上运行吗？** 暂时不能：它运行在 Linux 和 macOS 上。Windows 支持、一条命令安装和 Docker 都在[路线图](docs/ROADMAP.yaml)（英文）上。
+**能在 Windows 上运行吗？** 暂时不能：它运行在 Linux 和 macOS 上。Windows 支持和一条命令安装都在计划中。
 
 **它会抓取 LinkedIn 或招聘网站吗？** 不会。它的设计就是记录你投出的申请，不会替你搜索职位。
 
@@ -235,7 +254,7 @@ uv run jat serve            # → http://127.0.0.1:8770（保持运行）
 
 **我的数据是什么格式？** 一个 SQLite 数据库（为了速度），外加一份纯文本导出（每张表一个 JSON Lines 文件），提交到你的数据仓库里。你可以阅读它、diff 它，也可以用 `jat restore` 从它重建数据库。
 
-**怎么备份？** 如果数据文件夹是 git 仓库，备份是自动的：每次改动都会生成快照，`jat push` 会把它推送到你的私有远程仓库。想要一个能随处保存的单个文件，就点侧边栏里的“下载备份”（或运行 `jat archive`）：得到一个包含你的数据、笔记和文件的 zip。解压后对这个文件夹运行 `jat init`，一切就都回来了。见[你的数据](docs/guide/your-data.md)（英文）。
+**怎么备份？** 如果数据文件夹是 git 仓库，备份是自动的：每次改动都会生成快照，`jat push` 会把它推送到你的私有远程仓库。想要一个能随处保存的单个文件，就点侧边栏里的“下载备份”（手机上在“更多”里），或运行 `jat archive`：得到一个包含你的数据、笔记和文件的 zip。解压后对这个文件夹运行 `jat init`，一切就都回来了。见[你的数据](docs/guide/your-data.md)（英文）。
 
 **能在两台电脑上用吗？** 能，但同一时间只用一台：在第二台电脑上克隆你的私有数据仓库，把 `JAT_DATA_DIR` 指向它，然后运行 `jat init`。换电脑时，先在一台上 push，再在另一台上 pull 并运行 `jat restore --force`。[分步说明](docs/guide/your-data.md#using-it-on-a-second-computer)（英文）。
 
@@ -251,7 +270,7 @@ uv run jat serve            # → http://127.0.0.1:8770（保持运行）
 
 ## 🤝 参与贡献
 
-欢迎提交 issue、想法和 PR：[CONTRIBUTING.md](CONTRIBUTING.md)（英文）介绍了如何搭建开发环境、要跑哪些检查，以及网站相关的内容。[报告 bug](https://github.com/waddington/job-application-tracker/issues/new?template=bug_report.yml) 或[提议新功能](https://github.com/waddington/job-application-tracker/issues/new?template=feature_request.yml)。[`docs/ROADMAP.yaml`](docs/ROADMAP.yaml)（英文）里的路线图列出了接下来要做的事，[`docs/planning/README.md`](docs/planning/README.md)（英文）说明了工作是怎么规划的。在 issue、测试和截图里请使用虚构的数据。
+欢迎提交 issue、想法和 PR：[CONTRIBUTING.md](CONTRIBUTING.md)（英文）介绍了如何搭建开发环境、要跑哪些检查，以及网站相关的内容。[报告 bug](https://github.com/waddington/job-application-tracker/issues/new?template=bug_report.yml) 或[提议新功能](https://github.com/waddington/job-application-tracker/issues/new?template=feature_request.yml)。[`docs/planning/README.md`](docs/planning/README.md)（英文）说明了工作是怎么规划的。在 issue、测试和截图里请使用虚构的数据。
 
 如果你觉得它有用，请**⭐ 给仓库点个 Star**，这能帮更多求职者找到它。
 

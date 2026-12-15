@@ -30,7 +30,7 @@ from typing import TYPE_CHECKING
 from sqlalchemy import Engine
 
 from ..datadir import ensure_gitattributes, is_git_repo
-from ..platform import LockError, is_windows, process_lock, snapshots_allowed
+from ..platform import LockError, process_lock, snapshots_allowed
 from .export import export_db
 
 if TYPE_CHECKING:
@@ -38,7 +38,6 @@ if TYPE_CHECKING:
 
 TRACKED = ("export", "notes", "files", "config.toml", ".gitignore", ".gitattributes")
 DEFAULT_DEBOUNCE = 60.0
-WINDOWS_OFF = "Snapshots are off on Windows for now. Set JAT_WINDOWS_SNAPSHOTS=1 to test them on a test data folder."
 NO_PROMPT_ENV = {
     "GIT_TERMINAL_PROMPT": "0",
     "GIT_SSH_COMMAND": "ssh -o BatchMode=yes",
@@ -118,12 +117,10 @@ class SnapshotService:
         data_dir: Path,
         engine: Engine,
         debounce_seconds: float | None = None,
-        *,
-        windows_snapshots: bool = False,
     ):
         self.data_dir = data_dir
         self.engine = engine
-        self.enabled = is_git_repo(data_dir) and snapshots_allowed(windows_snapshots)
+        self.enabled = is_git_repo(data_dir) and snapshots_allowed()
         self.debounce = debounce_from_config(data_dir) if debounce_seconds is None else debounce_seconds
         self._state = threading.Lock()  # short critical sections: flags and the timer
         self._work = threading.Lock()  # held while exporting and committing
@@ -183,10 +180,6 @@ class SnapshotService:
                 str(exc), "backup_lock_failed", {"path": str(exc.path), "reason": str(exc.cause)}
             ) from exc
 
-    def _off_on_windows(self) -> bool:
-        """Snapshots are off only because this is Windows (a git repo, JAT_WINDOWS_SNAPSHOTS unset)."""
-        return not snapshots_allowed() and is_windows() and is_git_repo(self.data_dir)
-
     @contextlib.contextmanager
     def fresh_export(self) -> Iterator[None]:
         """Export the database to export/ now and keep snapshots out until the block ends,
@@ -215,8 +208,6 @@ class SnapshotService:
     def snapshot_now(self, message: str | None = None, *, _force: bool = False) -> str | None:
         """Export and commit now. Returns the new commit sha, or None if nothing changed."""
         if not self.enabled:
-            if self._off_on_windows():
-                raise SnapshotError(WINDOWS_OFF, "backup_snapshots_off_windows")
             raise SnapshotError("The data directory isn't a git repo, so snapshots are off.", "backup_snapshots_off")
         with self._state:
             if self._closed and not _force:
@@ -274,8 +265,6 @@ class SnapshotService:
     def push(self) -> str:
         """Snapshot any pending changes, then `git push` (never forced, never prompts)."""
         if not self.enabled:
-            if self._off_on_windows():
-                raise SnapshotError(WINDOWS_OFF, "backup_snapshots_off_windows")
             raise SnapshotError("The data directory isn't a git repo.", "backup_not_a_repo")
         remote = self._remote()
         if not remote:

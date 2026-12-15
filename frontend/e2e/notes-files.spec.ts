@@ -223,6 +223,17 @@ for (const { kind, make } of PAGES) {
       expect(await linksOn(request, kind, thing.id)).toMatchObject([{ title: "Better brief" }]);
       await page.reload();
       await expect(card(page, "Links").getByRole("link", { name: "Better brief" })).toBeVisible();
+      // fix-deletes-no-confirm: it asks first, and Cancel keeps it.
+      let asked = "";
+      page.once("dialog", (dialog) => {
+        asked = dialog.message();
+        void dialog.dismiss();
+      });
+      await card(page, "Links").getByRole("button", { name: "Remove Better brief" }).click();
+      await expect.poll(() => asked).toBe("Remove the link Better brief?");
+      await expect(card(page, "Links").getByRole("link", { name: "Better brief" })).toBeVisible();
+      expect(await linksOn(request, kind, thing.id)).toHaveLength(1);
+      page.once("dialog", (dialog) => void dialog.accept());
       await card(page, "Links").getByRole("button", { name: "Remove Better brief" }).click();
       await expect(card(page, "Links").getByText("Job ads, Google Docs, repos")).toBeVisible();
       expect(await linksOn(request, kind, thing.id)).toHaveLength(0);

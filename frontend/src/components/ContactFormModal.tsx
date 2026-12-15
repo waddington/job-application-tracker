@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import type { Contact, Schemas } from "../api/client";
 import { useCreateCompany } from "../api/detailHooks";
 import { useCreateAgency, useSaveContact } from "../api/peopleHooks";
-import { useAgencies, useCompanies } from "../api/hooks";
+import { useAgencies, useAgencyLookup, useCompanies } from "../api/hooks";
 import { notifyError } from "../api/notifyError";
 import { CreatableSelect, sameName } from "./CreatableSelect";
 
@@ -81,6 +81,13 @@ export function ContactFormModal({
   const agencyList = useAgencies();
   const companyList = useCompanies();
   const agencies = agencyList.data;
+  // A deleted agency they're already at stays their value (the server keeps it unchanged); it isn't offered otherwise.
+  const { data: allAgencies } = useAgencyLookup();
+  const kept = allAgencies?.find((a) => a.id === contact?.agency_id && a.deleted_at);
+  const agencyItems = [...(agencies ?? []), ...(kept ? [kept] : [])].map((a) => ({
+    value: a.id,
+    label: a.name,
+  }));
   const companies = companyList.data;
   const save = useSaveContact();
   const createAgency = useCreateAgency();
@@ -147,6 +154,16 @@ export function ContactFormModal({
     if (found) return found.id;
     const { id } = await create(typed);
     made.current[kind] = { name: typed, id };
+    return id;
+  }
+
+  /**
+   * + Add in a box: makes it and notes it at once, so a save clicked as the button stops loading, before the box has
+   * cleared its typed name and the list has refreshed, links the person to it instead of making a second one.
+   */
+  async function addFromBox(kind: "agency" | "company", name: string): Promise<string> {
+    const { id } = await (kind === "agency" ? createAgency : createCompany).mutateAsync({ name });
+    made.current[kind] = { name, id };
     return id;
   }
 
@@ -232,10 +249,10 @@ export function ContactFormModal({
               description={t("form.agencyHint")}
               placeholder={t("form.nonePlaceholder")}
               clearable
-              items={(agencies ?? []).map((a) => ({ value: a.id, label: a.name }))}
+              items={agencyItems}
               value={form.values.agencyId}
               onChange={(v) => form.setFieldValue("agencyId", v)}
-              onCreate={async (name) => (await createAgency.mutateAsync({ name })).id}
+              onCreate={(name) => addFromBox("agency", name)}
               onTypedChange={setTypedAgency}
               creating={createAgency.isPending}
             />
@@ -247,7 +264,7 @@ export function ContactFormModal({
               items={(companies ?? []).map((c) => ({ value: c.id, label: c.name }))}
               value={form.values.companyId}
               onChange={(v) => form.setFieldValue("companyId", v)}
-              onCreate={async (name) => (await createCompany.mutateAsync({ name })).id}
+              onCreate={(name) => addFromBox("company", name)}
               onTypedChange={setTypedCompany}
               creating={createCompany.isPending}
             />

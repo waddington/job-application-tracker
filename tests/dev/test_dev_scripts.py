@@ -4,22 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.dev import bump, check_links, release_notes, roadmap_dedupe
-
-
-def test_dedupe_keeps_the_longer_line_in_the_first_place():
-    text = (
-        "phases:\n"
-        "  - id: P7\n"
-        "    tasks:\n"
-        "      - {id: a, name: A, status: done}\n"
-        "      - {id: b, name: B, status: planned}\n"
-        "      - {id: a, name: A with more detail, status: building}\n"
-    )
-    out = roadmap_dedupe.dedupe(text)
-    assert out.splitlines()[3] == "      - {id: a, name: A with more detail, status: building}"
-    assert out.count("{id: a,") == 1
-    assert "{id: b," in out
+from tools.dev import bump, check_links, release_notes
 
 
 def test_release_notes_make_relative_links_absolute():

@@ -23,6 +23,7 @@ import {
   saveLanguage,
 } from "../i18n/language";
 import { HowItWorks } from "./HowItWorks";
+import classes from "./Layout.module.css";
 import { NewApplicationModal } from "./NewApplicationModal";
 
 // The header's buttons, kept apart from How it works' text (which moves with Today) so the
@@ -60,13 +61,13 @@ export function NewApplicationButton({
     <>
       {compact ? (
         <>
-          <Box visibleFrom="sm">
+          <Box visibleFrom="md">
             <Button size={size} leftSection={<IconPlus size={16} />} onClick={open}>
               {t("header.newApplication")}
             </Button>
           </Box>
           <Tooltip label={t("header.newApplication")}>
-            <ActionIcon hiddenFrom="sm" size="lg" aria-label={t("header.newApplication")} onClick={open}>
+            <ActionIcon hiddenFrom="md" size="lg" aria-label={t("header.newApplication")} onClick={open}>
               <IconPlus size={18} />
             </ActionIcon>
           </Tooltip>
@@ -121,16 +122,17 @@ export function LanguageSwitch() {
           <Button
             variant="default"
             size="compact-sm"
+            classNames={{ root: classes.language, section: classes.languageSection }}
             aria-label={t("language.current", { name })}
             leftSection={<IconWorld size={16} aria-hidden />}
             rightSection={
-              <Box component="span" visibleFrom="sm" lh={0}>
+              <Box component="span" visibleFrom="md" lh={0}>
                 <IconChevronDown size={14} aria-hidden />
               </Box>
             }
           >
-            {/* No room for the name or arrow on a phone: the header only just fits. */}
-            <Box component="span" visibleFrom="sm">
+            {/* No name or arrow below md (992 px), so the header stays one row (Layout.module.css). */}
+            <Box component="span" visibleFrom="md">
               {name}
             </Box>
           </Button>
