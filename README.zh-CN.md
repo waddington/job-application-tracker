@@ -49,7 +49,7 @@
 - **不上云，无需账号。** 它运行在 `localhost` 上。你的数据不会发到我们的任何服务器，也不用注册任何东西。
 - **不追踪你。** 没有遥测，也没有统计分析。应用从不发送邮件，从不联系任何人，也从不访问网络。
 - **你的文件，开放的格式。** 代码之外的一个文件夹：一个 SQLite 数据库，加上一份纯文本导出（JSON Lines 和 Markdown 笔记），不用这个应用也能读。
-- **备份很简单。** 在 Linux 和 macOS 上，把这个文件夹设为 git 仓库，每次改动都会自动生成快照；`jat push` 会把它推送到你自己的私有远程仓库。在 Windows 上，请下载备份或运行 `jat archive`。
+- **备份很简单。** 在 Linux 和 macOS 上，把这个文件夹设为 git 仓库，每次改动都会自动生成快照；`jat push` 会把它推送到你自己的私有远程仓库。在 Windows 上，请使用“下载备份”或运行 `jat archive`。
 - **不抓取数据。** 它记录的是**你**投出的申请，不是帮你找职位的搜索引擎。
 
 <img src="docs/screenshots/zh-CN/readme-data.svg" width="100%" alt="你的数据存在哪里：你的浏览器连接运行在 127.0.0.1 上的这个应用，所有内容都存在你的文件夹里（tracker.sqlite3、export/*.jsonl、notes/*.md、files/），全都在你的电脑上；需要时才用 jat push 复制到你的私有远程仓库。">
@@ -225,7 +225,7 @@ uv run python scripts/seed_demo.py /tmp/jat-demo    # 需要一个新的或空�
 uv run jat --data-dir /tmp/jat-demo serve          # → http://127.0.0.1:8770
 ```
 
-在 Windows 上 (PowerShell)：
+在 Windows 上（PowerShell）：
 
 ```powershell
 uv run python scripts/seed_demo.py "$env:TEMP\jat-demo"
@@ -246,7 +246,7 @@ uv run jat init
 uv run jat serve            # → http://127.0.0.1:8770（保持运行）
 ```
 
-在 Windows 上 (PowerShell)：
+在 Windows 上（PowerShell）：
 
 ```powershell
 Copy-Item .env.example .env

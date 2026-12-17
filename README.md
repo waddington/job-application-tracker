@@ -11,7 +11,7 @@ No AI. No cloud. No account. No tracking.**
 
 Kanban board, recruiter CRM, interview rounds, follow-up reminders, offers side by side and a
 Sankey diagram of your whole search. Your data lives in a folder on your own disk, with
-optional automatic git backups.
+optional automatic git backups on Linux and macOS.
 
 [![Website](https://img.shields.io/badge/website-waddington.github.io-d9480f)](https://waddington.github.io/job-application-tracker/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)

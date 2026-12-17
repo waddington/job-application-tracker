@@ -2,11 +2,13 @@
 
 ## Windows
 
-Windows is supported. The tracker runs on Windows, with git snapshots turned off by default for now
-(the sidebar status indicates snapshots are off on Windows). The **Download a backup** link in the
-sidebar provides complete single-file backups without git.
+Windows is supported, except for automatic git snapshots and `jat push`, which aren't supported on
+Windows yet. Even if your data folder is a git repo, the app doesn't commit to it there (the
+sidebar's connection tooltip says "snapshots off on Windows"). **Download a backup** in the sidebar,
+or `jat archive`, gives you a complete single-file backup without git.
 
-To verify a Windows installation or test run, follow the [Windows run checklist](install.md#checking-a-windows-test-run).
+To check a Windows installation or a test run, follow the
+[Windows test-run checklist](install.md#checking-a-windows-test-run).
 
 ### Keep your data folder out of OneDrive
 
@@ -16,9 +18,6 @@ OneDrive (for example `C:\Users\<user>\OneDrive\...`) can encounter file locking
 
 Always keep your data folder in a standard local path outside OneDrive, such as
 `C:\Users\<user>\job-search-data`.
-
-If you are helping test Windows, the
-[Windows test-run checklist](install.md#checking-a-windows-test-run) lists what to try.
 
 ## `uv sync` asks for a C compiler, or "Microsoft Visual C++ 14.0 or greater is required"
 

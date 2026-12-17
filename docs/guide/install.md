@@ -39,8 +39,9 @@ uv run jat init
 uv run jat serve
 ```
 
-On Windows, `jat init` will say snapshots are disabled. That's expected; Download a backup
-works without git. See [Windows backups](your-data.md#a-single-file-backup-zip).
+`jat init` will say snapshots are disabled, because the folder isn't a git repo. That's fine for
+now: more on that below. On Windows, snapshots aren't supported yet; Download a backup works
+without git (see [a single-file backup](your-data.md#a-single-file-backup-zip)).
 
 Now open http://127.0.0.1:8770 and you're in! Press New application at the top right to add
 your first one, or **?** to see how it works.
