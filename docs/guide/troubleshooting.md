@@ -2,13 +2,23 @@
 
 ## Windows
 
-Windows isn't supported yet: the tracker runs on Linux and macOS. Support is being built in
-steps. The tracker now starts on Windows, with git snapshots turned off there (the sidebar's
-connection tooltip says "snapshots off on Windows"), but other parts still need work, so don't
-use it for your real data on Windows yet.
+Windows is supported, except for automatic git snapshots and `jat push`, which aren't supported on
+Windows yet. Even if your data folder is a git repo, the app doesn't commit to it there (the
+sidebar's connection tooltip says "snapshots off on Windows"); `JAT_WINDOWS_SNAPSHOTS=1` turns them
+on for testing, on a test data folder only ([commands](commands.md)). **Download a backup** in the sidebar,
+or `jat archive`, gives you a complete single-file backup without git.
 
-If you are helping test Windows, the
-[Windows test-run checklist](install.md#checking-a-windows-test-run) lists what to try.
+To check a Windows installation or a test run, follow the
+[Windows test-run checklist](install.md#checking-a-windows-test-run).
+
+### Keep your data folder out of OneDrive
+
+OneDrive and other cloud-sync tools lock files while uploading changes. Because SQLite and the
+tracker write and rename database files, journal files and notes frequently, a data folder inside
+OneDrive (for example `C:\Users\<you>\OneDrive\...`) can encounter file locking errors.
+
+Always keep your data folder in a standard local path outside OneDrive, such as
+`C:\Users\<you>\job-search-data`.
 
 ## `uv sync` asks for a C compiler, or "Microsoft Visual C++ 14.0 or greater is required"
 

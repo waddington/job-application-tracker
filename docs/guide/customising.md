@@ -131,6 +131,9 @@ older config files behaved). Add `transitions = "any"` to relax them.
 
 ## Snapshot timing
 
+Snapshot timing applies on Linux and macOS. Windows doesn't support automatic git snapshots yet;
+use Download a backup or `jat archive` there.
+
 ```toml
 [snapshot]
 debounce_seconds = 60   # 0 commits after every change

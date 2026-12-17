@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.26.0 (2026-12-17)
+
+- Windows is now a supported platform: install steps for Windows (PowerShell) in the guide and README, a note on keeping the data folder out of OneDrive, and the website and FAQ updated. Git snapshots on Windows follow later; until then, Download a backup or `jat archive` is the backup there. Thanks to @ashtonmths (#462, carrying #359).
+
 ## 1.25.6 (2026-12-07)
 
 - Fix: saving a person straight after adding their new company or agency from the dialog no longer, now and then, makes a second one with the same name and links them to that (#460).
