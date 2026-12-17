@@ -11,7 +11,7 @@ No AI. No cloud. No account. No tracking.**
 
 Kanban board, recruiter CRM, interview rounds, follow-up reminders, offers side by side and a
 Sankey diagram of your whole search. Your data lives in a folder on your own disk, with
-optional automatic git backups on Linux and macOS.
+optional automatic git backups.
 
 [![Website](https://img.shields.io/badge/website-waddington.github.io-d9480f)](https://waddington.github.io/job-application-tracker/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
@@ -21,7 +21,7 @@ optional automatic git backups on Linux and macOS.
 ![AI: none](https://img.shields.io/badge/AI-none-brightgreen)
 ![Linux, macOS and Windows](https://img.shields.io/badge/runs%20on-Linux%20%7C%20macOS%20%7C%20Windows-555)
 
-🔒 Runs on localhost · 🗂️ SQLite + plain-text JSONL and Markdown · 🔁 Automatic git snapshots on Linux and macOS · 📦 Apache-2.0
+🔒 Runs on localhost · 🗂️ SQLite + plain-text JSONL and Markdown · 🔁 Automatic git snapshots · 📦 Apache-2.0
 
 **[🌐 Website](https://waddington.github.io/job-application-tracker/) · [📖 User guide](docs/guide/README.md) · [🚀 Get started](#-getting-started) · [🤝 Contributing](CONTRIBUTING.md)**
 
@@ -64,9 +64,9 @@ way tech hiring actually works:
   anyone and never calls out to the web.
 - **Your files, in open formats.** One folder outside the code: a SQLite database plus a
   plain-text export (JSON Lines and Markdown notes) you can read without the app.
-- **Simple backups.** On Linux and macOS, make the folder a git repo and every change is
-  snapshotted automatically; `jat push` sends it to your own private remote. On Windows, use
-  Download a backup or `jat archive`.
+- **Simple backups.** Make the folder a git repo and every change is snapshotted
+  automatically; `jat push` sends it to your own private remote. Or use Download a backup or
+  `jat archive` for a single zip.
 - **No scraping.** It tracks the applications *you* make; it's not a job-search engine.
 
 <img src="docs/screenshots/readme-data.svg" width="100%" alt="Where your data lives: your browser talks to the app on 127.0.0.1, which keeps everything in your folder (tracker.sqlite3, export/*.jsonl, notes/*.md, files/), all on your computer; jat push copies it to your private remote, only if you want it.">
@@ -174,7 +174,7 @@ the [releases](https://github.com/waddington/job-application-tracker/releases) a
 - 📝 **Notes and files:** Markdown notes, links, emails and every CV version you sent.
 - 📊 **Insights:** where your search goes, which CV works, which recruiters deliver.
 - 💷 **Offers:** salaries and day rates side by side, with what each is worth a year.
-- 🔒 **Private and backed up:** your own folder, git snapshots on Linux and macOS, and a one-click zip.
+- 🔒 **Private and backed up:** your own folder, git snapshots, and a one-click zip.
 - 🌐 **Your language:** English and 简体中文.
 
 <details>
@@ -211,7 +211,7 @@ the [releases](https://github.com/waddington/job-application-tracker/releases) a
 | 💷 | **Offer comparison**: salary, bonus, equity, pension and holiday, or day rate, IR35 and length for contracts, side by side with a worth-a-year figure; replies due show on Today |
 | 🔎 | **Search everything**: one box (press <kbd>/</kbd>) finds applications, people and their emails and phone numbers, interview debriefs, calls and meetings, offers, timeline entries, Markdown notes, CVs, files, emails and links |
 | 🌐 | **Use it in your language**: English and 简体中文 (Simplified Chinese), from the language menu or your browser's language, with dates and numbers written the local way; your own data stays as you wrote it (see [Languages](#-languages)) |
-| 💾 | **Backups built in**: automatic git snapshots of your private data folder on Linux and macOS (not on Windows yet), readable JSON Lines export, a one-click zip of everything (or `jat archive`), one-command restore |
+| 💾 | **Backups built in**: automatic git snapshots of your private data folder, readable JSON Lines export, a one-click zip of everything (or `jat archive`), one-command restore |
 
 </details>
 
@@ -251,9 +251,9 @@ a language, see [adding a language](docs/guide/adding-a-language.md).
 > your data lives and how the app finds it, backups and restoring, using it on a second
 > computer, customising stages, every command, and troubleshooting.
 
-It runs on **Windows, Linux or macOS**. You need Python 3.12 to 3.14 with
-[uv](https://docs.astral.sh/uv/), and Node.js 22.12+ with [pnpm](https://pnpm.io/) to build
-the web UI. With those installed, setup takes about ten minutes.
+It runs on **Windows, Linux or macOS**. You need [git](https://git-scm.com/), Python 3.12 to
+3.14 with [uv](https://docs.astral.sh/uv/), and Node.js 22.12+ with [pnpm](https://pnpm.io/) to
+build the web UI. With those installed, setup takes about ten minutes.
 
 ```bash
 git clone https://github.com/waddington/job-application-tracker.git
@@ -279,9 +279,8 @@ uv run python scripts/seed_demo.py "$env:TEMP\jat-demo"
 uv run jat --data-dir "$env:TEMP\jat-demo" serve
 ```
 
-**Use it for real.** Your data lives in its own folder, outside the code. On Linux and macOS,
-make it a private git repo and the app commits a readable snapshot after each burst of changes.
-On Windows, git snapshots are not supported yet; use Download a backup or `jat archive`.
+**Use it for real.** Your data lives in its own folder, outside the code. Make it a private git
+repo and the app commits a readable snapshot after each burst of changes.
 
 On Linux and macOS:
 
@@ -296,6 +295,8 @@ uv run jat serve            # → http://127.0.0.1:8770 (keeps running)
 On Windows (PowerShell):
 
 ```powershell
+New-Item -ItemType Directory "$HOME\job-search-data"; git -C "$HOME\job-search-data" init
+git -C "$HOME\job-search-data" remote add origin <your-private-repo-url>   # optional, for jat push
 Copy-Item .env.example .env
 # Edit .env and set JAT_DATA_DIR to your data folder, e.g. C:\Users\<you>\job-search-data
 uv run jat init
@@ -304,8 +305,9 @@ uv run jat serve            # → http://127.0.0.1:8770 (keeps running)
 
 On Windows, keep the data folder outside OneDrive (e.g. `C:\Users\<you>\job-search-data`) to prevent file locking issues during synchronization.
 
-On Linux and macOS, later, from another terminal, `uv run jat push` sends the snapshots to your
-private remote (never forced). On Windows, use Download a backup or `jat archive`. Run `jat` from
+Later, from another terminal, `uv run jat push` sends the snapshots to your private remote
+(never forced). Git needs your name and email to commit
+([how](docs/guide/your-data.md#snapshots-automatic-local-history)). Run `jat` from
 the repo root, where it reads `.env`. There's no settings page for the data location: it's
 `--data-dir` or `JAT_DATA_DIR`
 ([details](docs/guide/your-data.md#how-the-app-finds-your-data)).
@@ -322,9 +324,8 @@ separate from the code. Nothing is uploaded anywhere.
 
 **Does it use AI?** No. Nothing in it calls an AI service or sends your data anywhere.
 
-**Does it run on Windows?** Yes: it runs on Windows, Linux and macOS. Git snapshots and
-`jat push` are currently supported on Linux and macOS; on Windows, use Download a backup in the
-sidebar or `jat archive`.
+**Does it run on Windows?** Yes: it runs on Windows, Linux and macOS, git snapshots and
+`jat push` included.
 
 **Does it scrape LinkedIn or job boards?** No. By design, it tracks the applications you
 make and doesn't search for jobs.
@@ -337,11 +338,11 @@ coding interviews, take-home tasks), but the stages are configurable
 (one JSON Lines file per table) that's committed to your data repo. You can read it, diff it,
 and rebuild the database from it with `jat restore`.
 
-**How do I back it up?** On Linux and macOS, it's automatic if the data folder is a git repo:
-every change is snapshotted, and `jat push` sends it to your private remote. On every platform,
-including Windows, click *Download a backup* in the sidebar (on a phone, in *More*), or run
-`jat archive`, for a single zip with your data, notes and files to keep anywhere. Unzip it and
-run `jat init` on the folder to get everything back. See
+**How do I back it up?** It's automatic if the data folder is a git repo: every change is
+snapshotted, and `jat push` sends it to your private remote. Or click *Download a backup* in
+the sidebar (on a phone, in *More*), or run `jat archive`, for a single zip with your data,
+notes and files to keep anywhere. Unzip it and run `jat init` on the folder to get everything
+back. See
 [Your data](docs/guide/your-data.md).
 
 **Can I use it on two computers?** Yes, one at a time: clone your private data repo on the

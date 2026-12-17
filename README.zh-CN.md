@@ -9,7 +9,7 @@
 **给软件工程师用的自托管求职申请追踪器。<br>
 不用 AI。不上云。无需账号。不追踪你。**
 
-看板、招聘顾问 CRM、面试轮次、跟进提醒、Offer 并排对比，还有一张展示整个求职过程的桑基图。数据存放在你自己硬盘上的一个文件夹里；Linux 和 macOS 支持自动 git 备份。
+看板、招聘顾问 CRM、面试轮次、跟进提醒、Offer 并排对比，还有一张展示整个求职过程的桑基图。数据存放在你自己硬盘上的一个文件夹里，可选自动 git 备份。
 
 [![网站](https://img.shields.io/badge/website-waddington.github.io-d9480f)](https://waddington.github.io/job-application-tracker/)
 [![许可证：Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
@@ -19,7 +19,7 @@
 ![AI：无](https://img.shields.io/badge/AI-none-brightgreen)
 ![支持 Linux、macOS 和 Windows](https://img.shields.io/badge/runs%20on-Linux%20%7C%20macOS%20%7C%20Windows-555)
 
-🔒 运行在 localhost · 🗂️ SQLite + 纯文本 JSONL 和 Markdown · 🔁 Linux 和 macOS 支持自动 git 快照 · 📦 Apache-2.0
+🔒 运行在 localhost · 🗂️ SQLite + 纯文本 JSONL 和 Markdown · 🔁 自动 git 快照 · 📦 Apache-2.0
 
 **[🌐 网站](https://waddington.github.io/job-application-tracker/) · [📖 用户指南](docs/guide/README.md) · [🚀 快速上手](#-快速上手) · [🤝 参与贡献](CONTRIBUTING.md)**
 
@@ -49,7 +49,7 @@
 - **不上云，无需账号。** 它运行在 `localhost` 上。你的数据不会发到我们的任何服务器，也不用注册任何东西。
 - **不追踪你。** 没有遥测，也没有统计分析。应用从不发送邮件，从不联系任何人，也从不访问网络。
 - **你的文件，开放的格式。** 代码之外的一个文件夹：一个 SQLite 数据库，加上一份纯文本导出（JSON Lines 和 Markdown 笔记），不用这个应用也能读。
-- **备份很简单。** 在 Linux 和 macOS 上，把这个文件夹设为 git 仓库，每次改动都会自动生成快照；`jat push` 会把它推送到你自己的私有远程仓库。在 Windows 上，请使用“下载备份”或运行 `jat archive`。
+- **备份很简单。** 把这个文件夹设为 git 仓库，每次改动都会自动生成快照；`jat push` 会把它推送到你自己的私有远程仓库。也可以用“下载备份”或运行 `jat archive`，得到一个 zip 文件。
 - **不抓取数据。** 它记录的是**你**投出的申请，不是帮你找职位的搜索引擎。
 
 <img src="docs/screenshots/zh-CN/readme-data.svg" width="100%" alt="你的数据存在哪里：你的浏览器连接运行在 127.0.0.1 上的这个应用，所有内容都存在你的文件夹里（tracker.sqlite3、export/*.jsonl、notes/*.md、files/），全都在你的电脑上；需要时才用 jat push 复制到你的私有远程仓库。">
@@ -172,7 +172,7 @@
 | 💷 | **Offer 对比**：薪资、奖金、股权、养老金和年假，或者合同工的日薪、IR35 和合同期限，并排对比，并算出年度总值；需要答复的 Offer 会显示在“今日”页 |
 | 🔎 | **全局搜索**：一个搜索框（按 <kbd>/</kbd>）就能找到申请、联系人及其邮箱和电话、面试复盘、通话与会面、Offer、时间线记录、Markdown 笔记、简历、文件、邮件和链接 |
 | 🌐 | **用你的语言**：English 和简体中文，可以在语言菜单里切换，也可以跟随浏览器语言，日期和数字按当地习惯显示；你自己录入的数据保持原样（见[语言](#-语言)） |
-| 💾 | **内置备份**：Linux 和 macOS 上私有数据文件夹的自动 git 快照（Windows 暂不支持）、可读的 JSON Lines 导出、一键打包所有内容的 zip（或 `jat archive`），以及一条命令就能恢复 |
+| 💾 | **内置备份**：私有数据文件夹的自动 git 快照、可读的 JSON Lines 导出、一键打包所有内容的 zip（或 `jat archive`），以及一条命令就能恢复 |
 
 </details>
 
@@ -206,7 +206,7 @@
 
 > 📖 下面的内容，**[用户指南](docs/guide/README.md)**（英文）里都有更详细的说明：数据存放在哪里、应用怎样找到它，备份和恢复，在第二台电脑上使用，自定义阶段，每一条命令，以及常见问题排查。
 
-它可以在 **Windows、Linux 或 macOS** 上运行。你需要 Python 3.12 到 3.14 和 [uv](https://docs.astral.sh/uv/)，以及用来构建网页界面的 Node.js 22.12+ 和 [pnpm](https://pnpm.io/)。装好这些之后，大约十分钟就能完成设置。
+它可以在 **Windows、Linux 或 macOS** 上运行。你需要 [git](https://git-scm.com/)、Python 3.12 到 3.14 和 [uv](https://docs.astral.sh/uv/)，以及用来构建网页界面的 Node.js 22.12+ 和 [pnpm](https://pnpm.io/)。装好这些之后，大约十分钟就能完成设置。
 
 ```bash
 git clone https://github.com/waddington/job-application-tracker.git
@@ -234,7 +234,7 @@ uv run jat --data-dir "$env:TEMP\jat-demo" serve
 
 Linux 和 macOS 上，如果想要中文演示数据，就加上 `--lang zh-CN`（同样需要一个新的或空的文件夹）：`uv run python scripts/seed_demo.py --lang zh-CN /tmp/jat-demo-zh`，然后用 `--data-dir /tmp/jat-demo-zh` 启动。Windows PowerShell 中请把路径换成 `"$env:TEMP\jat-demo-zh"`。
 
-**正式使用。** 你的数据放在单独的文件夹里，与代码分开。在 Linux 和 macOS 上，把它设为私有 git 仓库，每一批改动完成后，应用都会提交一份可读的快照。在 Windows 上，git 快照暂不支持；请使用“下载备份”或 `jat archive`。
+**正式使用。** 你的数据放在单独的文件夹里，与代码分开。把它设为私有 git 仓库，每一批改动完成后，应用都会提交一份可读的快照。
 
 在 Linux 和 macOS 上：
 
@@ -249,6 +249,8 @@ uv run jat serve            # → http://127.0.0.1:8770（保持运行）
 在 Windows 上（PowerShell）：
 
 ```powershell
+New-Item -ItemType Directory "$HOME\job-search-data"; git -C "$HOME\job-search-data" init
+git -C "$HOME\job-search-data" remote add origin <your-private-repo-url>   # 可选，用于 jat push
 Copy-Item .env.example .env
 # 编辑 .env，将 JAT_DATA_DIR 设置为你的数据文件夹，例如 C:\Users\<you>\job-search-data
 uv run jat init
@@ -257,7 +259,7 @@ uv run jat serve            # → http://127.0.0.1:8770（保持运行）
 
 在 Windows 上，建议将数据文件夹放在 OneDrive 之外（例如 `C:\Users\<you>\job-search-data`），以避免同步期间发生文件锁定问题。
 
-在 Linux 和 macOS 上，之后可以在另一个终端运行 `uv run jat push`，将快照推送到你的私有远程仓库（从不强制推送）。在 Windows 上，请使用“下载备份”或 `jat archive`。请在仓库根目录运行 `jat`，它会在那里读取 `.env`。数据位置没有设置页面：只能用 `--data-dir` 或 `JAT_DATA_DIR` 指定（[详情](docs/guide/your-data.md#how-the-app-finds-your-data)，英文）。
+之后可以在另一个终端运行 `uv run jat push`，将快照推送到你的私有远程仓库（从不强制推送）。git 提交需要你的姓名和邮箱（[设置方法](docs/guide/your-data.md#snapshots-automatic-local-history)，英文）。请在仓库根目录运行 `jat`，它会在那里读取 `.env`。数据位置没有设置页面：只能用 `--data-dir` 或 `JAT_DATA_DIR` 指定（[详情](docs/guide/your-data.md#how-the-app-finds-your-data)，英文）。
 
 服务器默认只监听 `127.0.0.1`。`uv run jat --help` 会列出其他命令（`archive`、`export`、`restore`、`snapshot`、`migrate`、`info`）。
 
@@ -269,7 +271,7 @@ uv run jat serve            # → http://127.0.0.1:8770（保持运行）
 
 **它用 AI 吗？** 不用。它不会调用任何 AI 服务，也不会把你的数据发送到任何地方。
 
-**能在 Windows 上运行吗？** 可以：它支持 Windows、Linux 和 macOS。git 快照目前适用于 Linux 和 macOS；在 Windows 上，使用侧边栏的“下载备份”或 `jat archive`。
+**能在 Windows 上运行吗？** 可以：它支持 Windows、Linux 和 macOS，git 快照和 `jat push` 也都能用。
 
 **它会抓取 LinkedIn 或招聘网站吗？** 不会。它的设计就是记录你投出的申请，不会替你搜索职位。
 
@@ -277,7 +279,7 @@ uv run jat serve            # → http://127.0.0.1:8770（保持运行）
 
 **我的数据是什么格式？** 一个 SQLite 数据库（为了速度），外加一份纯文本导出（每张表一个 JSON Lines 文件），提交到你的数据仓库里。你可以阅读它、diff 它，也可以用 `jat restore` 从它重建数据库。
 
-**怎么备份？** 在 Linux 和 macOS 上，如果数据文件夹是 git 仓库，备份会自动进行：每次改动都会生成快照，`jat push` 会把它推送到你的私有远程仓库。在所有平台上（包括 Windows），都可以点侧边栏里的“下载备份”（手机上在“更多”里）或运行 `jat archive`，得到一个可以随处保存的 zip，里面有你的数据、笔记和文件；解压后对该文件夹运行 `jat init` 即可恢复。见[你的数据](docs/guide/your-data.md)（英文）。
+**怎么备份？** 如果数据文件夹是 git 仓库，备份会自动进行：每次改动都会生成快照，`jat push` 会把它推送到你的私有远程仓库。也可以点侧边栏里的“下载备份”（手机上在“更多”里）或运行 `jat archive`，得到一个可以随处保存的 zip，里面有你的数据、笔记和文件；解压后对该文件夹运行 `jat init` 即可恢复。见[你的数据](docs/guide/your-data.md)（英文）。
 
 **能在两台电脑上用吗？** 能，但同一时间只用一台：在第二台电脑上克隆你的私有数据仓库，把 `JAT_DATA_DIR` 指向它，然后运行 `jat init`。换电脑时，先在一台上 push，再在另一台上 pull 并运行 `jat restore --force`。[分步说明](docs/guide/your-data.md#using-it-on-a-second-computer)（英文）。
 

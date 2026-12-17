@@ -9,6 +9,7 @@ from __future__ import annotations
 import errno
 import logging
 import os
+import sys
 import zipfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -36,12 +37,36 @@ def lock_error(winerror: int = 32) -> PermissionError:
     return exc
 
 
+class _FreeLock:
+    """Windows' snapshot lock (`msvcrt`) where there's none, always free, so faking Windows on Linux and macOS
+    doesn't fail at the lock."""
+
+    LK_NBLCK, LK_UNLCK = 1, 2
+
+    @staticmethod
+    def locking(fd, mode, nbytes):
+        pass
+
+
+class _FreeFlock:
+    """Linux and macOS' snapshot lock (`fcntl`) where there's none, always free, so faking Linux on real Windows
+    doesn't fail at the lock."""
+
+    LOCK_EX, LOCK_NB, LOCK_UN = 2, 4, 8
+
+    @staticmethod
+    def flock(fh, op):
+        pass
+
+
 @pytest.fixture
 def sleeps(monkeypatch) -> list[float]:
     """Fake Windows, and record the waits instead of sleeping."""
     waited: list[float] = []
     monkeypatch.setattr(platform, "IS_WINDOWS", True)
     monkeypatch.setattr(platform, "time", SimpleNamespace(sleep=waited.append))
+    if sys.platform != "win32":
+        monkeypatch.setattr(platform, "msvcrt", _FreeLock)
     return waited
 
 
@@ -478,6 +503,8 @@ def test_off_windows_a_permission_error_reading_for_a_backup_is_not_a_lock(app, 
 
     monkeypatch.setattr(zipfile.ZipFile, "write", write)
     monkeypatch.setattr(platform, "IS_WINDOWS", False)
+    if platform.fcntl is None:  # real Windows: fake Linux's lock too
+        monkeypatch.setattr(platform, "fcntl", _FreeFlock)
     with pytest.raises(PermissionError):
         client.get("/api/v1/backup/archive")
     assert not list((app.state.jat.data_dir / ".tmp").glob("archive-*.zip"))

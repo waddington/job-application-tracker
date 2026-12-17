@@ -31,7 +31,7 @@ export const MARQUEE = [
     ".eml import",
     "Full-text search",
     "Duplicate warnings",
-    "Git snapshots on Linux and macOS",
+    "Git snapshots",
     "Roles to decide",
     "Recruiter scorecard",
   ],
@@ -161,7 +161,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Does it run on Windows?",
-    a: "Yes. It runs on Windows, Mac and Linux. Git snapshots are currently supported on Mac and Linux; on Windows, use Download a backup in the sidebar or run jat archive.",
+    a: "Yes. It runs on Windows, Mac and Linux, automatic git snapshots included. The install guide covers Windows setup.",
   },
   {
     q: "Does it work on my phone?",
@@ -177,11 +177,11 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How do I back it up?",
-    a: "Download a backup from the sidebar (on a phone, from More): one zip file with everything you need to restore. On Mac and Linux, if you're comfortable with git, the folder can also keep its own full history and copy it to a private repo you own. Git snapshots aren't supported on Windows yet.",
+    a: "Download a backup from the sidebar (on a phone, from More): one zip file with everything you need to restore. If you're comfortable with git, the folder can also keep its own full history and copy it to a private repo you own.",
   },
   {
     q: "What do developers need to run it?",
-    a: "Python 3.12 to 3.14 with uv, Node.js 22.12+ with pnpm to build the web UI, and optionally git for automatic snapshots on Mac and Linux (`jat push` sends them to your private remote). The user guide covers Windows setup, a second computer and every command.",
+    a: "git, Python 3.12 to 3.14 with uv, and Node.js 22.12+ with pnpm to build the web UI. git also keeps optional automatic snapshots of your data (`jat push` sends them to your private remote). The user guide covers Windows setup, a second computer and every command.",
   },
   {
     q: "Can I use it for non-software jobs?",

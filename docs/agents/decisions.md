@@ -156,11 +156,16 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
 ## Windows
 
 - Basic support first (`docs/rfc/windows.md`): the Windows-unsafe parts behind one is-Windows check and off there;
-  `JAT_WINDOWS_SNAPSHOTS=1` for testing; `tzdata` on every platform; each Windows change is run on real
-  Windows before merging, since 2026-11-11 in Kai's Windows VM driven by the agent (no CI job unless Kai asks).
-- Windows counts as supported without git snapshots (Kai, 2026-11-15: "yes we can say we support windows even without
-  the snapshots"): the data is on disk either way; Download a backup is the backup there. `windows-snapshots` (#365)
-  is on hold ("dont review/merge 365 yet"); when it's picked up it updates the docs that say snapshots are off.
+  `JAT_WINDOWS_SNAPSHOTS=1` for testing until `windows-snapshots` removed it; `tzdata` on every platform; each Windows
+  change is run on real Windows before merging, since 2026-11-11 in Kai's Windows VM driven by the agent (no CI job
+  unless Kai asks).
+- Windows counted as supported without git snapshots (Kai, 2026-11-15: "yes we can say we support windows even without
+  the snapshots"). `windows-snapshots` (#365, carried in #464 after its hold was lifted on 2026-12-17) turns them on
+  there by default, with an `msvcrt` lock, and updates every doc that said snapshots were off on Windows.
+- **Every PR that changes the app (code, dependencies, config) is also run in the Windows VM** (Kai, 2026-12-17: "all
+  future changes can run against the VM too"): reset to the clean snapshot, check out the branch, `uv sync`, the full
+  pytest suite, then `jat serve` and `/api/v1/health`. It runs after the PR's Linux browser tests, never at the same
+  time. Docs-only and website-only PRs skip it.
 - #359 and #365 are carried one after the other, #359 first (Kai, 2026-12-17: "go, minor for both"): both are minor
   bumps, and dropping the test-only `JAT_WINDOWS_SNAPSHOTS` switch in #365 doesn't count as major (it was documented
   as for testing, the plan always removed it, and a leftover value is ignored).
