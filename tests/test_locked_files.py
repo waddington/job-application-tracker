@@ -9,6 +9,7 @@ from __future__ import annotations
 import errno
 import logging
 import os
+import sys
 import zipfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -36,12 +37,25 @@ def lock_error(winerror: int = 32) -> PermissionError:
     return exc
 
 
+class _FreeLock:
+    """Windows' snapshot lock (`msvcrt`) where there's none, always free, so faking Windows on Linux and macOS
+    doesn't fail at the lock."""
+
+    LK_NBLCK, LK_UNLCK = 1, 2
+
+    @staticmethod
+    def locking(fd, mode, nbytes):
+        pass
+
+
 @pytest.fixture
 def sleeps(monkeypatch) -> list[float]:
     """Fake Windows, and record the waits instead of sleeping."""
     waited: list[float] = []
     monkeypatch.setattr(platform, "IS_WINDOWS", True)
     monkeypatch.setattr(platform, "time", SimpleNamespace(sleep=waited.append))
+    if sys.platform != "win32":
+        monkeypatch.setattr(platform, "msvcrt", _FreeLock)
     return waited
 
 
