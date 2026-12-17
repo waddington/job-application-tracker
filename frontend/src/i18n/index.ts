@@ -11,6 +11,7 @@ import { createInstance, type i18n as I18n, type Resource } from "i18next";
 import { initReactI18next } from "react-i18next";
 
 import en from "../locales/en";
+import es from "../locales/es";
 import zhCN from "../locales/zh-CN";
 import { FALLBACK, PSEUDO, pickLanguage, storedLanguage } from "./language";
 import { pseudoTree } from "./pseudo";
@@ -117,7 +118,7 @@ export const i18n = createI18n({
   strict: isStrict(env),
   // Every shipped language. A draft language loads only on a dev server: put it behind
   // `import.meta.env.DEV ? { … } : {}` (that exact expression, so the build can drop it).
-  resources: { "zh-CN": zhCN },
+  resources: { "zh-CN": zhCN, ...(import.meta.env.DEV ? { es } : {}) },
   pseudo: env.DEV,
   react: true,
 });

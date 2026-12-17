@@ -63,6 +63,26 @@ def test_fill_keeps_the_start_files_order_with_plural_keys():
     assert out["days_other"] == "{{count}} 天"
 
 
+def test_spanish_needs_every_plural_form_its_start_file_has():
+    # new_language.mjs writes a Spanish count as _many, _one and _other (Intl.PluralRules("es")), and
+    # prepare.py takes the English for each from that file, so a translation that skips _many isn't written.
+    start = {
+        "days_many": "[TRANSLATE] {{count}} days",
+        "days_one": "[TRANSLATE] {{count}} day",
+        "days_other": "[TRANSLATE] {{count}} days",
+    }
+    english = {k: v.removeprefix("[TRANSLATE] ") for k, v in flatten(start).items()}
+    texts = {"days_one": "{{count}} día", "days_other": "{{count}} días"}
+    assert problems(english, texts) == ["missing: days_many"]
+    texts["days_many"] = "{{count}} de días"
+    assert problems(english, texts) == []
+    assert fill(start, texts) == {
+        "days_many": "{{count}} de días",
+        "days_one": "{{count}} día",
+        "days_other": "{{count}} días",
+    }
+
+
 def test_areas_merge_groups_in_order_up_to_the_limit():
     flat = {f"a.{i}": "" for i in range(4)} | {f"b.{i}": "" for i in range(3)} | {f"c.{i}": "" for i in range(5)}
     got = prepare.areas(flat, "ns", max_size=8)

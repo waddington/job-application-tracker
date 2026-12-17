@@ -4,8 +4,13 @@ import { describe, expect, it, vi } from "vitest";
 
 import { createI18n, i18n, isStrict, MissingKeyError, MissingValueError } from ".";
 import {
+  chosenFormats,
+  FORMATS_KEY,
+  formatChoices,
   isLanguage,
+  isSpanish,
   pickLanguage,
+  saveFormats,
   PSEUDO,
   PSEUDO_ALIAS,
   saveLanguage,
@@ -343,6 +348,59 @@ describe("pickLanguage", () => {
     expect(pickLanguage({ search: "?lang=ja-JP", dev: true, drafts: [] })).toBe("en");
     // An exact draft wins over a shipped language's prefix: "en-XB" is a draft, not "en".
     expect(pickLanguage({ search: "?lang=en-XB", dev: true, drafts: ["en-XB"] })).toBe("en-XB");
+  });
+
+  it("knows Spanish however it's written, from anywhere", () => {
+    for (const code of ["es", "ES", "es-ES", "es-MX", "es-419", "es-AR", "es_CO", "es-US"]) {
+      expect(isSpanish(code), code).toBe(true);
+    }
+    for (const code of ["en", "pt-BR", "eu", "ca-ES", "est"]) expect(isSpanish(code), code).toBe(false);
+  });
+
+  it("gives Spanish to ?lang= in any region on a dev server while it's a draft, and to no browser", () => {
+    for (const code of ["es", "es-MX", "es-ES", "es-419", "es_AR"]) {
+      expect(pickLanguage({ search: `?lang=${code}`, dev: true }), code).toBe("es");
+      expect(pickLanguage({ search: `?lang=${code}`, dev: false }), code).toBe("en");
+      expect(pickLanguage({ browser: [code], dev: true }), code).toBe("en");
+      expect(pickLanguage({ stored: "es", dev: true }), code).toBe("en");
+    }
+  });
+});
+
+describe("the format choice", () => {
+  it("offers Spanish in Latin America's formats first, then Spain's, and nothing for other languages", () => {
+    expect(formatChoices("es").map((c) => c.locale)).toEqual(["es-419", "es-ES"]);
+    expect(formatChoices("es-MX")).toBe(formatChoices("es"));
+    expect(formatChoices("en")).toEqual([]);
+    expect(formatChoices("zh-CN")).toEqual([]);
+    expect(formatChoices("constructor")).toEqual([]); // not a prototype key
+  });
+
+  it("is Latin America's until Spain's is chosen, and is kept in this browser", () => {
+    localStorage.clear();
+    expect(chosenFormats("es")).toBe("es-419");
+    saveFormats("es-ES");
+    expect(localStorage.getItem(FORMATS_KEY)).toBe("es-ES");
+    expect(chosenFormats("es")).toBe("es-ES");
+    expect(chosenFormats("en")).toBeUndefined();
+    localStorage.setItem(FORMATS_KEY, "pt-PT"); // not one of Spanish's
+    expect(chosenFormats("es")).toBe("es-419");
+    localStorage.clear();
+  });
+
+  it("lasts until a reload where storage isn't available", () => {
+    const set = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("private window");
+    });
+    const get = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("private window");
+    });
+    expect(() => saveFormats("es-ES")).not.toThrow();
+    expect(chosenFormats("es")).toBe("es-ES");
+    saveFormats("es-419");
+    expect(chosenFormats("es")).toBe("es-419");
+    set.mockRestore();
+    get.mockRestore();
   });
 });
 
