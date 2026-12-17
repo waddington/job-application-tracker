@@ -128,7 +128,7 @@ lleva `{{count}}` (*a day*), puedes escribir *un día* o *1 día*, lo que suene 
 ## Fechas, horas y montos
 
 `{{date}}`, `{{when}}`, `{{at}}`, `{{amount}}`, `{{rate}}` y `{{size}}` los formatea la app según la variante elegida
-(por ejemplo "12 de oct de 2026", "US$85,000" o "85.000 €"). **No agregues "de", nombres de mes, símbolos de moneda
+(por ejemplo "12 de oct de 2026", "$85,000" o "85.000 €"). **No agregues "de", nombres de mes, símbolos de moneda
 ni separadores de miles**; traduce solo el texto alrededor. Como las fechas empiezan con un número, usa *el*:
 `"Applied on {{date}}"` → `"Enviada el {{date}}"`, `"Reply by {{date}}"` → `"Responder antes del {{date}}"`. Los
 montos: `"{{rate}} a day"` → `"{{rate}} al día"`, `"{{amount}} a year"` → `"{{amount}} al año"`. El salario se

@@ -195,8 +195,9 @@ Spanish does (`85,000` in Latin America, `85.000` in Spain), give it a choice in
 `i18n/language.ts`: one entry per region, the default first, each with the locale it follows and its
 name in the language switch. The switch then lists one entry per region, all showing the same
 translation. The chosen locale decides how numbers are written, which side of the amount the currency
-goes (`85.000 €` in Spain, as `Intl.NumberFormat` writes it), and, through `FIRST_DAY` in
-`utils/format.ts`, a week starting on Sunday. Dates still come from your one `PATTERNS` row:
+goes (`85.000 €` in Spain, as `Intl.NumberFormat` writes it), and the week's first day. For a region
+whose week starts on Sunday, add its locale to `FIRST_DAY` in `utils/format.ts` (as `["es-419", 0]`);
+any other starts on Monday. Dates still come from your one `PATTERNS` row:
 
 ```ts
 export const FORMAT_CHOICES: Readonly<Record<string, readonly FormatChoice[]>> = {
