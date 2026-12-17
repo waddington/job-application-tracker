@@ -108,6 +108,10 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
 - Spanish is next (Kai, 2026-12-17), with Latin American formats (`es-419`) by default and a choice of Spain's; the plan
   and its decisions are `docs/rfc/es.md`. **Proposed by Claude, pending Kai's OK:** the choice is two entries in the
   language menu, Español (Latinoamérica) and Español (España), saved per browser, rather than a `config.toml` setting.
+  Also proposed, pending Kai's OK (#463): Spanish keeps the app's own currency symbols ($, €, £, not `Intl`'s "US$"), with
+  the amount first where Spain writes it ("85.000 €"); the 24-hour clock in both regions; Spain's formats leave
+  four-digit numbers ungrouped ("8500"), as `Intl` does. From the glossary: the app's name stays English, "Ghosted"
+  stays "Ghosting" ("desaparecido" has grave connotations in Latin America), and "Applied" is "Postulación enviada".
 
 ## Website
 
