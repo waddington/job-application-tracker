@@ -36,10 +36,16 @@ Kai, 2026-12-17, unless marked as a judgement call:
   `_one`, `_many` and `_other`. `_many` is used for large round numbers ("1 millón de"), so it usually repeats `_other`.
 - **Dates.** `dayjs/locale/es` and a `PATTERNS` row in `frontend/src/utils/format.ts` ("D [de] MMM [de] YYYY" and the
   shorter forms), with lowercase month and day names as Spanish writes them.
-- **Numbers.** `NUMBER_LOCALE`: `es-419` by default, `es-ES` with Spain's formats.
+- **Numbers.** `NUMBER_LOCALE`: `es-419` by default, `es-ES` with Spain's formats (`FORMAT_CHOICES` in
+  `i18n/language.ts`, saved in the browser as `jat.formats`). Spain's formats leave a four-digit number ungrouped
+  (`8500`, but `85.000`), as `Intl` and the RAE write it.
 - **Money.** `withCurrency` puts the symbol first ("€85,000"). Spanish writes the amount first in Spain ("85.000 €") and
-  the symbol first in Latin America ("US$85,000"). The position comes from `Intl.NumberFormat` for the chosen formats,
-  so English and Chinese stay as they are.
+  the symbol first in Latin America ("€85,000", and a code too: "CHF 85,000"). The position comes from
+  `Intl.NumberFormat` for the chosen formats, with a no-break space where there's a gap, so English and Chinese stay
+  as they are. The symbols stay the app's own (`$`, `€`, `£`), not `Intl`'s (`US$`).
+- **The switch** names the language asked for (`i18n.language`), not i18next's `resolvedLanguage`, which is English
+  for a draft with no text files yet. While Spanish is a draft, a format choice is still saved (only Spanish reads
+  it); the language itself isn't, as for any draft.
 - **Week start.** `firstDayOfWeek` in `frontend/src/App.tsx` comes from the formats: Sunday for `es-419`, Monday for
   `es-ES`, and Monday for English and Chinese as today.
 - **Pay.** Pay is entered per year. Spain's 14 payments (*pagas*) and Mexico's *aguinaldo* aren't modelled, so you enter
