@@ -211,6 +211,7 @@ def test_failing_to_take_the_lock_is_backup_lock_failed(data_repo, monkeypatch):
                 raise BlockingIOError
             raise OSError("stuck")
 
+    monkeypatch.setattr("jat.platform.IS_WINDOWS", False)  # the Linux and macOS lock, wherever the test runs
     monkeypatch.setattr("jat.platform.fcntl", StuckLock)
     service = SnapshotService(data_repo, make_engine(db_path(data_repo)), debounce_seconds=0)
     with pytest.raises(SnapshotError, match="couldn't lock") as exc:
