@@ -1,4 +1,5 @@
 import errno
+import os
 import subprocess
 import sys
 import time
@@ -182,7 +183,7 @@ def windows(monkeypatch):
 
             @staticmethod
             def locking(fd, mode, nbytes):
-                pass
+                assert os.lseek(fd, 0, os.SEEK_CUR) == 0  # msvcrt locks from the current position: byte 0
 
         monkeypatch.setattr("jat.platform.msvcrt", FakeMsvcrt)
 
@@ -260,23 +261,33 @@ def test_windows_lock_failure_is_backup_lock_failed(data_repo, windows, monkeypa
     assert exc.value.code == "backup_lock_failed"
 
 
-def test_windows_lock_retries_until_release(data_repo, windows, monkeypatch):
-    calls = []
+class RecordingMsvcrt:
+    """Busy for the first `busy` tries with `errno_busy`, then takes the lock; records every call."""
 
-    class RetryingMsvcrt:
-        LK_NBLCK, LK_UNLCK = 1, 2
+    LK_NBLCK, LK_UNLCK = 1, 2
 
-        @staticmethod
-        def locking(fd, mode, nbytes):
-            if mode == RetryingMsvcrt.LK_NBLCK:
-                calls.append("lock")
-                if len(calls) < 3:
-                    raise OSError(errno.EACCES, "Permission denied")  # another process holds the lock
-            elif mode == RetryingMsvcrt.LK_UNLCK:
-                calls.append("unlock")
+    def __init__(self, busy=0, errno_busy=errno.EACCES):
+        self.calls, self.busy, self.errno_busy = [], busy, errno_busy
 
-    monkeypatch.setattr("jat.platform.msvcrt", RetryingMsvcrt)
+    def locking(self, fd, mode, nbytes):
+        self.calls.append("lock" if mode == self.LK_NBLCK else "unlock")
+        if mode == self.LK_NBLCK and self.calls.count("lock") <= self.busy:
+            raise OSError(self.errno_busy, "busy")  # another process holds the lock
+
+
+@pytest.mark.parametrize("errno_busy", [errno.EACCES, errno.EDEADLK])
+def test_windows_lock_retries_until_release(data_repo, windows, monkeypatch, errno_busy):
+    fake = RecordingMsvcrt(busy=2, errno_busy=errno_busy)
+    monkeypatch.setattr("jat.platform.msvcrt", fake)
     service = SnapshotService(data_repo, make_engine(db_path(data_repo)), debounce_seconds=0)
     service.snapshot_now()
-    assert calls.count("lock") == 3
-    assert "unlock" in calls
+    assert fake.calls == ["lock", "lock", "lock", "unlock"]
+
+
+def test_windows_lock_is_released_when_the_work_inside_fails(data_repo, windows, monkeypatch):
+    fake = RecordingMsvcrt()
+    monkeypatch.setattr("jat.platform.msvcrt", fake)
+    service = SnapshotService(data_repo, make_engine(db_path(data_repo)), debounce_seconds=0)
+    with pytest.raises(PermissionError, match="disk says no"), service.fresh_export():
+        raise PermissionError("disk says no")
+    assert fake.calls == ["lock", "unlock"]

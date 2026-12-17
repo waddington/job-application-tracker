@@ -51,6 +51,9 @@ non-UTF-8 locale, a file opened elsewhere).
 
 ### Step 1: basic Windows support
 
+*Step 2 (`windows-snapshots`, below) has since turned snapshots and the lock on for Windows; this section is how
+step 1 left things.*
+
 **`windows-starts`.** What can't work on Windows is gathered into one place behind one
 is-Windows check, so the rest of the code never imports it. On Windows it's all off:
 
