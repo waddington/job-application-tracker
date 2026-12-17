@@ -3,10 +3,10 @@
 Hi, and thanks for giving this a try. It all runs on your own computer, with no account to set up.
 
 Apologies that there's no proper installer yet - one's on the way. For now you'll need a Mac,
-Linux or Windows computer with [uv](https://docs.astral.sh/uv/), [Node.js](https://nodejs.org/)
-22.12 or newer and [pnpm](https://pnpm.io/). On Mac and Linux, install [git](https://git-scm.com/)
-too for automatic snapshots. On Windows, your data folder doesn't need to be a git repo; use
-Download a backup or `jat archive`. uv fetches Python for you if you need it. After that, it takes
+Linux or Windows computer with [git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/),
+[Node.js](https://nodejs.org/) 22.12 or newer and [pnpm](https://pnpm.io/). On Windows, git is only
+for getting the code: automatic snapshots of your data aren't supported there yet, so use Download a
+backup or `jat archive`. uv fetches Python for you if you need it. After that, it takes
 about ten minutes.
 
 ## Get it running

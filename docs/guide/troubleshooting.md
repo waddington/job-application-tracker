@@ -4,7 +4,8 @@
 
 Windows is supported, except for automatic git snapshots and `jat push`, which aren't supported on
 Windows yet. Even if your data folder is a git repo, the app doesn't commit to it there (the
-sidebar's connection tooltip says "snapshots off on Windows"). **Download a backup** in the sidebar,
+sidebar's connection tooltip says "snapshots off on Windows"); `JAT_WINDOWS_SNAPSHOTS=1` turns them
+on for testing, on a test data folder only ([commands](commands.md)). **Download a backup** in the sidebar,
 or `jat archive`, gives you a complete single-file backup without git.
 
 To check a Windows installation or a test run, follow the
@@ -14,10 +15,10 @@ To check a Windows installation or a test run, follow the
 
 OneDrive and other cloud-sync tools lock files while uploading changes. Because SQLite and the
 tracker write and rename database files, journal files and notes frequently, a data folder inside
-OneDrive (for example `C:\Users\<user>\OneDrive\...`) can encounter file locking errors.
+OneDrive (for example `C:\Users\<you>\OneDrive\...`) can encounter file locking errors.
 
 Always keep your data folder in a standard local path outside OneDrive, such as
-`C:\Users\<user>\job-search-data`.
+`C:\Users\<you>\job-search-data`.
 
 ## `uv sync` asks for a C compiler, or "Microsoft Visual C++ 14.0 or greater is required"
 

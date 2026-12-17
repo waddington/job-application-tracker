@@ -338,9 +338,10 @@ coding interviews, take-home tasks), but the stages are configurable
 and rebuild the database from it with `jat restore`.
 
 **How do I back it up?** On Linux and macOS, it's automatic if the data folder is a git repo:
-every change is snapshotted, and `jat push` sends it to your private remote. On Windows, use
-*Download a backup* in the sidebar or run `jat archive`. Both options give you a zip with your
-data, notes and files. Unzip it and run `jat init` on the folder to get everything back. See
+every change is snapshotted, and `jat push` sends it to your private remote. On every platform,
+including Windows, click *Download a backup* in the sidebar (on a phone, in *More*), or run
+`jat archive`, for a single zip with your data, notes and files to keep anywhere. Unzip it and
+run `jat init` on the folder to get everything back. See
 [Your data](docs/guide/your-data.md).
 
 **Can I use it on two computers?** Yes, one at a time: clone your private data repo on the

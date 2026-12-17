@@ -277,7 +277,7 @@ uv run jat serve            # → http://127.0.0.1:8770（保持运行）
 
 **我的数据是什么格式？** 一个 SQLite 数据库（为了速度），外加一份纯文本导出（每张表一个 JSON Lines 文件），提交到你的数据仓库里。你可以阅读它、diff 它，也可以用 `jat restore` 从它重建数据库。
 
-**怎么备份？** 在 Linux 和 macOS 上，如果数据文件夹是 git 仓库，备份会自动进行：每次改动都会生成快照，`jat push` 会把它推送到你的私有远程仓库。在 Windows 上，请点侧边栏里的“下载备份”（手机上在“更多”里）或运行 `jat archive`。zip 包含你的数据、笔记和文件；解压后对该文件夹运行 `jat init` 即可恢复。见[你的数据](docs/guide/your-data.md)（英文）。
+**怎么备份？** 在 Linux 和 macOS 上，如果数据文件夹是 git 仓库，备份会自动进行：每次改动都会生成快照，`jat push` 会把它推送到你的私有远程仓库。在所有平台上（包括 Windows），都可以点侧边栏里的“下载备份”（手机上在“更多”里）或运行 `jat archive`，得到一个可以随处保存的 zip，里面有你的数据、笔记和文件；解压后对该文件夹运行 `jat init` 即可恢复。见[你的数据](docs/guide/your-data.md)（英文）。
 
 **能在两台电脑上用吗？** 能，但同一时间只用一台：在第二台电脑上克隆你的私有数据仓库，把 `JAT_DATA_DIR` 指向它，然后运行 `jat init`。换电脑时，先在一台上 push，再在另一台上 pull 并运行 `jat restore --force`。[分步说明](docs/guide/your-data.md#using-it-on-a-second-computer)（英文）。
 
