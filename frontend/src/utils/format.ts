@@ -5,14 +5,18 @@
 //   everywhere (Intl's en-GB would write "Sept", dayjs "Sep").
 // - Money keeps its symbol or code ("£85,000", "85,000 CHF").
 // A new language adds its row to PATTERNS and NUMBER_LOCALE (and its dayjs locale import).
+// A language with regional formats (FORMAT_CHOICES in i18n/language.ts: Spanish's es-419 and
+// es-ES, docs/rfc/es.md) takes its numbers, its money's symbol position and its week's first
+// day from the choice made in this browser; its dates are one PATTERNS row for every region.
 //
 // utils/time.ts formatDate / formatDateTime use these, and so does every converted page.
 // Dates sent to the API stay `YYYY-MM-DD` and don't go through here.
 
 import dayjs, { type ConfigType } from "dayjs";
+import "dayjs/locale/es";
 import "dayjs/locale/zh-cn";
 
-import { FALLBACK } from "../i18n/language";
+import { chosenFormats, FALLBACK } from "../i18n/language";
 
 interface Patterns {
   /** Thursday 5 March */
@@ -81,6 +85,31 @@ const PATTERNS = new Map<string, Patterns>([
     },
   ],
   [
+    // Spanish writes "5 de mar de 2026", month and day names in lower case (dayjs's es locale).
+    "es",
+    {
+      weekdayDayMonth: "dddd D [de] MMMM",
+      shortWeekdayDayMonth: "ddd D [de] MMM",
+      shortWeekdayDayMonthTime: "ddd D [de] MMM, HH:mm",
+      shortWeekdayDayMonthYearTime: "ddd D [de] MMM [de] YYYY, HH:mm",
+      shortWeekdayDayMonthYear: "ddd D [de] MMM [de] YYYY",
+      dayMonth: "D [de] MMM",
+      dayMonthYear: "D [de] MMM [de] YYYY",
+      dayMonthYearTime: "D [de] MMM [de] YYYY, HH:mm",
+      monthYear: "MMM YYYY",
+      dayMonthTime: "D [de] MMM, HH:mm",
+      time: "HH:mm",
+      monthNameYear: "MMMM [de] YYYY",
+      monthName: "MMMM",
+      shortWeekday: "ddd",
+      dayOfMonth: "D",
+      minWeekday: "dd",
+      yearOnly: "YYYY",
+      pickerDate: "D [de] MMM [de] YYYY",
+      pickerDateTime: "D [de] MMM [de] YYYY HH:mm",
+    },
+  ],
+  [
     "zh-cn",
     {
       weekdayDayMonth: "M[月]D[日] dddd",
@@ -106,9 +135,10 @@ const PATTERNS = new Map<string, Patterns>([
   ],
 ]);
 
-/** Locale for numbers. */
+/** Locale for numbers. A language with format choices uses the chosen one (es-ES); this is its default. */
 const NUMBER_LOCALE = new Map<string, string>([
   ["en", "en-GB"],
+  ["es", "es-419"],
   ["zh-cn", "zh-CN"],
 ]);
 
@@ -154,9 +184,12 @@ export const formatDateLocal = (iso: string | null | undefined, lang: string): s
 export const formatShortWeekday = (iso: string, lang: string): string =>
   formatDay(iso, "shortWeekdayDayMonth", lang);
 
-/** "85,000" (money amounts and counts). */
+/** The locale numbers follow: the chosen formats for a language that has a choice, else its own. */
+const numberLocale = (lang: string): string => chosenFormats(lang) ?? lookup(NUMBER_LOCALE, lang);
+
+/** "85,000" (money amounts and counts); "85.000" in Spain's formats. */
 export function formatNumber(n: number, lang: string): string {
-  return n.toLocaleString(lookup(NUMBER_LOCALE, lang));
+  return n.toLocaleString(numberLocale(lang));
 }
 
 const SYMBOLS = new Map([
@@ -165,15 +198,55 @@ const SYMBOLS = new Map([
   ["EUR", "€"],
 ]);
 
-/** An amount already written out ("85,000", "80k") with its currency: "£85,000", "80k CHF". */
-export function withCurrency(amount: string, currency: string | null | undefined): string {
+const symbolFirst = new Map<string, boolean | null>();
+
+/**
+ * Whether `locale` writes a currency before the amount (es-419) or after it (es-ES), as Intl
+ * does; null for a currency Intl won't take (not three letters).
+ */
+function writesSymbolFirst(locale: string, code: string): boolean | null {
+  const key = `${locale} ${code}`;
+  if (!symbolFirst.has(key)) {
+    try {
+      const parts = new Intl.NumberFormat(locale, { style: "currency", currency: code }).formatToParts(1);
+      const types = parts.map((part) => part.type);
+      symbolFirst.set(key, types.indexOf("currency") < types.indexOf("integer"));
+    } catch {
+      symbolFirst.set(key, null);
+    }
+  }
+  return symbolFirst.get(key)!;
+}
+
+/**
+ * An amount already written out ("85,000", "80k") with its currency: "£85,000", "80k CHF". In a
+ * language with format choices (Spanish), the symbol or code goes where those formats put it:
+ * "85.000 €" in Spain's, "€85,000" and "CHF 85,000" in Latin America's. Every other language
+ * keeps a symbol in front and a code after.
+ */
+export function withCurrency(amount: string, currency: string | null | undefined, lang?: string): string {
   const symbol = SYMBOLS.get((currency ?? "").toUpperCase());
+  const locale = lang && chosenFormats(lang);
+  if (locale && currency) {
+    const first = writesSymbolFirst(locale, currency.toUpperCase());
+    // A no-break space, so the amount and its currency never wrap apart.
+    if (first === true) return symbol ? `${symbol}${amount}` : `${currency}\u00a0${amount}`;
+    if (first === false) return `${amount}\u00a0${symbol ?? currency}`;
+  }
   return symbol ? `${symbol}${amount}` : `${amount}${currency ? ` ${currency}` : ""}`;
 }
 
 /** "£85,000", "85,000 CHF", or "—" with no amount (api/offerHooks.ts money()). The currency is
- *  the offer's own; only the digits follow the language. */
+ *  the offer's own; the digits, and in Spanish the symbol's place, follow the language. */
 export function formatMoney(n: number | null | undefined, currency: string | null | undefined, lang: string) {
   if (n == null) return "—";
-  return withCurrency(formatNumber(n, lang), currency);
+  return withCurrency(formatNumber(n, lang), currency, lang);
+}
+
+/** Calendars' first day of the week: Sunday (0) in Latin American Spanish's formats, else Monday (1). */
+const FIRST_DAY = new Map<string, 0 | 1>([["es-419", 0]]);
+
+/** The first day of the week in a language's calendars (App.tsx), from its formats. */
+export function firstDayOfWeek(lang: string): 0 | 1 {
+  return FIRST_DAY.get(chosenFormats(lang) ?? "") ?? 1;
 }
