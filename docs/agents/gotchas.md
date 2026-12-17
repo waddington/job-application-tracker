@@ -301,6 +301,7 @@ Each of these cost time once. Add a line when something new does.
   *after* the import (earlier, asyncio looks for Windows-only modules), then `main(argv)`. For time zones,
   `PYTHONTZPATH=` (empty) leaves only the `tzdata` package, as on Windows. Neither proves it runs on real Windows.
 - **Windows VM** (`ssh winvm`; first used on #300, 2026-11-11): the real check, and where contributor code runs.
+  - Every PR that changes the app runs here too, after its Linux browser tests (decisions.md, *Windows*).
   - Reset it to its clean snapshot before running a contributor's code, check out the branch in its `jat` clone
     (`git fetch origin <branch>; git checkout -B <branch> FETCH_HEAD`), and shut it down when done.
   - Plain `uv sync` since #312 (`.python-version` asks for 3.12 to 3.14). Before it, uv picked 3.15, where
