@@ -15,8 +15,6 @@ import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .platform import snapshots_allowed
-
 CODE_ROOT = Path(__file__).resolve().parents[2]
 DB_NAME = "tracker.sqlite3"
 LAYOUT_DIRS = ("export", "notes", "files")
@@ -154,7 +152,7 @@ def init_data_dir(
     report.gitattributes_added = ensure_gitattributes(path)
     report.is_git_repo = is_git_repo(path)
     changed = report.created or report.gitignore_added or report.gitattributes_added
-    if commit and snapshots_allowed() and report.is_git_repo and changed:
+    if commit and report.is_git_repo and changed:
         report.committed = _commit_scaffold(path)
     return report
 

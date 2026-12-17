@@ -1,3 +1,4 @@
+import errno
 import subprocess
 import sys
 import time
@@ -9,7 +10,7 @@ from jat.app import create_app
 from jat.cli import main
 from jat.datadir import init_data_dir
 from jat.db import db_path, make_engine, migrate
-from jat.platform import lock_path, snapshots_allowed
+from jat.platform import lock_path
 from jat.snapshot.git import SnapshotError, SnapshotService, debounce_from_config
 
 # Snapshots are on by default everywhere, including Windows.
@@ -186,13 +187,6 @@ def windows(monkeypatch):
         monkeypatch.setattr("jat.platform.msvcrt", FakeMsvcrt)
 
 
-def test_snapshots_allowed_everywhere(monkeypatch):
-    monkeypatch.setattr("jat.platform.IS_WINDOWS", False)
-    assert snapshots_allowed()
-    monkeypatch.setattr("jat.platform.IS_WINDOWS", True)
-    assert snapshots_allowed()
-
-
 def test_windows_snapshots_run_by_default(data_repo, windows):
     service = SnapshotService(data_repo, make_engine(db_path(data_repo)), debounce_seconds=0)
     assert service.enabled is True
@@ -251,15 +245,14 @@ def test_windows_lock_does_not_empty_lock_file(data_repo, windows):
     assert lock.read_bytes() == b"existing-content"
 
 
-def test_windows_lock_failure_is_backup_lock_failed(data_repo, monkeypatch):
+def test_windows_lock_failure_is_backup_lock_failed(data_repo, windows, monkeypatch):
     class FailingMsvcrt:
         LK_NBLCK, LK_UNLCK = 1, 2
 
         @staticmethod
         def locking(fd, mode, nbytes):
-            raise OSError(22, "Invalid argument")
+            raise OSError(errno.EINVAL, "Invalid argument")
 
-    monkeypatch.setattr("jat.platform.fcntl", None)
     monkeypatch.setattr("jat.platform.msvcrt", FailingMsvcrt)
     service = SnapshotService(data_repo, make_engine(db_path(data_repo)), debounce_seconds=0)
     with pytest.raises(SnapshotError, match="couldn't lock") as exc:
@@ -267,7 +260,7 @@ def test_windows_lock_failure_is_backup_lock_failed(data_repo, monkeypatch):
     assert exc.value.code == "backup_lock_failed"
 
 
-def test_windows_lock_retries_until_release(data_repo, monkeypatch):
+def test_windows_lock_retries_until_release(data_repo, windows, monkeypatch):
     calls = []
 
     class RetryingMsvcrt:
@@ -278,11 +271,10 @@ def test_windows_lock_retries_until_release(data_repo, monkeypatch):
             if mode == RetryingMsvcrt.LK_NBLCK:
                 calls.append("lock")
                 if len(calls) < 3:
-                    raise OSError(13, "Permission denied")
+                    raise OSError(errno.EACCES, "Permission denied")  # another process holds the lock
             elif mode == RetryingMsvcrt.LK_UNLCK:
                 calls.append("unlock")
 
-    monkeypatch.setattr("jat.platform.fcntl", None)
     monkeypatch.setattr("jat.platform.msvcrt", RetryingMsvcrt)
     service = SnapshotService(data_repo, make_engine(db_path(data_repo)), debounce_seconds=0)
     service.snapshot_now()

@@ -30,7 +30,7 @@ from typing import TYPE_CHECKING
 from sqlalchemy import Engine
 
 from ..datadir import ensure_gitattributes, is_git_repo
-from ..platform import LockError, process_lock, snapshots_allowed
+from ..platform import LockError, process_lock
 from .export import export_db
 
 if TYPE_CHECKING:
@@ -120,7 +120,7 @@ class SnapshotService:
     ):
         self.data_dir = data_dir
         self.engine = engine
-        self.enabled = is_git_repo(data_dir) and snapshots_allowed()
+        self.enabled = is_git_repo(data_dir)
         self.debounce = debounce_from_config(data_dir) if debounce_seconds is None else debounce_seconds
         self._state = threading.Lock()  # short critical sections: flags and the timer
         self._work = threading.Lock()  # held while exporting and committing

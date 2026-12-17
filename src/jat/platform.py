@@ -1,6 +1,6 @@
 """What differs on Windows, in one place (docs/rfc/windows.md).
 
-The rest of the code asks `is_windows()` and `snapshots_allowed()` and takes the lock through
+The rest of the code asks `is_windows()` and takes the lock through
 `process_lock()`; nothing else imports `fcntl` or `msvcrt`.
 Files are replaced and deleted through `replace_with_retry()` and `unlink_with_retry()`, which ride
 out a file another program has open on Windows.
@@ -9,6 +9,7 @@ out a file another program has open on Windows.
 from __future__ import annotations
 
 import contextlib
+import errno
 import logging
 import os
 import sys
@@ -34,11 +35,6 @@ log = logging.getLogger(__name__)
 def is_windows() -> bool:
     """Read at call time, so tests can fake Windows by patching `jat.platform.IS_WINDOWS`."""
     return IS_WINDOWS
-
-
-def snapshots_allowed() -> bool:
-    """Git snapshots and `jat init` commits are supported on every platform."""
-    return True
 
 
 def lock_path(data_dir: Path) -> Path:
@@ -71,13 +67,17 @@ def process_lock(data_dir: Path) -> Iterator[None]:
         except OSError as exc:
             raise LockError(path, exc) from exc
         with fh:
+            waiting = False
             while True:
                 try:
-                    fh.seek(0)
+                    fh.seek(0)  # the lock covers byte 0, wherever appending left the position
                     msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
                     break
                 except OSError as exc:
-                    if exc.errno in (13, 36):  # EACCES (Permission denied) or EDEADLK
+                    if exc.errno in (errno.EACCES, errno.EDEADLK):  # another process holds it
+                        if not waiting:
+                            log.info("waiting for another snapshot to finish (%s)", path)
+                            waiting = True
                         time.sleep(0.05)
                         continue
                     raise LockError(path, exc) from exc
