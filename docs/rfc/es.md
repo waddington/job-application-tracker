@@ -19,7 +19,7 @@ Kai, 2026-12-17, unless marked as a judgement call:
 - **Latin American Spanish (`es-419`) by default:** numbers written `85,000.50`, the week starting on Sunday, and
   neutral Latin American wording (no *vosotros*, no regional slang). People in Spain can switch to Spain's formats:
   numbers `85.000,50` and Monday as the first day. Kai asked for a setting so people can choose for themselves.
-- **Judgement call (pending Kai's OK):** the choice is in the language menu as two entries, **Español (Latinoamérica)**
+- **The choice (Kai accepted, 2026-12-17)** is in the language menu as two entries, **Español (Latinoamérica)**
   and **Español (España)**. Both use the same translation (`locales/es/`); only the formats differ. It's saved in the
   browser like the language, so each person sets it once. The alternative, a `config.toml` setting in the data folder,
   was rejected because formats are a display choice like the language itself, which is also per browser.

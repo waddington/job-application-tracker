@@ -106,12 +106,14 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
   one string file per PR, smallest first, in context (code and screenshots), reviewed per screen area. Chinese specifics
   are in [now.md](now.md).
 - Spanish is next (Kai, 2026-12-17), with Latin American formats (`es-419`) by default and a choice of Spain's; the plan
-  and its decisions are `docs/rfc/es.md`. **Proposed by Claude, pending Kai's OK:** the choice is two entries in the
-  language menu, Español (Latinoamérica) and Español (España), saved per browser, rather than a `config.toml` setting.
-  Also proposed, pending Kai's OK (#463): Spanish keeps the app's own currency symbols ($, €, £, not `Intl`'s "US$"), with
-  the amount first where Spain writes it ("85.000 €"); the 24-hour clock in both regions; Spain's formats leave
-  four-digit numbers ungrouped ("8500"), as `Intl` does. From the glossary: the app's name stays English, "Ghosted"
-  stays "Ghosting" ("desaparecido" has grave connotations in Latin America), and "Applied" is "Postulación enviada".
+  and its decisions are `docs/rfc/es.md`. Kai accepted (2026-12-17): the choice is two entries in the language menu,
+  Español (Latinoamérica) and Español (España), saved per browser, rather than a `config.toml` setting; Spanish keeps
+  the app's own currency symbols ($, €, £, not `Intl`'s "US$"), with the amount first where Spain writes it
+  ("85.000 €"); the 24-hour clock in both regions; Spain's formats leave four-digit numbers ungrouped ("8500"), as
+  `Intl` does; "Ghosted" stays "Ghosting" ("desaparecido" has grave connotations in Latin America); "Applied" is
+  "Postulación enviada".
+- **The app's name stays English in every language** (Kai, 2026-12-17: "keep english and it should stay english in
+  chinese too"): "Job Application Tracker" isn't translated; Chinese drops 求职申请追踪器 (`i18n-zh-cn-brand-name`).
 
 ## Website
 
