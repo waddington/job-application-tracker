@@ -13,8 +13,8 @@ uv run jat --data-dir ~/job-search-data <command> [options]
 | `init` | Creates the folder layout (`export/`, `notes/`, `files/`, `config.toml`, `.gitignore`, `.gitattributes`) and the database, and commits the layout if the folder is a git repo (not on Windows for now). Safe to run again. On a folder with an `export/` but no database (a fresh clone), it rebuilds the database from the export. `--no-commit`: don't commit the layout. |
 | `serve` | Runs the app (http://127.0.0.1:8770). Upgrades the database first if needed. `--port N`, `--host ADDR`, `--dev` (reload on code changes, for development). |
 | `info` | Shows the data folder, whether it's a git repo, the database version, and the address. |
-| `snapshot` | Writes `export/` and commits to the data repo now, instead of waiting for the automatic snapshot. Off on Windows for now. |
-| `push` | Snapshots, then `git push`es the data repo (never forced; the first push also sets the branch to track the remote). Off on Windows for now. |
+| `snapshot` | Writes `export/` and commits to the data repo now, instead of waiting for the automatic snapshot. Supported on Linux and macOS; use Download a backup or `jat archive` on Windows. |
+| `push` | Snapshots, then `git push`es the data repo (never forced; the first push also sets the branch to track the remote). Supported on Linux and macOS; use Download a backup or `jat archive` on Windows. |
 | `archive` | Writes the whole data folder to one zip (`./jat-backup-YYYY-MM-DD.zip`). `-o PATH` to choose where. Never overwrites. |
 | `restore` | Rebuilds the database from `export/`. Refuses if there's already a database; `--force` moves the old one aside (`tracker.sqlite3.bak-<time>`) first. Stop `serve` before restoring. |
 | `export` | Writes `export/*.jsonl` from the database without committing. |

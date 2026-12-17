@@ -26,6 +26,9 @@ version.
 The data folder must be **outside** the code repo; `jat` refuses a folder inside it, so your
 job search can never end up in the public code.
 
+On Windows, keep the data folder outside OneDrive (for example `C:\Users\<you>\job-search-data`):
+OneDrive can hold files open while syncing, which interferes with SQLite database writes and note saving.
+
 ## What's in the folder
 
 ```
@@ -41,11 +44,11 @@ job-search-data/
 └── .gitattributes    keeps line endings as they are: uploads byte for byte, notes and export with Unix line endings
 ```
 
-- **The database is a working copy.** `export/` is the readable, durable form: the app
-  writes it on every snapshot, and `jat restore` rebuilds the database from it.
-- **Without git, the database is the only copy.** Snapshots are off, so `export/` isn't kept
-  up to date. Turn them on ([below](#snapshots-automatic-local-history)), or keep a
-  [zip backup](#a-single-file-backup-zip), which works without git.
+- **The database is a working copy.** `export/` is the readable, durable form: on Linux and
+  macOS, the app writes it on every snapshot, and `jat restore` rebuilds the database from it.
+- **Without snapshots, the database is the only current copy.** On Linux and macOS, enable them
+  ([below](#snapshots-automatic-local-history)); on Windows, snapshots aren't supported yet, so
+  use a [zip backup](#a-single-file-backup-zip).
 - **Notes are the real thing.** Each note is a Markdown file with a small YAML header
   (title, what it's attached to, dates). You can edit them in any editor while the app is
   running; it picks up changes the next time it lists notes.
@@ -55,7 +58,7 @@ job-search-data/
 
 ## Snapshots: automatic local history
 
-If the data folder is a git repo, the app commits a **snapshot** whenever you stop making
+On Linux and macOS, if the data folder is a git repo, the app commits a **snapshot** whenever you stop making
 changes for a while (60 seconds by default): it writes `export/`, then commits `export/`,
 `notes/`, `files/`, `config.toml`, `.gitignore` and `.gitattributes`. A burst of edits becomes one commit, so
 nothing shows up in `git log` until you've been idle for a minute.
@@ -63,7 +66,7 @@ nothing shows up in `git log` until you've been idle for a minute.
 The data folder's `.gitattributes` stops git changing line endings (Git for Windows does by default): your
 uploads are committed byte for byte, and notes and the export keep Unix line endings on every computer. A data
 folder made before it existed gets it when the app starts, and the next snapshot commits it (on Windows, where
-snapshots are off for now, it's there for your own commits).
+automatic snapshots aren't supported yet, it's there for your own commits).
 
 - It only ever commits those paths; anything else you've staged in that repo is left alone.
 - It never commits on a detached HEAD or in the middle of a rebase or merge.
@@ -73,11 +76,12 @@ snapshots are off for now, it's there for your own commits).
 - Change the delay: `[snapshot] debounce_seconds` in [`config.toml`](customising.md#snapshot-timing).
 
 If the folder isn't a git repo, snapshots are off and the app still works; the sidebar's (on a phone, More's)
-connection tooltip says "data dir isn't a git repo". On Windows, snapshots are off for now
-even in a git repo ([why](troubleshooting.md#windows)).
+connection tooltip says "data dir isn't a git repo". On Windows, automatic snapshots are not
+supported yet, even if the data folder is a git repo ([why](troubleshooting.md#windows)). Use
+[Download a backup](#a-single-file-backup-zip) or `jat archive` instead.
 
-To turn them on, stop the app and make the folder a git repo. You get full history, and with a
-remote (below) an off-machine backup for free:
+On Linux and macOS, to turn snapshots on, stop the app and make the folder a git repo. You get
+full history, and with a remote (below) an off-machine backup for free:
 
 ```bash
 git -C ~/job-search-data init
@@ -89,9 +93,10 @@ Then start it again with `uv run jat serve`. Git needs a name and email to commi
 `git config --global user.name "Alex Example"` and
 `git config --global user.email "alex@example.com"` with your own details, and try again.
 
-## Pushing: off-machine backup
+## Pushing: off-machine backup (Linux and macOS)
 
-Snapshots stay on your machine until you push them. The app **never pushes on its own**.
+Snapshots stay on your machine until you push them. The app **never pushes on its own**. Windows
+doesn't support snapshots or `jat push` yet; use the [single-file backup](#a-single-file-backup-zip).
 First connect the data repo, once, to a **private** remote repository (GitHub, GitLab, your
 own server):
 
