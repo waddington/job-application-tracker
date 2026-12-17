@@ -105,6 +105,9 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
 - New languages: AI-translated, corrections by issue or PR, no native-speaker review; a big language goes in as a draft,
   one string file per PR, smallest first, in context (code and screenshots), reviewed per screen area. Chinese specifics
   are in [now.md](now.md).
+- Spanish is next (Kai, 2026-12-17), with Latin American formats (`es-419`) by default and a choice of Spain's; the plan
+  and its decisions are `docs/rfc/es.md`. **Proposed by Claude, pending Kai's OK:** the choice is two entries in the
+  language menu, Español (Latinoamérica) and Español (España), saved per browser, rather than a `config.toml` setting.
 
 ## Website
 
