@@ -12,11 +12,11 @@ import { useTranslation } from "react-i18next";
 
 import { router as defaultRouter } from "./router";
 import { cssVariablesResolver, themeFor } from "./theme";
-import { dayjsLocale } from "./utils/format";
+import { dayjsLocale, firstDayOfWeek } from "./utils/format";
 
 export function App({ router = defaultRouter }: { router?: typeof defaultRouter }) {
-  // Calendars' month and day names follow the chosen language (its dayjs locale); weeks start
-  // on Monday. TODO(multi-language): the first day of the week per locale (docs/rfc/i18n.md §7).
+  // Calendars' month and day names follow the chosen language (its dayjs locale), and the week's
+  // first day its formats: Sunday in Latin American Spanish's, else Monday (docs/rfc/es.md).
   const { i18n } = useTranslation();
   const [queryClient] = useState(
     () =>
@@ -32,7 +32,9 @@ export function App({ router = defaultRouter }: { router?: typeof defaultRouter 
   const theme = useMemo(() => themeFor(i18n.language), [i18n.language]);
   return (
     <MantineProvider theme={theme} cssVariablesResolver={cssVariablesResolver} defaultColorScheme="auto">
-      <DatesProvider settings={{ locale: dayjsLocale(i18n.language), firstDayOfWeek: 1 }}>
+      <DatesProvider
+        settings={{ locale: dayjsLocale(i18n.language), firstDayOfWeek: firstDayOfWeek(i18n.language) }}
+      >
         <Notifications position="top-right" />
         <QueryClientProvider client={queryClient}>
           <RouterProvider router={router} />

@@ -1,7 +1,10 @@
 import dayjs from "dayjs";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+
+import { saveFormats } from "../i18n/language";
 
 import {
+  firstDayOfWeek,
   formatDateLocal,
   formatDateTimeLocal,
   formatDay,
@@ -139,5 +142,67 @@ describe("formatMoney", () => {
     expect(withCurrency("80k", "EUR")).toBe("€80k");
     expect(withCurrency("80k", "CHF")).toBe("80k CHF");
     expect(withCurrency("80k", null)).toBe("80k");
+  });
+});
+
+describe("Spanish (docs/rfc/es.md)", () => {
+  afterEach(() => localStorage.clear());
+
+  it("writes dates with de, and month and day names in lower case", () => {
+    expect(formatDay(AT, "dayMonthYear", "es")).toBe("5 de mar de 2026");
+    expect(formatDay(AT, "dayMonthYearTime", "es")).toBe("5 de mar de 2026, 09:07");
+    expect(formatDay(AT, "weekdayDayMonth", "es")).toBe("jueves 5 de marzo");
+    expect(formatDay(AT, "shortWeekdayDayMonth", "es")).toBe("jue. 5 de mar");
+    expect(formatDay(AT, "monthNameYear", "es")).toBe("marzo de 2026");
+    expect(formatDay(AT, "monthYear", "es")).toBe("mar 2026");
+    expect(formatDay(AT, "dayMonth", "es")).toBe("5 de mar");
+    expect(formatDay(AT, "minWeekday", "es")).toBe("ju");
+    // The same in Spain's formats, and for a browser's regional code.
+    saveFormats("es-ES");
+    expect(formatDay(AT, "dayMonthYear", "es")).toBe("5 de mar de 2026");
+    expect(formatDay(AT, "dayMonthYear", "es-MX")).toBe("5 de mar de 2026");
+  });
+
+  it("writes numbers in Latin America's formats until Spain's are chosen", () => {
+    expect(formatNumber(85000.5, "es")).toBe("85,000.5");
+    saveFormats("es-ES");
+    expect(formatNumber(85000.5, "es")).toBe("85.000,5");
+    expect(formatNumber(85000, "es")).toBe((85000).toLocaleString("es-ES"));
+    // The choice is Spanish's alone.
+    expect(formatNumber(85000, "en")).toBe("85,000");
+    expect(formatNumber(85000, "zh-CN")).toBe("85,000");
+  });
+
+  it("puts the currency where the chosen formats do", () => {
+    expect(formatMoney(85000, "EUR", "es")).toBe("€85,000");
+    expect(formatMoney(85000, "CHF", "es")).toBe("CHF\u00a085,000");
+    expect(withCurrency("80k", "USD", "es")).toBe("$80k");
+    saveFormats("es-ES");
+    expect(formatMoney(85000, "EUR", "es")).toBe("85.000\u00a0€");
+    expect(formatMoney(85000, "GBP", "es")).toBe("85.000\u00a0£");
+    expect(formatMoney(85000, "CHF", "es")).toBe("85.000\u00a0CHF");
+    expect(withCurrency("80k", null, "es")).toBe("80k");
+    // A currency Intl won't take keeps English's order.
+    expect(withCurrency("80k", "Bitcoin", "es")).toBe("80k Bitcoin");
+    expect(formatMoney(null, "EUR", "es")).toBe("—");
+  });
+
+  it("leaves English and Chinese money as it was, whatever the Spanish choice", () => {
+    saveFormats("es-ES");
+    for (const lang of ["en", "zh-CN"]) {
+      expect(formatMoney(85000, "GBP", lang)).toBe("£85,000");
+      expect(formatMoney(85000, "EUR", lang)).toBe("€85,000");
+      expect(formatMoney(150000, "CHF", lang)).toBe("150,000 CHF");
+      expect(withCurrency("80k", "USD", lang)).toBe("$80k");
+    }
+  });
+
+  it("starts the week on Sunday in Latin America's formats, else Monday", () => {
+    expect(firstDayOfWeek("es")).toBe(0);
+    expect(firstDayOfWeek("en")).toBe(1);
+    expect(firstDayOfWeek("zh-CN")).toBe(1);
+    expect(firstDayOfWeek("en-XA")).toBe(1);
+    saveFormats("es-ES");
+    expect(firstDayOfWeek("es")).toBe(1);
   });
 });
