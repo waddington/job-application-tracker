@@ -1,9 +1,9 @@
-"""What differs on Windows, in one place (docs/rfc/windows.md, step 1).
+"""What differs on Windows, in one place (docs/rfc/windows.md).
 
 The rest of the code asks `is_windows()` and `snapshots_allowed()` and takes the lock through
-`process_lock()`; nothing else imports `fcntl`. Step 2 swaps in a Windows lock here.
+`process_lock()`; nothing else imports `fcntl` or `msvcrt`.
 Files are replaced and deleted through `replace_with_retry()` and `unlink_with_retry()`, which ride
-out a file another program has open on Windows (`locked-file-retry`).
+out a file another program has open on Windows.
 """
 
 from __future__ import annotations
@@ -18,8 +18,13 @@ from pathlib import Path
 
 try:
     import fcntl
-except ImportError:  # Windows: no lock until step 2 adds one (msvcrt)
+except ImportError:
     fcntl = None
+
+try:
+    import msvcrt
+except ImportError:
+    msvcrt = None
 
 IS_WINDOWS: bool = sys.platform == "win32"
 LOCK_NAME = "jat-snapshot.lock"
@@ -31,10 +36,9 @@ def is_windows() -> bool:
     return IS_WINDOWS
 
 
-def snapshots_allowed(windows_snapshots: bool) -> bool:
-    """Whether git snapshots and `jat init`'s commit may run here: always on Linux and macOS; on
-    Windows only with JAT_WINDOWS_SNAPSHOTS=1, for testing on a test data folder."""
-    return windows_snapshots or not is_windows()
+def snapshots_allowed() -> bool:
+    """Git snapshots and `jat init` commits are supported on every platform."""
+    return True
 
 
 def lock_path(data_dir: Path) -> Path:
@@ -53,25 +57,51 @@ class LockError(OSError):
 
 @contextlib.contextmanager
 def process_lock(data_dir: Path) -> Iterator[None]:
-    """Exclusive across processes (the app and `jat snapshot`/`jat push`). On Windows a no-op
-    until step 2. Only failing to take the lock raises LockError; errors from the caller's
+    """Exclusive across processes (the app and `jat snapshot`/`jat push`).
+    On Linux and macOS uses fcntl.flock; on Windows uses msvcrt.locking with retries
+    so it waits as long as Linux does and never empties the lock file.
+    Only failing to take the lock raises LockError; errors from the caller's
     block pass through unchanged."""
-    if fcntl is None:
-        yield
-        return
     path = lock_path(data_dir)
-    with open(path, "w", encoding="utf-8") as fh:
+    if is_windows():
+        if msvcrt is None:
+            raise LockError(path, OSError("msvcrt is unavailable on Windows"))
         try:
-            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+            fh = open(path, "a+b")  # noqa: SIM115
+        except OSError as exc:
+            raise LockError(path, exc) from exc
+        with fh:
+            while True:
+                try:
+                    fh.seek(0)
+                    msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError as exc:
+                    if exc.errno in (13, 36):  # EACCES (Permission denied) or EDEADLK
+                        time.sleep(0.05)
+                        continue
+                    raise LockError(path, exc) from exc
             try:
-                fcntl.flock(fh, fcntl.LOCK_EX)  # wait for the other snapshot to finish
-            except OSError as exc:
-                raise LockError(path, exc) from exc
-        try:
-            yield
-        finally:
-            fcntl.flock(fh, fcntl.LOCK_UN)
+                yield
+            finally:
+                fh.seek(0)
+                with contextlib.suppress(OSError):
+                    msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+    elif fcntl is not None:
+        with open(path, "w", encoding="utf-8") as fh:
+            try:
+                fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                try:
+                    fcntl.flock(fh, fcntl.LOCK_EX)  # wait for the other snapshot to finish
+                except OSError as exc:
+                    raise LockError(path, exc) from exc
+            try:
+                yield
+            finally:
+                fcntl.flock(fh, fcntl.LOCK_UN)
+    else:
+        raise LockError(path, OSError("fcntl is unavailable on this platform"))
 
 
 # Windows refuses to replace or delete a file another program has open (an editor, antivirus,

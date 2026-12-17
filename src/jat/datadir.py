@@ -131,11 +131,8 @@ def init_data_dir(
     path: Path,
     commit: bool = True,
     code_root: Path = CODE_ROOT,
-    *,
-    windows_snapshots: bool = False,
 ) -> InitReport:
-    """Create the layout. Idempotent: existing files are never overwritten. On Windows the
-    layout isn't committed unless `windows_snapshots` (JAT_WINDOWS_SNAPSHOTS=1) is set."""
+    """Create the layout. Idempotent: existing files are never overwritten."""
     check_outside_code_repo(path, code_root)
     report = InitReport(path=path)
     if not path.exists():
@@ -157,7 +154,7 @@ def init_data_dir(
     report.gitattributes_added = ensure_gitattributes(path)
     report.is_git_repo = is_git_repo(path)
     changed = report.created or report.gitignore_added or report.gitattributes_added
-    if commit and snapshots_allowed(windows_snapshots) and report.is_git_repo and changed:
+    if commit and snapshots_allowed() and report.is_git_repo and changed:
         report.committed = _commit_scaffold(path)
     return report
 

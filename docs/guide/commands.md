@@ -48,7 +48,6 @@ Command-line options win over both, and an environment variable wins over `.env`
 | `JAT_DATA_DIR` | none (required) | Your data folder. `~` is expanded. Must be outside the code repo. |
 | `JAT_PORT` | `8770` | Port for `jat serve`. |
 | `JAT_HOST` | `127.0.0.1` | Address for `jat serve`. Keep it on localhost: the app has no login. |
-| `JAT_WINDOWS_SNAPSHOTS` | off | Windows only: `1` turns snapshots, `jat snapshot`, `jat push` and `init`'s commit back on, for testing on a test data folder ([why they're off](troubleshooting.md#windows)). |
 
 Settings that belong to your data (stages, snapshot timing) are in the data folder's
 `config.toml`: see [Customising](customising.md).
