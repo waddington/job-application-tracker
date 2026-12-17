@@ -146,7 +146,7 @@ export const FORMAT_CHOICES: Readonly<Record<string, readonly FormatChoice[]>> =
 };
 export const FORMATS_KEY = "jat.formats";
 
-/** Kept here too, for where storage isn't available: it lasts until the page reloads. */
+/** A choice storage wouldn't take (a private window, a full quota): it lasts until the page reloads. */
 let unsavedFormats: string | null = null;
 
 /** A language's format choices ("es", "es-MX" → Spanish's), or none. */
@@ -158,21 +158,23 @@ export function formatChoices(lang: string): readonly FormatChoice[] {
 /** The formats chosen for a language in this browser, else its first choice; undefined for a language with none. */
 export function chosenFormats(lang: string): string | undefined {
   const choices = formatChoices(lang);
-  let saved: string | null;
-  try {
-    saved = window.localStorage.getItem(FORMATS_KEY);
-  } catch {
-    saved = unsavedFormats;
+  let saved = unsavedFormats;
+  if (saved === null) {
+    try {
+      saved = window.localStorage.getItem(FORMATS_KEY);
+    } catch {
+      // nothing saved, and nothing chosen since the page loaded
+    }
   }
   return (choices.find((choice) => choice.locale === saved) ?? choices[0])?.locale;
 }
 
 /** Remember a format choice ("es-ES") in this browser, next to the language. */
 export function saveFormats(locale: string) {
-  unsavedFormats = locale;
   try {
     window.localStorage.setItem(FORMATS_KEY, locale);
+    unsavedFormats = null;
   } catch {
-    // a private window: kept above until the page reloads
+    unsavedFormats = locale; // even if reading still works, what's stored is the old choice
   }
 }

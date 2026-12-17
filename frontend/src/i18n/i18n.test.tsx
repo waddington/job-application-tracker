@@ -362,7 +362,7 @@ describe("pickLanguage", () => {
       expect(pickLanguage({ search: `?lang=${code}`, dev: true }), code).toBe("es");
       expect(pickLanguage({ search: `?lang=${code}`, dev: false }), code).toBe("en");
       expect(pickLanguage({ browser: [code], dev: true }), code).toBe("en");
-      expect(pickLanguage({ stored: "es", dev: true }), code).toBe("en");
+      expect(pickLanguage({ stored: code, dev: true }), code).toBe("en");
     }
   });
 });
@@ -401,6 +401,21 @@ describe("the format choice", () => {
     expect(chosenFormats("es")).toBe("es-419");
     set.mockRestore();
     get.mockRestore();
+    saveFormats("es-419"); // storage takes it again, so nothing is left in memory for later tests
+    localStorage.clear();
+  });
+
+  it("keeps a choice storage wouldn't take, even when it can still read the old one", () => {
+    localStorage.setItem(FORMATS_KEY, "es-419");
+    const set = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("quota exceeded");
+    });
+    saveFormats("es-ES");
+    expect(chosenFormats("es")).toBe("es-ES");
+    set.mockRestore();
+    saveFormats("es-419");
+    expect(chosenFormats("es")).toBe("es-419");
+    localStorage.clear();
   });
 });
 
