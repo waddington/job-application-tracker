@@ -48,6 +48,17 @@ class _FreeLock:
         pass
 
 
+class _FreeFlock:
+    """Linux and macOS' snapshot lock (`fcntl`) where there's none, always free, so faking Linux on real Windows
+    doesn't fail at the lock."""
+
+    LOCK_EX, LOCK_NB, LOCK_UN = 2, 4, 8
+
+    @staticmethod
+    def flock(fh, op):
+        pass
+
+
 @pytest.fixture
 def sleeps(monkeypatch) -> list[float]:
     """Fake Windows, and record the waits instead of sleeping."""
@@ -492,6 +503,8 @@ def test_off_windows_a_permission_error_reading_for_a_backup_is_not_a_lock(app, 
 
     monkeypatch.setattr(zipfile.ZipFile, "write", write)
     monkeypatch.setattr(platform, "IS_WINDOWS", False)
+    if platform.fcntl is None:  # real Windows: fake Linux's lock too
+        monkeypatch.setattr(platform, "fcntl", _FreeFlock)
     with pytest.raises(PermissionError):
         client.get("/api/v1/backup/archive")
     assert not list((app.state.jat.data_dir / ".tmp").glob("archive-*.zip"))
