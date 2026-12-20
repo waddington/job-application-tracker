@@ -105,6 +105,8 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
 - New languages: AI-translated, corrections by issue or PR, no native-speaker review; a big language goes in as a draft,
   one string file per PR, smallest first, in context (code and screenshots), reviewed per screen area. Chinese specifics
   are in [now.md](now.md).
+- The app's name, Job Application Tracker, stays English in every language, Chinese included (Kai, 2026-12-17):
+  the tab title, the sidebar and the README; text that only describes it ("the tracker") is translated.
 
 ## Website
 
@@ -179,3 +181,10 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
 - The skip list takes `website/` (its own checks run instead) and the app's two icon files by name (Kai, 2026-11-22:
   "widen the skip list", after the card and icons PR waited on browser tests that don't touch them), and
   `scripts/readme_art/` (Kai, 2026-11-22, after #444's art script ran them: "yes update the skiplist").
+
+## Proposed by Claude, pending Kai's OK
+
+- The Chinese README screenshots, the demo GIF and the website's Chinese hero screenshot
+  (`website/src/assets/hero/today-zh-light.png`) still show 求职申请追踪器 in the sidebar after the name change
+  (`i18n-zh-cn-brand-name`): retaking them is its own task, `i18n-zh-cn-screenshots-name`, so the name change ships
+  first. Alternative: hold the name change until the screenshots are retaken.

@@ -1,7 +1,7 @@
 {
   "app": {
-    "name": "求职申请追踪器",
-    "homeLabel": "求职申请追踪器：今日"
+    "name": "Job Application Tracker",
+    "homeLabel": "Job Application Tracker：今日"
   },
   "header": {
     "search": "全局搜索",
