@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.27.4 (2026-12-20)
+
+- Security: updated the frontend's lint tools (eslint, typescript-eslint) so cross-spawn and minimatch get their fixes, for five Dependabot alerts. (#467).
+
 ## 1.27.3 (2026-12-20)
 
 - Security: updated the website's build tools (semver, css-what) for four Dependabot alerts. (#466).
