@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.27.1 (2026-12-20)
+
+- Chinese: the app's name stays English, Job Application Tracker, in the app, the Chinese README and its hero image. (#465).
+
 ## 1.27.0 (2026-12-17)
 
 - Git snapshots on Windows: make your data folder a git repo and the app snapshots it automatically there too, and `jat snapshot` and `jat push` work, with a Windows lock so the app and a `jat snapshot` in a terminal take turns. The test-only `JAT_WINDOWS_SNAPSHOTS` setting is gone (a leftover value is ignored). Thanks to @ashtonmths (#464, carrying #365).
