@@ -249,6 +249,9 @@ Each of these cost time once. Add a line when something new does.
 
 ## Website (Astro)
 
+- **pnpm overrides in `website/package.json`** (`svgo>css-select ^7`, `svgo>css-what ^8.1`, #466): svgo 4.1.0, which
+  Astro uses, still asks for the versions Dependabot flagged (#44, #45, #47). Drop the overrides once an svgo release
+  asks for css-select 7 and css-what 8.1 itself (`pnpm why css-what` in `website/`).
 - **Astro doesn't scope `@keyframes`**: two components' `drift` collide and one silently replaces the other. Prefix
   every keyframe with its component (`hero-drift`, `story-nudge`).
 - **Node:** Astro 7.4.2+ needs Node ≥ 22.23.4 (`bin/astro.mjs` exits otherwise); 22.23.5 is in nvm, with pnpm 10.28.2
