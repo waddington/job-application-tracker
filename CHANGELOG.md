@@ -7,7 +7,7 @@ Numbers in brackets are pull requests.
 
 ## 1.27.1 (2026-12-20)
 
-- Chinese: the app's name stays English, Job Application Tracker, in the app, the Chinese README and its hero image. (#465).
+- Chinese: the app's name stays English, Job Application Tracker, in the app, the Chinese README and its hero image (#465).
 
 ## 1.27.0 (2026-12-17)
 

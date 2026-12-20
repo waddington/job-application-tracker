@@ -184,6 +184,7 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
 
 ## Proposed by Claude, pending Kai's OK
 
-- The Chinese README screenshots and demo GIF still show 求职申请追踪器 in the sidebar after the name change
-  (`i18n-zh-cn-brand-name`): retaking all 18 is its own task, `i18n-zh-cn-screenshots-name`, so the name change ships
+- The Chinese README screenshots, the demo GIF and the website's Chinese hero screenshot
+  (`website/src/assets/hero/today-zh-light.png`) still show 求职申请追踪器 in the sidebar after the name change
+  (`i18n-zh-cn-brand-name`): retaking them is its own task, `i18n-zh-cn-screenshots-name`, so the name change ships
   first. Alternative: hold the name change until the screenshots are retaken.
