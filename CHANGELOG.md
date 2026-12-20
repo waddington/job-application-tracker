@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.27.2 (2026-12-20)
+
+- Security: Vite 8.3.7 for the development server (a remote code execution advisory in Vite 8.3.0 to 8.3.6; the built app wasn't affected). (#461).
+
 ## 1.27.1 (2026-12-20)
 
 - Chinese: the app's name stays English, Job Application Tracker, in the app, the Chinese README and its hero image (#465).
