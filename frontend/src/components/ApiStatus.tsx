@@ -40,11 +40,7 @@ export function ApiStatus() {
       : [
           snapshotsOn ? "teal" : "yellow",
           t("api.connected"),
-          snapshotsOn
-            ? t("api.detailsBackups", versions)
-            : data.git_repo && data.windows
-              ? t("api.detailsWindowsNoSnapshots", versions)
-              : t("api.detailsNoGit", versions),
+          snapshotsOn ? t("api.detailsBackups", versions) : t("api.detailsNoGit", versions),
         ];
 
   return (
