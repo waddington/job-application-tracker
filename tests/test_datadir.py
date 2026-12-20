@@ -90,11 +90,11 @@ def test_a_data_folder_from_before_gets_gitattributes_with_its_next_snapshot(git
     from jat.db import db_path, make_engine, migrate
     from jat.snapshot.git import SnapshotService
 
-    init_data_dir(git_repo, windows_snapshots=True)
+    init_data_dir(git_repo)
     migrate(db_path(git_repo))
     (git_repo / ".gitattributes").unlink()  # as a folder made before .gitattributes existed
     subprocess.run(["git", "-C", str(git_repo), "commit", "-qam", "no attributes"], check=True)
-    SnapshotService(git_repo, make_engine(db_path(git_repo)), debounce_seconds=0, windows_snapshots=True).snapshot_now()
+    SnapshotService(git_repo, make_engine(db_path(git_repo)), debounce_seconds=0).snapshot_now()
     tracked = subprocess.run(["git", "-C", str(git_repo), "ls-files"], capture_output=True, text=True).stdout
     assert ".gitattributes" in tracked.splitlines()
 
@@ -113,7 +113,7 @@ def test_refuses_data_dir_inside_code_repo():
 
 def test_commits_scaffold_in_git_repo(git_repo):
     (git_repo / "README.md").write_text("mine\n")  # untracked user file must not be committed
-    report = init_data_dir(git_repo, windows_snapshots=True)  # on Windows only with the switch (test_snapshots)
+    report = init_data_dir(git_repo)
     assert report.is_git_repo and report.committed
     assert "initialise job-application-tracker data layout" in git_log(git_repo)
     tracked = subprocess.run(["git", "-C", str(git_repo), "ls-files"], capture_output=True, text=True).stdout
@@ -172,7 +172,7 @@ def test_the_app_adds_gitattributes_to_a_data_folder_from_before(git_repo):
     from jat.app import create_app
     from jat.db import db_path, migrate
 
-    init_data_dir(git_repo, windows_snapshots=True)
+    init_data_dir(git_repo)
     migrate(db_path(git_repo))
     (git_repo / ".gitattributes").unlink()
     create_app(git_repo, dist=git_repo / "none")
@@ -183,7 +183,7 @@ def test_an_unreadable_gitattributes_doesnt_stop_the_app(git_repo):
     from jat.app import create_app
     from jat.db import db_path, migrate
 
-    init_data_dir(git_repo, windows_snapshots=True)
+    init_data_dir(git_repo)
     migrate(db_path(git_repo))
     (git_repo / ".gitattributes").write_bytes(b"# caf\xe9\n")  # not UTF-8
     create_app(git_repo, dist=git_repo / "none")  # no exception

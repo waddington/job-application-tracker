@@ -1,4 +1,4 @@
-# 求职申请追踪器：简体中文（zh-CN）术语表
+# Job Application Tracker：简体中文（zh-CN）术语表
 
 *The Simplified Chinese glossary and style rules every translation of this app follows (written in Chinese for its
 translators; the table's first column is the English). How it's used: `docs/rfc/zh-cn.md`. To suggest a better term,
@@ -62,6 +62,8 @@ open an issue or a pull request.*
 
 **大写。** 部分标题和标记用 CSS 转成大写，会把“Offer”显示成“OFFER”。这是布局问题（路线图任务 `i18n-zh-cn-layout`），不要在译文里绕开，照常写“Offer”。
 
+**应用名称。** 应用名称 Job Application Tracker 在任何语言里都保留英文原名，不翻译（Kai，2026-12-17）。页面标题、README、插图和演示动画里都写“Job Application Tracker”，与中文之间照常加一个空格，紧挨全角标点时不加（`Job Application Tracker：今日`）。需要描述它是什么时，可以说“求职申请管理工具”，但不要把译名当作名称使用。界面里泛指正在运行的这个应用时（英文为“the tracker”），可以继续写“追踪器”（例如“追踪器还在运行吗？”）。
+
 **命令与代码。** 反引号中的命令（`jat init`、`uv run jat serve`）、文件名、`config.toml`、`schema` 等技术词原样保留。
 
 **虚构示例名。** 占位示例中的虚构公司名和人名（Contoso、Northwind Talent、Riley Chen、Alex Morgan）保留英文原样。示例句子要翻译。
@@ -70,7 +72,7 @@ open an issue or a pull request.*
 
 | English | 中文 | Notes |
 |---|---|---|
-| Job Application Tracker | 求职申请追踪器 | 应用名称 |
+| Job Application Tracker | Job Application Tracker | 应用名称，不翻译（见“风格”一节的“应用名称”） |
 | application | 申请 | 名词，指求职的一条记录。量词用“份”。“New application”译为“新建申请”，“Applications”页面名译为“申请” |
 | apply / applied (verb) | 投递 | “Applied on”译为“投递日期”，“How did you apply?”译为“你是怎么投递的？” |
 | role | 职位 | 公司里的某个岗位，投递前也可以单独存在。“Roles”页面名译为“职位” |
@@ -149,7 +151,7 @@ open an issue or a pull request.*
 | Permanent / Contract / Fixed term | 正式岗 / 合同工 / 固定期限 | |
 | IR35 / Outside / Inside | IR35 / IR35 范围外 / IR35 范围内 | 英国税务规则名，不翻译。单独出现时（如卡片上的条目）带“IR35”；放在已标明 IR35 的标签下（表单选项、对比表的行）时只写“范围外 / 范围内 / 未知”。“Unknown”是“未知”，表单里“Not sure”这个选项写“不确定” |
 | Remote / Hybrid / In office | 远程 / 混合办公 / 线下办公 | 英文为小写的场景（`line.workModes`）在中文里用同样的词 |
-| track | 追踪 | 指记录和跟踪求职进展（与应用名称“求职申请追踪器”一致）。不要用“跟进”，那是 follow up |
+| track | 追踪 | 指记录和跟踪求职进展。不要用“跟进”，那是 follow up |
 | follow up | 跟进 | 指按计划日期跟进。“Follow up on {{date}}”译为“{{date}}跟进”，“Remind me to follow up”译为“提醒我跟进”。“跟进”分组里每行的“due {{date}}”也写“{{date}}跟进”，不写“截止”：那是计划日期，不是截止日期 |
 | chase / chased | 催问 / 已催问 | 指在对方迟迟不回复时去问。“time to chase”译为“该催问了”，“{{count}} to chase”译为“{{count}} 份待催问”（数的是申请，量词用“份”） |
 | Needs chasing | 待催问 | 用作筛选器和标记，与“跟进”区分 |

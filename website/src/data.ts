@@ -92,7 +92,8 @@ export const QUICKSTART: { id: string; label: string; lines: QuickLine[] }[] = [
       { cmd: "git clone https://github.com/waddington/job-application-tracker.git" },
       { cmd: "cd job-application-tracker" },
       { cmd: "uv sync" },
-      { cmd: "pnpm --dir frontend install && pnpm --dir frontend build" },
+      { cmd: "pnpm --dir frontend install" },
+      { cmd: "pnpm --dir frontend build" },
       { out: "✓ built the web UI into frontend/dist" },
     ],
   },
@@ -160,7 +161,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Does it run on Windows?",
-    a: "Not yet: it runs on Mac and Linux. Windows support is next on the roadmap.",
+    a: "Yes. It runs on Windows, Mac and Linux, automatic git snapshots included. The install guide covers Windows setup.",
   },
   {
     q: "Does it work on my phone?",
@@ -180,7 +181,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What do developers need to run it?",
-    a: "Python 3.12 to 3.14 with uv, Node.js 22.12+ with pnpm to build the web UI, and optionally git for automatic snapshots (`jat push` sends them to your private remote). The user guide covers a second computer and every command.",
+    a: "git, Python 3.12 to 3.14 with uv, and Node.js 22.12+ with pnpm to build the web UI. git also keeps optional automatic snapshots of your data (`jat push` sends them to your private remote). The user guide covers Windows setup, a second computer and every command.",
   },
   {
     q: "Can I use it for non-software jobs?",

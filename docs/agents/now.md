@@ -120,7 +120,7 @@ Internal: #440 and #445 (skip-list additions), #443 (the redesign wrapped up). E
   ```
 - **Decisions:**
   - `fix-double-save-locked`;
-  - `i18n-zh-cn-offer-word` and `i18n-zh-cn-brand-name`;
+  - `i18n-zh-cn-offer-word`;
   - MCP §14 and `hosted-mcp`'s open questions;
   - the GitHub repo description, when those tasks run;
   - whether to dismiss the build-time Dependabot alert #33;

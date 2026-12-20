@@ -1,7 +1,7 @@
 {
   "app": {
-    "name": "求职申请追踪器",
-    "homeLabel": "求职申请追踪器：今日"
+    "name": "Job Application Tracker",
+    "homeLabel": "Job Application Tracker：今日"
   },
   "header": {
     "search": "全局搜索",
@@ -61,8 +61,7 @@
     "offlineHint": "用 `uv run jat serve` 启动",
     "connected": "已连接",
     "detailsBackups": "v{{version}} · schema {{schema}} · 已开启备份",
-    "detailsNoGit": "v{{version}} · schema {{schema}} · 数据目录不是 git 仓库",
-    "detailsWindowsNoSnapshots": "v{{version}} · schema {{schema}} · Windows 上已关闭快照"
+    "detailsNoGit": "v{{version}} · schema {{schema}} · 数据目录不是 git 仓库"
   },
   "version": {
     "short": "v{{version}}",

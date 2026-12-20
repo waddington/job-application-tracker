@@ -242,7 +242,7 @@ describe("the app's English", () => {
     await i18n.changeLanguage("zh-CN");
     try {
       expect(document.documentElement.lang).toBe("zh-CN");
-      expect(document.title).toBe("求职申请追踪器");
+      expect(document.title).toBe("Job Application Tracker");
     } finally {
       await i18n.changeLanguage("en");
     }
