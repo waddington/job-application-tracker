@@ -249,6 +249,9 @@ Each of these cost time once. Add a line when something new does.
 
 ## Website (Astro)
 
+- **pnpm overrides in `website/package.json`** (`svgo>css-select ^7`, `svgo>css-what ^8.1`, #466): svgo 4.1.0, which
+  Astro uses, still asks for the versions Dependabot flagged (#44, #45, #47). Drop the overrides once an svgo release
+  asks for css-select 7 and css-what 8.1 itself (`pnpm why css-what` in `website/`).
 - **Astro doesn't scope `@keyframes`**: two components' `drift` collide and one silently replaces the other. Prefix
   every keyframe with its component (`hero-drift`, `story-nudge`).
 - **Node:** Astro 7.4.2+ needs Node ≥ 22.23.4 (`bin/astro.mjs` exits otherwise); 22.23.5 is in nvm, with pnpm 10.28.2
@@ -301,6 +304,7 @@ Each of these cost time once. Add a line when something new does.
   *after* the import (earlier, asyncio looks for Windows-only modules), then `main(argv)`. For time zones,
   `PYTHONTZPATH=` (empty) leaves only the `tzdata` package, as on Windows. Neither proves it runs on real Windows.
 - **Windows VM** (`ssh winvm`; first used on #300, 2026-11-11): the real check, and where contributor code runs.
+  - Every PR that changes the app runs here too, after its Linux browser tests (decisions.md, *Windows*).
   - Reset it to its clean snapshot before running a contributor's code, check out the branch in its `jat` clone
     (`git fetch origin <branch>; git checkout -B <branch> FETCH_HEAD`), and shut it down when done.
   - Plain `uv sync` since #312 (`.python-version` asks for 3.12 to 3.14). Before it, uv picked 3.15, where

@@ -141,7 +141,6 @@ def create_app(
     dev: bool = False,
     snapshot_debounce: float | None = None,
     bind_host: str | None = None,
-    windows_snapshots: bool = False,
 ) -> FastAPI:
     """Build the app for a data directory whose database already exists and is migrated."""
     check_outside_code_repo(data_dir)
@@ -179,7 +178,6 @@ def create_app(
         data_dir,
         engine,
         debounce_seconds=snapshot_debounce,
-        windows_snapshots=windows_snapshots,
     )
     app.state.writes.subscribe(app.state.snapshots.mark_dirty)
     if dev:
@@ -205,5 +203,4 @@ def app_from_env() -> FastAPI:
         data_dir,
         dev=os.environ.get("JAT_DEV") == "1",
         bind_host=settings.host,
-        windows_snapshots=settings.windows_snapshots,
     )

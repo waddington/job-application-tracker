@@ -2,11 +2,9 @@
 
 ## Windows
 
-Windows is supported, except for automatic git snapshots and `jat push`, which aren't supported on
-Windows yet. Even if your data folder is a git repo, the app doesn't commit to it there (the
-sidebar's connection tooltip says "snapshots off on Windows"); `JAT_WINDOWS_SNAPSHOTS=1` turns them
-on for testing, on a test data folder only ([commands](commands.md)). **Download a backup** in the sidebar,
-or `jat archive`, gives you a complete single-file backup without git.
+Windows is supported, git snapshots and `jat push` included: when your data folder is a git repo, the
+app commits a snapshot after each burst of changes, as it does on Linux and macOS. If a save reports
+that a file is open in another program, close it there and try again.
 
 To check a Windows installation or a test run, follow the
 [Windows test-run checklist](install.md#checking-a-windows-test-run).

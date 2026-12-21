@@ -4,8 +4,7 @@
 > built for software engineers. No AI, no cloud, no account and no tracking or telemetry: it
 > runs on localhost (Windows, Mac and Linux), never scrapes job boards or contacts anyone, and keeps
 > all data in one local directory outside the code (SQLite plus a plain-text JSON Lines and
-> Markdown export), with automatic git snapshots on Mac and Linux. Git snapshots are not
-> supported on Windows yet; Windows users can use Download a backup or `jat archive`.
+> Markdown export), with optional automatic git snapshots.
 
 Status: version 1.0, ready and in daily use; versions follow semantic versioning, with a
 GitHub release for each (see CHANGELOG.md). Windows is supported; a one-command install is planned.
@@ -67,8 +66,8 @@ What it does:
   `POST /api/v1/cv-files/adopt`).
 - Offers side by side (salary, bonus, equity, pension and holiday, or day rate, IR35 and
   length, with a worth-a-year figure and reply deadlines on Today).
-- Backups: git-backed snapshots on Mac and Linux, a one-click zip (`GET /api/v1/backup/archive` or
-  `jat archive`), restore (`jat restore`). On Windows, use Download a backup or `jat archive`.
+- Backups: git-backed snapshots (`jat snapshot`, `jat push`), a one-click zip
+  (`GET /api/v1/backup/archive` or `jat archive`), restore (`jat restore`).
 - Full-text search across everything, notes included (`GET /api/v1/search?q=`, or press /).
 - The whole interface in English or Simplified Chinese (简体中文), chosen from the header's language
   menu or the browser's language, with dates and numbers in that language; the user's own data is
