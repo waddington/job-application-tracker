@@ -24,7 +24,7 @@ Kai, 2026-12-17, unless marked as a judgement call:
   browser like the language, so each person sets it once. The alternative, a `config.toml` setting in the data folder,
   was rejected because formats are a display choice like the language itself, which is also per browser.
 - **Everything else as for Chinese:** AI translation with no native-speaker review, a draft until every file is in, no
-  release while it's a draft, one PR per string file translated in context and reviewed per area by Sonnet and Opus with
+  release while it's a draft (the translation PRs; this groundwork changes shared code, so it's a patch), one PR per string file translated in context and reviewed per area by Sonnet and Opus with
   an Opus judge, no screenshots in the PRs, English unchanged by layout fixes unless Kai says yes, and the README, demo
   data, screenshots, website and GitHub listing each on Kai's go after the switch-on.
 - **No pilot gate.** The Chinese pilot checked the process and its token use; the same scripts and workflows run here,
