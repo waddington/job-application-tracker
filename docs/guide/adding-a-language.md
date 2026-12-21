@@ -190,6 +190,24 @@ const NUMBER_LOCALE = new Map<string, string>([
 ]);
 ```
 
+Calendars start the week on Monday. **If your language writes numbers differently by region**, as
+Spanish does (`85,000` in Latin America, `85.000` in Spain), give it a choice in `FORMAT_CHOICES` in
+`i18n/language.ts`: one entry per region, the default first, each with the locale it follows and its
+name in the language switch. The switch then lists one entry per region, all showing the same
+translation. The chosen locale decides how numbers are written, which side of the amount the currency
+goes (`85.000 €` in Spain, as `Intl.NumberFormat` writes it), and the week's first day. For a region
+whose week starts on Sunday, add its locale to `FIRST_DAY` in `utils/format.ts` (as `["es-419", 0]`);
+any other starts on Monday. Dates still come from your one `PATTERNS` row:
+
+```ts
+export const FORMAT_CHOICES: Readonly<Record<string, readonly FormatChoice[]>> = {
+  es: [
+    { locale: "es-419", name: "Español (Latinoamérica)" },
+    { locale: "es-ES", name: "Español (España)" },
+  ],
+};
+```
+
 **`i18n/language.ts`** puts it in the language switch, under its name in its own language. A code
 with a hyphen needs quotes (`"pt-BR": "Português (Brasil)"`):
 
@@ -235,7 +253,8 @@ to nobody: only the dev server shows it, so people never see it half done. The a
 translated yet show in English.
 
 Simplified Chinese came in like this (`frontend/src/locales/zh-CN/`), following a
-[glossary](../i18n/zh-CN.md), and is now switched on. To suggest a better translation, open an issue or a pull request.
+[glossary](../i18n/zh-CN.md), and is now switched on. Spanish (`frontend/src/locales/es/`) is coming in the same
+way. To suggest a better translation, open an issue or a pull request.
 
 **Translating with AI agents.** If you use Claude Code, the tools in
 [`scripts/i18n/translate/`](../../scripts/i18n/translate/README.md) do a draft's files one at a time: they make the
@@ -254,7 +273,8 @@ way. Your language needs a glossary first, and the draft set up as in step 3 bel
    as in step 3.
 2. Copy `/tmp/pl-start/pl/index.ts` there too. Each file has two lines in it, its `import` at the
    top and its name in the list below: delete both for every file you didn't copy. It has to list
-   exactly the files in the folder, or the checks fail.
+   exactly the files in the folder, or the checks fail. A draft can start with none at all, its
+   `index.ts` just `export default {};`, as Spanish's did: everything then shows in English.
 3. Make step 5's edits, with two differences. In `i18n/index.ts`, put it inside the dev-only part,
    `resources: { "zh-CN": zhCN, ...(import.meta.env.DEV ? { pl } : {}) }`, so production builds don't carry it. In
    `i18n/language.ts`, put the language in `DRAFT_LANGUAGES`, not `LANGUAGES` and

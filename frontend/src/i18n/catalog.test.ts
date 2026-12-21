@@ -95,11 +95,22 @@ describe("compare another language with English", () => {
       compare(english, { title: "x", greeting: "{{name}}", days_other: "n", nested: { a: "A" } }, "en")
         .pluralForms,
     ).toEqual([{ key: "days", missing: ["one"] }]);
+    // Spanish needs one, many and other: English's two aren't enough.
+    const spanish = { title: "x", greeting: "{{name}}", nested: { a: "A" } };
+    expect(
+      compare(english, { ...spanish, days_one: "1 día", days_other: "n días" }, "es").pluralForms,
+    ).toEqual([{ key: "days", missing: ["many"] }]);
+    expect(
+      compare(english, { ...spanish, days_one: "1 día", days_many: "n de días", days_other: "n días" }, "es")
+        .pluralForms,
+    ).toEqual([]);
   });
 
   it("knows each language's plural forms", () => {
     expect(pluralCategories("en")).toEqual(["one", "other"]);
     expect(pluralCategories("zh")).toEqual(["other"]);
+    // Spanish's many is for large round numbers: "1 millón de solicitudes" (docs/rfc/es.md).
+    expect([...pluralCategories("es")].sort()).toEqual(["many", "one", "other"]);
     expect(pluralCategories("pl")).toEqual(expect.arrayContaining(["one", "few", "many", "other"]));
   });
 
@@ -280,7 +291,13 @@ const sources = import.meta.glob<string>(["../**/*.{ts,tsx}", "!../**/*.test.{ts
   import: "default",
 });
 
-const byLanguage = new Map<string, Map<string, Record<string, string>>>();
+// Every folder but English's, by its index.ts: a draft just started has no text files yet.
+const folders = Object.keys(import.meta.glob("../locales/*/index.ts"))
+  .map((path) => path.split("/").at(-2)!)
+  .filter((lang) => lang !== "en");
+const byLanguage = new Map<string, Map<string, Record<string, string>>>(
+  folders.map((lang) => [lang, new Map()]),
+);
 for (const [path, tree] of Object.entries(others)) {
   const [lang, file] = path.split("/").slice(-2) as [string, string];
   byLanguage.set(lang, (byLanguage.get(lang) ?? new Map()).set(file.replace(".json", ""), tree));

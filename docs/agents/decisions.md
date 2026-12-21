@@ -105,6 +105,13 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
 - New languages: AI-translated, corrections by issue or PR, no native-speaker review; a big language goes in as a draft,
   one string file per PR, smallest first, in context (code and screenshots), reviewed per screen area. Chinese specifics
   are in [now.md](now.md).
+- Spanish is next (Kai, 2026-12-17), with Latin American formats (`es-419`) by default and a choice of Spain's; the plan
+  and its decisions are `docs/rfc/es.md`. Kai accepted (2026-12-17): the choice is two entries in the language menu,
+  Español (Latinoamérica) and Español (España), saved per browser, rather than a `config.toml` setting; Spanish keeps
+  the app's own currency symbols ($, €, £, not `Intl`'s "US$"), with the amount first where Spain writes it
+  ("85.000 €"); the 24-hour clock in both regions; Spain's formats leave four-digit numbers ungrouped ("8500"), as
+  `Intl` does; "Ghosted" stays "Ghosting" ("desaparecido" has grave connotations in Latin America); "Applied" is
+  "Postulación enviada".
 - The app's name, Job Application Tracker, stays English in every language, Chinese included (Kai, 2026-12-17):
   the tab title, the sidebar and the README; text that only describes it ("the tracker") is translated. Retaking the
   Chinese screenshots, the demo GIF and the website's Chinese hero is its own task, `i18n-zh-cn-screenshots-name`, after
@@ -183,3 +190,9 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
 - The skip list takes `website/` (its own checks run instead) and the app's two icon files by name (Kai, 2026-11-22:
   "widen the skip list", after the card and icons PR waited on browser tests that don't touch them), and
   `scripts/readme_art/` (Kai, 2026-11-22, after #444's art script ran them: "yes update the skiplist").
+
+## Proposed by Claude, pending Kai's OK
+
+- The Spanish groundwork (#463) is a patch release though Spanish stays a draft: it changes shared code (number and
+  date formats, the language menu), and every PR that changes what people get bumps the version. The RFC's "no
+  release while it's a draft" is read as the translation PRs. Alternative: no bump until the switch-on.

@@ -27,8 +27,8 @@ describe("new_language.mjs", () => {
   const written = (code: string, name: string) =>
     JSON.parse(readFileSync(join(out, code, `${name}.json`), "utf8"));
 
-  // Polish has four plural forms and Chinese one, so these cover a language with more and with fewer.
-  it.each([["pl"], ["zh-CN"]])("writes every namespace but selftest, complete, for %s", (code) => {
+  // Polish has four plural forms, Spanish three and Chinese one: more, other and fewer than English's two.
+  it.each([["pl"], ["es"], ["zh-CN"]])("writes every namespace but selftest, complete, for %s", (code) => {
     const result = run(code, out);
     expect(result.status, result.stderr).toBe(0);
     const names = Object.keys(namespaces).sort();
@@ -65,6 +65,18 @@ describe("new_language.mjs", () => {
     const keys = Object.keys(flatten(written("zh-CN", "common")));
     expect(keys.some((key) => key.endsWith("_other"))).toBe(true);
     expect(keys.filter((key) => key.endsWith("_one"))).toEqual([]);
+  });
+
+  it("gives Spanish exactly one, many and other for each count", () => {
+    expect(run("es", out).status).toBe(0);
+    const forms = new Map<string, string[]>();
+    for (const key of Object.keys(flatten(written("es", "common")))) {
+      const [, base, form] = key.match(/^(.*)_(zero|one|two|few|many|other)$/) ?? [];
+      if (base && form) forms.set(base, [...(forms.get(base) ?? []), form]);
+    }
+    expect(forms.size).toBeGreaterThan(0);
+    for (const [base, found] of forms)
+      expect({ base, forms: found.sort() }).toEqual({ base, forms: ["many", "one", "other"] });
   });
 
   it("takes a code with a region", () => {

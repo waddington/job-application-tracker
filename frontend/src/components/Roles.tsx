@@ -97,9 +97,9 @@ function usePersonSuffix(contactId: string | null | undefined): string {
  *  (pounds when it has none). */
 export function pay(role: RoleSummary): string | null {
   const cur = role.currency || "GBP";
-  const k = (n: number) => withCurrency(n >= 1000 ? `${Math.round(n / 1000)}k` : `${n}`, cur);
+  const k = (n: number) => withCurrency(n >= 1000 ? `${Math.round(n / 1000)}k` : `${n}`, cur, i18n.language);
   if (role.day_rate) {
-    const rate = withCurrency(`${role.day_rate}`, cur);
+    const rate = withCurrency(`${role.day_rate}`, cur, i18n.language);
     const ir35 =
       role.ir35 && Object.hasOwn(DAY_RATE_IR35, role.ir35)
         ? DAY_RATE_IR35[role.ir35 as keyof typeof DAY_RATE_IR35]

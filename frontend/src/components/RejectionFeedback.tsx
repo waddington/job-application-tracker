@@ -8,6 +8,7 @@ import { useMoveApplication, useSetRejectionFeedback, useWorkflow, type MoveArgs
 import { errorText } from "../api/notifyError";
 import { i18n } from "../i18n";
 import defaults from "../locales/defaultStages.json";
+import { formatNumber } from "../utils/format";
 import { stageName } from "../utils/stageName";
 
 /** The stage that takes feedback, by its id (the server's `workflow.REJECTED`): rename it and it still does. */
@@ -53,7 +54,6 @@ function FeedbackModal({
   const { t } = useTranslation(["applications", "common"]);
   const [text, setText] = useState(initial ?? "");
   const used = [...text].length;
-  const number = new Intl.NumberFormat(i18n.language);
   return (
     <Modal
       opened
@@ -81,7 +81,10 @@ function FeedbackModal({
         />
         {used >= SHOW_COUNT_FROM && (
           <Text size="xs" c={used > MAX ? "red" : "dimmed"} ta="right">
-            {t("rejection.count", { used: number.format(used), max: number.format(MAX) })}
+            {t("rejection.count", {
+              used: formatNumber(used, i18n.language),
+              max: formatNumber(MAX, i18n.language),
+            })}
           </Text>
         )}
         {error && (
