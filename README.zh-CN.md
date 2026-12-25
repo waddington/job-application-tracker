@@ -4,10 +4,12 @@
 
 # 🎯 Job Application Tracker
 
-[English](README.md) · 简体中文
+[English](README.md) · 简体中文 · Español（即将推出）
 
 **给软件工程师用的自托管求职申请管理工具。<br>
 不用 AI。不上云。无需账号。不追踪你。**
+
+💻 支持 **Windows**、**macOS** 和 **Linux**
 
 看板、招聘顾问 CRM、面试轮次、跟进提醒、Offer 并排对比，还有一张展示整个求职过程的桑基图。数据存放在你自己硬盘上的一个文件夹里，可选自动 git 备份。
 
@@ -184,7 +186,7 @@
 
 <img src="docs/screenshots/language-menu.png" alt="页眉中打开的语言菜单（英文界面）：English、简体中文、More coming soon（更多语言即将推出），以及 Don't see your language?（找不到你的语言？）" width="420">
 
-更多语言即将推出。翻译由 AI 完成，所以如果某处中文读起来不对，欢迎[提交 issue](https://github.com/waddington/job-application-tracker/issues) 或 pull request（PR）。想添加一种语言，请看[添加语言](docs/guide/adding-a-language.md)（英文）。
+**西班牙语（Español）正在翻译中**，更多语言也会陆续推出。翻译由 AI 完成，所以如果某处中文读起来不对，欢迎[提交 issue](https://github.com/waddington/job-application-tracker/issues) 或 pull request（PR）。想添加一种语言，请看[添加语言](docs/guide/adding-a-language.md)（英文）。
 
 ## 🤔 为什么不用电子表格、Notion、Huntr 或 Teal？
 

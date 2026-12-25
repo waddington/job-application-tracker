@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.27.6 (2026-12-25)
+
+- README: Spanish is listed as coming soon, and a line at the top says it runs on Windows, macOS and Linux (#469).
+
 ## 1.27.5 (2026-12-21)
 
 - Groundwork for Spanish: dates, numbers, money and the week's first day for Latin America (es-419) and Spain, ready for the translation (developers only until it's switched on). (#463).
