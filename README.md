@@ -229,7 +229,8 @@ remembered). The data you type in stays as you wrote it.
 
 **Spanish (Español) is in progress**, and more are coming. The translations are made with AI, so if
 something reads wrong in your language, please
-[open an issue](https://github.com/waddington/job-application-tracker/issues) or a pull request. To add a language, see [adding a language](docs/guide/adding-a-language.md).
+[open an issue](https://github.com/waddington/job-application-tracker/issues) or a pull request.
+To add a language, see [adding a language](docs/guide/adding-a-language.md).
 
 ## 🤔 Why not a spreadsheet, Notion, Huntr or Teal?
 

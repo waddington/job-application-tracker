@@ -26,7 +26,8 @@ Kai, 2026-12-17, unless marked as a judgement call:
 - **Everything else as for Chinese:** AI translation with no native-speaker review, a draft until every file is in, no
   release while it's a draft (the translation PRs; this groundwork changes shared code, so it's a patch), one PR per string file translated in context and reviewed per area by Sonnet and Opus with
   an Opus judge, no screenshots in the PRs, English unchanged by layout fixes unless Kai says yes, and the README, demo
-  data, screenshots, website and GitHub listing each on Kai's go after the switch-on.
+  data, screenshots, website and GitHub listing each on Kai's go after the switch-on. The READMEs already
+  say Spanish is coming soon (Kai, 2026-12-25); the switch-on makes that "available".
 - **No pilot gate.** The Chinese pilot checked the process and its token use; the same scripts and workflows run here,
   so the files run in parallel batches, a few at a time to keep the machine responsive.
 
