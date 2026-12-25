@@ -4,10 +4,12 @@
 
 # 🎯 Job Application Tracker
 
-English · [简体中文](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md) · Español (coming soon)
 
 **A self-hosted job application tracker for software engineers.<br>
 No AI. No cloud. No account. No tracking.**
+
+💻 Runs on **Windows**, **macOS** and **Linux**
 
 Kanban board, recruiter CRM, interview rounds, follow-up reminders, offers side by side and a
 Sankey diagram of your whole search. Your data lives in a folder on your own disk, with
@@ -225,7 +227,7 @@ remembered). The data you type in stays as you wrote it.
 
 <img src="docs/screenshots/language-menu.png" alt="The language menu in the header, open: English, 简体中文, More coming soon, and Don't see your language?" width="420">
 
-More are coming. The translations are made with AI, so if something reads wrong in your language,
+**Spanish (Español) is in progress**, and more are coming. The translations are made with AI, so if something reads wrong in your language,
 please [open an issue](https://github.com/waddington/job-application-tracker/issues) or a pull request. To add
 a language, see [adding a language](docs/guide/adding-a-language.md).
 
