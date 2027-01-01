@@ -1,0 +1,244 @@
+{
+  "title": "Postulaciones",
+  "view": {
+    "label": "Vista",
+    "list": "Lista",
+    "board": "Tablero"
+  },
+  "filters": {
+    "search": "Buscar",
+    "searchPlaceholder": "Buscar empresa, puesto, reclutador…",
+    "stages": "Etapas",
+    "allStages": "Todas las etapas",
+    "route": "Canal",
+    "anyRoute": "Cualquier canal",
+    "agency": "Agencia",
+    "anyAgency": "Cualquier agencia",
+    "needsChasing": "Hay que insistir",
+    "archived": "Archivadas"
+  },
+  "empty": {
+    "noMatch": "Ninguna postulación coincide con estos filtros",
+    "clearFilter": "Intenta quitar un filtro.",
+    "none": "Sin postulaciones aún",
+    "addFirst": "Agrega la primera: empresa, puesto y cómo te postulaste.",
+    "newApplication": "Agregar postulación"
+  },
+  "columns": {
+    "companyRole": "Empresa / puesto",
+    "route": "Canal",
+    "stage": "Etapa",
+    "lastActivity": "Última actividad",
+    "tags": "Etiquetas"
+  },
+  "openRow": "Abrir: {{role}} en {{company}}",
+  "needsChasing": "hay que insistir",
+  "replyToRead": "respuesta por leer",
+  "routes": {
+    "direct": "Directo",
+    "agency": "Agencia",
+    "recruiter": "Reclutador",
+    "referral": "Referido",
+    "separator": " · "
+  },
+  "board": {
+    "showClosed": "Mostrar etapas cerradas",
+    "byRound": "Una columna por ronda de entrevistas",
+    "noRoundYet": "{{stage}} · Sin rondas aún",
+    "round": "{{stage}} · Ronda {{round}}",
+    "column": "columna {{title}}",
+    "card": "{{company}}: {{role}}",
+    "replyToRead": "Respuesta por leer",
+    "roundsInOrder": "Las rondas van en orden",
+    "roundFromInterviews": "La ronda de una tarjeta viene de sus entrevistas: agrega o termina una ronda en la postulación para que avance.",
+    "dropOnNoRound": "Suéltala en “{{column}}”; avanza a medida que agregas sus rondas de entrevistas.",
+    "notAllowed": "Ese movimiento no está permitido",
+    "cantGo": "No se puede pasar de “{{from}}” a “{{to}}”.",
+    "moved": "{{company}}: movida a “{{stage}}”",
+    "drag": {
+      "application": "Postulación",
+      "pickedUp": "Tomaste {{card}}. Usa las flechas para moverla y presiona Espacio para soltarla.",
+      "over": "{{card}} está sobre {{column}}.",
+      "notOver": "{{card}} no está sobre ninguna etapa.",
+      "droppedOn": "Soltaste {{card}} en {{column}}.",
+      "dropped": "Soltaste {{card}}.",
+      "cancelled": "Movimiento cancelado. {{card}} se queda donde estaba."
+    }
+  },
+  "summary": {
+    "drawerTitle": "Postulación",
+    "closeDrawer": "Cerrar",
+    "needsChasing": "Hay que insistir",
+    "archived": "Archivada",
+    "alsoApplied": "También te postulaste a este puesto",
+    "moveTo": "Mover a…",
+    "usualNext": "Siguiente habitual",
+    "otherStages": "Otras etapas",
+    "undoMove": "Deshacer último movimiento",
+    "route": "<b>Canal:</b> <route/>",
+    "appliedOn": "<b>Fecha de envío:</b> {{date}}",
+    "lastActivity": "<b>Última actividad:</b> {{ago}}",
+    "followUpOn": "<b>Seguimiento:</b> {{date}}",
+    "openFullPage": "Abrir página completa",
+    "loadFailed": "No se pudo cargar esta postulación",
+    "somethingWrong": "Algo salió mal."
+  },
+  "rejection": {
+    "moveTitle": "Mover a “{{stage}}”: ¿hubo feedback?",
+    "moveConfirm": "Mover a “{{stage}}”",
+    "where": "{{role}} en {{company}}",
+    "label": "¿Qué te dijeron?",
+    "description": "Opcional: déjalo vacío para moverla sin feedback. Puedes agregarlo o cambiarlo después.",
+    "placeholder": "Sus motivos, lo que les gustó, qué mejorar…",
+    "heading": "Feedback del rechazo",
+    "none": "Sin feedback aún.",
+    "add": "Agregar feedback",
+    "edit": "Editar feedback",
+    "addTitle": "Agregar feedback del rechazo",
+    "editTitle": "Editar feedback del rechazo",
+    "save": "Guardar feedback",
+    "count": "{{used}} de {{max}} caracteres",
+    "notSaved": "No se guardó"
+  },
+  "routeLine": {
+    "throughAgency": "A través de una agencia",
+    "throughBoth": "A través de <person/>, de <agency/>",
+    "throughOne": "A través de <who/>",
+    "referral": "Referido",
+    "directly": "Postulación directa",
+    "directlyVia": "Directamente, a través de <person/>, de <company/>"
+  },
+  "log": {
+    "title": "Registrar actividad",
+    "kinds": {
+      "call": "Llamada",
+      "email": "Correo",
+      "message": "Mensaje",
+      "note": "Nota"
+    },
+    "placeholder": "¿Qué pasó?",
+    "submit": {
+      "call": "Registrar llamada",
+      "email": "Registrar correo",
+      "message": "Registrar mensaje",
+      "note": "Registrar nota"
+    }
+  },
+  "timeline": {
+    "title": "Cronología",
+    "added": "Agregada en “{{stage}}”",
+    "undone": "Deshecho: de vuelta a “{{stage}}”",
+    "moved": "{{from}} → {{to}}",
+    "kinds": {
+      "call": "Llamada",
+      "email": "Correo",
+      "message": "Mensaje",
+      "note": "Nota",
+      "file": "Archivo",
+      "interview": "Entrevista",
+      "manual": "Manual"
+    }
+  },
+  "page": {
+    "back": "Todas las postulaciones",
+    "deleteConfirm": "¿Eliminar tu postulación a {{company}} ({{role}})? Se eliminan también sus entrevistas, su oferta, su cronología y el registro de documentos enviados; las notas y los archivos se conservan. Si quieres conservarla pero ocultarla, archívala.",
+    "deleteName": "{{company}} · {{role}}",
+    "fromRole": "Del puesto"
+  },
+  "details": {
+    "title": "Detalles",
+    "appliedOn": "Fecha de envío",
+    "followUpOn": "Fecha de seguimiento",
+    "followUpHint": "Ese día aparece en Hoy, en el grupo Te toca",
+    "snoozeUntil": "Posponer hasta",
+    "snoozeHint": "Hasta entonces no se marcará como sin movimiento",
+    "tags": "Etiquetas",
+    "archived": "Archivada",
+    "save": "Guardar detalles"
+  },
+  "role": {
+    "title": "Puesto",
+    "jobAd": "Anuncio del puesto",
+    "workModes": {
+      "remote": "Remoto",
+      "hybrid": "Híbrido",
+      "office": "Presencial"
+    }
+  },
+  "people": {
+    "title": "Personas",
+    "none": "Nadie vinculado aún. Agrega reclutadores, responsables de contratación y entrevistadores.",
+    "unknown": "Contacto desconocido",
+    "remove": "Quitar: {{name}}",
+    "removeUnknown": "Quitar contacto",
+    "removeConfirm": "¿Quitar a {{name}} de esta postulación? Seguirá entre tus contactos.",
+    "removeUnknownConfirm": "¿Quitar este contacto de esta postulación? Seguirá entre tus contactos.",
+    "relationEmail": "{{relation}} · {{email}}",
+    "add": "Agregar una persona",
+    "choose": "Elige un contacto",
+    "as": "Rol",
+    "link": "Vincular persona",
+    "newPerson": "Agregar persona",
+    "newHint": "¿Alguien nuevo? <b>Agregar persona</b> la crea (en <company/>, salvo que lo cambies) y la vincula con el rol elegido arriba."
+  },
+  "sent": {
+    "title": "Documentos enviados",
+    "open": "abrir",
+    "kindSent": "{{kind}} · fecha de envío: {{date}}",
+    "notSent": "No se envió con esta",
+    "remove": "Quitar: {{document}} {{version}}",
+    "removeConfirm": "¿Quitar {{document}} {{version}} de lo que enviaste con esta postulación? El documento se conserva.",
+    "none": "Registra qué CV y qué carta de presentación enviaste, para saber qué han visto.",
+    "addFirst": "Primero <docs>agrega tu CV en la página Documentos</docs>.",
+    "group": "{{document}} ({{kind}})",
+    "option": "{{document}} · {{version}}",
+    "version": "Versión",
+    "pick": "Elige un CV o una carta de presentación",
+    "sentOn": "Fecha de envío",
+    "add": "Agregar"
+  },
+  "new": {
+    "title": "Agregar postulación",
+    "intro": "Escribe los nombres sobre la marcha: si aún no has agregado una empresa, agencia o persona, se crea automáticamente.",
+    "company": "Empresa",
+    "companyPlaceholder": "Contoso",
+    "newCompany": "Empresa nueva: se agrega automáticamente",
+    "pickOrType": "Elige una o escribe un nombre nuevo",
+    "role": "Puesto",
+    "rolePlaceholder": "Senior Backend Engineer",
+    "maybeApplied": "Puede que ya te hayas postulado a este puesto",
+    "jobAd": "Enlace al anuncio",
+    "jobAdPlaceholder": "https://…",
+    "how": "¿Cómo te postulaste?",
+    "routes": {
+      "direct": "Directamente",
+      "agency": "A través de un reclutador",
+      "referral": "Referido"
+    },
+    "whoReachedOut": "¿Quién te contactó? (opcional)",
+    "newPersonAtCompany": "Persona nueva en la empresa",
+    "inHouseHint": "Un reclutador interno o responsable de talento, si te contactó",
+    "personPlaceholder": "Riley Chen",
+    "agency": "Agencia",
+    "agencyPlaceholder": "Northwind Talent",
+    "newAgency": "Agencia nueva: se agrega automáticamente",
+    "recruiter": "Reclutador",
+    "recruiterPlaceholder": "Alex Recruiter",
+    "newRecruiter": "Persona nueva: se agrega automáticamente",
+    "optional": "Opcional",
+    "stage": "Etapa",
+    "appliedOn": "Fecha de envío",
+    "notYet": "Aún sin enviar",
+    "tags": "Etiquetas",
+    "tagsPlaceholder": "python, fintech, remoto…",
+    "add": "Agregar postulación",
+    "added": "Postulación agregada",
+    "addedBody": "{{role}} en {{company}}",
+    "errors": {
+      "company": "¿Qué empresa?",
+      "role": "¿Cuál es el puesto?",
+      "link": "Los enlaces empiezan con http:// o https://",
+      "agency": "Agrega la agencia o el reclutador"
+    }
+  }
+}
