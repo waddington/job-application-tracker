@@ -186,7 +186,8 @@ corta, sobre todo en botones, columnas del tablero, pestañas y menús.
 | closed (stage) | cerrada | Concuerda con *postulación* |
 | active | activa | *Active applications by stage* → *Postulaciones activas por etapa* |
 | Interested (stage, role action) | Me interesa | Invariable; no *Interesado* (marcaría el género del usuario) |
-| Applied (stage, role status) | Postulación enviada | Si no cabe, *Enviada*. No *Aplicado* |
+| Applied (stage) | Enviada | Concuerda con *postulación*, como *Rechazada*; más corto para las insignias. No *Aplicado* |
+| Applied (role status) | Postulación enviada | Se dice del puesto, así que nombra la postulación |
 | Screen (stage) | Filtro | El primer contacto o llamada de filtro |
 | Interviewing (stage) | Entrevistas | |
 | Final (stage) | Final | La ronda final |
