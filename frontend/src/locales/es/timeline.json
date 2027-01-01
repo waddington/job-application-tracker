@@ -11,7 +11,7 @@
     "days30": "Últimos 30 días",
     "days90": "Últimos 3 meses",
     "days365": "Último año",
-    "all": "Todo el tiempo"
+    "all": "Desde siempre"
   },
   "about": {
     "label": "Sobre",
@@ -142,10 +142,10 @@
     "showAll_one": "Mostrar la única fila",
     "showAll_many": "Mostrar las {{count}} filas",
     "showAll_other": "Mostrar las {{count}} filas",
-    "legend": "Los puntos huecos son futuros; la línea discontinua es el momento actual."
+    "legend": "Los puntos huecos son lo que está por venir; la línea discontinua es el momento actual."
   },
   "empty": {
-    "nothingTicked": "Marca al menos un tipo de cosa para mostrar.",
+    "nothingTicked": "Marca al menos un tipo de actividad para mostrar.",
     "title": "Aún no hay nada aquí",
     "filtered": "Prueba con un período más largo, marca más tipos o quita un filtro.",
     "start": "Agrega una postulación o registra una llamada con alguien, y aparecerá aquí."

@@ -1,6 +1,6 @@
 {
   "title": "Puestos",
-  "intro": "Puestos que podrían interesarte, antes de postularte: postúlate, marca que te interesa o descarta cada uno.",
+  "intro": "Puestos que podrían interesarte, antes de postularte: postúlate a cada uno, marca que te interesa o descártalo.",
   "add": "Agregar puesto",
   "views": {
     "label": "Mostrar",
@@ -13,8 +13,8 @@
   },
   "empty": {
     "to_decide": "Nada por decidir. Después de una llamada con un reclutador, agrega aquí los puestos que mencionó (o desde la llamada en su página) y luego postúlate a cada uno o descártalo.",
-    "interested": "No hay puestos que te interesen y a los que aún no te postulaste. Presiona Me interesa en un puesto para llevar el control.",
-    "applied": "Aún no te postulaste a ningún puesto desde aquí.",
+    "interested": "No hay puestos que te interesen y a los que aún no te hayas postulado. Presiona Me interesa en un puesto para llevar el control.",
+    "applied": "Aún no te has postulado a ningún puesto desde aquí.",
     "closed": "No hay puestos cerrados antes de postularte (por ejemplo, retirados cuando solo te interesaban).",
     "passed": "No has descartado ningún puesto.",
     "all": "Sin puestos aún."
@@ -59,12 +59,12 @@
     "files_other": "{{count}} archivos en {{role}}",
     "edit": "Editar: {{role}}",
     "addTodo": "Agregar pendiente",
-    "addTodoLabel": "Agregar pendiente sobre {{role}}",
-    "deleteConfirm": "¿Eliminar el puesto {{role}} en {{company}}? Si lo descartas, queda registrado."
+    "addTodoLabel": "Agregar pendiente: {{role}}",
+    "deleteConfirm": "¿Eliminar el puesto {{role}} en {{company}}? Si en vez de eso lo descartas, queda registrado."
   },
   "form": {
     "addTitle": "Agregar un puesto por decidir",
-    "editTitle": "Editar {{role}}",
+    "editTitle": "Editar: {{role}}",
     "intro": "Un puesto que podría interesarte. Espera en <b>Puestos</b> hasta que te postules o lo descartes.",
     "company": "Empresa",
     "companyPlaceholder": "Elige una o escribe una nueva",
@@ -105,7 +105,7 @@
     "notes": "Observaciones",
     "notesHint": "Qué te contaron: equipo, stack, por qué está abierto.",
     "files": "Descripción del puesto u otros archivos",
-    "filesHint": "Opcional: PDF, documentos. Se guardan con el puesto, y en la postulación cuando te postulas.",
+    "filesHint": "Opcional: PDF, documentos. Se guardan con el puesto, y también en la postulación cuando te postules.",
     "chooseFiles": "Elegir archivos",
     "add": "Agregar puesto",
     "addAnother": "Agregar y crear otro",
@@ -139,7 +139,7 @@
     "edit": "Editar",
     "about": "Sobre el puesto",
     "facts": {
-      "pay": "Pago",
+      "pay": "Remuneración",
       "terms": "Condiciones",
       "location": "Ubicación",
       "jobAd": "Anuncio del puesto",
@@ -160,8 +160,8 @@
     "termsSeparator": " · ",
     "fromPerson": "<person/>",
     "fromPersonAgency": "<person/>, de <agency/>",
-    "fromPersonCall": "<person/> · en <call/>",
-    "fromPersonAgencyCall": "<person/>, de <agency/> · en <call/>",
+    "fromPersonCall": "<person/> · <call/>",
+    "fromPersonAgencyCall": "<person/>, de <agency/> · <call/>",
     "passedYes": "Sí",
     "passedWhy": "{{when}}: {{reason}}",
     "whatTheySaid": "Qué te contaron",
@@ -173,6 +173,6 @@
     "viaApplied": "a través de <person/> · enviada el {{date}}",
     "direct": "Directo",
     "directApplied": "Directo · enviada el {{date}}",
-    "filesEmpty": "Suelta aquí la descripción del puesto o un enunciado. Los archivos de aquí también aparecen en la postulación cuando te postulas."
+    "filesEmpty": "Suelta aquí la descripción del puesto o un enunciado. Los archivos de aquí también aparecerán en la postulación cuando te postules."
   }
 }
