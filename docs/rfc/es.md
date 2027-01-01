@@ -55,7 +55,7 @@ Kai, 2026-12-17, unless marked as a judgement call:
 - **Week start.** `firstDayOfWeek` in `frontend/src/App.tsx` comes from the formats: Sunday for `es-419`, Monday for
   `es-ES`, and Monday for English and Chinese as today.
 - **Pay.** Pay is entered per year. Spain's 14 payments (*pagas*) and Mexico's *aguinaldo* aren't modelled, so you enter
-  the annual total; the guide says so.
+  the annual total.
 - **Length.** Spanish runs about a quarter longer than English, so the layout PR checks every page at desktop width and
   375 px for clipped or badly wrapped labels.
 - **Glossary.** `docs/i18n/es.md`, written in Spanish for its translators: *tú*, not *usted*; Latin American terms
