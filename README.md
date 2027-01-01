@@ -4,7 +4,7 @@
 
 # 🎯 Job Application Tracker
 
-English · [简体中文](README.zh-CN.md) · Español (coming soon) · Русский (coming soon)
+English · [简体中文](README.zh-CN.md) · Español · Русский (coming soon)
 
 **A self-hosted job application tracker for software engineers.<br>
 No AI. No cloud. No account. No tracking.**
@@ -177,7 +177,7 @@ the [releases](https://github.com/waddington/job-application-tracker/releases) a
 - 📊 **Insights:** where your search goes, which CV works, which recruiters deliver.
 - 💷 **Offers:** salaries and day rates side by side, with what each is worth a year.
 - 🔒 **Private and backed up:** your own folder, git snapshots, and a one-click zip.
-- 🌐 **Your language:** English and 简体中文.
+- 🌐 **Your language:** English, Español and 简体中文.
 
 <details>
 <summary><b>Every feature</b>, in detail</summary>
@@ -212,7 +212,7 @@ the [releases](https://github.com/waddington/job-application-tracker/releases) a
 | 🏅 | **Recruiter scorecard**: roles sent, interview rate, where they ended up, time to first update and last contact, per recruiter and per agency |
 | 💷 | **Offer comparison**: salary, bonus, equity, pension and holiday, or day rate, IR35 and length for contracts, side by side with a worth-a-year figure; replies due show on Today |
 | 🔎 | **Search everything**: one box (press <kbd>/</kbd>) finds applications, people and their emails and phone numbers, interview debriefs, calls and meetings, offers, timeline entries, Markdown notes, CVs, files, emails and links |
-| 🌐 | **Use it in your language**: English and 简体中文 (Simplified Chinese), from the language menu or your browser's language, with dates and numbers written the local way; your own data stays as you wrote it (see [Languages](#-languages)) |
+| 🌐 | **Use it in your language**: English, Español (Spanish) and 简体中文 (Simplified Chinese), from the language menu or your browser's language, with dates and numbers written the local way; your own data stays as you wrote it (see [Languages](#-languages)) |
 | 💾 | **Backups built in**: automatic git snapshots of your private data folder, readable JSON Lines export, a one-click zip of everything (or `jat archive`), one-command restore |
 
 </details>
@@ -221,13 +221,13 @@ The full plan is in the [product requirements](docs/prd/tracker.md). A one-comma
 
 ## 🌐 Languages
 
-The app's interface comes in **English** and **简体中文** (Simplified Chinese): its pages, buttons, messages and dates. It
-picks your browser's language, and the language menu in the header switches it (your choice is
-remembered). The data you type in stays as you wrote it.
+The app's interface comes in **English**, **Español** (Spanish) and **简体中文** (Simplified Chinese): its pages,
+buttons, messages and dates. It picks your browser's language, and the language menu in the header switches it (your
+choice is remembered). Spanish comes with Latin America's dates and numbers or Spain's. The data you type in stays as you wrote it.
 
 <img src="docs/screenshots/language-menu.png" alt="The language menu in the header, open: English, 简体中文, More coming soon, and Don't see your language?" width="420">
 
-**Spanish (Español) is in progress, and Russian (Русский) is next**, with more to come. The
+**Russian (Русский) is next**, with more to come. The
 translations are made with AI, so if something reads wrong in your language, please
 [open an issue](https://github.com/waddington/job-application-tracker/issues) or a pull request.
 To add a language, see [adding a language](docs/guide/adding-a-language.md).
