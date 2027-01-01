@@ -232,6 +232,7 @@ corta, sobre todo en botones, columnas del tablero, pestañas y menús.
 | Offers to answer | Ofertas por responder | |
 | Reply by | Plazo para responder | *Reply by {{date}}* → *Responder antes del {{date}}* |
 | salary / base salary / day rate | salario / salario base / tarifa diaria | *{{rate}} a day* → *{{rate}} al día*; *{{amount}} a year* → *{{amount}} al año*. No *sueldo* (más coloquial) |
+| pay (what a job pays: a salary or a day rate) | remuneración | No *pago* (un pago es una transferencia) |
 | bonus / equity / employer pension / holiday / benefits | bono / acciones / aporte del empleador a la pensión / vacaciones / beneficios | España: *bonus*, *aportación a la pensión*. México: *prestaciones* para *benefits*; usa *beneficios* |
 | Worth a year | Valor anual | |
 | Start date | Fecha de inicio | |

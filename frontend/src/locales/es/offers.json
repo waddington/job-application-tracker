@@ -1,0 +1,119 @@
+{
+  "status": {
+    "pending": "Decidiendo",
+    "accepted": "Aceptada",
+    "declined": "Declinada",
+    "withdrawn": "Retirada"
+  },
+  "headline": {
+    "perDay": "{{amount}} al día",
+    "perYear": "{{amount}} al año",
+    "none": "Sin cifras aún"
+  },
+  "facts": {
+    "ir35": {
+      "outside": "Fuera de IR35",
+      "inside": "Dentro de IR35",
+      "unknown": "IR35 desconocido",
+      "other": "IR35 {{value}}"
+    },
+    "bonus": "Bono: {{amount}}",
+    "pension": "Pensión: {{percent}}%",
+    "equity": "Acciones: {{equity}}",
+    "holiday_one": "{{count}} día de vacaciones",
+    "holiday_many": "{{count}} días de vacaciones",
+    "holiday_other": "{{count}} días de vacaciones",
+    "months_one": "{{count}} mes",
+    "months_many": "{{count}} meses",
+    "months_other": "{{count}} meses",
+    "starts": "Empieza el {{date}}"
+  },
+  "page": {
+    "title": "Ofertas",
+    "showClosed": "Mostrar declinadas y retiradas",
+    "noneOpen": "No hay ofertas en consideración. Activa el interruptor para ver las declinadas y retiradas.",
+    "none": "Sin ofertas aún. Cuando llegue una, agrégala desde la página de su postulación.",
+    "explain": "El valor anual es el salario base más el bono esperado, tu estimación de las acciones y el aporte del empleador a la pensión; con tarifa diaria se calculan 220 días hábiles. Una oferta revisada reemplaza a la anterior.",
+    "detail": "Detalle",
+    "worth": "Valor anual",
+    "highest": "La más alta",
+    "rows": {
+      "status": "Estado",
+      "pay": "Remuneración",
+      "bonus": "Bono",
+      "pension": "Aporte del empleador a la pensión",
+      "equity": "Acciones",
+      "holiday": "Vacaciones",
+      "ir35": "IR35",
+      "length": "Duración",
+      "benefits": "Beneficios",
+      "start": "Fecha de inicio",
+      "replyBy": "Plazo para responder",
+      "notes": "Observaciones"
+    },
+    "percent": "{{percent}}%",
+    "equityWorth": "unos {{amount}} al año",
+    "days_one": "{{count}} día",
+    "days_many": "{{count}} días",
+    "days_other": "{{count}} días",
+    "months_one": "{{count}} mes",
+    "months_many": "{{count}} meses",
+    "months_other": "{{count}} meses",
+    "ir35": {
+      "outside": "Fuera",
+      "inside": "Dentro",
+      "unknown": "Desconocido"
+    }
+  },
+  "card": {
+    "title": "Oferta",
+    "add": "Agregar oferta",
+    "addRevised": "Agregar oferta revisada",
+    "empty": "Sin oferta aún. Cuando llegue una, agrega la remuneración y las condiciones para compararla con otras.",
+    "earlier": "Oferta anterior",
+    "worthSalary": "Equivale a unos {{amount}} al año en total",
+    "worthDayRate": "Unos {{amount}} al año con 220 días hábiles",
+    "replyBy": "Responder antes del {{date}}",
+    "edit": "Editar oferta",
+    "delete": "Eliminar oferta",
+    "deleteConfirm": "¿Eliminar esta oferta?"
+  },
+  "form": {
+    "editTitle": "Editar oferta",
+    "addTitle": "Agregar oferta",
+    "currencyError": "Tres letras, como USD",
+    "kind": "Tipo",
+    "kinds": {
+      "permanent": "Indefinido",
+      "contract": "Independiente",
+      "fixed_term": "Plazo fijo"
+    },
+    "status": "Estado",
+    "dayRate": "Tarifa diaria",
+    "ir35": "IR35",
+    "ir35Placeholder": "Sin definir",
+    "ir35Options": {
+      "outside": "Fuera",
+      "inside": "Dentro",
+      "unknown": "Desconocido"
+    },
+    "length": "Duración (meses)",
+    "salary": "Salario base",
+    "bonus": "Bono (esperado, al año)",
+    "pension": "Aporte del empleador a la pensión (%)",
+    "equity": "Acciones",
+    "equityPlaceholder": "0.1% en 4 años, con cliff de 1 año",
+    "equityWorth": "Valor de las acciones (al año)",
+    "equityWorthHint": "Tu estimación",
+    "holiday": "Vacaciones (días)",
+    "currency": "Moneda",
+    "received": "Fecha de recepción",
+    "replyBy": "Plazo para responder",
+    "start": "Fecha de inicio",
+    "benefits": "Beneficios",
+    "benefitsPlaceholder": "Seguro médico privado, presupuesto de £1k para formación…",
+    "notes": "Observaciones",
+    "save": "Guardar oferta",
+    "add": "Agregar oferta"
+  }
+}

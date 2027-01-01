@@ -138,6 +138,8 @@ test.describe("an application's page", () => {
     await page.setViewportSize({ width: 1920, height: 1000 });
     await page.goto(`/applications/${app.id}`);
     await expect.poll(() => arrangement(page)).toBe("three");
+    // The cards are there before what's in them: wait for it all, or the heights below are the placeholders'.
+    await expect(page.locator(".mantine-Loader-root, .mantine-Skeleton-root")).toHaveCount(0);
     const { summary, main, "main-2": second, side } = await parts(page);
     // The summary spans all three, above them.
     expect(summary!.x).toBe(main!.x);
