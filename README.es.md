@@ -54,7 +54,7 @@ tecnología:
   conversión y el tiempo de cada etapa, los resultados directos frente a los de reclutadores y los números de cada
   reclutador y agencia.
 
-<img src="docs/screenshots/readme-stages.svg" width="100%" alt="Cómo avanza una postulación: Me interesa, Enviada, Filtro, Entrevistas, Final, Oferta, Aceptada; o termina rechazada, retirada, con la oferta declinada o en ghosting. De cualquier etapa a cualquier otra, cada movimiento con fecha y hora, y se puede deshacer.">
+<img src="docs/screenshots/readme-stages.svg" width="100%" alt="Cómo avanza una postulación: Me interesa, Postulación enviada, Filtro, Entrevistas, Final, Oferta, Aceptada; o termina rechazada, retirada, con la oferta declinada o en ghosting. De cualquier etapa a cualquier otra, cada movimiento con fecha y hora, y se puede deshacer.">
 
 ## 🔒 Tuyo, y solo tuyo
 
