@@ -57,7 +57,11 @@ afterEach(async () => {
   await i18n.changeLanguage("en");
 });
 
-async function openSwitch(name = "Language: English") {
+/** Spanish's entries by their own name: the words around it ("(draft)", "Language:") follow the language shown. */
+const LATAM = /Español \(Latinoamérica\)/;
+const SPAIN = /Español \(España\)/;
+
+async function openSwitch(name: string | RegExp = "Language: English") {
   fireEvent.click(await screen.findByRole("button", { name }));
 }
 
@@ -72,14 +76,12 @@ describe("Spanish in the language switch", () => {
     expect((await screen.findAllByText(/€85,000/)).length).toBeGreaterThan(0);
     await openSwitch();
     const latam = await screen.findByRole("menuitem", {
-      name: "Español (Latinoamérica) (draft)",
+      name: LATAM,
       hidden: true,
     });
     expect(latam).toHaveAttribute("lang", "es-419");
-    fireEvent.click(await screen.findByRole("menuitem", { name: "Español (España) (draft)", hidden: true }));
-    expect(
-      await screen.findByRole("button", { name: "Language: Español (España) (draft)" }),
-    ).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("menuitem", { name: SPAIN, hidden: true }));
+    expect(await screen.findByRole("button", { name: SPAIN })).toBeInTheDocument();
     expect(i18n.language).toBe("es");
     expect(document.documentElement.getAttribute("lang")).toBe("es");
     expect(localStorage.getItem(FORMATS_KEY)).toBe("es-ES");
@@ -90,13 +92,11 @@ describe("Spanish in the language switch", () => {
     expect(screen.queryByText(/€85,000/)).toBeNull();
 
     // Back to Latin America's: the same language, other formats, and the page follows.
-    await openSwitch("Language: Español (España) (draft)");
-    const spain = await screen.findByRole("menuitem", { name: "Español (España) (draft)", hidden: true });
+    await openSwitch(SPAIN);
+    const spain = await screen.findByRole("menuitem", { name: SPAIN, hidden: true });
     expect(spain).toHaveAttribute("aria-current", "true");
-    fireEvent.click(screen.getByRole("menuitem", { name: "Español (Latinoamérica) (draft)", hidden: true }));
-    expect(
-      await screen.findByRole("button", { name: "Language: Español (Latinoamérica) (draft)" }),
-    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("menuitem", { name: LATAM, hidden: true }));
+    expect(await screen.findByRole("button", { name: LATAM })).toBeInTheDocument();
     expect(localStorage.getItem(FORMATS_KEY)).toBe("es-419");
     expect((await screen.findAllByText(/€85,000/)).length).toBeGreaterThan(0);
     expect(screen.queryByText(/85\.000 €/)).toBeNull();
