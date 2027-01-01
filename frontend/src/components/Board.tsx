@@ -259,7 +259,12 @@ function StageColumn({
       aria-label={t("board.column", { title: columnTitle(column) })}
     >
       <Group justify="space-between" mb="xs" wrap="nowrap">
-        <Badge color={column.stage.color} variant={closed ? "outline" : "light"}>
+        <Badge
+          color={column.stage.color}
+          variant={closed ? "outline" : "light"}
+          // A long name ("Postulación enviada") takes a second line rather than being cut short.
+          styles={{ root: { height: "auto" }, label: { whiteSpace: "normal" } }}
+        >
           {columnTitle(column)}
         </Badge>
         <Text size="xs" c="dimmed">
