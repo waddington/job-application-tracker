@@ -170,7 +170,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Is it available in my language?",
-    a: `It comes in English, Spanish (Español) and 简体中文 (Simplified Chinese), the whole app from buttons to dates. It follows your browser's language, and you can switch in the header. More languages are welcome: ask in an issue, or add one in a pull request with [the guide to adding a language](${GUIDE}adding-a-language.md). The README is also [in Spanish](${README_ES}) and [in 简体中文](${README_ZH}).`,
+    a: `It comes in English, Spanish and 简体中文 (Simplified Chinese), the whole app from buttons to dates. It follows your browser's language, and you can switch in the header. More languages are welcome: ask in an issue, or add one in a pull request with [the guide to adding a language](${GUIDE}adding-a-language.md). The README is also [in Spanish](${README_ES}) and [in 简体中文](${README_ZH}).`,
   },
   {
     q: "Can I import my spreadsheet?",
