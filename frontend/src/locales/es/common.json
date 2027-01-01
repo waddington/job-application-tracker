@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Job Application Tracker",
-    "homeLabel": "Job Application Tracker: hoy"
+    "homeLabel": "Job Application Tracker: Hoy"
   },
   "header": {
     "search": "Buscar en todo",
@@ -43,7 +43,7 @@
     "pseudo": "Pseudoidioma (dev)",
     "draft": "{{name}} (borrador)",
     "addYours": "¿No ves tu idioma?",
-    "addYoursLabel": "¿No ves tu idioma? Abre una guía en GitHub en una pestaña nueva."
+    "addYoursLabel": "¿No ves tu idioma? Se abre una guía en GitHub en una pestaña nueva."
   },
   "theme": {
     "toDark": "Cambiar a modo oscuro",
@@ -60,12 +60,12 @@
     "offline": "API sin conexión",
     "offlineHint": "Iníciala con `uv run jat serve`",
     "connected": "Conectado",
-    "detailsBackups": "v{{version}} · schema {{schema}} · copias de seguridad activadas",
+    "detailsBackups": "v{{version}} · schema {{schema}} · instantáneas activadas",
     "detailsNoGit": "v{{version}} · schema {{schema}} · la carpeta de datos no es un repositorio git"
   },
   "version": {
     "short": "v{{version}}",
-    "linkLabel": "v{{version}}: mira qué incluye en GitHub (se abre en una pestaña nueva).",
+    "linkLabel": "v{{version}}: mira en GitHub qué incluye (se abre en una pestaña nueva).",
     "serverOlder": "El servidor está en la v{{server}}, pero esta página es la v{{page}}. Reinicia la app para actualizar.",
     "pageOlder": "El servidor está en la v{{server}}, pero esta página es la v{{page}}. Recarga esta página para actualizar."
   },
@@ -120,7 +120,7 @@
     "name": "Nombre",
     "website": "Sitio web",
     "websitePlaceholder": "https://…",
-    "needsName": "Necesita un nombre",
+    "needsName": "Ponle un nombre",
     "websiteExample": "Como https://contoso.example.com"
   },
   "select": {
@@ -130,7 +130,7 @@
     "roleAt": "{{role}} en {{company}}",
     "via": "a través de {{name}}",
     "viaRecruiter": "a través de un reclutador",
-    "byReferral": "por un referido",
+    "byReferral": "por referido",
     "directly": "directamente",
     "howOn": "{{how}} el {{date}}",
     "now": "ahora en “{{stage}}”",
