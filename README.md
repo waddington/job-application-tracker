@@ -4,7 +4,7 @@
 
 # 🎯 Job Application Tracker
 
-English · [简体中文](README.zh-CN.md) · Español · Русский (coming soon)
+English · [简体中文](README.zh-CN.md) · [Español](README.es.md) · Русский (coming soon)
 
 **A self-hosted job application tracker for software engineers.<br>
 No AI. No cloud. No account. No tracking.**

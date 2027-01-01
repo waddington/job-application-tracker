@@ -4,7 +4,7 @@
 
 # 🎯 Job Application Tracker
 
-[English](README.md) · 简体中文 · Español · Русский（即将推出）
+[English](README.md) · 简体中文 · [Español](README.es.md) · Русский（即将推出）
 
 **给软件工程师用的自托管求职申请管理工具。<br>
 不用 AI。不上云。无需账号。不追踪你。**
