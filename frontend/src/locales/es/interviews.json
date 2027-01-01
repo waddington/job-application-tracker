@@ -119,14 +119,14 @@
       "fewerThanMonth_one": "{{count}} ronda menos que en {{month}}",
       "fewerThanMonth_many": "{{count}} rondas menos que en {{month}}",
       "fewerThanMonth_other": "{{count}} rondas menos que en {{month}}",
-      "sameAsMonth": "Tantas rondas como en {{month}}",
+      "sameAsMonth": "Las mismas rondas que en {{month}}",
       "moreThanYear_one": "{{count}} ronda más que en {{year}}",
       "moreThanYear_many": "{{count}} rondas más que en {{year}}",
       "moreThanYear_other": "{{count}} rondas más que en {{year}}",
       "fewerThanYear_one": "{{count}} ronda menos que en {{year}}",
       "fewerThanYear_many": "{{count}} rondas menos que en {{year}}",
       "fewerThanYear_other": "{{count}} rondas menos que en {{year}}",
-      "sameAsYear": "Tantas rondas como en {{year}}"
+      "sameAsYear": "Las mismas rondas que en {{year}}"
     }
   },
   "card": {
@@ -134,7 +134,7 @@
     "addRound": "Agregar ronda {{round}}",
     "whenWith": "{{when}} · con {{people}}",
     "joinLink": "Enlace para unirse",
-    "empty": "Sin entrevistas aún. Agrega cada ronda cuando se programe: “Ronda 1 · Filtro con reclutador”, “Ronda 2 · Charla con engineering manager”…"
+    "empty": "Sin entrevistas aún. Agrega cada ronda cuando se programe: “Ronda 1 · Filtro con reclutador”, “Ronda 2 · Charla con responsable de ingeniería”…"
   },
   "form": {
     "editTitle": "Editar: {{label}}",
@@ -143,7 +143,7 @@
     "roundError": "Las rondas van de la 1 a la 99",
     "round": "Ronda",
     "what": "¿De qué se trata?",
-    "whatPlaceholder": "Charla con engineering manager, prueba de diseño de sistemas…",
+    "whatPlaceholder": "Charla con responsable de ingeniería, prueba de diseño de sistemas…",
     "type": "Tipo",
     "format": "Formato",
     "formatPlaceholder": "Sin definir",
@@ -175,7 +175,7 @@
   },
   "reschedule": {
     "action": "Reprogramar",
-    "named": "Reprogramar {{label}}",
+    "named": "Reprogramar: {{label}}",
     "badge": "Reprogramada",
     "badgeTimes": "Reprogramada {{times}} veces",
     "movedFrom": "Antes: {{when}}",
@@ -228,17 +228,17 @@
     "save": "Guardar: falta nueva fecha",
     "badge": "Falta nueva fecha",
     "was": {
-      "me": "Era el {{when}}. Por tu parte.",
-      "them": "Era el {{when}}. Por la otra parte.",
-      "mutual": "Era el {{when}}. Por ambas partes.",
-      "neither": "Era el {{when}}. Por ninguna de las partes.",
+      "me": "Era el {{when}}. El cambio fue por tu parte.",
+      "them": "Era el {{when}}. El cambio fue por la otra parte.",
+      "mutual": "Era el {{when}}. El cambio fue por ambas partes.",
+      "neither": "Era el {{when}}. El cambio no fue por ninguna de las partes.",
       "unsaid": "Era el {{when}}."
     },
     "noTime": {
-      "me": "Ahora no tiene fecha. Por tu parte.",
-      "them": "Ahora no tiene fecha. Por la otra parte.",
-      "mutual": "Ahora no tiene fecha. Por ambas partes.",
-      "neither": "Ahora no tiene fecha. Por ninguna de las partes.",
+      "me": "Ahora no tiene fecha. El cambio fue por tu parte.",
+      "them": "Ahora no tiene fecha. El cambio fue por la otra parte.",
+      "mutual": "Ahora no tiene fecha. El cambio fue por ambas partes.",
+      "neither": "Ahora no tiene fecha. El cambio no fue por ninguna de las partes.",
       "unsaid": "Ahora no tiene fecha."
     },
     "marked": "{{label}}: falta nueva fecha.",

@@ -19,7 +19,7 @@
     "peopleAdded_other": "{{count}} personas agregadas",
     "listJoiner": ", ",
     "applyForRole": "Postúlate a uno de los puestos y se convierte en una postulación.",
-    "addOne": "Agrega una cuando vayas por un puesto: solo necesita una empresa y un nombre del puesto."
+    "addOne": "Agrega una cuando te interese un puesto: solo necesitas la empresa y el nombre del puesto."
   },
   "numbers": {
     "active_one": "<b>{{count}}</b> activa",
@@ -69,14 +69,14 @@
     "followUp": "Dar seguimiento",
     "followUpHint": "La fecha de seguimiento es hoy o ya pasó",
     "roles": "Puestos por decidir",
-    "rolesHint": "Postúlate, marca que te interesa o descarta cada uno",
+    "rolesHint": "Postúlate a cada uno, marca que te interesa o descártalo",
     "waiting": "Esperando respuesta",
     "waitingHint": "Respondiste; el rojo indica que es hora de insistir",
     "stale": "Sin movimiento",
     "staleHint": "Sin actividad durante más tiempo del que permite su etapa"
   },
   "rows": {
-    "open": "Abrir {{company}}",
+    "open": "Abrir: {{company}}",
     "where": "{{company}} · {{role}}",
     "due": "Vence el {{when}}",
     "notBooked": "Sin programar",
@@ -89,7 +89,7 @@
   "todos": {
     "hideDone": "Ocultar hechos",
     "doneRecently": "Hechos recientemente",
-    "noneDone": "Aún no marcaste ninguno como hecho."
+    "noneDone": "Aún no has marcado ninguno como hecho."
   },
   "recent": {
     "title": "Actividad reciente",
@@ -99,20 +99,20 @@
   "howItWorksTitle": "Cómo funciona",
   "howItWorks": {
     "addTitle": "Agrega una postulación",
-    "add": "Presiona <b>Agregar postulación</b> (arriba a la derecha, en cualquier página). Escribe la empresa y el puesto. Si te lo propuso un reclutador, elige <i>A través de un reclutador</i> y escribe la agencia y su nombre. Todo lo nuevo se crea por ti, así que no hace falta preparar antes las empresas ni los reclutadores.",
+    "add": "Presiona <b>Agregar postulación</b> (arriba a la derecha, en cualquier página). Escribe la empresa y el puesto. Si te lo propuso un reclutador, elige <i>A través de un reclutador</i> y escribe su nombre y el de la agencia. Todo lo nuevo se crea automáticamente, así que no hace falta preparar antes las empresas ni los reclutadores.",
     "moveTitle": "Hazla avanzar",
     "move": "Arrástrala por el tablero en <b>Postulaciones</b>, o usa los botones de etapa de su página, a medida que te postulas, recibes respuesta y haces entrevistas.",
     "logTitle": "Registra lo que pasa",
     "log": "En la página de la postulación: llamadas, correos, notas, entrevistas, ofertas y archivos. Cuando ya respondiste y les toca a ellos, presiona <b>Ya respondí, esperando</b>.",
     "startTitle": "Empieza por Hoy",
-    "startFromToday": "<b>Te toca</b> es lo que hay que hacer ahora (respuestas por leer, seguimientos del día, tus pendientes), <b>Próximos</b> es lo que está programado y <b>Les toca a ellos</b> es con quién insistir.",
+    "startFromToday": "<b>Te toca</b> es lo que hay que hacer ahora (respuestas por leer, seguimientos del día, tus pendientes), <b>Próximos</b> es lo que está programado y <b>Les toca a ellos</b> muestra con quién hay que insistir.",
     "lookBackTitle": "Mira hacia atrás",
     "lookBack": "<b>Cronología</b> muestra todo lo que pasó, por día o con una fila por puesto desde la primera llamada hasta el resultado; <b>Análisis</b> muestra cómo va la búsqueda, incluida la versión del CV que mejor funciona.",
     "noRole": "¿Alguien te contactó sin un puesto concreto? Agrega a esa persona en <b>Reclutadores</b> (reclutadores de agencia) o en la página de la empresa (personas que trabajan ahí), y luego usa <b>Programar llamada</b> en su página. Después de la llamada, agrega los puestos que mencionó y decide sobre cada uno en <b>Puestos</b>."
   },
   "chase": {
     "followUpOn": "Seguimiento el…",
-    "followUpOnWho": "Dar seguimiento a {{company}}",
+    "followUpOnWho": "Dar seguimiento: {{company}}",
     "remindMe": "Recordarme dar seguimiento",
     "tomorrow": "Mañana",
     "in3Days": "En 3 días",
@@ -121,14 +121,14 @@
     "followUpIn3Days": "{{company}}: seguimiento en 3 días",
     "followUpNextWeek": "{{company}}: seguimiento la próxima semana",
     "snooze": "Posponer",
-    "snoozeWho": "Posponer {{company}}",
+    "snoozeWho": "Posponer: {{company}}",
     "snoozeFor": "Posponer durante",
     "days3": "3 días",
     "week1": "1 semana",
     "weeks2": "2 semanas",
-    "snoozed3Days": "{{company}}: pospuesto 3 días",
-    "snoozed1Week": "{{company}}: pospuesto 1 semana",
-    "snoozed2Weeks": "{{company}}: pospuesto 2 semanas",
+    "snoozed3Days": "{{company}}: pospuesta 3 días",
+    "snoozed1Week": "{{company}}: pospuesta 1 semana",
+    "snoozed2Weeks": "{{company}}: pospuesta 2 semanas",
     "markAs": "Marcar como “{{stage}}”",
     "markWhoAs": "Marcar {{company}} como “{{stage}}”",
     "markConfirm": "¿Marcar {{company}} como “{{stage}}”? (Puedes deshacerlo desde la postulación).",
@@ -148,7 +148,7 @@
     "whatHappened": "¿Qué pasó?",
     "roundPlaceholder": "La reprogramaron, te retiraste, no apareció nadie…",
     "callPlaceholder": "La cancelaron, pasó a la próxima semana…",
-    "callSubtitle": "Queda registrada, marcada como no realizada.",
+    "callSubtitle": "Queda registrada con la marca “No se hizo”.",
     "markDone": "Marcar como hecha",
     "markDidntHappen": "Marcar como no realizada"
   },
@@ -156,7 +156,7 @@
     "title": "Resumen",
     "loading": "Cargando…",
     "archived": "Archivada",
-    "nothingToChase": "{{what}}: nada por insistir.",
+    "nothingToChase": "{{what}}: no hay que insistir.",
     "needsAttention": "Requiere atención",
     "nothingNeeded": "No hay nada que hacer ahora.",
     "comingUp": "Próximos",
@@ -180,7 +180,7 @@
     "noActivity_many": "sin actividad desde hace {{count}} días",
     "noActivity_other": "sin actividad desde hace {{count}} días",
     "waiting": "Esperando respuesta",
-    "snoozedUntil": "Pospuesto hasta el {{date}}",
+    "snoozedUntil": "Pospuesta hasta el {{date}}",
     "added": "Agregada",
     "applied": "Postulación enviada",
     "movedTo": "Movida a “{{stage}}”",
