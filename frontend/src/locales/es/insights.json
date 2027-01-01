@@ -3,7 +3,7 @@
   "percent": "{{percent}}%",
   "range": {
     "label": "Período",
-    "all": "Todo el tiempo",
+    "all": "Desde siempre",
     "days90": "Últimos 90 días",
     "days30": "Últimos 30 días"
   },
