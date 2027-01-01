@@ -2,7 +2,8 @@
 
 A light check, not a translation check: the same number of ## sections, and the same images, the
 Chinese README's from docs/screenshots/zh-CN/ wherever there's a Chinese one. Skipped until
-README.zh-CN.md exists.
+README.zh-CN.md exists. README.es.md is checked the same way, with the English images until there are
+Spanish ones.
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 ENGLISH = ROOT / "README.md"
 CHINESE = ROOT / "README.zh-CN.md"
+SPANISH = ROOT / "README.es.md"
 ZH_SHOTS = "docs/screenshots/zh-CN/"
 # Images the Chinese README may show in English: the language menu lists each language in itself.
 SHARED = {"docs/screenshots/language-menu.png"}
@@ -22,7 +24,7 @@ SHARED = {"docs/screenshots/language-menu.png"}
 IMAGE = re.compile(r"!\[[^\]]*\]\(\s*<?([^)\s>]+)|<img\b[^>]*\bsrc=[\"']([^\"']+)", re.IGNORECASE)
 FENCE = re.compile(r"^(```|~~~).*?^\1", re.MULTILINE | re.DOTALL)
 HINT = (
-    "A PR that changes README.md changes README.zh-CN.md to match, and the other way round "
+    "A PR that changes README.md changes README.zh-CN.md and README.es.md to match, and the other way round "
     "(CLAUDE.md, CONTRIBUTING.md 'Pull requests')."
 )
 
@@ -64,6 +66,12 @@ def problems(english: str, chinese: str) -> list[str]:
 def test_the_two_readmes_match():
     found = problems(ENGLISH.read_text(encoding="utf-8"), CHINESE.read_text(encoding="utf-8"))
     assert not found, "\n".join([*found, HINT])
+
+
+def test_the_spanish_readme_matches():
+    english, spanish = (p.read_text(encoding="utf-8") for p in (ENGLISH, SPANISH))
+    assert len(sections(spanish)) == len(sections(english)), HINT
+    assert sorted(images(spanish)) == sorted(images(english)), HINT
 
 
 EN = """# Title

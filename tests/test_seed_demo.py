@@ -1,5 +1,5 @@
-"""scripts/seed_demo.py: the Chinese demo has the English one's shape, and the English one stays as the browser tests
-and docs know it."""
+"""scripts/seed_demo.py: the translated demos have the English one's shape, and the English one stays as the
+browser tests and docs know it."""
 
 import re
 import sqlite3
@@ -26,6 +26,11 @@ def seed(folder: Path, *lang: str) -> Path:
 def demos(tmp_path_factory):
     root = tmp_path_factory.mktemp("demo")
     return seed(root / "en"), seed(root / "zh", "--lang", "zh-CN")
+
+
+@pytest.fixture(scope="module")
+def spanish(tmp_path_factory):
+    return seed(tmp_path_factory.mktemp("demo-es") / "es", "--lang", "es")
 
 
 def rows(folder: Path, sql: str) -> list:
@@ -87,18 +92,20 @@ def test_the_english_demo_has_what_the_browser_tests_rely_on(demos):
     ]
 
 
-def test_the_chinese_demo_has_the_english_ones_shape(demos):
+@pytest.mark.parametrize("lang", ["zh-CN", "es"])
+def test_a_translated_demo_has_the_english_ones_shape(demos, spanish, lang):
     en, zh = demos
-    assert tables(zh) == tables(en)
+    other = spanish if lang == "es" else zh
+    assert tables(other) == tables(en)
     for table in tables(en):
-        assert rows(zh, f"select count(*) from '{table}'") == rows(en, f"select count(*) from '{table}'"), table
+        assert rows(other, f"select count(*) from '{table}'") == rows(en, f"select count(*) from '{table}'"), table
     for sql in [
         "select stage, count(*) from applications group by stage",
         "select status, count(*) from offers group by status",
         "select kind, status, count(*) from interviews group by kind, status",
     ]:
-        assert sorted(rows(zh, sql)) == sorted(rows(en, sql)), sql
-    assert rows(zh, "select version_num from alembic_version") == rows(en, "select version_num from alembic_version")
+        assert sorted(rows(other, sql)) == sorted(rows(en, sql)), sql
+    assert rows(other, "select version_num from alembic_version") == rows(en, "select version_num from alembic_version")
 
 
 def test_the_chinese_demo_opens_in_the_app(demos, tmp_path):
@@ -109,6 +116,21 @@ def test_the_chinese_demo_opens_in_the_app(demos, tmp_path):
     assert len(client.get("/api/v1/applications").json()) == 11
 
 
+def assert_addresses_are_made_up(folder: Path):
+    """Every link and email address in the demo is on example.com."""
+    texts = [
+        str(v)
+        for table in tables(folder)
+        for row in rows(folder, f"select * from '{table}'")
+        for v in row
+        if isinstance(v, str)
+    ]
+    texts += [p.read_text(encoding="utf-8") for p in (folder / "notes").rglob("*.md")]
+    hosts = {h for t in texts for h in re.findall(r"https?://([^/\s\"')]+)", t)}
+    hosts |= {h for t in texts for h in re.findall(r"[\w.]+@([\w.-]+)", t)}
+    assert hosts and {h for h in hosts if h != "example.com" and not h.endswith(".example.com")} == set()
+
+
 def test_the_chinese_demo_names_are_chinese_and_addresses_made_up(demos):
     _, zh = demos
     people = names(
@@ -117,34 +139,45 @@ def test_the_chinese_demo_names_are_chinese_and_addresses_made_up(demos):
     assert people and not [n for n in people if n.isascii()]
     assert not [n for n in names(zh, "select title from roles") if n.isascii()]
     assert set(names(zh, "select currency from offers")) == {"CNY"}
-    texts = [
-        str(v)
-        for table in tables(zh)
-        for row in rows(zh, f"select * from '{table}'")
-        for v in row
-        if isinstance(v, str)
-    ]
-    texts += [p.read_text(encoding="utf-8") for p in (zh / "notes").rglob("*.md")]
-    hosts = {h for t in texts for h in re.findall(r"https?://([^/\s\"')]+)", t)}
-    hosts |= {h for t in texts for h in re.findall(r"[\w.]+@([\w.-]+)", t)}
-    assert hosts and {h for h in hosts if h != "example.com" and not h.endswith(".example.com")} == set()
+    assert_addresses_are_made_up(zh)
 
 
-def test_demo_phone_numbers_cant_ring_anyone(demos):
+def test_the_spanish_demo_opens_in_the_app_in_spanish_with_made_up_addresses(demos, spanish, tmp_path):
+    client = TestClient(base_url="http://127.0.0.1", app=create_app(spanish, dist=tmp_path / "no-dist"))
+    assert "Pagos Jacaranda" in [c["name"] for c in client.get("/api/v1/companies").json()]
+    assert len(client.get("/api/v1/applications").json()) == 11
+    # Nothing left in English: no company, agency, person, role or to-do shares the English demo's words.
+    en, _ = demos
+    for sql in [
+        "select name from companies",
+        "select name from agencies",
+        "select name from contacts",
+        "select title from roles",
+        "select text from todos",
+    ]:
+        assert names(spanish, sql) and not set(names(spanish, sql)) & set(names(en, sql)), sql
+    assert set(names(spanish, "select currency from offers")) == {"MXN"}
+    assert_addresses_are_made_up(spanish)
+
+
+def test_demo_phone_numbers_cant_ring_anyone(demos, spanish):
     # English: Ofcom's range kept for drama (07700 900xxx). Chinese has none, so a 000 that no
-    # number starts with; a real-looking 138 would be a China Mobile number.
+    # number starts with; a real-looking 138 would be a China Mobile number. Mexico has none either,
+    # and no area code there starts with 0.
     en, zh = demos
     sql = "select value from contact_details where kind = 'phone'"
     assert names(en, sql) and all(re.fullmatch(r"\+44 7700 900\d{3}", p) for p in names(en, sql))
     assert names(zh, sql) and all(re.fullmatch(r"\+86 000 0000 \d{4}", p) for p in names(zh, sql))
+    assert names(spanish, sql) and all(re.fullmatch(r"\+52 00 0000 \d{4}", p) for p in names(spanish, sql))
 
 
-def test_demo_contact_detail_labels_are_in_the_demos_language(demos):
+def test_demo_contact_detail_labels_are_in_the_demos_language(demos, spanish):
     # Labels are free text, so the demo writes them; English keeps work and mobile (the browser tests use them).
     en, zh = demos
     sql = "select kind, label from contact_details order by rowid"
     assert set(rows(en, sql)) == {("email", "work"), ("phone", "mobile")}
     assert set(rows(zh, sql)) == {("email", "工作"), ("phone", "手机")}
+    assert set(rows(spanish, sql)) == {("email", "trabajo"), ("phone", "celular")}
 
 
 def test_every_language_has_the_same_demo_keys():
