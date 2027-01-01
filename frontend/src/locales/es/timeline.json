@@ -1,0 +1,153 @@
+{
+  "title": "Cronología",
+  "description": "Todo lo que pasó: llamadas, puestos propuestos, postulaciones, entrevistas y ofertas. Carriles muestra una fila por puesto, desde que te lo propusieron hasta el resultado.",
+  "views": {
+    "label": "Vista",
+    "list": "Lista",
+    "lanes": "Carriles"
+  },
+  "period": {
+    "label": "Período",
+    "days30": "Últimos 30 días",
+    "days90": "Últimos 3 meses",
+    "days365": "Último año",
+    "all": "Todo el tiempo"
+  },
+  "about": {
+    "label": "Sobre",
+    "placeholder": "Todas las personas y todo lo demás",
+    "companies": "Empresas",
+    "agencies": "Agencias",
+    "people": "Personas"
+  },
+  "show": {
+    "label": "Mostrar",
+    "everything": "Todo",
+    "usual": "Lo habitual",
+    "none": "Nada"
+  },
+  "categories": {
+    "stage": {
+      "label": "Cambios de etapa",
+      "one": "Etapa"
+    },
+    "message": {
+      "label": "Mensajes",
+      "one": "Mensaje"
+    },
+    "meeting": {
+      "label": "Llamadas y reuniones",
+      "one": "Llamada"
+    },
+    "interview": {
+      "label": "Entrevistas",
+      "one": "Entrevista"
+    },
+    "offer": {
+      "label": "Ofertas",
+      "one": "Oferta"
+    },
+    "role": {
+      "label": "Puestos propuestos o descartados",
+      "one": "Puesto"
+    },
+    "note": {
+      "label": "Notas",
+      "one": "Nota"
+    },
+    "document": {
+      "label": "Documentos enviados",
+      "one": "Documento"
+    },
+    "file": {
+      "label": "Archivos",
+      "one": "Archivo"
+    },
+    "added": {
+      "label": "Empresas, agencias y personas agregadas",
+      "one": "Alta"
+    },
+    "other": {
+      "label": "Otros",
+      "one": "Otro"
+    }
+  },
+  "titles": {
+    "bareCall": "Llamada",
+    "bareEmail": "Correo",
+    "bareMessage": "Mensaje",
+    "bareNote": "Nota",
+    "bareFile": "Archivo",
+    "bareInterview": "Entrevista",
+    "bareManual": "Manual",
+    "pitched": "{{person}} te propuso {{role}} en {{company}}",
+    "pitchedNoCompany": "{{person}} te propuso {{role}} en una empresa desconocida",
+    "roleAdded": "Agregaste el puesto {{role}} en {{company}}",
+    "roleAddedNoCompany": "Agregaste el puesto {{role}} en una empresa desconocida",
+    "rolePassed": "Descartaste {{role}} en {{company}}",
+    "rolePassedNoCompany": "Descartaste {{role}} en una empresa desconocida",
+    "company": "Agregaste la empresa {{company}}",
+    "agency": "Agregaste la agencia {{agency}}",
+    "contact": "Agregaste a {{person}}",
+    "contactWaiting": "Respondiste a {{person}}; esperando respuesta",
+    "contactChased": "Insististe con {{person}}",
+    "contactToRead": "{{person}} te respondió; por leer",
+    "contactGhosted": "{{person}}: hizo ghosting",
+    "contactNotInterested": "{{person}}: sin interés",
+    "stageMoved": "{{from}} → {{to}}",
+    "stageAdded": "Agregada en “{{stage}}”",
+    "roundBooked": "{{label}} (programada)",
+    "roundDue": "{{label}} (fecha límite)",
+    "roundDone": "{{label}} (hecha)",
+    "offerReplyYear": "Hay que responder a la oferta: {{money}} al año",
+    "offerReplyDay": "Hay que responder a la oferta: {{money}} al día",
+    "offerReplyNoFigures": "Hay que responder a la oferta: sin cifras aún",
+    "callBooked": "{{label}} (programada)",
+    "callDone": "{{label}} (hecha)",
+    "note": "Nota: {{note}}"
+  },
+  "allDay": "Todo el día",
+  "dateTime": "{{date}} {{time}}",
+  "day": {
+    "today": "Hoy · {{date}}",
+    "yesterday": "Ayer · {{date}}",
+    "tomorrow": "Mañana · {{date}}"
+  },
+  "comingUp": "Próximos",
+  "context": {
+    "roleAt": "{{role}} en {{company}}",
+    "via": "a través de {{agency}}",
+    "archived": "Archivada"
+  },
+  "lanes": {
+    "rowPer": "Una fila por",
+    "by": {
+      "role": "Puesto",
+      "person": "Persona",
+      "company": "Empresa",
+      "agency": "Agencia"
+    },
+    "empty": {
+      "role": "Nada de esto está vinculado a un puesto.",
+      "person": "Nada de esto está vinculado a una persona.",
+      "company": "Nada de esto está vinculado a una empresa.",
+      "agency": "Nada de esto está vinculado a una agencia."
+    },
+    "roleRow": "{{company}} · {{role}}",
+    "dot": "{{when}} · {{kind}}: {{title}}",
+    "dotHover": "{{when}} · {{title}}",
+    "showRecent_one": "Mostrar la más reciente",
+    "showRecent_many": "Mostrar las {{count}} más recientes",
+    "showRecent_other": "Mostrar las {{count}} más recientes",
+    "showAll_one": "Mostrar la única fila",
+    "showAll_many": "Mostrar las {{count}} filas",
+    "showAll_other": "Mostrar las {{count}} filas",
+    "legend": "Los puntos huecos son futuros; la línea discontinua es el momento actual."
+  },
+  "empty": {
+    "nothingTicked": "Marca al menos un tipo de cosa para mostrar.",
+    "title": "Aún no hay nada aquí",
+    "filtered": "Prueba con un período más largo, marca más tipos o quita un filtro.",
+    "start": "Agrega una postulación o registra una llamada con alguien, y aparecerá aquí."
+  }
+}

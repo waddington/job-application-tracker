@@ -1,0 +1,178 @@
+{
+  "title": "Puestos",
+  "intro": "Puestos que podrían interesarte, antes de postularte: postúlate, marca que te interesa o descarta cada uno.",
+  "add": "Agregar puesto",
+  "views": {
+    "label": "Mostrar",
+    "to_decide": "Por decidir",
+    "interested": "Me interesa",
+    "applied": "Postulación enviada",
+    "closed": "Cerrados",
+    "passed": "Descartados",
+    "all": "Todos"
+  },
+  "empty": {
+    "to_decide": "Nada por decidir. Después de una llamada con un reclutador, agrega aquí los puestos que mencionó (o desde la llamada en su página) y luego postúlate a cada uno o descártalo.",
+    "interested": "No hay puestos que te interesen y a los que aún no te postulaste. Presiona Me interesa en un puesto para llevar el control.",
+    "applied": "Aún no te postulaste a ningún puesto desde aquí.",
+    "closed": "No hay puestos cerrados antes de postularte (por ejemplo, retirados cuando solo te interesaban).",
+    "passed": "No has descartado ningún puesto.",
+    "all": "Sin puestos aún."
+  },
+  "status": {
+    "to_decide": "Por decidir",
+    "interested": "Me interesa",
+    "closed": "Cerrado",
+    "applied": "Postulación enviada",
+    "passed": "Descartado"
+  },
+  "pay": {
+    "dayRate": "{{rate}} al día",
+    "dayRateOutside": "{{rate}} al día, fuera de IR35",
+    "dayRateInside": "{{rate}} al día, dentro de IR35",
+    "range": "{{from}}–{{to}}"
+  },
+  "ghosted": " (hizo ghosting)",
+  "actions": {
+    "openApplication": "Abrir postulación",
+    "apply": "Postularme",
+    "applyLabel": "Postularme: {{role}}",
+    "interested": "Me interesa",
+    "interestedLabel": "Me interesa: {{role}}",
+    "pass": "Descartar",
+    "passLabel": "Descartar: {{role}}",
+    "reconsider": "Reconsiderar",
+    "reconsiderLabel": "Reconsiderar: {{role}}"
+  },
+  "line": {
+    "separator": " · ",
+    "workModes": {
+      "remote": "remoto",
+      "hybrid": "híbrido",
+      "office": "presencial"
+    },
+    "from": "de {{person}}",
+    "fromAgency": "de {{person}} ({{agency}})",
+    "passed": "descartado: {{reason}}",
+    "files_one": "{{count}} archivo en {{role}}",
+    "files_many": "{{count}} archivos en {{role}}",
+    "files_other": "{{count}} archivos en {{role}}",
+    "edit": "Editar: {{role}}",
+    "addTodo": "Agregar pendiente",
+    "addTodoLabel": "Agregar pendiente sobre {{role}}",
+    "deleteConfirm": "¿Eliminar el puesto {{role}} en {{company}}? Si lo descartas, queda registrado."
+  },
+  "form": {
+    "addTitle": "Agregar un puesto por decidir",
+    "editTitle": "Editar {{role}}",
+    "intro": "Un puesto que podría interesarte. Espera en <b>Puestos</b> hasta que te postules o lo descartes.",
+    "company": "Empresa",
+    "companyPlaceholder": "Elige una o escribe una nueva",
+    "role": "Puesto",
+    "rolePlaceholder": "Ingeniería de plataforma",
+    "who": "Quién te habló del puesto",
+    "whoPlaceholder": "Nadie: lo encontraste por tu cuenta",
+    "call": "En qué llamada",
+    "notFromCall": "No fue en una llamada",
+    "pickWhoFirst": "Primero elige quién",
+    "callOption": "{{call}} · {{date}}",
+    "newPersonHint": "Al guardar, las postulaciones abiertas de este puesto también pasan a la nueva persona cuando encaja con cómo te postulaste (a través de su agencia, o alguien de la empresa si fue directa), y queda anotado en sus cronologías; las demás conservan la suya.",
+    "jobAd": "Enlace al anuncio",
+    "jobAdPlaceholder": "https://…",
+    "location": "Ubicación",
+    "locationPlaceholder": "Ciudad de México",
+    "workMode": "Modalidad",
+    "workModes": {
+      "remote": "Remoto",
+      "hybrid": "Híbrido",
+      "office": "Presencial"
+    },
+    "type": "Tipo",
+    "types": {
+      "permanent": "Indefinido",
+      "contract": "Independiente",
+      "fixed_term": "Plazo fijo"
+    },
+    "dayRate": "Tarifa diaria (£)",
+    "ir35": "IR35",
+    "ir35Options": {
+      "outside": "Fuera",
+      "inside": "Dentro",
+      "unknown": "No lo sé"
+    },
+    "salaryFrom": "Salario desde (£)",
+    "salaryTo": "Salario hasta (£)",
+    "notes": "Observaciones",
+    "notesHint": "Qué te contaron: equipo, stack, por qué está abierto.",
+    "files": "Descripción del puesto u otros archivos",
+    "filesHint": "Opcional: PDF, documentos. Se guardan con el puesto, y en la postulación cuando te postulas.",
+    "chooseFiles": "Elegir archivos",
+    "add": "Agregar puesto",
+    "addAnother": "Agregar y crear otro",
+    "errors": {
+      "company": "¿Qué empresa? Escribe un nombre nuevo para agregarla.",
+      "role": "¿Cuál es el puesto?",
+      "link": "Los enlaces empiezan con http:// o https://"
+    }
+  },
+  "apply": {
+    "applyTitle": "Postularme: {{role}} en {{company}}",
+    "interestedTitle": "Me interesa: {{role}} en {{company}}",
+    "throughAgencyPerson": "A través de {{agency}} ({{person}}).",
+    "throughAgency": "A través de {{agency}}.",
+    "directWith": "Directamente, con {{person}} como contacto.",
+    "direct": "Directamente.",
+    "stage": "Etapa",
+    "appliedOn": "Fecha de envío",
+    "notYet": "Aún sin enviar",
+    "create": "Crear postulación"
+  },
+  "pass": {
+    "title": "Descartar {{role}} en {{company}}",
+    "why": "¿Por qué? (opcional)",
+    "whyPlaceholder": "Oficina cinco días a la semana, muy júnior, tarifa muy baja…",
+    "pass": "Descartar"
+  },
+  "page": {
+    "back": "Todos los puestos",
+    "loadFailed": "No se pudo cargar este puesto. Puede que se haya eliminado.",
+    "edit": "Editar",
+    "about": "Sobre el puesto",
+    "facts": {
+      "pay": "Pago",
+      "terms": "Condiciones",
+      "location": "Ubicación",
+      "jobAd": "Anuncio del puesto",
+      "from": "Propuesto por",
+      "added": "Agregado",
+      "passed": "Descartado"
+    },
+    "workModes": {
+      "remote": "Remoto",
+      "hybrid": "Híbrido",
+      "office": "Presencial"
+    },
+    "types": {
+      "permanent": "Indefinido",
+      "contract": "Independiente",
+      "fixed_term": "Plazo fijo"
+    },
+    "termsSeparator": " · ",
+    "fromPerson": "<person/>",
+    "fromPersonAgency": "<person/>, de <agency/>",
+    "fromPersonCall": "<person/> · en <call/>",
+    "fromPersonAgencyCall": "<person/>, de <agency/> · en <call/>",
+    "passedYes": "Sí",
+    "passedWhy": "{{when}}: {{reason}}",
+    "whatTheySaid": "Qué te contaron",
+    "noDescription": "Con Editar puedes agregar qué te contaron: equipo, stack, por qué está abierto.",
+    "yourApplication": "Tu postulación",
+    "applications": "Postulaciones",
+    "applicationName": "{{company}} · {{role}}",
+    "via": "a través de <person/>",
+    "viaApplied": "a través de <person/> · enviada el {{date}}",
+    "direct": "Directo",
+    "directApplied": "Directo · enviada el {{date}}",
+    "filesEmpty": "Suelta aquí la descripción del puesto o un enunciado. Los archivos de aquí también aparecen en la postulación cuando te postulas."
+  }
+}

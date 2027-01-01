@@ -1,0 +1,144 @@
+{
+  "app": {
+    "name": "Job Application Tracker",
+    "homeLabel": "Job Application Tracker: hoy"
+  },
+  "header": {
+    "search": "Buscar en todo",
+    "help": "Cómo funciona",
+    "newApplication": "Agregar postulación"
+  },
+  "nav": {
+    "label": "Navegación principal",
+    "more": "Más",
+    "placeholder": {
+      "comingSoon": "Próximamente",
+      "roadmapTask": "Tarea de la hoja de ruta: <task/>"
+    },
+    "groups": {
+      "today": "Hoy",
+      "applications": "Tus postulaciones",
+      "people": "Personas y empresas",
+      "files": "Archivos y notas",
+      "review": "Retrospectiva"
+    },
+    "items": {
+      "today": "Hoy",
+      "roles": "Puestos",
+      "applications": "Postulaciones",
+      "recruiters": "Reclutadores",
+      "companies": "Empresas",
+      "interviews": "Entrevistas",
+      "offers": "Ofertas",
+      "documents": "Documentos",
+      "notes": "Notas",
+      "insights": "Análisis",
+      "timeline": "Cronología"
+    }
+  },
+  "language": {
+    "label": "Idioma",
+    "current": "Idioma: {{name}}",
+    "comingSoon": "Más idiomas próximamente",
+    "pseudo": "Pseudoidioma (dev)",
+    "draft": "{{name}} (borrador)",
+    "addYours": "¿No ves tu idioma?",
+    "addYoursLabel": "¿No ves tu idioma? Abre una guía en GitHub en una pestaña nueva."
+  },
+  "theme": {
+    "toDark": "Cambiar a modo oscuro",
+    "toLight": "Cambiar a modo claro"
+  },
+  "footer": {
+    "localFirst": "Local-first · tus datos se quedan en este equipo",
+    "backup": "Descargar copia de seguridad",
+    "backupHint": "Todo en un zip: tus datos, notas y archivos. Descomprímelo y ejecuta `jat init` en la carpeta (reconstruye todo)."
+  },
+  "api": {
+    "connecting": "Conectando…",
+    "connectingHint": "Comprobando la API local",
+    "offline": "API sin conexión",
+    "offlineHint": "Iníciala con `uv run jat serve`",
+    "connected": "Conectado",
+    "detailsBackups": "v{{version}} · schema {{schema}} · copias de seguridad activadas",
+    "detailsNoGit": "v{{version}} · schema {{schema}} · la carpeta de datos no es un repositorio git"
+  },
+  "version": {
+    "short": "v{{version}}",
+    "linkLabel": "v{{version}}: mira qué incluye en GitHub (se abre en una pestaña nueva).",
+    "serverOlder": "El servidor está en la v{{server}}, pero esta página es la v{{page}}. Reinicia la app para actualizar.",
+    "pageOlder": "El servidor está en la v{{server}}, pero esta página es la v{{page}}. Recarga esta página para actualizar."
+  },
+  "time": {
+    "today": "hoy",
+    "yesterday": "ayer",
+    "tomorrow": "mañana",
+    "daysAgo_one": "hace {{count}} día",
+    "daysAgo_many": "hace {{count}} días",
+    "daysAgo_other": "hace {{count}} días",
+    "weeksAgo_one": "hace {{count}} semana",
+    "weeksAgo_many": "hace {{count}} semanas",
+    "weeksAgo_other": "hace {{count}} semanas",
+    "monthsAgo_one": "hace {{count}} mes",
+    "monthsAgo_many": "hace {{count}} meses",
+    "monthsAgo_other": "hace {{count}} meses",
+    "inDays_one": "en {{count}} día",
+    "inDays_many": "en {{count}} días",
+    "inDays_other": "en {{count}} días",
+    "inWeeks_one": "en {{count}} semana",
+    "inWeeks_many": "en {{count}} semanas",
+    "inWeeks_other": "en {{count}} semanas",
+    "inMonths_one": "en {{count}} mes",
+    "inMonths_many": "en {{count}} meses",
+    "inMonths_other": "en {{count}} meses",
+    "dueToday": "vence hoy",
+    "overdueBy_one": "vencido hace {{count}} día",
+    "overdueBy_many": "vencido hace {{count}} días",
+    "overdueBy_other": "vencido hace {{count}} días",
+    "sinceToday": "desde hoy",
+    "forDays_one": "desde hace {{count}} día",
+    "forDays_many": "desde hace {{count}} días",
+    "forDays_other": "desde hace {{count}} días"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "body": "No hay nada en esta dirección.",
+    "back": "Volver a Hoy"
+  },
+  "actions": {
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "deleteNamed": "Eliminar: {{name}}",
+    "undo": "Deshacer"
+  },
+  "load": {
+    "failed": "No se pudo cargar esto.",
+    "retry": "Reintentar"
+  },
+  "editName": {
+    "name": "Nombre",
+    "website": "Sitio web",
+    "websitePlaceholder": "https://…",
+    "needsName": "Necesita un nombre",
+    "websiteExample": "Como https://contoso.example.com"
+  },
+  "select": {
+    "add": "+ Agregar “{{name}}”"
+  },
+  "duplicates": {
+    "roleAt": "{{role}} en {{company}}",
+    "via": "a través de {{name}}",
+    "viaRecruiter": "a través de un reclutador",
+    "byReferral": "por un referido",
+    "directly": "directamente",
+    "howOn": "{{how}} el {{date}}",
+    "now": "ahora en “{{stage}}”",
+    "archived": "archivada",
+    "similarTitle": "nombre del puesto similar",
+    "separator": " · "
+  },
+  "recruiterLine": "<line/> · <person/>",
+  "listSeparator": ", ",
+  "twoSentences": "{{first}} {{second}}"
+}
