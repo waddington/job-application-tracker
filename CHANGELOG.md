@@ -7,7 +7,7 @@ Numbers in brackets are pull requests.
 
 ## 1.28.1 (2027-01-01)
 
-- The README in Spanish (README.es.md), and Spanish demo data: scripts/seed_demo.py --lang es fills a demo folder with made-up Mexican companies, recruiters, roles, notes and offers in MXN, for trying the app. (#478).
+- The README in Spanish (README.es.md), and Spanish demo data: scripts/seed_demo.py --lang es fills a demo folder with made-up Mexican companies, recruiters, roles, notes and offers in MXN, for trying the app (#478).
 
 ## 1.28.0 (2027-01-01)
 

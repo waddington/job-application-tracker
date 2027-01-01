@@ -43,7 +43,7 @@ tecnología:
 - 🧑‍💼 **Los reclutadores te envían varios puestos.** Registra a cada reclutador y agencia, sus datos de contacto y tus
   llamadas con ellos. Anota los puestos que te proponen y luego postúlate, márcalos como de interés o descártalos, y
   ve todos los puestos en los que te presentaron.
-- 🔀 **Los procesos tienen muchas etapas y son desordenados.** Filtro → entrevista técnica → ejercicio para casa →
+- 🔀 **Los procesos tienen muchas etapas y son desordenados.** Filtro → entrevista técnica → prueba para hacer en casa →
   final → oferta. Las etapas se pueden configurar y cada cambio queda con su fecha y hora.
 - 📝 **Los detalles están por todas partes.** Notas de llamadas, entrevistas y puestos, enlaces a Google Docs, PDF,
   correos exportados y el CV y la carta de presentación exactos que enviaste: todo en un solo lugar.
@@ -77,7 +77,7 @@ tecnología:
 *Todos los nombres y empresas son datos de demostración inventados (`scripts/seed_demo.py`). Las capturas están en
 inglés por ahora; la app está en español.*
 
-![Un recorrido rápido: la página de inicio, a quién dar seguimiento, el tablero Kanban, un reclutador con sus llamadas y los puestos que propuso, la página de un puesto, ofertas lado a lado, el diagrama de Sankey, la cronología y la búsqueda](docs/screenshots/demo.gif)
+![Un recorrido rápido: la página de inicio, a quién insistirle, el tablero Kanban, un reclutador con sus llamadas y los puestos que propuso, la página de un puesto, ofertas lado a lado, el diagrama de Sankey, la cronología y la búsqueda](docs/screenshots/demo.gif)
 
 **Hoy, la página de inicio:** lo que te toca, lo que viene y de quién esperas respuesta.
 
@@ -85,7 +85,7 @@ inglés por ahora; la app está en español.*
 
 <table>
 <tr>
-<td width="50%"><b>Tablero</b>: arrastra entre etapas y ve qué quedó en silencio<br><img src="docs/screenshots/board.png" width="100%" alt="Tablero Kanban de postulaciones por etapa, con la ronda de entrevistas de cada una"></td>
+<td width="50%"><b>Tablero</b>: arrastra entre etapas y ve qué quedó sin movimiento<br><img src="docs/screenshots/board.png" width="100%" alt="Tablero Kanban de postulaciones por etapa, con la ronda de entrevistas de cada una"></td>
 <td width="50%"><b>Análisis</b>: toda tu búsqueda en una sola imagen<br><img src="docs/screenshots/insights.png" width="100%" alt="Diagrama de Sankey de toda una búsqueda de trabajo: puestos de reclutadores, por referido o encontrados por cuenta propia, que pasan por las etapas hasta una oferta, un rechazo, una retirada o el ghosting, o que siguen en espera"></td>
 </tr>
 </table>
@@ -94,10 +94,10 @@ inglés por ahora; la app está en español.*
 <summary><b>Más capturas</b>: de quién esperas respuesta, la página de un reclutador, puestos, la cronología, una postulación, análisis, comparación de CV, ofertas y búsqueda</summary>
 
 **De quién esperas respuesta.** A quién le respondiste y de quién esperas algo (en rojo cuando pasó más tiempo del que
-permite la etapa, con lo que suele tardar cada persona), y las postulaciones que quedaron en silencio. Anota que
+permite la etapa, con lo que suele tardar cada persona), y las postulaciones sin movimiento. Anota que
 respondieron, da seguimiento, pospón o marca como ghosting en un clic.
 
-![De quién esperas respuesta: tres personas, una en rojo porque ya es hora de insistir y un reclutador que tarda más de lo habitual, y dos postulaciones en silencio; la tarjeta bajo el cursor muestra sus botones](docs/screenshots/next-actions.png)
+![De quién esperas respuesta: tres personas, una en rojo porque ya es hora de insistir y un reclutador que tarda más de lo habitual, y dos postulaciones sin movimiento; la tarjeta bajo el cursor muestra sus botones](docs/screenshots/next-actions.png)
 
 **Reclutadores, sus llamadas y los puestos que proponen.** Programa una llamada con sus temas, anota cómo te fue, agrega
 los puestos que mencionaron y luego postúlate, márcalos como de interés o descártalos. Cada persona tiene una página
@@ -109,9 +109,9 @@ así, y su botón de **cronología** muestra sus llamadas, propuestas, postulaci
 través de quien te propuso el puesto; marcarlo como de interés lo sigue sin postularte aún; descartarlo guarda tu
 motivo. Cada puesto tiene su propia página: suelta ahí la descripción del puesto y lo acompañará hasta tu postulación.
 
-![Puestos por decidir: tres puestos propuestos con su origen, el pago cuando se sabe y botones para postularte, marcar interés o descartar](docs/screenshots/roles.png)
+![Puestos por decidir: tres puestos propuestos con su origen, la remuneración cuando se sabe y botones para postularte, marcar interés o descartar](docs/screenshots/roles.png)
 
-![La página de un puesto: pago y condiciones, el reclutador y la llamada de donde vino, notas, pendientes, archivos y enlaces](docs/screenshots/role.png)
+![La página de un puesto: remuneración y condiciones, el reclutador y la llamada de donde vino, notas, pendientes, archivos y enlaces](docs/screenshots/role.png)
 
 **Cronología de todo.** Llamadas, puestos propuestos y descartados, cambios de etapa, mensajes, entrevistas, ofertas y
 notas, en una lista por día o en carriles a lo largo del tiempo: una fila por puesto, para leer cada uno desde la
@@ -135,7 +135,7 @@ si te va mejor con agencias o postulándote directo, y qué reclutadores envían
 cada reclutador, a cuáles te postulaste o cuáles descartaste (y por qué), y a dónde llegaron las postulaciones, en
 números, en un diagrama de Sankey y en una tabla por persona o agencia.
 
-![Conversaciones con reclutadores: llamadas hechas, puestos propuestos, enviados o descartados, un diagrama de Sankey de a dónde van los puestos propuestos, quién los propone y por qué los descartaste](docs/screenshots/conversations.png)
+![Conversaciones con reclutadores: llamadas hechas, puestos propuestos, a cuáles te postulaste y cuáles descartaste, un diagrama de Sankey de a dónde van los puestos propuestos, quién los propone y por qué los descartaste](docs/screenshots/conversations.png)
 
 **¿Qué CV funciona mejor?** Una prueba A/B de tus versiones de CV y carta de presentación: con cuántas hubo respuesta,
 cuántas llegaron a un filtro, una entrevista o una oferta, y qué tan seguro es cada número. Elige dos para comparar y te
@@ -151,7 +151,7 @@ puestos o reclutadores? Detecta los que son idénticos y convierte cada uno en u
 </tr>
 <tr>
 <td width="50%"><b>Versiones de CV y carta de presentación</b>, y a dónde enviaste cada una<br><img src="docs/screenshots/documents.png" width="100%" alt="Documentos en tarjetas: un CV con dos versiones, una carta de presentación, un portafolio y los archivos de CV que adjuntaste"></td>
-<td width="50%"><b>Ofertas lado a lado</b>: un paquete salarial frente a una tarifa diaria por contrato, con el valor anual primero<br><img src="docs/screenshots/offers.png" width="100%" alt="Dos ofertas comparadas: un paquete salarial de planta y una tarifa diaria por contrato"></td>
+<td width="50%"><b>Ofertas lado a lado</b>: un paquete salarial frente a una tarifa diaria por contrato, con el valor anual primero<br><img src="docs/screenshots/offers.png" width="100%" alt="Dos ofertas comparadas: un paquete salarial por contrato indefinido y una tarifa diaria por contrato"></td>
 </tr>
 <tr>
 <td width="50%"><b>Búsqueda en todo</b> (presiona <kbd>/</kbd>): postulaciones, personas, notas, conclusiones, llamadas y correos<br><img src="docs/screenshots/search.png" width="100%" alt="Resultados de búsqueda de Alex: una persona, una nota, entradas de la cronología, postulaciones y un enlace"></td>
@@ -168,7 +168,7 @@ Versión 1.0: lista y en uso diario en una búsqueda de trabajo real. Consulta l
 [guía de uso](docs/guide/README.md) (todo en inglés).
 
 - 📋 **Control y seguimiento:** cada postulación en una lista o un tablero, y a quién insistirle hoy.
-- 💻 **Entrevistas:** rondas, ejercicios para casa, preparación y conclusiones, en un calendario.
+- 💻 **Entrevistas:** rondas, pruebas para hacer en casa, preparación y conclusiones, en un calendario.
 - 🧑‍💼 **Reclutadores y personas:** llamadas, los puestos que propusieron y cuánto tardan en responder.
 - 📝 **Notas y archivos:** notas en Markdown, enlaces, correos y cada versión del CV que enviaste.
 - 📊 **Análisis:** a dónde va tu búsqueda, qué CV funciona y qué reclutadores cumplen.
@@ -181,8 +181,8 @@ Versión 1.0: lista y en uso diario en una búsqueda de trabajo real. Consulta l
 
 | | Función |
 |---|---|
-| 📋 | **Lista de postulaciones** con búsqueda (empresa, puesto, reclutador) y filtros (etapa, canal, agencia, las que necesitan seguimiento, archivadas) |
-| 🗂️ | **Tablero Kanban**: arrastra postulaciones entre etapas, con las siguientes etapas habituales resaltadas |
+| 📋 | **Lista de postulaciones** con búsqueda (empresa, puesto, reclutador) y filtros (etapa, canal, agencia, “Hay que insistir”, archivadas) |
+| 🗂️ | **Tablero Kanban**: arrastra postulaciones entre cualquier etapa y otra, con las siguientes etapas habituales resaltadas |
 | 🔁 | **Flujo flexible**: pasa de cualquier etapa a cualquier otra (o activa transiciones permitidas al estilo de Jira), con todo el historial con fecha y hora, y se puede deshacer |
 | 💬 | **Feedback del rechazo**: al mover a Rechazada te pregunta qué te dijeron (opcional); queda en la postulación tal como lo escribiste y se puede editar después, y todo está reunido en la pestaña *Rechazos* de Análisis, lo más reciente primero, junto con la ronda tras la que llegó cada rechazo (por ejemplo, 4 de 6 tras un ejercicio de código) |
 | 🧑‍💼 | **CRM de reclutadores**: agencias, reclutadores, varios datos de contacto y todos los puestos que enviaron |
@@ -194,7 +194,7 @@ Versión 1.0: lista y en uso diario en una búsqueda de trabajo real. Consulta l
 | 📎 | **Archivos y correos**: suelta PDF, imágenes o correos exportados (`.eml`) en una postulación, un puesto, una empresa, una agencia o una persona; los correos entran en la cronología a la hora en que se enviaron |
 | 📄 | **Versiones de CV y carta de presentación**: cada versión adaptada con su archivo, cuál recibió cada postulación y dónde se usó |
 | 💻 | **Rondas de entrevistas y ejercicios de código**: rondas numeradas con tus propias palabras (“Ronda 2 · Prueba de diseño de sistemas”) que se ven en el tablero, con horarios, entrevistadores, preparación, conclusiones, preguntas que te hicieron e instrucciones del ejercicio; márcalas como hechas (te pide las conclusiones) o como no ocurridas desde la postulación, Entrevistas u Hoy; reprográmalas desde la postulación, la vista rápida, Hoy o Entrevistas, y las cronologías muestran la fecha anterior y la nueva de cada cambio, por parte de quién fue y por qué, con los días de retraso en la ronda y los recuentos en Análisis; si aún no hay nueva fecha, márcalo y se crea un pendiente para programarla que se completa solo cuando la pones; y un **calendario de entrevistas**, por mes o con todo un año en puntos, con las rondas del día elegido al lado y las cifras de cada período |
-| 🏠 | **Hoy** (la página de inicio): *Te toca* (respuestas por leer, ofertas por responder, cómo te fue, rondas a las que les falta nueva fecha, pendientes, seguimientos, puestos por decidir), lo que viene y de quién esperas respuesta (por responder, en silencio), bajo los números y las etapas; una explicación numerada de cómo funciona y el botón para agregar una postulación en todas las páginas |
+| 🏠 | **Hoy** (la página de inicio): *Te toca* (respuestas por leer, ofertas por responder, cómo te fue, rondas a las que les falta nueva fecha, pendientes, seguimientos, puestos por decidir), *Próximos* y *Les toca a ellos* (esperando respuesta, sin movimiento), bajo los números y las etapas; una explicación numerada de cómo funciona y el botón para agregar una postulación en todas las páginas |
 | 🕰️ | **Cronología** de todo: llamadas, puestos propuestos y descartados, postulaciones, entrevistas y ofertas, por día o en carriles (una fila por puesto, persona, empresa o agencia), con filtros por período, tipo o de quién se trata; cada persona, empresa y agencia tiene un botón que la abre filtrada |
 | 👀 | **Resumen** en cada postulación: qué necesita tu atención (y desde hace cuánto), lo que viene y las fechas clave, como “hace 3 semanas” |
 | ✅ | **Pendientes** con tus propias palabras (“me escribieron, responder”), sueltos o sobre una persona, empresa, agencia, puesto o postulación, con fecha opcional; se ven en Hoy y en la página de la que tratan, y se marcan como hechos (se puede deshacer) |
@@ -204,7 +204,7 @@ Versión 1.0: lista y en uso diario en una búsqueda de trabajo real. Consulta l
 | 😴 | **Seguimiento en un clic**: pon un recordatorio, pospón o marca como ghosting directamente desde Hoy |
 | 📊 | **Diagrama de Sankey** de tu embudo: postulaciones → filtros → entrevistas → ofertas, con filtros por período y canal y los números al pasar el cursor; activa las rondas de entrevistas para ver Ronda 1 → Ronda 2 → Rechazada |
 | 📈 | **Análisis**: el panorama completo (cada puesto, desde su origen hasta lo que sigue esperando en cada etapa), la conversión y el tiempo mediano por etapa, resultados directos o con reclutador y actividad semanal |
-| 🗣️ | **Conversaciones con reclutadores** en Análisis: llamadas hechas, puestos propuestos, enviados o descartados (con tus motivos), a dónde fueron los puestos propuestos y tiempo para decidir, por persona y por agencia |
+| 🗣️ | **Conversaciones con reclutadores** en Análisis: llamadas hechas, puestos propuestos, a cuáles te postulaste y cuáles descartaste (con tus motivos), a dónde fueron los puestos propuestos y tiempo para decidir, por persona y por agencia |
 | 🧪 | **Qué CV funciona mejor**: una prueba A/B de tus versiones de CV y carta de presentación (respuestas, filtros o entrevistas, ofertas, qué tan seguro es cada número y si una diferencia probablemente es real); los archivos de CV adjuntos a postulaciones, puestos o reclutadores se convierten en versiones en un clic |
 | 🏅 | **Resultados por reclutador**: puestos enviados, tasa de entrevistas, cómo terminaron, tiempo hasta la primera novedad y último contacto, por reclutador y por agencia |
 | 💷 | **Comparación de ofertas**: salario, bono, acciones, pensión y vacaciones, o tarifa diaria, IR35 y duración en los contratos, lado a lado y con su valor anual; las respuestas pendientes se ven en Hoy |
@@ -221,7 +221,7 @@ con un solo comando.
 
 La interfaz de la app está en **español**, **inglés** y **简体中文** (chino simplificado): sus páginas, botones, mensajes
 y fechas. Usa el idioma de tu navegador, y el menú de idioma del encabezado lo cambia (recuerda lo que eliges). En
-español puedes elegir entre los formatos de fechas y números de Latinoamérica y los de España. Los datos que escribes
+español puedes elegir entre los formatos de números y montos de Latinoamérica y los de España. Los datos que escribes
 quedan tal como los escribiste.
 
 <img src="docs/screenshots/language-menu.png" alt="El menú de idioma del encabezado, abierto, con los idiomas de la app y un enlace para agregar otro" width="420">
@@ -331,7 +331,7 @@ a ningún lado.
 y no busca empleos.
 
 **¿Sirve para trabajos que no son de software?** Sí. Está pensada para la contratación en tecnología (reclutadores,
-entrevistas de código, ejercicios para casa), pero las etapas se pueden configurar
+entrevistas de código, pruebas para hacer en casa), pero las etapas se pueden configurar
 ([cómo personalizarla](docs/guide/customising.md)).
 
 **¿En qué formato están mis datos?** En una base de datos SQLite, por velocidad, más una exportación en texto plano (un
@@ -339,8 +339,9 @@ archivo JSON Lines por tabla) que se guarda con commits en tu repositorio de dat
 reconstruir la base de datos a partir de ella con `jat restore`.
 
 **¿Cómo hago una copia de seguridad?** Es automático si la carpeta de datos es un repositorio git: cada cambio queda en
-una instantánea y `jat push` la envía a tu remoto privado. También puedes descargar una copia desde la barra lateral (en
-el teléfono, en el menú inferior) o ejecutar `jat archive` para tener un solo zip con tus datos, notas y archivos.
+una instantánea y `jat push` la envía a tu remoto privado. También puedes presionar *Descargar copia de seguridad* en la
+barra lateral (en el teléfono, en *Más*) o ejecutar `jat archive` para tener un solo zip con tus datos, notas y archivos, para
+guardarlo donde quieras.
 Descomprímelo y ejecuta `jat init` en esa carpeta para recuperarlo todo. Consulta
 [Tus datos](docs/guide/your-data.md).
 
@@ -353,7 +354,7 @@ la derecha, en todas las páginas) y escribe la empresa, el puesto, la agencia y
 solo. El botón **?** explica el uso diario.
 
 **Un reclutador me llamó para hablar del mercado, no de un puesto en particular. ¿Dónde lo registro?** En su página:
-programa una llamada (o registra una que ya ocurrió). Cuando la marques como ocurrida, usa **Agregar puestos de esta
+usa **Programar llamada** (o registra una que ya ocurrió). Cuando la marques como *Se hizo*, usa **Agregar puestos de esta
 llamada** con cada puesto que haya mencionado. Cada uno espera en *Puestos* hasta que decidas: postularte, marcarlo como
 de interés o descartarlo.
 
