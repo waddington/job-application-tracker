@@ -327,7 +327,7 @@ is in [docs/rfc/website-redesign.md](docs/rfc/website-redesign.md).
   features, and `CHANGELOG.md`.
 - If the change is visible in a README screenshot, retake it with the demo data.
 - `README.zh-CN.md` and `README.es.md` mirror `README.md`: change all three the same way, with the same sections and images (the
-  Chinese screenshots are in `docs/screenshots/zh-CN/`; `uv run pytest tests/test_readme_parity.py` checks).
+  Chinese and Spanish screenshots are in `docs/screenshots/zh-CN/` and `docs/screenshots/es/`; `uv run pytest tests/test_readme_parity.py` checks).
   If you can't write Chinese or Spanish, change the English only and say so; the maintainer updates the others
   before merging. The [user guide](docs/guide/README.md) is English only.
 

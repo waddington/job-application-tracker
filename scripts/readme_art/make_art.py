@@ -1,9 +1,10 @@
-"""Build the README's artwork: three SVGs, each in English and Simplified Chinese.
+"""Build the README's artwork: three SVGs, each in English, Spanish and Simplified Chinese.
 
-    uv run --with 'fonttools[woff]' --with uharfbuzz python scripts/readme_art/make_art.py
+    uv run --with 'fonttools[woff]' --with uharfbuzz python scripts/readme_art/make_art.py [--lang es]
 
 Writes docs/screenshots/readme-hero.svg, readme-stages.svg and readme-data.svg, and their twins under
-docs/screenshots/zh-CN/ (the only place tests/test_readme_parity.py looks for Chinese images).
+docs/screenshots/es/ and docs/screenshots/zh-CN/ (where tests/test_readme_parity.py looks for them).
+--lang builds one language only; only Chinese needs the Noto fonts below.
 
 - Original art in the website's palette (docs/rfc/website-redesign.md). Light only.
 - Text is drawn as outlines, so it looks the same everywhere: an SVG shown as an image can't load
@@ -19,8 +20,10 @@ docs/screenshots/zh-CN/ (the only place tests/test_readme_parity.py looks for Ch
 
 from __future__ import annotations
 
+import argparse
 import io
 import os
+from functools import cache
 from pathlib import Path
 
 import uharfbuzz as hb
@@ -32,7 +35,8 @@ from fontTools.varLib import instancer
 ROOT = Path(__file__).resolve().parents[2]
 FONTS = ROOT / "frontend" / "node_modules" / "@fontsource-variable"
 NOTO = os.environ.get("NOTO_CJK", "/usr/share/fonts/opentype/noto/NotoSansCJK-{}.ttc")
-OUT = {"en": ROOT / "docs" / "screenshots", "zh": ROOT / "docs" / "screenshots" / "zh-CN"}
+SHOTS = ROOT / "docs" / "screenshots"
+OUT = {"en": SHOTS, "es": SHOTS / "es", "zh": SHOTS / "zh-CN"}
 
 C = dict(
     page="#f4f1fb",
@@ -81,6 +85,38 @@ WORDS = {
         alt_data="Where your data lives: your browser talks to the app on 127.0.0.1, which keeps everything in your "
         "folder (tracker.sqlite3, export/*.jsonl, notes/*.md, files/), all on your computer; jat push copies it to "
         "your private remote, only if you want it.",
+    ),
+    "es": dict(
+        name="Job Application Tracker",
+        head=("Postulaciones, entrevistas", "y reclutadores, en orden."),
+        sub="Una app para tu búsqueda de trabajo que corre en tu propio equipo.",
+        nos=["Sin IA.", "Sin nube.", "Sin cuenta.", "Sin rastreo."],
+        rec=("LF", "Lucía Ferrer", "Talento Brújula · propuso 3 puestos"),
+        app=("S", "Sendero Alto", "Backend (Go)"),
+        stage_now="Entrevistas",
+        intv=("24", "Ronda 3 · Diseño de sistemas", "mar. 14:00"),
+        links=("propuesto", "programada"),
+        flow="Cómo avanza una postulación",
+        ends="o termina",
+        stages=["Me interesa", "Postulación enviada", "Filtro", "Entrevistas", "Final", "Oferta", "Aceptada"],
+        ended=["Declinada", "Rechazada", "Retirada", "Ghosting"],
+        anyway="De cualquier etapa a otra, con fecha y hora, y se puede deshacer.",
+        data="Dónde viven tus datos",
+        browser="Tu navegador",
+        the_app="La app",
+        folder="Tu carpeta",
+        remote="Tu remoto privado",
+        optional="solo si tú quieres",
+        local="todo en tu equipo",
+        alt_hero="Job Application Tracker: postulaciones, entrevistas y reclutadores, en orden. Un reclutador te "
+        "propuso un puesto, te postulaste y se programó una entrevista. Una app para tu búsqueda de trabajo que corre "
+        "en tu propio equipo. Sin IA. Sin nube. Sin cuenta. Sin rastreo.",
+        alt_stages="Cómo avanza una postulación: Me interesa, Postulación enviada, Filtro, Entrevistas, Final, Oferta, "
+        "Aceptada; o termina declinada, rechazada, retirada o en ghosting. De cualquier etapa a cualquier otra, cada "
+        "movimiento con fecha y hora, y se puede deshacer.",
+        alt_data="Dónde viven tus datos: tu navegador habla con la app en 127.0.0.1, que lo guarda todo en tu carpeta "
+        "(tracker.sqlite3, export/*.jsonl, notes/*.md, files/), todo en tu equipo; jat push lo copia a tu remoto "
+        "privado, solo si tú quieres.",
     ),
     "zh": dict(
         name="Job Application Tracker",
@@ -137,6 +173,7 @@ def variable(path: str, weight: int) -> Face:
     return Face(instancer.instantiateVariableFont(TTFont(file), {"wght": weight}))
 
 
+@cache
 def cjk(style: str) -> Face:
     if "{}" not in NOTO:
         raise SystemExit("NOTO_CJK needs {} where the style goes, e.g. /path/NotoSansCJK-{}.ttc")
@@ -149,7 +186,6 @@ def cjk(style: str) -> Face:
 
 SANS = {w: variable("inter/files/inter-latin-wght-normal.woff2", w) for w in (300, 400, 600)}
 MONO = variable("jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2", 500)
-REG, BOLD = cjk("Regular"), cjk("Bold")
 
 
 class Svg:
@@ -174,7 +210,7 @@ class Svg:
         main = MONO if mono else SANS[weight]
         runs: list[list] = []
         for ch in text:
-            face = main if ord(ch) in main.cmap else (BOLD if weight >= 600 else REG)
+            face = main if ord(ch) in main.cmap else cjk("Bold" if weight >= 600 else "Regular")
             if runs and runs[-1][0] is face:
                 runs[-1][1] += ch
             else:
@@ -316,7 +352,7 @@ def hero(s: Svg) -> None:
             f'<path d="M{nx - 20} {ny + h / 2 - 7}L{nx - 12} {ny + h / 2}L{nx - 20} {ny + h / 2 + 7}" fill="none" '
             f'stroke="{C["line"]}" stroke-width="2.5"/>'
         )
-        s.text(lx + 12, ly + 24, t["links"][i], 14, 600, fill="soft", mono=s.lang == "en")
+        s.text(lx + 12, ly + 24, t["links"][i], 14, 600, fill="soft", mono=s.lang != "zh")
         s.end()
         s.fade(f"l{i}", 0.95 + i * 0.7, 0, -6, 0.5)
     cards = [(t["rec"], "butter", True), (t["app"], "sky", False), (t["intv"], "mint", False)]
@@ -342,18 +378,20 @@ def stages(s: Svg) -> None:
     t = s.t
     s.text(48, 64, t["flow"], 28, 300)
     tones = ["lilac", "sky", "butter", "lilac", "pink", "mint", "mint"]
+    # One size for every stage, smaller when the longest name needs it ("Postulación enviada").
+    size = min(14.5, *(14.5 * 112 / s.shape(label, 14.5, 600)[0] for label in t["stages"]))
     for i, (label, tone) in enumerate(zip(t["stages"], tones, strict=True)):
         x = 48 + i * 159
         s.rect(x, 92, 148, 132, "well", 22)
         s.rect(x + 10, 102, 128, 30, tone, 15)
-        s.text(x + 74, 122, label, 14.5, 600, anchor="middle", room=120)
+        s.text(x + 74, 122, label, size, 600, anchor="middle", room=120)
         s.begin(f"b{i}")
         s.rect(x + 12, 146, 124, 60, "card" if i < 6 else "mint", 15)
         s.rect(x + 26, 164, 64, 8, "line", 4)
         s.rect(x + 26, 182, 38, 6, tone, 3)
         s.end()
         s.fade(f"b{i}", 0.2 + i * 0.4, -20, 0)
-    s.text(48, 280, f"{t['ends']}{':' if s.lang == 'en' else '：'}", 16, fill="soft")
+    s.text(48, 280, f"{t['ends']}{'：' if s.lang == 'zh' else ':'}", 16, fill="soft")
     x = 48 + s.shape(t["ends"] + ":", 16)[0] + 22
     for label in t["ended"]:
         w = s.shape(label, 14, 600)[0] + 28
@@ -397,7 +435,11 @@ def data(s: Svg) -> None:
 
 
 def main() -> None:
-    for lang in WORDS:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--lang", choices=WORDS, help="one language only (default: all)")
+    only = parser.parse_args().lang
+    for lang in [only] if only else WORDS:
+        OUT[lang].mkdir(parents=True, exist_ok=True)
         hero(Svg(1200, 420, lang))
         stages(Svg(1200, 320, lang))
         data(Svg(1200, 324, lang))

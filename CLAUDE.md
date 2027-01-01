@@ -184,10 +184,9 @@ PR.** PRs that only touch internal files (`CLAUDE.md`, `.claude/settings.json`,
   translated in context (read where the key shows) and following its glossary, `docs/i18n/<code>.md`. The
   catalog test fails on a missing or extra key, but not on changed English under the same key: retranslate
   that line too.
-- **A PR that changes `README.md` changes `README.zh-CN.md` and `README.es.md` to match:** the same sections (the
-  Spanish one shows the English screenshots until it has its own), and a new or
-  retaken screenshot gets its Chinese one under `docs/screenshots/zh-CN/` (`language-menu.png` stays
-  shared). `tests/test_readme_parity.py` checks the sections and images.
+- **A PR that changes `README.md` changes `README.zh-CN.md` and `README.es.md` to match:** the same sections, and a new or
+  retaken screenshot gets its Chinese and Spanish ones under `docs/screenshots/zh-CN/` and `docs/screenshots/es/`
+  (`language-menu.png` stays shared). `tests/test_readme_parity.py` checks the sections and images.
 - The guide (`docs/guide/`), `llms.txt`, the CLI and the API docs stay English (`docs/rfc/i18n.md` §14, as `docs/rfc/zh-cn.md` amends it).
 
 ## Code
