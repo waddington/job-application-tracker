@@ -669,8 +669,8 @@ export function RoleLine({ role, showSource = true }: { role: RoleSummary; showS
         </div>
         {/* Two groups that wrap as wholes: the status and its actions, then the icons. */}
         <Group gap="xs" wrap="wrap" justify="flex-end" style={{ marginLeft: "auto" }}>
-          <Group gap="xs" wrap="nowrap">
-            <Badge size="xs" variant="light" color={status.color}>
+          <Group gap="xs" wrap="wrap" justify="flex-end" style={{ rowGap: 4 }}>
+            <Badge size="xs" variant="light" color={status.color} style={{ flexShrink: 0 }}>
               {status.label}
             </Badge>
             <RoleActions role={role} />
