@@ -1,0 +1,36 @@
+{
+  "size": {
+    "bytes": "{{size}} B",
+    "kb": "{{size}} KB",
+    "mb": "{{size}} MB"
+  },
+  "attachments": {
+    "title": "Archivos",
+    "upload": "Subir",
+    "empty": "Suelta archivos aquí: el CV que enviaste, un enunciado, un correo exportado. Hasta 50 MB cada uno, guardados en tu carpeta de datos.",
+    "noSubject": "(sin asunto)",
+    "sizeDate": "{{size}} · {{date}}",
+    "delete": "Eliminar archivo",
+    "deleteNamed": "Eliminar {{name}}",
+    "deleteConfirm": "¿Eliminar {{name}}? (Se queda en el historial de git de tu repositorio de datos)."
+  },
+  "links": {
+    "title": "Enlaces",
+    "empty": "Anuncios de puestos, Google Docs, repositorios: cualquier cosa con una URL.",
+    "urlError": "Pega un enlace que empiece con https://",
+    "url": "URL del enlace",
+    "urlPlaceholder": "https://docs.google.com/…",
+    "titleOptional": "Título del enlace (opcional)",
+    "titlePlaceholder": "Título (opcional)",
+    "add": "Agregar",
+    "linkTitle": "Título del enlace",
+    "defaultPlaceholder": "Déjalo vacío para usar el predeterminado",
+    "saveTitle": "Guardar título",
+    "cancel": "Cancelar",
+    "rename": "Cambiar nombre",
+    "renameNamed": "Cambiar nombre: {{label}}",
+    "remove": "Quitar",
+    "removeNamed": "Quitar {{label}}",
+    "removeConfirm": "¿Quitar el enlace {{label}}?"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "kinds": {
+    "cv": "CV",
+    "cover_letter": "Carta de presentación",
+    "other": "Otro"
+  },
+  "page": {
+    "title": "Documentos",
+    "new": "Agregar documento",
+    "empty": "Agrega aquí tu CV y tus cartas de presentación, con una versión nueva cada vez que adaptes uno. Luego registra qué versión enviaste con cada postulación."
+  },
+  "newDocument": {
+    "title": "Agregar documento",
+    "nameError": "Ponle un nombre, p. ej., CV de backend",
+    "kind": "Tipo",
+    "name": "Nombre",
+    "namePlaceholder": "CV de backend",
+    "create": "Crear"
+  },
+  "newVersion": {
+    "title": "Nueva versión de {{name}}",
+    "defaultLabel": "v{{number}}",
+    "labelError": "Ponle un nombre, p. ej., v3 (fintech)",
+    "label": "Nombre de la versión",
+    "changed": "Qué cambió",
+    "changedPlaceholder": "Destaca la experiencia en pagos",
+    "chooseFile": "Elegir archivo",
+    "changeFile": "Cambiar archivo",
+    "fileOptional": "Opcional, pero práctico",
+    "file": "{{name}} ({{size}})",
+    "add": "Agregar versión"
+  },
+  "version": {
+    "sentTimes": "veces enviado: {{times}}",
+    "dateNotes": "{{date}} · {{notes}}",
+    "file": "{{name}} ({{size}})",
+    "sentBlocks": "Enviado con postulaciones: quítalo primero de ellas",
+    "delete": "Eliminar versión",
+    "deleteConfirm": "¿Eliminar {{label}}?",
+    "deleteNamed": "Eliminar {{label}}"
+  },
+  "used": {
+    "none": "Aún no se envió con ninguna postulación.",
+    "application": "{{company}} · {{role}}",
+    "versionDateStage": "{{version}} · {{date}} · {{stage}}",
+    "versionStage": "{{version}} · {{stage}}"
+  },
+  "card": {
+    "newVersion": "Agregar versión",
+    "sentBlocks": "Enviado con postulaciones: quítalo primero de ellas",
+    "delete": "Eliminar documento",
+    "deleteConfirm": "¿Eliminar {{name}} y todas sus versiones?",
+    "deleteNamed": "Eliminar {{name}}",
+    "noVersions": "Sin versiones aún. Agrega el archivo que envías.",
+    "whereUsed": "Dónde se usó ({{sent}})"
+  },
+  "cvFiles": {
+    "title": "Archivos de CV que adjuntaste",
+    "intro": "Archivos que parecen un CV (por su nombre, o porque el mismo archivo está en varios lugares) adjuntos a postulaciones, puestos o personas, como un CV que enviaste a un reclutador. Convierte cada uno en una versión para que Análisis pueda comparar sus resultados; el mismo archivo cuenta como la misma versión.",
+    "thisIs": "Este es {{document}} · {{version}}.",
+    "onRole": "En el puesto <where/>",
+    "sentTo": "Enviado a <where/>",
+    "for_one": "Para {{count}} postulación: ",
+    "for_many": "Para {{count}} postulaciones: ",
+    "for_other": "Para {{count}} postulaciones: ",
+    "notRecordedOn_one": "Sin registrar aún en {{count}} postulación: ",
+    "notRecordedOn_many": "Sin registrar aún en {{count}} postulaciones: ",
+    "notRecordedOn_other": "Sin registrar aún en {{count}} postulaciones: ",
+    "noApplications": "Aún no hay postulaciones sin CV.",
+    "application": "{{company}} · {{role}}",
+    "recordAsSent": "Marcar como enviado",
+    "makeVersion": "Convertir en versión",
+    "notCv": "No es un CV",
+    "notCvNamed": "{{name}} no es un CV",
+    "showHidden_one": "Mostrar {{count}} que marcaste como que no es un CV",
+    "showHidden_many": "Mostrar {{count}} que marcaste como que no son CV",
+    "showHidden_other": "Mostrar {{count}} que marcaste como que no son CV"
+  },
+  "adopt": {
+    "recordTitle": "Marcar {{document}} · {{version}} como enviado",
+    "makeTitle": "Convertir {{name}} en una versión de CV",
+    "addTo": "Agregar a",
+    "newCv": "Un CV nuevo…",
+    "defaultName": "CV",
+    "newName": "Nombre del CV nuevo",
+    "version": "Versión",
+    "versionHint": "Qué la distingue, p. ej., v3 (fintech)",
+    "sentWith": "Enviado con",
+    "sentWithHint": "Las postulaciones con las que se envió. Desmarca las que llevaron otro CV.",
+    "application": "{{company}} · {{role}}",
+    "noneMissing": "Aún no hay postulaciones sin CV. Conviértelo en versión de todos modos: vuelve a aparecer cuando haya alguna donde registrarlo.",
+    "stays": "El archivo también se queda donde lo adjuntaste.",
+    "recorded_one": "Marcado como enviado con {{count}} postulación.",
+    "recorded_many": "Marcado como enviado con {{count}} postulaciones.",
+    "recorded_other": "Marcado como enviado con {{count}} postulaciones.",
+    "made_one": "{{label}} ya es una versión, marcada como enviada con {{count}} postulación.",
+    "made_many": "{{label}} ya es una versión, marcada como enviada con {{count}} postulaciones.",
+    "made_other": "{{label}} ya es una versión, marcada como enviada con {{count}} postulaciones."
+  }
+}

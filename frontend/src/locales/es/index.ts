@@ -1,3 +1,17 @@
-// Spanish, a draft (docs/rfc/es.md): each string file is added here as it is translated
-// (scripts/i18n/translate/prepare.py rewrites this list).
-export default {};
+import calls from "./calls.json";
+import documents from "./documents.json";
+import events from "./events.json";
+import files from "./files.json";
+import notes from "./notes.json";
+import stages from "./stages.json";
+import todos from "./todos.json";
+
+export default {
+  calls,
+  documents,
+  events,
+  files,
+  notes,
+  stages,
+  todos,
+};

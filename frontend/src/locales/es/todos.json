@@ -1,0 +1,38 @@
+{
+  "title": "Pendientes",
+  "overdue": "Vencido · {{date}}",
+  "today": "Hoy",
+  "tomorrow": "Mañana",
+  "by": "Para el {{date}}",
+  "whatNeedsDoing": "Qué hay que hacer",
+  "due": "Fecha límite",
+  "noDate": "Sin fecha",
+  "save": "Guardar pendiente",
+  "edit": "Editar",
+  "editWho": "Editar pendiente: {{text}}",
+  "delete": "Eliminar",
+  "deleteWho": "Eliminar pendiente: {{text}}",
+  "deleteConfirm": "¿Eliminar el pendiente “{{text}}”?",
+  "about": {
+    "label": "Sobre",
+    "placeholder": "Sobre (opcional)",
+    "nothingFound": "Nada con ese nombre",
+    "applications": "Postulaciones",
+    "roles": "Puestos por decidir",
+    "people": "Personas",
+    "companies": "Empresas",
+    "agencies": "Agencias",
+    "companyRole": "{{company}} · {{role}}"
+  },
+  "new": "Agregar pendiente",
+  "newPlaceholder": "Responder su mensaje, investigar la empresa…",
+  "dueOptional": "Fecha límite (opcional)",
+  "byOptional": "Para el (opcional)",
+  "add": "Agregar",
+  "toast": {
+    "tickedOff": "Hecho: {{text}}",
+    "deleted": "Eliminado: {{text}}",
+    "undo": "Deshacer"
+  },
+  "none": "Nada por hacer aquí. Agrega un recordatorio con tus propias palabras; aparece en Hoy hasta que lo marques como hecho."
+}
