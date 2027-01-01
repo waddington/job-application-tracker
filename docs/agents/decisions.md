@@ -112,6 +112,10 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
   ("85.000 €"); the 24-hour clock in both regions; Spain's formats leave four-digit numbers ungrouped ("8500"), as
   `Intl` does; "Ghosted" stays "Ghosting" ("desaparecido" has grave connotations in Latin America); "Applied" is
   "Postulación enviada".
+- Spanish, proposed by Claude, pending Kai's OK (2027-01-01): the remaining text went in as five batched PRs, each
+  translated in context by the lead and checked by one reviewer, instead of one file per PR with several reviewers;
+  the layout fixes went in with the switch-on; the demo data is set in Mexico, in pesos (the alternative: Spain, in
+  euros, or a mix of countries).
 - The Spanish groundwork (#463) was a patch release though Spanish stays a draft (Kai OK'd, 2026-12-21): it changed
   shared code (number and date formats, the language menu). The translation PRs, which only add the draft's text, get
   no release; the switch-on is a minor.

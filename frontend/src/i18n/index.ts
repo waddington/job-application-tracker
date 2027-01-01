@@ -118,7 +118,7 @@ export const i18n = createI18n({
   strict: isStrict(env),
   // Every shipped language. A draft language loads only on a dev server: put it behind
   // `import.meta.env.DEV ? { … } : {}` (that exact expression, so the build can drop it).
-  resources: { "zh-CN": zhCN, ...(import.meta.env.DEV ? { es } : {}) },
+  resources: { "zh-CN": zhCN, es },
   pseudo: env.DEV,
   react: true,
 });

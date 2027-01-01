@@ -978,19 +978,23 @@ Typing *jose* finds *José*, and *José* finds *Jose*.
 ## Picking dates
 
 Every calendar rings today in the app's plum (lavender in dark mode), so you can see where you
-are. Weeks start on Monday. In English, dates read day, month, year ("31 Oct 2026", "30 Oct 2026,
-19:25"), however your browser writes dates elsewhere; in Chinese they read the Chinese way ("2026年10月31日"). You can also
+are. Weeks start on Monday, or on
+Sunday in Spanish with Latin America's formats. In English, dates read day, month, year ("31 Oct 2026", "30 Oct 2026,
+19:25"), however your browser writes dates elsewhere; in Chinese they read the Chinese way ("2026年10月31日"), and in Spanish the Spanish way. You can also
 type a date into a date box, written the same way the box shows it.
 
 ## Language
 
 The language button at the top right (beside light/dark mode, showing a globe and your current
 language's name, or the globe alone in a window narrower than 992 pixels) lists the languages the app
-comes in, each by its own name: English and 简体中文 (Simplified Chinese), with *More coming soon*.
+comes in, each by its own name: English, 简体中文 (Simplified Chinese) and Español (Spanish), with *More coming soon*.
+Spanish is there twice, as *Español (Latinoamérica)* and *Español (España)*: the same words and dates, with each
+region's way of writing numbers and money (`$85,000` or `85.000 €`), and weeks starting on Sunday or Monday.
 Your choice is kept in this browser; until you pick one, the app follows your browser's language
 if it has it, and English otherwise. A browser set to Simplified Chinese in any form (`zh`,
 `zh-CN`, `zh-Hans`, `zh-SG`) gets Chinese; Traditional Chinese (`zh-TW`, `zh-HK`) on its own
-gets English until there's a Traditional translation. What you've typed (companies, notes,
+gets English until there's a Traditional translation. A browser set to Spanish from anywhere (`es`, `es-MX`, `es-ES`)
+gets Spanish with Latin America's formats; pick *Español (España)* for Spain's. What you've typed (companies, notes,
 stage names you've renamed or added) is never translated; the default stage names are.
 
 Under the languages, *Don't see your language?* opens [a guide to adding one](adding-a-language.md)
