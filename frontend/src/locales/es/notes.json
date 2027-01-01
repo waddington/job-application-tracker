@@ -1,0 +1,103 @@
+{
+  "page": {
+    "title": "Notas",
+    "new": "Agregar nota",
+    "searchPlaceholder": "Buscar en títulos y texto",
+    "search": "Buscar notas",
+    "which": "Qué notas",
+    "all": "Todas las notas",
+    "general": "Solo notas generales",
+    "noMatches": "Sin coincidencias.",
+    "none": "Sin notas aún. Las notas son archivos Markdown en la carpeta notes/ de tu carpeta de datos."
+  },
+  "card": {
+    "title": "Notas",
+    "add": "Agregar nota",
+    "none": "Sin notas aún. Llamadas, preparación, impresiones: todo en Markdown."
+  },
+  "item": {
+    "empty": "(vacía)",
+    "edit": "Editar",
+    "editNamed": "Editar: {{title}}",
+    "delete": "Eliminar",
+    "deleteNamed": "Eliminar: {{title}}",
+    "deleteConfirm": "¿Eliminar “{{title}}”? También se elimina el archivo (se queda en el historial de git)."
+  },
+  "editor": {
+    "editTitle": "Editar nota",
+    "newTitle": "Agregar nota",
+    "titleError": "Ponle un título",
+    "title": "Título",
+    "titlePlaceholder": "Llamada con Alex sobre el puesto en Contoso",
+    "write": "Escribir",
+    "preview": "Vista previa",
+    "note": "Nota",
+    "notePlaceholder": "Puedes usar Markdown: **negrita**, - listas, [enlaces](https://example.com), | tablas |",
+    "nothingToPreview": "Nada que mostrar aún.",
+    "attachedTo": "Vinculada a",
+    "attachedHint": "Déjalo vacío para una nota general",
+    "attachedPlaceholder": "Postulaciones, empresas, personas…",
+    "groups": {
+      "applications": "Postulaciones",
+      "companies": "Empresas",
+      "agencies": "Agencias",
+      "people": "Personas"
+    },
+    "application": "{{company}} · {{role}}",
+    "add": "Agregar nota"
+  },
+  "search": {
+    "title": "Buscar",
+    "resultsFor": "Resultados para “{{q}}”",
+    "intro": "Escribe en el buscador de arriba (o presiona <key>/</key>) para buscar en postulaciones, personas, notas, conclusiones de entrevistas, llamadas, ofertas, correos, archivos y enlaces.",
+    "failed": "La búsqueda no funcionó. ¿La app está en marcha?",
+    "none": "Nada coincide con todas las palabras de “{{q}}”. Prueba con menos palabras o más cortas.",
+    "first50": "Los primeros 50 resultados",
+    "count_one": "{{count}} resultado",
+    "count_many": "{{count}} resultados",
+    "count_other": "{{count}} resultados",
+    "archived": "Archivada",
+    "kinds": {
+      "application": "Postulación",
+      "role": "Puesto",
+      "company": "Empresa",
+      "agency": "Agencia",
+      "contact": "Persona",
+      "interview": "Entrevista",
+      "meeting": "Llamada",
+      "todo": "Pendiente",
+      "offer": "Oferta",
+      "timeline": "Cronología",
+      "note": "Nota",
+      "document": "Documento",
+      "file": "Archivo",
+      "link": "Enlace"
+    },
+    "hit": {
+      "offer": "Oferta",
+      "done": "Hecho",
+      "roundKinds": {
+        "screen": "Filtro",
+        "hiring_manager": "Con responsable de contratación",
+        "technical": "Técnica",
+        "coding_task": "Ejercicio de código",
+        "system_design": "Diseño de sistemas",
+        "pairing": "Pair programming",
+        "behavioural": "Conductual",
+        "onsite": "En la oficina",
+        "final": "Final",
+        "other": "Otra"
+      },
+      "callKinds": {
+        "call": "Llamada",
+        "video": "Videollamada",
+        "in_person": "Reunión"
+      },
+      "callAbout": {
+        "call": "Llamada: {{about}}",
+        "video": "Videollamada: {{about}}",
+        "in_person": "Reunión: {{about}}"
+      }
+    }
+  }
+}

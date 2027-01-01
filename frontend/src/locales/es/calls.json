@@ -1,0 +1,71 @@
+{
+  "name": {
+    "call": "Llamada con {{name}}",
+    "video": "Videollamada con {{name}}",
+    "in_person": "Reunión con {{name}}",
+    "other": "{{kind}} con {{name}}",
+    "withAbout": "{{what}}: {{about}}"
+  },
+  "kinds": {
+    "call": "Llamada telefónica",
+    "video": "Videollamada",
+    "in_person": "Presencial"
+  },
+  "status": {
+    "scheduled": "Programada",
+    "done": "Se hizo",
+    "cancelled": "No se hizo"
+  },
+  "line": {
+    "whoAt": "<who/> · <where/>",
+    "application": "{{company}} · {{role}}",
+    "joinLink": "Enlace para unirse"
+  },
+  "happened": "Se hizo",
+  "happenedWho": "Se hizo: {{label}}",
+  "reschedule": {
+    "was": "Programada para el {{when}}.",
+    "hint": "Quién y por qué se guardan con la llamada, y en la cronología de su postulación si trata de una.",
+    "choiceHint": "La llamada conserva su fecha anterior y se muestra con la marca “Falta nueva fecha”.",
+    "todoHint": "El pendiente queda abierto hasta que la llamada tenga su nueva fecha. Ponerla, con Fijar nueva fecha o Editar, cuenta como el cambio desde la fecha anterior y marca el pendiente como hecho."
+  },
+  "moreFor": "Más acciones: {{label}}",
+  "edit": "Editar",
+  "deleteConfirm": "¿Eliminar esta llamada y sus observaciones? Los puestos agregados desde ella se conservan.",
+  "card": {
+    "title": "Llamadas y reuniones",
+    "book": "Programar llamada",
+    "empty": "Aún no hay llamadas con {{name}}. Programa una o registra una que ya tuviste.",
+    "addRoles": "Agregar puestos de esta llamada"
+  },
+  "form": {
+    "howDidItGoTitle": "¿Cómo te fue?",
+    "editTitle": "Editar: {{label}}",
+    "bookTitle": "Programar llamada",
+    "whoError": "¿Con quién es?",
+    "whenError": "¿Cuándo es?",
+    "linkError": "Los enlaces empiezan con http:// o https://",
+    "with": "Con",
+    "withPlaceholder": "Elige una persona",
+    "about": "Sobre",
+    "aboutPlaceholder": "Cómo está el mercado, puestos en Contoso…",
+    "when": "Cuándo",
+    "how": "Cómo",
+    "status": "Estado",
+    "where": "Dónde",
+    "wherePlaceholder": "Una cafetería, su oficina…",
+    "meetingLink": "Enlace de la reunión",
+    "linkOptional": "Enlace (opcional)",
+    "linkPlaceholder": "https://…",
+    "application": "Sobre una postulación (opcional)",
+    "applicationHint": "Si trata de un puesto al que te postulaste, aparece con esa postulación en la cronología.",
+    "applicationPlaceholder": "No trata de una postulación",
+    "applicationOption": "{{company}} · {{role}}",
+    "agenda": "Temas",
+    "agendaHint": "Qué preguntar, qué contarles. Puedes usar Markdown.",
+    "howDidItGo": "¿Cómo te fue?",
+    "howDidItGoHint": "De qué hablaron y los próximos pasos. En la página de la persona, agrega desde la llamada los puestos que mencionó, para postularte a cada uno o descartarlo. Puedes usar Markdown.",
+    "log": "Registrar llamada",
+    "book": "Programar llamada"
+  }
+}

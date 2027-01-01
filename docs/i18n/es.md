@@ -99,7 +99,8 @@ Las instrucciones de teclado usan *presiona* (España: *pulsa*): *Presiona Espac
   traducen. `listJoiner`, `listSeparator` y `validation.fieldSeparator` siguen siendo `", "`; `twoSentences` sigue
   siendo `"{{first}} {{second}}"`.
 - `→`, `×` y `%` se dejan igual. Si el inglés pega `×` a un número de veces ("sent {{times}}×"), escribe *veces*
-  (*enviado {{times}} veces*). No agregues espacio antes de `%`: el código formatea los números.
+  (*reprogramada {{times}} veces*), salvo que el número pueda ser 1 y no haya forma `_one`: entonces *envíos:
+  {{times}}*. No agregues espacio antes de `%`: el código formatea los números.
 - **Ejemplos de formato de entrada** (por ejemplo `python, fintech, remote…` en el campo de etiquetas): mantén las
   comas, porque el campo separa por comas. Las palabras se pueden traducir: `python, fintech, remoto…`.
 
