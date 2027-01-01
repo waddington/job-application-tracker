@@ -11,7 +11,7 @@
     "noSubject": "(sin asunto)",
     "sizeDate": "{{size}} · {{date}}",
     "delete": "Eliminar archivo",
-    "deleteNamed": "Eliminar {{name}}",
+    "deleteNamed": "Eliminar: {{name}}",
     "deleteConfirm": "¿Eliminar {{name}}? (Se queda en el historial de git de tu repositorio de datos)."
   },
   "links": {
@@ -30,7 +30,7 @@
     "rename": "Cambiar nombre",
     "renameNamed": "Cambiar nombre: {{label}}",
     "remove": "Quitar",
-    "removeNamed": "Quitar {{label}}",
+    "removeNamed": "Quitar: {{label}}",
     "removeConfirm": "¿Quitar el enlace {{label}}?"
   }
 }

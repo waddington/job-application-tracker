@@ -18,9 +18,9 @@
   "item": {
     "empty": "(vacía)",
     "edit": "Editar",
-    "editNamed": "Editar {{title}}",
+    "editNamed": "Editar: {{title}}",
     "delete": "Eliminar",
-    "deleteNamed": "Eliminar {{title}}",
+    "deleteNamed": "Eliminar: {{title}}",
     "deleteConfirm": "¿Eliminar “{{title}}”? También se elimina el archivo (se queda en el historial de git)."
   },
   "editor": {

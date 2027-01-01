@@ -7,7 +7,7 @@
   "page": {
     "title": "Documentos",
     "new": "Agregar documento",
-    "empty": "Agrega aquí tu CV y tus cartas de presentación, con una versión nueva cada vez que adaptes uno. Luego registra qué versión enviaste con cada postulación."
+    "empty": "Agrega aquí tu CV y tus cartas de presentación, con una versión nueva cada vez que adaptes uno. Luego, desde cada postulación, registra qué versión enviaste."
   },
   "newDocument": {
     "title": "Agregar documento",
@@ -31,13 +31,13 @@
     "add": "Agregar versión"
   },
   "version": {
-    "sentTimes": "veces enviado: {{times}}",
+    "sentTimes": "envíos: {{times}}",
     "dateNotes": "{{date}} · {{notes}}",
     "file": "{{name}} ({{size}})",
-    "sentBlocks": "Enviado con postulaciones: quítalo primero de ellas",
+    "sentBlocks": "Enviada con postulaciones: quítala primero de ellas",
     "delete": "Eliminar versión",
     "deleteConfirm": "¿Eliminar {{label}}?",
-    "deleteNamed": "Eliminar {{label}}"
+    "deleteNamed": "Eliminar: {{label}}"
   },
   "used": {
     "none": "Aún no se envió con ninguna postulación.",
@@ -50,7 +50,7 @@
     "sentBlocks": "Enviado con postulaciones: quítalo primero de ellas",
     "delete": "Eliminar documento",
     "deleteConfirm": "¿Eliminar {{name}} y todas sus versiones?",
-    "deleteNamed": "Eliminar {{name}}",
+    "deleteNamed": "Eliminar: {{name}}",
     "noVersions": "Sin versiones aún. Agrega el archivo que envías.",
     "whereUsed": "Dónde se usó ({{sent}})"
   },
@@ -72,9 +72,9 @@
     "makeVersion": "Convertir en versión",
     "notCv": "No es un CV",
     "notCvNamed": "{{name}} no es un CV",
-    "showHidden_one": "Mostrar {{count}} que marcaste como que no es un CV",
-    "showHidden_many": "Mostrar {{count}} que marcaste como que no son CV",
-    "showHidden_other": "Mostrar {{count}} que marcaste como que no son CV"
+    "showHidden_one": "Mostrar {{count}} archivo marcado como “No es un CV”",
+    "showHidden_many": "Mostrar {{count}} archivos marcados como “No es un CV”",
+    "showHidden_other": "Mostrar {{count}} archivos marcados como “No es un CV”"
   },
   "adopt": {
     "recordTitle": "Marcar {{document}} · {{version}} como enviado",
@@ -88,7 +88,7 @@
     "sentWith": "Enviado con",
     "sentWithHint": "Las postulaciones con las que se envió. Desmarca las que llevaron otro CV.",
     "application": "{{company}} · {{role}}",
-    "noneMissing": "Aún no hay postulaciones sin CV. Conviértelo en versión de todos modos: vuelve a aparecer cuando haya alguna donde registrarlo.",
+    "noneMissing": "Aún no hay postulaciones sin CV. Conviértelo en versión de todos modos: volverá a aparecer cuando haya alguna donde registrarlo.",
     "stays": "El archivo también se queda donde lo adjuntaste.",
     "recorded_one": "Marcado como enviado con {{count}} postulación.",
     "recorded_many": "Marcado como enviado con {{count}} postulaciones.",

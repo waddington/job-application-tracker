@@ -26,7 +26,7 @@
   "reschedule": {
     "was": "Programada para el {{when}}.",
     "hint": "Quién y por qué se guardan con la llamada, y en la cronología de su postulación si trata de una.",
-    "choiceHint": "La llamada conserva su fecha anterior y se muestra como que le falta una nueva.",
+    "choiceHint": "La llamada conserva su fecha anterior y se muestra con la marca “Falta nueva fecha”.",
     "todoHint": "El pendiente queda abierto hasta que la llamada tenga su nueva fecha. Ponerla, con Fijar nueva fecha o Editar, cuenta como el cambio desde la fecha anterior y marca el pendiente como hecho."
   },
   "moreFor": "Más acciones: {{label}}",
@@ -40,7 +40,7 @@
   },
   "form": {
     "howDidItGoTitle": "¿Cómo te fue?",
-    "editTitle": "Editar {{label}}",
+    "editTitle": "Editar: {{label}}",
     "bookTitle": "Programar llamada",
     "whoError": "¿Con quién es?",
     "whenError": "¿Cuándo es?",
@@ -58,13 +58,13 @@
     "linkOptional": "Enlace (opcional)",
     "linkPlaceholder": "https://…",
     "application": "Sobre una postulación (opcional)",
-    "applicationHint": "Si trata de un puesto al que te postulaste: aparece con esa postulación en la cronología.",
+    "applicationHint": "Si trata de un puesto al que te postulaste, aparece con esa postulación en la cronología.",
     "applicationPlaceholder": "No trata de una postulación",
     "applicationOption": "{{company}} · {{role}}",
     "agenda": "Temas",
     "agendaHint": "Qué preguntar, qué contarles. Puedes usar Markdown.",
     "howDidItGo": "¿Cómo te fue?",
-    "howDidItGoHint": "De qué hablaron y los próximos pasos. Agrega los puestos que mencionaron desde la llamada en su página, para postularte a cada uno o descartarlo. Puedes usar Markdown.",
+    "howDidItGoHint": "De qué hablaron y los próximos pasos. En la página de la persona, agrega desde la llamada los puestos que mencionó, para postularte a cada uno o descartarlo. Puedes usar Markdown.",
     "log": "Registrar llamada",
     "book": "Programar llamada"
   }
