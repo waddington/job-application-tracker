@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.28.2 (2027-01-01)
+
+- Website: it says the app comes in Spanish too, and links the Spanish README. (#NNN).
+
 ## 1.28.1 (2027-01-01)
 
 - The README in Spanish (README.es.md), and Spanish demo data: scripts/seed_demo.py --lang es fills a demo folder with made-up Mexican companies, recruiters, roles, notes and offers in MXN, for trying the app. (#478).
