@@ -988,8 +988,8 @@ type a date into a date box, written the same way the box shows it.
 The language button at the top right (beside light/dark mode, showing a globe and your current
 language's name, or the globe alone in a window narrower than 992 pixels) lists the languages the app
 comes in, each by its own name: English, 简体中文 (Simplified Chinese) and Español (Spanish), with *More coming soon*.
-Spanish is there twice, as *Español (Latinoamérica)* and *Español (España)*: the same words, with each region's way
-of writing dates, numbers and money (`$85,000` or `85.000 €`), and weeks starting on Sunday or Monday.
+Spanish is there twice, as *Español (Latinoamérica)* and *Español (España)*: the same words and dates, with each
+region's way of writing numbers and money (`$85,000` or `85.000 €`), and weeks starting on Sunday or Monday.
 Your choice is kept in this browser; until you pick one, the app follows your browser's language
 if it has it, and English otherwise. A browser set to Simplified Chinese in any form (`zh`,
 `zh-CN`, `zh-Hans`, `zh-SG`) gets Chinese; Traditional Chinese (`zh-TW`, `zh-HK`) on its own

@@ -11,11 +11,11 @@ Numbers in brackets are pull requests.
 
 ## 1.28.1 (2027-01-01)
 
-- The README in Spanish (README.es.md), and Spanish demo data: scripts/seed_demo.py --lang es fills a demo folder with made-up Mexican companies, recruiters, roles, notes and offers in MXN, for trying the app. (#478).
+- The README in Spanish (README.es.md), and Spanish demo data: scripts/seed_demo.py --lang es fills a demo folder with made-up Mexican companies, recruiters, roles, notes and offers in MXN, for trying the app (#478).
 
 ## 1.28.0 (2027-01-01)
 
-- Spanish (Español) is switched on: choose it from the language menu, or get it automatically from a browser set to Spanish. It's there as Español (Latinoamérica) and Español (España): the same words, with each region's dates, numbers, money and first day of the week. (#477).
+- Spanish (Español) is switched on: choose it from the language menu, or get it automatically from a browser set to Spanish. It's there as Español (Latinoamérica) and Español (España): the same words and dates, with each region's numbers, money and first day of the week (#477).
 
 ## 1.27.8 (2027-01-01)
 
