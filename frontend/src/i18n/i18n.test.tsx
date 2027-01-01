@@ -357,13 +357,16 @@ describe("pickLanguage", () => {
     for (const code of ["en", "pt-BR", "eu", "ca-ES", "est"]) expect(isSpanish(code), code).toBe(false);
   });
 
-  it("gives Spanish to ?lang= in any region on a dev server while it's a draft, and to no browser", () => {
-    for (const code of ["es", "es-MX", "es-ES", "es-419", "es_AR"]) {
+  it("gives Spanish to a browser asking for it, from any region", () => {
+    for (const code of ["es", "es-MX", "es-ES", "es-419", "es_AR", "es-US"]) {
+      expect(pickLanguage({ browser: [code] }), code).toBe("es");
       expect(pickLanguage({ search: `?lang=${code}`, dev: true }), code).toBe("es");
-      expect(pickLanguage({ search: `?lang=${code}`, dev: false }), code).toBe("en");
-      expect(pickLanguage({ browser: [code], dev: true }), code).toBe("en");
-      expect(pickLanguage({ stored: code, dev: true }), code).toBe("en");
     }
+    // The browser's order wins, and a saved choice beats the browser, both ways.
+    expect(pickLanguage({ browser: ["en-GB", "es-ES"] })).toBe("en");
+    expect(pickLanguage({ browser: ["ca-ES", "es-ES"] })).toBe("es");
+    expect(pickLanguage({ stored: "en", browser: ["es-MX"] })).toBe("en");
+    expect(pickLanguage({ stored: "es", browser: ["en-GB"] })).toBe("es");
   });
 });
 

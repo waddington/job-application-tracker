@@ -1,7 +1,10 @@
 import type { Page } from "@playwright/test";
 
-import { LANGUAGES } from "../src/i18n/language";
+import { formatChoices, LANGUAGES } from "../src/i18n/language";
 import { expect, test } from "./fixtures";
+
+/** The language menu's entries: one per language, or one per regional format (Spanish has two). */
+const LANGUAGE_ENTRIES = LANGUAGES.reduce((n, lang) => n + (formatChoices(lang).length || 1), 0);
 
 // The frame around every page: the menu, theme, language, help, the connection dot, the version,
 // the backup download, not found, and phone width. What each page does is in its own file.
@@ -132,9 +135,14 @@ test.describe("language", () => {
     await expect(english).toHaveAttribute("aria-current", "true");
     await expect(english).toHaveAttribute("lang", "en");
     await expect(page.getByRole("menuitem", { name: "简体中文" })).toHaveAttribute("lang", "zh-CN");
+    await expect(page.getByRole("menuitem", { name: "Español (Latinoamérica)" })).toHaveAttribute(
+      "lang",
+      "es-419",
+    );
+    await expect(page.getByRole("menuitem", { name: "Español (España)" })).toHaveAttribute("lang", "es-ES");
     await expect(page.getByRole("menuitem", { name: "More coming soon" })).toBeDisabled();
     // Each language, More coming soon and the link to the guide: no more than those.
-    await expect(page.getByRole("menuitem")).toHaveCount(LANGUAGES.length + 2);
+    await expect(page.getByRole("menuitem")).toHaveCount(LANGUAGE_ENTRIES + 2);
   });
 
   test("Don't see your language? opens the guide in a new tab, from the keyboard, and only then", async ({
@@ -156,7 +164,7 @@ test.describe("language", () => {
     expect(toGitHub).toEqual([]);
 
     // Down from the button, past the languages, skipping the greyed-out More coming soon.
-    for (let i = 0; i <= LANGUAGES.length; i++) await page.keyboard.press("ArrowDown");
+    for (let i = 0; i <= LANGUAGE_ENTRIES; i++) await page.keyboard.press("ArrowDown");
     await expect(link).toBeFocused();
     const popup = page.waitForEvent("popup");
     await page.keyboard.press("Enter");

@@ -15,7 +15,7 @@ import { makeRouter } from "../router";
 import { mockApi } from "../test/mockApi";
 
 // Spanish's two entries in the language switch (docs/rfc/es.md): one translation, with Latin
-// America's formats or Spain's. While Spanish is a draft, only a dev server offers them.
+// America's formats or Spain's.
 
 const HEALTH = { status: "ok", version: "1.1.3", schema: "0014", schema_head: "0014", git_repo: true };
 
@@ -57,7 +57,7 @@ afterEach(async () => {
   await i18n.changeLanguage("en");
 });
 
-/** Spanish's entries by their own name: the words around it ("(draft)", "Language:") follow the language shown. */
+/** Spanish's entries by their own name: the word before it ("Language:") follows the language shown. */
 const LATAM = /Español \(Latinoamérica\)/;
 const SPAIN = /Español \(España\)/;
 
@@ -85,7 +85,7 @@ describe("Spanish in the language switch", () => {
     expect(i18n.language).toBe("es");
     expect(document.documentElement.getAttribute("lang")).toBe("es");
     expect(localStorage.getItem(FORMATS_KEY)).toBe("es-ES");
-    expect(localStorage.getItem(STORAGE_KEY)).toBeNull(); // a draft language isn't kept
+    expect(localStorage.getItem(STORAGE_KEY)).toBe("es");
     // The page itself, not just the helper: Spain writes the amount first.
     // (Testing Library turns the no-break space into a plain one before matching.)
     expect((await screen.findAllByText(/85\.000 €/)).length).toBeGreaterThan(0);
@@ -102,12 +102,14 @@ describe("Spanish in the language switch", () => {
     expect(screen.queryByText(/85\.000 €/)).toBeNull();
   }, 30_000);
 
-  it("isn't offered in a built app", async () => {
+  it("is offered in a built app too", async () => {
     vi.stubEnv("DEV", false);
     renderApp();
     await openSwitch();
-    expect(await screen.findByRole("menuitem", { name: "English", hidden: true })).toBeInTheDocument();
-    expect(screen.queryByRole("menuitem", { name: /Español/, hidden: true })).toBeNull();
+    expect(
+      await screen.findByRole("menuitem", { name: "Español (Latinoamérica)", hidden: true }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: "Español (España)", hidden: true })).toBeInTheDocument();
   });
 });
 
