@@ -7,7 +7,7 @@ Numbers in brackets are pull requests.
 
 ## 1.28.2 (2027-01-01)
 
-- Website: it says the app comes in Spanish too, and links the Spanish README. (#NNN).
+- Website: it says the app comes in Spanish too, and links the Spanish README. (#479).
 
 ## 1.28.1 (2027-01-01)
 
