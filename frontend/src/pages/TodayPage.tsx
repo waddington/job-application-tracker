@@ -229,7 +229,7 @@ function AppLine({
 
 /**
  * The shape of a row that needs you: who or what on the left, its stage and status on the
- * right (kept on one line), anything about how they usually reply under the name, and the
+ * right (on one line where it fits), anything about how they usually reply under the name, and the
  * buttons on their own line, left-aligned, so rows look the same whatever the column's width.
  * `lead` starts that line at full strength (the buttons fade until you point at the row).
  */
@@ -256,7 +256,7 @@ function Row({
       {/* The status drops under the name when the column can't fit both with room for a name. */}
       <Group justify="space-between" wrap="wrap" align="flex-start" gap="sm" style={{ rowGap: 2 }}>
         <div style={{ flex: "1 1 10em", minWidth: 0 }}>{who}</div>
-        <Group gap="xs" wrap="nowrap" style={{ flexShrink: 0 }}>
+        <Group gap="xs" wrap="wrap" style={{ flexShrink: 0, maxWidth: "100%", rowGap: 2 }}>
           {status}
         </Group>
       </Group>
@@ -341,8 +341,9 @@ function OfferLine({ offer, today }: { offer: Offer; today: string }) {
   const { t } = useTranslation("today");
   const overdue = offer.respond_by! < today;
   return (
-    <Group justify="space-between" wrap="nowrap" align="flex-start">
-      <div style={{ minWidth: 0 }}>
+    // The date drops under the offer when the column can't fit both with room for its name.
+    <Group justify="space-between" wrap="wrap" align="flex-start" style={{ rowGap: 2 }}>
+      <div style={{ flex: "1 1 7em", minWidth: 0 }}>
         <Text fw={600} size="sm" truncate="end">
           {headline(offer)}
         </Text>

@@ -131,13 +131,14 @@ the `createI18n` call at the bottom (the app's own one, with `react: true`):
 
 ```ts
 import en from "../locales/en";
+import es from "../locales/es";
 import pl from "../locales/pl";
 import zhCN from "../locales/zh-CN";
 ```
 
 ```ts
   strict: isStrict(env),
-  resources: { "zh-CN": zhCN, pl },
+  resources: { "zh-CN": zhCN, es, pl },
   pseudo: env.DEV,
 ```
 
@@ -212,8 +213,13 @@ export const FORMAT_CHOICES: Readonly<Record<string, readonly FormatChoice[]>> =
 with a hyphen needs quotes (`"pt-BR": "Português (Brasil)"`):
 
 ```ts
-export const LANGUAGES = ["en", "zh-CN", "pl"] as const;
-export const LANGUAGE_NAMES: Record<Language, string> = { en: "English", "zh-CN": "简体中文", pl: "Polski" };
+export const LANGUAGES = ["en", "zh-CN", "es", "pl"] as const;
+export const LANGUAGE_NAMES: Record<Language, string> = {
+  en: "English",
+  "zh-CN": "简体中文",
+  es: "Español",
+  pl: "Polski",
+};
 ```
 
 ## 6. Try it
@@ -252,9 +258,8 @@ request. You can add a language a few areas at a time instead, as a **draft**. A
 to nobody: only the dev server shows it, so people never see it half done. The areas you haven't
 translated yet show in English.
 
-Simplified Chinese came in like this (`frontend/src/locales/zh-CN/`), following a
-[glossary](../i18n/zh-CN.md), and is now switched on. Spanish (`frontend/src/locales/es/`) is coming in the same
-way. To suggest a better translation, open an issue or a pull request.
+Simplified Chinese (`frontend/src/locales/zh-CN/`, [glossary](../i18n/zh-CN.md)) and Spanish
+(`frontend/src/locales/es/`, [glossary](../i18n/es.md)) came in like this, and both are now switched on. To suggest a better translation, open an issue or a pull request.
 
 **Translating with AI agents.** If you use Claude Code, the tools in
 [`scripts/i18n/translate/`](../../scripts/i18n/translate/README.md) do a draft's files one at a time: they make the
@@ -276,7 +281,7 @@ way. Your language needs a glossary first, and the draft set up as in step 3 bel
    exactly the files in the folder, or the checks fail. A draft can start with none at all, its
    `index.ts` just `export default {};`, as Spanish's did: everything then shows in English.
 3. Make step 5's edits, with two differences. In `i18n/index.ts`, put it inside the dev-only part,
-   `resources: { "zh-CN": zhCN, ...(import.meta.env.DEV ? { pl } : {}) }`, so production builds don't carry it. In
+   `resources: { "zh-CN": zhCN, es, ...(import.meta.env.DEV ? { pl } : {}) }`, so production builds don't carry it. In
    `i18n/language.ts`, put the language in `DRAFT_LANGUAGES`, not `LANGUAGES` and
    `LANGUAGE_NAMES`. A code with a hyphen needs quotes:
 
