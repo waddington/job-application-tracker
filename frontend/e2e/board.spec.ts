@@ -360,7 +360,11 @@ test.describe("dragging with the mouse", () => {
     const dialog = page.getByRole("dialog", { name: "Moving to Rejected: any feedback?" });
     await expect(dialog.getByText("Drag Reject at Drag Reject Ltd")).toBeVisible();
     expect(moves).toEqual([]); // nothing saved yet
-    await dialog.getByLabel("What did they say?").fill("  Wanted more Go ✓\nNice take-home.");
+    // The dialog moves the focus into its box as it opens; text typed before that can be dropped.
+    const said = dialog.getByLabel("What did they say?");
+    await expect(said).toBeFocused();
+    await said.fill("  Wanted more Go ✓\nNice take-home.");
+    await expect(said).toHaveValue("  Wanted more Go ✓\nNice take-home.");
     await dialog.getByRole("button", { name: "Move to Rejected" }).click();
     await expect(dialog).toBeHidden();
     await expect(page.getByText("Drag Reject Ltd moved to Rejected")).toBeVisible();
