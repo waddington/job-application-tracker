@@ -243,7 +243,7 @@ corta, sobre todo en botones, columnas del tablero, pestañas y menús.
 | follow up | seguimiento / dar seguimiento | España: *hacer seguimiento*. *Follow up on {{date}}* → *Seguimiento el {{date}}*; *Remind me to follow up* → *Recordarme dar seguimiento*. En el grupo de seguimientos, *due {{date}}* también es *Seguimiento el {{date}}*: es una fecha prevista, no un vencimiento |
 | chase / chased | insistir / insististe | Volver a escribir cuando no responden. *time to chase* → *hora de insistir*; *{{count}} to chase* → *{{count}} por insistir*; *chased on {{date}}* → *insististe el {{date}}* |
 | Needs chasing | Hay que insistir | Filtro y marca; distinto de *seguimiento* |
-| Snooze / Snoozed until | Posponer / Pospuesto hasta | Como Gmail en español |
+| Snooze / Snoozed until | Posponer / Pospuesta hasta | Lo que se pospone es la postulación |
 | Gone quiet / stale | Sin movimiento | |
 | reply to read / Replies to read | respuesta por leer / Respuestas por leer | Marca en listas y tarjetas |
 | They've replied | Te respondieron | |
