@@ -22,8 +22,8 @@ uv run jat --data-dir ~/job-search-data <command> [options]
 
 Other scripts:
 
-- `uv run python scripts/seed_demo.py <new empty folder>`: made-up demo data. Add `--lang zh-CN` for the same
-  demo with Chinese companies, people and notes.
+- `uv run python scripts/seed_demo.py <new empty folder>`: made-up demo data. Add `--lang zh-CN` or `--lang es` for
+  the same demo with Chinese or Spanish companies, people and notes.
 
 ## Updating to a newer version
 

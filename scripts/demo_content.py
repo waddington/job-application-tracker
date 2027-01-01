@@ -1,4 +1,4 @@
-"""The words in the demo data, one table per language; `seed_demo.py` builds the same data from either.
+"""The words in the demo data, one table per language; `seed_demo.py` builds the same data from any of them.
 
 Every name is invented, every address is on example.com and every phone number is a fake one. The keys
 (`contoso`, `alex`, …) are only for the seeding code; the shape of the data (stages, rounds, dates) is in
@@ -268,7 +268,7 @@ ES = {
         "sam": ("Mateo Rivas", "mateo.rivas"),
         "jordan": ("Renata Solís", "renata.solis"),
     },
-    "recruiter_title": "Consultora sénior",
+    "recruiter_title": "Especialista sénior",
     "phone": "+52 00 0000 {n:04d}",
     "detail_labels": ("trabajo", "celular"),
     "apps": {
@@ -298,7 +298,7 @@ ES = {
         "alpine": "Monterrey",
     },
     "rounds": {
-        "screen": "Filtro con la reclutadora",
+        "screen": "Filtro con la agencia",
         "interviewing": "Charla con la gerencia de ingeniería",
         "final": "Final con el CTO",
         "system_design": "Prueba de diseño de sistemas",

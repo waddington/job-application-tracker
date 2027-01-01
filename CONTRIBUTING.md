@@ -38,7 +38,7 @@ git clone https://github.com/waddington/job-application-tracker.git
 cd job-application-tracker
 uv sync
 pnpm --dir frontend install
-uv run python scripts/seed_demo.py /tmp/jat-demo     # made-up demo data (--lang zh-CN: in Chinese)
+uv run python scripts/seed_demo.py /tmp/jat-demo     # made-up demo data (--lang zh-CN: in Chinese, es: in Spanish)
 ```
 
 Run the API with reloading, and the web UI with hot reloading, in two terminals:
@@ -326,7 +326,7 @@ is in [docs/rfc/website-redesign.md](docs/rfc/website-redesign.md).
   anything a user can see or configure, the README's feature table and `llms.txt` for new
   features, and `CHANGELOG.md`.
 - If the change is visible in a README screenshot, retake it with the demo data.
-- `README.zh-CN.md` mirrors `README.md`: change both the same way, with the same sections and images (the
+- `README.zh-CN.md` and `README.es.md` mirror `README.md`: change all three the same way, with the same sections and images (the
   Chinese screenshots are in `docs/screenshots/zh-CN/`; `uv run pytest tests/test_readme_parity.py` checks).
   If you can't write Chinese, change the English only and say so; the maintainer updates the Chinese before
   merging. The [user guide](docs/guide/README.md) is English only.
