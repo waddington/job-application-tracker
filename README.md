@@ -223,7 +223,7 @@ The full plan is in the [product requirements](docs/prd/tracker.md). A one-comma
 
 The app's interface comes in **English**, **Español** (Spanish) and **简体中文** (Simplified Chinese): its pages,
 buttons, messages and dates. It picks your browser's language, and the language menu in the header switches it (your
-choice is remembered). Spanish comes with Latin America's dates and numbers or Spain's. The data you type in stays as you wrote it.
+choice is remembered). Spanish comes with Latin America's number and money formats or Spain's. The data you type in stays as you wrote it.
 
 <img src="docs/screenshots/language-menu.png" alt="The language menu in the header, open: English, 简体中文, More coming soon, and Don't see your language?" width="420">
 
