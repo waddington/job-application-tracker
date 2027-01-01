@@ -28,8 +28,13 @@ Kai, 2026-12-17, unless marked as a judgement call:
   an Opus judge, no screenshots in the PRs, English unchanged by layout fixes unless Kai says yes, and the README, demo
   data, screenshots, website and GitHub listing each on Kai's go after the switch-on. The READMEs already
   say Spanish is coming soon (Kai, 2026-12-25); the switch-on makes that "available".
-- **No pilot gate.** The Chinese pilot checked the process and its token use; the same scripts and workflows run here,
-  so the files run in parallel batches, a few at a time to keep the machine responsive.
+- **No pilot gate.** The Chinese pilot checked the process and its token use, so the files don't wait for one.
+- **One agent at a time** (Kai, 2027-01-01), so the workflows, which start many at once, aren't used. The lead
+  translates each file in context with the glossary, the same scripts check it (keys, placeholders, tags, plurals), and
+  one Opus reviewer reads it against the code. A judgement call: the 17 files go in as a few PRs of several files
+  rather than one each, and screenshots are checked once, in the layout PR.
+- **The go for the later steps** (Kai, 2027-01-01): the switch-on, demo data, website and GitHub listing are merged
+  when ready; the screenshots wait for Kai.
 
 ## What Spanish needs beyond the strings
 
