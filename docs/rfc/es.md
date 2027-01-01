@@ -24,17 +24,17 @@ Kai, 2026-12-17, unless marked as a judgement call:
   browser like the language, so each person sets it once. The alternative, a `config.toml` setting in the data folder,
   was rejected because formats are a display choice like the language itself, which is also per browser.
 - **Everything else as for Chinese:** AI translation with no native-speaker review, a draft until every file is in, no
-  release while it's a draft (the translation PRs; this groundwork changes shared code, so it's a patch), one PR per string file translated in context and reviewed per area by Sonnet and Opus with
-  an Opus judge, no screenshots in the PRs, English unchanged by layout fixes unless Kai says yes, and the README, demo
-  data, screenshots, website and GitHub listing each on Kai's go after the switch-on. The READMEs already
+  release while it's a draft (the translation PRs; this groundwork changes shared code, so it's a patch), no screenshots
+  in the PRs, and English unchanged by layout fixes unless Kai says yes. How it's translated and reviewed, and the go
+  for what follows the switch-on, are the next points. The READMEs already
   say Spanish is coming soon (Kai, 2026-12-25); the switch-on makes that "available".
 - **No pilot gate.** The Chinese pilot checked the process and its token use, so the files don't wait for one.
 - **One agent at a time** (Kai, 2027-01-01), so the workflows, which start many at once, aren't used. The lead
   translates each file in context with the glossary, the same scripts check it (keys, placeholders, tags, plurals), and
   one Opus reviewer reads it against the code. A judgement call: the 17 files go in as a few PRs of several files
   rather than one each, and screenshots are checked once, in the layout PR.
-- **The go for the later steps** (Kai, 2027-01-01): the switch-on, demo data, website and GitHub listing are merged
-  when ready; the screenshots wait for Kai.
+- **The go for the later steps** (Kai, 2027-01-01): the switch-on, demo data, README, website and GitHub
+  listing are merged when ready; the screenshots wait for Kai.
 
 ## What Spanish needs beyond the strings
 
@@ -66,7 +66,7 @@ Kai, 2026-12-17, unless marked as a judgement call:
 | # | Task | What |
 |---|------|------|
 | 1 | `i18n-es-foundation` | This RFC; `es` registered as a draft (dev server only); the glossary; dates, numbers, plurals, money and week start; the two format choices in the language menu. |
-| 2–18 | `i18n-es-<file>` | One per string file, smallest first, several at once: stages (11), files (30), todos (34), calls (59), events (78), documents (81), notes (88), offers (101), timeline (103), common (116), roles (153), today (164), interviews (208), applications (214), people (231), errors (266), insights (323). |
+| 2–18 | `i18n-es-<file>` | The string files, several per PR, one reviewer at a time: stages (11), files (30), todos (34), calls (59), events (78), documents (81), notes (88), offers (101), timeline (103), common (116), roles (153), today (164), interviews (208), applications (214), people (231), errors (266), insights (323). |
 | 19 | `i18n-es-layout` | Clipped or badly wrapped labels, checked on every page at desktop width and 375 px. |
 | 20 | `i18n-es-switch-on` | Minor release: `LANGUAGES`, production builds, a browser test that finds no English left, README and guide. |
-| 21–25 | `i18n-es-demo-data`, `-screenshots`, `-readme`, `-website`, `-listing` | As for Chinese, each on Kai's go. |
+| 21–25 | `i18n-es-demo-data`, `-screenshots`, `-readme`, `-website`, `-listing` | As for Chinese: merged when ready, except the screenshots, which wait for Kai. |

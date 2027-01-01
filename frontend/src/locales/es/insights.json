@@ -81,7 +81,7 @@
     "intro": "Lo que te dijeron al rechazarte, lo más reciente primero, sin importar lo que haya pasado después.",
     "introPeriod": "Lo que te dijeron al rechazarte, en las postulaciones rechazadas en este período, lo más reciente primero.",
     "loadFailed": "No se pudo cargar el feedback del rechazo. Si acabas de actualizar la app, reiníciala.",
-    "none": "Sin feedback de rechazos aún. Cuando muevas una postulación a Rechazada, puedes escribir lo que te dijeron.",
+    "none": "Sin feedback de rechazos aún. Cuando muevas una postulación a “Rechazada”, puedes escribir lo que te dijeron.",
     "noneInPeriod": "Sin feedback de postulaciones rechazadas en este período.",
     "count_one": "{{count}} postulación tiene feedback.",
     "count_many": "{{count}} postulaciones tienen feedback.",
@@ -91,7 +91,7 @@
     "rejectedFrom": "Rechazada desde “{{stage}}” el {{date}}.",
     "addedAt": "Agregada como rechazada el {{date}}.",
     "nowAt": "Ahora está en “{{stage}}”.",
-    "undone": "Se deshizo su paso a Rechazada. Ahora está en “{{stage}}”."
+    "undone": "Se deshizo su paso a “Rechazada”. Ahora está en “{{stage}}”."
   },
   "flow": {
     "title": "A dónde van las postulaciones",
@@ -106,15 +106,15 @@
   },
   "rounds": {
     "toggle": "Mostrar rondas de entrevistas",
-    "hint": "Entrevistas se divide en las rondas a las que llegó cada postulación antes de avanzar: Ronda 1, Ronda 2, etc. Una ronda cuenta cuando ya pasó o está hecha.",
+    "hint": "“Entrevistas” se divide en las rondas a las que llegó cada postulación antes de avanzar: Ronda 1, Ronda 2, etc. Una ronda cuenta cuando ya pasó o está hecha.",
     "olderServer": "Para mostrar las rondas hay que reiniciar la app después de la actualización."
   },
   "whole": {
     "title": "Panorama completo",
-    "intro_one": "{{count}} puesto por la fecha en que se agregó: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
-    "intro_many": "{{count}} puestos por la fecha en que se agregaron: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
-    "intro_other": "{{count}} puestos por la fecha en que se agregaron: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
-    "introLoading": "… por la fecha en que se agregaron: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
+    "intro_one": "{{count}} puesto por la fecha en que se agregó: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una postulación volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
+    "intro_many": "{{count}} puestos por la fecha en que se agregaron: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una postulación volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
+    "intro_other": "{{count}} puestos por la fecha en que se agregaron: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una postulación volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
+    "introLoading": "… por la fecha en que se agregaron: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una postulación volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
     "loadFailed": "No se pudo cargar el panorama completo.",
     "empty": "Aún no hay nada aquí: agrega un puesto o una postulación y aparecerá.",
     "chart_one": "Diagrama de Sankey de {{count}} puesto, desde su origen hasta donde está ahora",
@@ -176,7 +176,7 @@
     "hint": "Pasa el cursor sobre una etapa o un flujo para ver los números.",
     "nodes": {
       "source_recruiter": "A través de un reclutador",
-      "source_referral": "Por un referido",
+      "source_referral": "Por referido",
       "source_found": "Lo encontraste por tu cuenta",
       "deciding": "Decidiendo si postularte",
       "passed": "Decidiste no postularte",
@@ -189,7 +189,7 @@
       "holding_many": "Aún en “{{stage}}”",
       "holding_other": "Aún en “{{stage}}”",
       "round": "Ronda {{round}}",
-      "pitched": "Te lo propusieron",
+      "pitched": "Puestos propuestos",
       "applied": "Postulación enviada",
       "in_progress": "En curso",
       "offer": "Oferta",
@@ -226,10 +226,10 @@
     "intro": "Rondas de las postulaciones agregadas en este período, sin importar cuándo se movieron. Una ronda programada tiene fecha ahora o se ha movido.",
     "loadFailed": "No se pudieron cargar los números de las reprogramaciones.",
     "noneBooked": "Sin rondas programadas en las postulaciones agregadas en este período.",
-    "noneMoved_one": "Tu {{count}} ronda programada no se ha movido.",
+    "noneMoved_one": "Tu única ronda programada no se ha movido.",
     "noneMoved_many": "Ninguna de tus {{count}} rondas programadas se ha movido.",
     "noneMoved_other": "Ninguna de tus {{count}} rondas programadas se ha movido.",
-    "noneMovedInPeriod_one": "La {{count}} ronda programada de las postulaciones agregadas en este período no se ha movido.",
+    "noneMovedInPeriod_one": "La única ronda programada de las postulaciones agregadas en este período no se ha movido.",
     "noneMovedInPeriod_many": "Ninguna de las {{count}} rondas programadas de las postulaciones agregadas en este período se ha movido.",
     "noneMovedInPeriod_other": "Ninguna de las {{count}} rondas programadas de las postulaciones agregadas en este período se ha movido.",
     "moved_one": "De {{count}} ronda programada, $t(insights:rescheduling.movedRounds, {\"count\": {{moved}} }).",
@@ -253,7 +253,7 @@
       "neither": "Por ninguna de las partes",
       "notRecorded": "Sin registrar"
     },
-    "notRecordedHint": "Sin registrar significa que la app no sabe por parte de quién fue: el cambio se hizo en el formulario Editar de la ronda, o antes de que la app lo preguntara.",
+    "notRecordedHint": "“Sin registrar” significa que la app no sabe por parte de quién fue: el cambio se hizo en el formulario Editar de la ronda, o antes de que la app lo preguntara.",
     "listHint_one": "Aquí solo aparecen las empresas y los reclutadores con al menos {{count}} ronda movida, como simples recuentos: con menos podría parecer un patrón sin serlo.",
     "listHint_many": "Aquí solo aparecen las empresas y los reclutadores con al menos {{count}} rondas movidas, como simples recuentos: con menos podría parecer un patrón sin serlo.",
     "listHint_other": "Aquí solo aparecen las empresas y los reclutadores con al menos {{count}} rondas movidas, como simples recuentos: con menos podría parecer un patrón sin serlo.",
@@ -295,7 +295,7 @@
       "waiting_one": "{{count}} llamada espera una nueva fecha: cuenta como movida, pero no como hecha ni programada.",
       "waiting_many": "{{count}} llamadas esperan una nueva fecha: cada una cuenta como movida, pero no como hecha ni programada.",
       "waiting_other": "{{count}} llamadas esperan una nueva fecha: cada una cuenta como movida, pero no como hecha ni programada.",
-      "notRecordedHint": "Sin registrar significa que la app no sabe por parte de quién fue: la fecha se cambió en el formulario Editar de la llamada."
+      "notRecordedHint": "“Sin registrar” significa que la app no sabe por parte de quién fue: la fecha se cambió en el formulario Editar de la llamada."
     },
     "flow": "A dónde van los puestos propuestos",
     "noPitched": "Sin puestos propuestos en este período. En la página de alguien, usa <b>Agregar puestos de esta llamada</b> con cada puesto que mencione.",
@@ -369,11 +369,11 @@
     "toSort_one": "{{count}} archivo de CV que adjuntaste aún no es una versión, así que no se compara aquí. <place>Ordénalo en Documentos</place>.",
     "toSort_many": "{{count}} archivos de CV que adjuntaste aún no son versiones, así que no se comparan aquí. <place>Ordénalos en Documentos</place>.",
     "toSort_other": "{{count}} archivos de CV que adjuntaste aún no son versiones, así que no se comparan aquí. <place>Ordénalos en Documentos</place>.",
-    "intro_one": "Tu {{count}} postulación enviada (por la fecha en que se agregó), según la versión que llevó. <b>Filtro o entrevista</b> es la que hay que mirar: es lo que te abre la puerta.",
+    "intro_one": "Tu única postulación enviada (por la fecha en que se agregó), según la versión que llevó. <b>Filtro o entrevista</b> es la que hay que mirar: es lo que te abre la puerta.",
     "intro_many": "Tus {{count}} postulaciones enviadas (por la fecha en que se agregaron), según la versión que llevó cada una. <b>Filtro o entrevista</b> es la que hay que mirar: es lo que te abre la puerta.",
     "intro_other": "Tus {{count}} postulaciones enviadas (por la fecha en que se agregaron), según la versión que llevó cada una. <b>Filtro o entrevista</b> es la que hay que mirar: es lo que te abre la puerta.",
     "nothing": "Aún no hay nada que comparar. Agrega tus CV en <place>Documentos</place> (una versión nueva cada vez que cambies uno) y luego indica en cada postulación cuál enviaste (en su tarjeta <card>Documentos enviados</card>). Aquí se compararán.",
-    "explain": "<b>Hubo respuesta</b>: cualquier respuesta después de postularte, incluido un rechazo (no cuenta cerrarla por tu cuenta ni marcarla como ghosting; las llamadas y los mensajes registrados cuentan en ambos casos). <b>Filtro o entrevista</b>: pasó de Postulación enviada o tiene una ronda de entrevistas. <b>Confianza</b>: el punto es la tasa de filtro o entrevista, y la barra, dónde está probablemente en realidad (un intervalo del 95%); con pocas postulaciones es ancha. También varían otras cosas (los puestos, el canal, el mercado), así que compara casos parecidos: elige un canal y cambia una sola cosa a la vez.",
+    "explain": "<b>Hubo respuesta</b>: cualquier respuesta después de postularte, incluido un rechazo (no cuenta cerrarla por tu cuenta ni marcarla como ghosting; las llamadas y los mensajes registrados cuentan en ambos casos). <b>Filtro o entrevista</b>: pasó de “Enviada” o tiene una ronda de entrevistas. <b>Confianza</b>: el punto es la tasa de filtro o entrevista, y la barra, dónde está probablemente en realidad (un intervalo del 95%); con pocas postulaciones es ancha. También varían otras cosas (los puestos, el canal, el mercado), así que compara casos parecidos: elige un canal y cambia una sola cosa a la vez.",
     "range": "Probablemente entre {{low}}% y {{high}}% (intervalo del 95%)",
     "rangeShort": "Probablemente entre {{low}}% y {{high}}%",
     "table": {
@@ -419,7 +419,7 @@
   },
   "scorecard": {
     "title": "Resultados por reclutador",
-    "intro": "Para los puestos en los que te presentó cada reclutador. La primera novedad es el tiempo mediano desde que agregas una postulación hasta la primera llamada, correo, mensaje o cambio de etapa.",
+    "intro": "Para los puestos a los que te presentó cada reclutador. La primera novedad es el tiempo mediano desde que agregas una postulación hasta la primera llamada, correo, mensaje o cambio de etapa.",
     "by": "Resultados por",
     "recruiters": "Reclutadores",
     "agencies": "Agencias",

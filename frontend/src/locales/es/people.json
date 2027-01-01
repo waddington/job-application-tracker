@@ -17,11 +17,11 @@
     "waitingDays_one": "Esperando desde hace {{count}} día",
     "waitingDays_many": "Esperando desde hace {{count}} días",
     "waitingDays_other": "Esperando desde hace {{count}} días",
-    "repliedToday": "Respondiste hoy",
-    "repliedYesterday": "Respondiste ayer",
-    "repliedDaysAgo_one": "Respondiste hace {{count}} día",
-    "repliedDaysAgo_many": "Respondiste hace {{count}} días",
-    "repliedDaysAgo_other": "Respondiste hace {{count}} días",
+    "repliedToday": "Respondieron hoy",
+    "repliedYesterday": "Respondieron ayer",
+    "repliedDaysAgo_one": "Respondieron hace {{count}} día",
+    "repliedDaysAgo_many": "Respondieron hace {{count}} días",
+    "repliedDaysAgo_other": "Respondieron hace {{count}} días",
     "toReadToday": "Respuesta por leer · hoy",
     "toReadYesterday": "Respuesta por leer · ayer",
     "toReadDaysAgo_one": "Respuesta por leer · hace {{count}} día",
@@ -56,13 +56,13 @@
     "notInterestedDone": "{{name}}: sin interés, ya no aparece en Hoy",
     "closedOn": "{{what}} · {{date}}",
     "notAGhost": "No hubo ghosting",
-    "notAGhostHint": "Solo tardó en responder, o volvió a escribirte: quita Ghosting, sin importar cuándo se marcó",
+    "notAGhostHint": "Solo tardó en responder, o volvió a escribirte: quita la marca “Ghosting”, sin importar cuándo se puso",
     "notAGhostShort": "No hubo ghosting: quitar la marca",
-    "notAGhostDone": "{{name}}: ya no está marcado como ghosting",
-    "removeNotInterested": "Quitar Sin interés",
-    "removeNotInterestedHint": "Quitar la marca Sin interés",
-    "removeNotInterestedDone": "{{name}}: se quitó la marca Sin interés",
-    "takeOff": "Quitar la marca {{what}}: {{name}}"
+    "notAGhostDone": "{{name}}: se quitó la marca “Ghosting”",
+    "removeNotInterested": "Quitar “Sin interés”",
+    "removeNotInterestedHint": "Quitar la marca “Sin interés”",
+    "removeNotInterestedDone": "{{name}}: se quitó la marca “Sin interés”",
+    "takeOff": "Quitar la marca “{{what}}”: {{name}}"
   },
   "marks": {
     "ghosted": "Ghosting",
@@ -107,9 +107,9 @@
     "count_one": "{{count}} persona, de la A a la Z",
     "count_many": "{{count}} personas, de la A a la Z",
     "count_other": "{{count}} personas, de la A a la Z",
-    "countFavourites_one": "{{count}} persona, favoritos primero y luego de la A a la Z",
-    "countFavourites_many": "{{count}} personas, favoritos primero y luego de la A a la Z",
-    "countFavourites_other": "{{count}} personas, favoritos primero y luego de la A a la Z",
+    "countFavourites_one": "{{count}} persona, primero los favoritos y luego de la A a la Z",
+    "countFavourites_many": "{{count}} personas, primero los favoritos y luego de la A a la Z",
+    "countFavourites_other": "{{count}} personas, primero los favoritos y luego de la A a la Z",
     "nameFavourite": "{{name}} (favorito)",
     "nameGhosted": "{{name}} (hizo ghosting)",
     "nameFavouriteGhosted": "{{name}} (favorito) (hizo ghosting)",
@@ -175,7 +175,7 @@
   "merge": {
     "button": "Combinar…",
     "title": "Combinar a alguien con {{name}}",
-    "intro": "¿Dos fichas de la misma persona? Elige la otra: todo lo que tiene pasa a <who/> y luego se elimina.",
+    "intro": "¿Dos fichas de la misma persona? Elige la otra: todo lo que tiene pasa a <who/> y luego esa ficha se elimina.",
     "other": "La otra ficha",
     "choose": "Elige una persona",
     "nobodyFound": "Nadie con ese nombre",
@@ -209,9 +209,9 @@
       "name": "<who/> tiene el mismo nombre."
     },
     "intoThis": "Combinar con esta",
-    "intoThisWho": "Combinar {{who}} con esta ficha",
+    "intoThisWho": "Combinar con esta: {{who}}",
     "notSame": "No es la misma persona",
-    "notSameWho": "{{who}} no es la misma persona",
+    "notSameWho": "No es la misma persona: {{who}}",
     "whoWhere": "{{name}} ({{where}})"
   },
   "places": {
@@ -238,7 +238,7 @@
     "toChase_one": "{{count}} por insistir",
     "toChase_many": "{{count}} por insistir",
     "toChase_other": "{{count}} por insistir",
-    "open": "Abrir {{name}}",
+    "open": "Abrir: {{name}}",
     "footer": "Las <apps>postulaciones</apps> crean las empresas a medida que las agregas."
   },
   "company": {
@@ -255,7 +255,7 @@
     "aboutPlaceholder": "A qué se dedica, su stack, tamaño, cualquier cosa que valga la pena recordar…",
     "rolesEmpty": "Sin puestos aún. Agrega uno que podría interesarte y luego postúlate o descártalo.",
     "people": "Personas",
-    "noPeople": "Nadie aún. Agrega a las personas con las que hablas aquí: reclutadores internos, responsables de contratación, entrevistadores."
+    "noPeople": "Nadie aún. Agrega aquí a las personas con las que hablas: reclutadores internos, responsables de contratación, entrevistadores."
   },
   "agency": {
     "loadFailed": "No se pudo cargar esta agencia.",
