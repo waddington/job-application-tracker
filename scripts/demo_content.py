@@ -245,4 +245,127 @@ ZH_CN = {
     ),
 }
 
-CONTENT = {"en": EN, "zh-CN": ZH_CN}
+# Spanish, as a software engineer job-hunting in Mexico would write it, in the glossary's neutral words
+# (docs/i18n/es.md) so it reads well anywhere. Pay is in MXN a year, as the app stores it.
+ES = {
+    "currency": "MXN",
+    "companies": {
+        "contoso": ("Pagos Jacaranda", "https://jacaranda.example.com"),
+        "fabrikam": ("Nube Cenzontle", "https://cenzontle.example.com"),
+        "tailspin": ("Juegos Trompo", "https://trompo.example.com"),
+        "wideworld": ("Importadora Altamar", "https://altamar.example.com"),
+        "adventure": ("Sendero Alto", "https://senderoalto.example.com"),
+        "litware": ("Tinta Software", "https://tinta.example.com"),
+        "proseware": ("Datos Caudal", "https://caudal.example.com"),
+        "northwind": ("Comercial Viento Norte", "https://vientonorte.example.com"),
+        "coho": ("Huerto Limonar", "https://limonar.example.com"),
+        "alpine": ("Refugio Nevado", "https://nevado.example.com"),
+        "startup": ("Viento Norte Pagos", "https://pagos.vientonorte.example.com"),
+    },
+    "agencies": {"northwind": ("Talento Brújula", "brujula"), "blue": ("Horizonte Selección", "horizonte")},
+    "recruiters": {
+        "alex": ("Lucía Ferrer", "lucia.ferrer"),
+        "sam": ("Mateo Rivas", "mateo.rivas"),
+        "jordan": ("Renata Solís", "renata.solis"),
+    },
+    "recruiter_title": "Consultora sénior",
+    "phone": "+52 00 0000 {n:04d}",
+    "detail_labels": ("trabajo", "celular"),
+    "apps": {
+        "contoso": ("Backend sénior (Python)", ["python", "fintech"]),
+        "fabrikam": ("Ingeniería de plataforma, nivel staff", ["kubernetes"]),
+        "tailspin": ("Gerencia de ingeniería", ["liderazgo"]),
+        "wideworld": ("Desarrollo Python sénior", ["python", "remoto"]),
+        "adventure": ("Backend (Go)", ["go"]),
+        "litware": ("Ingeniería de software sénior", ["python"]),
+        "proseware": ("Ingeniería de plataforma de datos", ["datos"]),
+        "northwind": ("Liderazgo técnico", ["liderazgo"]),
+        "coho": ("Full-stack", ["typescript", "react"]),
+        "coho_direct": ("Full-stack sénior", ["typescript"]),
+        "alpine": ("Ingeniería de confiabilidad (SRE)", ["sre"]),
+    },
+    "locations": {
+        "contoso": "Ciudad de México",
+        "fabrikam": "Guadalajara",
+        "tailspin": "Monterrey",
+        "wideworld": "Remoto",
+        "adventure": "Querétaro",
+        "litware": "Ciudad de México",
+        "proseware": "Guadalajara",
+        "northwind": "Ciudad de México",
+        "coho": "Puebla",
+        "coho_direct": "Puebla",
+        "alpine": "Monterrey",
+    },
+    "rounds": {
+        "screen": "Filtro con la reclutadora",
+        "interviewing": "Charla con la gerencia de ingeniería",
+        "final": "Final con el CTO",
+        "system_design": "Prueba de diseño de sistemas",
+    },
+    "intro_call": "Primera llamada con {name}",
+    "move_reasons": ("Su gerente está de viaje", "Se cruzaba con otra entrevista"),
+    "notes": [
+        (
+            "Llamada con Lucía sobre Pagos Jacaranda",
+            "## Puesto\n\n- Plataforma de pagos, **Python + Kafka**\n- Híbrido, 2 días en Ciudad de México\n\n"
+            "## Dinero\n\n| | |\n|---|---|\n| Salario mensual | $85,000 a $95,000 |\n| Aguinaldo | 30 días |\n\n"
+            "- [ ] Enviar el CV actualizado\n- [x] Confirmar disponibilidad\n",
+        ),
+        (
+            "Plan de búsqueda",
+            "Enfocarme en puestos de **fintech** y de **plataforma**.\n\n"
+            "1. Cinco postulaciones por semana\n2. Insistir a los 7 días\n",
+        ),
+    ],
+    "offer_permanent": dict(
+        salary=1_140_000,
+        bonus=114_000,
+        equity="Opciones sobre acciones, a 4 años",
+        equity_value=60_000,
+        holiday_days=20,
+        benefits="Seguro de gastos médicos mayores, vales de despensa, $20,000 al año para cursos",
+    ),
+    "offer_contract": dict(day_rate=5_500),
+    "offer_declined": dict(salary=960_000, holiday_days=12, notes="Cinco días a la semana en la oficina"),
+    "offer_withdrawn": dict(salary=1_260_000),
+    "catch_up": (
+        "Cómo está el mercado",
+        "El mercado de contratos se está moviendo. Tres puestos para ver: **Nube Cenzontle**, **Datos Caudal** "
+        "y una startup de pagos.",
+    ),
+    "role_contract": dict(
+        title="Ingeniería de plataforma (contrato)", employment_type="contract", day_rate=5_800, currency="MXN"
+    ),
+    "role_founding": dict(title="Backend, equipo fundador", salary_min=1_000_000, salary_max=1_300_000, currency="MXN"),
+    "role_passed": dict(title="Ingeniería de datos", decision_reason="Casi todo es BI, no es lo que busco"),
+    "role_sre": dict(title="SRE por contrato", decision_reason="Cinco días a la semana en la oficina del cliente"),
+    "role_frontend": dict(title="Frontend sénior"),
+    "earlier_catch_up": ("Primera charla", "Nos presentamos y le envié mi CV."),
+    "new_year": ("Puestos para el año nuevo", "- Tarifas diarias para puestos de plataforma\n- ¿Algo 100% remoto?"),
+    "sam_call": "Puestos por contrato",
+    "jordan_call": "Primera llamada",
+    "feedback_call": "Feedback de la final",
+    "todos": (
+        "Me escribieron por LinkedIn: responder",
+        "Ver qué hace exactamente Viento Norte Pagos: ¿me gusta el producto?",
+        "Preguntar quiénes están en el equipo de plataforma",
+        "Actualizar mi portafolio",
+    ),
+    "cv": ("CV de backend", "v2", "v3 (logros primero)", "Empieza por los resultados"),
+    "letter": ("Carta de presentación corta", "sencilla"),
+    "portfolio": "Portafolio",
+    "files": {
+        "cv": ("CV 2026.pdf", "CV"),
+        "jd": ("Descripción del puesto.pdf", "Job description"),
+        "rates": ("Tarifas por contrato.pdf", "Rates"),
+    },
+    "links": (
+        ("https://careers.jacaranda.example.com/jobs/1234", "Anuncio del puesto"),
+        ("https://pagos.vientonorte.example.com/careers", None),
+        ("https://jacaranda.example.com/engineering", "Blog de ingeniería"),
+        ("https://brujula.example.com/team/lucia-ferrer", "Perfil"),
+    ),
+}
+
+CONTENT = {"en": EN, "es": ES, "zh-CN": ZH_CN}
