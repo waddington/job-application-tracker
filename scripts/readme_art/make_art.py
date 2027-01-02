@@ -3,7 +3,8 @@
     uv run --with 'fonttools[woff]' --with uharfbuzz python scripts/readme_art/make_art.py [--lang es]
 
 Writes docs/screenshots/readme-hero.svg, readme-stages.svg and readme-data.svg, and their twins under
-docs/screenshots/es/, docs/screenshots/ru/ and docs/screenshots/zh-CN/ (where tests/test_readme_parity.py looks for them).
+docs/screenshots/es/, docs/screenshots/ru/ and docs/screenshots/zh-CN/ (where tests/test_readme_parity.py
+looks for them).
 --lang builds one language only; only Chinese needs the Noto fonts below.
 
 - Original art in the website's palette (docs/rfc/website-redesign.md). Light only.
@@ -140,7 +141,7 @@ WORDS = {
         remote="Приватный репозиторий",
         optional="только если захотите",
         local="всё на вашем компьютере",
-        alt_hero="Job Application Tracker: весь поиск работы в одном трекере. Рекрутер предложила вакансию, "
+        alt_hero="Job Application Tracker: весь поиск работы в одном трекере. Рекрутер предложил вакансию, "
         "вы откликнулись, собеседование назначено. Отклики, рекрутеры и собеседования на вашем компьютере. "
         "Без ИИ. Без облака. Без аккаунта. Без слежки.",
         alt_stages="Как движется отклик: Интересно, Отклик отправлен, Скрининг, Собеседования, Финал, Оффер, Оффер "

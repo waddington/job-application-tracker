@@ -27,7 +27,7 @@ test.describe("a browser set to Russian", () => {
       await expect(last.first()).toBeVisible();
       const over = await last.evaluateAll((buttons) =>
         buttons.map((b) => {
-          const card = b.closest("main li, main .mantine-Paper-root, main .mantine-Card-root")!;
+          const card = b.closest(".mantine-Stack-root")!; // the grey tile
           return Math.round(b.getBoundingClientRect().right - card.getBoundingClientRect().right);
         }),
       );

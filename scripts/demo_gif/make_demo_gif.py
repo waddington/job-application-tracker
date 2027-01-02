@@ -6,7 +6,8 @@ Needs google-chrome (headless) and ImageMagick's `convert`. Each frame is scene.
 by Chrome; the scenes are the screenshots in docs/screenshots (fictional demo data only), so
 retake those first when the app changes. Edit SCENES in scene.html to change the tour.
 --lang zh-CN builds docs/screenshots/zh-CN/demo.gif from the Chinese screenshots there, with
-the Chinese captions (ZH and TEXT in scene.html); --lang es the same in Spanish (ES and TEXT), --lang ru in Russian (RU and TEXT).
+the Chinese captions (ZH and TEXT in scene.html); --lang es the same in Spanish (ES and TEXT),
+--lang ru in Russian (RU and TEXT).
 """
 
 from __future__ import annotations
