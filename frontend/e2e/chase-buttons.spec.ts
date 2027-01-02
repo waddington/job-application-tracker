@@ -21,7 +21,7 @@ const cut = (page: Page) =>
 
 const LANGUAGES = {
   "en-GB": /^Not interested/,
-  "es-MX": /^No me interesa/,
+  "es-MX": /^Sin interés/,
   "ru-RU": /^Неинтересно/,
   "zh-CN": /^不感兴趣/,
 };
