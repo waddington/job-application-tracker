@@ -5,6 +5,11 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.29.3 (2027-01-02)
+
+- Russian: the buttons for someone you're waiting on no longer run off their card on Today, and the timeline's period and the applications list's "Активность" heading fit their space (#PRNUM).
+- The Russian README has Russian pictures and its own demo GIF, and the picture of the language menu shows Russian (#PRNUM).
+
 ## 1.29.2 (2027-01-02)
 
 - The website says the app is in Russian too, and links the Russian README (#492).
