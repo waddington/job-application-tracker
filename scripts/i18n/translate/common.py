@@ -75,6 +75,7 @@ def problems(english: dict[str, str], translated: dict[str, str]) -> list[str]:
         in Russian it's also used for 21, 31 and so on. So it may use what _other uses."""
         other = english.get(key.removesuffix("_one") + "_other", "")
         says_number = "{{count}}" in translated[key].replace(" ", "") and "{{count}}" in other.replace(" ", "")
+        says_number = says_number and "{{count}}" not in english[key].replace(" ", "")
         return f"{english[key]} {{{{count}}}}" if key.endswith("_one") and says_number else english[key]
 
     found += [

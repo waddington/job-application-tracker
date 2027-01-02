@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useActivity, type Stats, type Week } from "../api/insightHooks";
 import { i18n } from "../i18n";
 import text from "../text.module.css";
-import { formatDay } from "../utils/format";
+import { formatDay, formatDecimal } from "../utils/format";
 import { joinList } from "../utils/list";
 import { QueryState } from "./QueryState";
 import { stageName } from "../utils/stageName";
@@ -22,7 +22,10 @@ const percent = (x: number) => i18n.t("insights:percent", { percent: Math.round(
 function days(d: number | null | undefined) {
   if (d == null) return "—";
   if (d < 1) return i18n.t("insights:stages.underADay");
-  return i18n.t("insights:stages.days", { count: d, value: d % 1 === 0 ? d : d.toFixed(1) });
+  return i18n.t("insights:stages.days", {
+    count: d,
+    value: d % 1 === 0 ? d : formatDecimal(d, i18n.language, 1),
+  });
 }
 
 /** Per stage: how many got there, how many went on, and how long they usually stayed. */
