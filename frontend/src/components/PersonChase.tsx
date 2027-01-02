@@ -77,7 +77,7 @@ export function PersonChase({ contact, compact }: { contact: Contact; compact?: 
   const { act, pending } = useAct(contact);
   const size = compact ? "compact-xs" : "xs";
   return (
-    <Group gap={4} wrap="nowrap">
+    <Group gap={4} wrap="wrap">
       <Tooltip label={t("chase.chasedHint")}>
         <Button
           size={size}

@@ -87,7 +87,7 @@ function ReplyButtons({
   );
   if (toRead) {
     return (
-      <Group gap={6} wrap="nowrap">
+      <Group gap={6} wrap="wrap">
         {!compact && (
           <Badge color="orange" variant="light" leftSection={<IconMailExclamation size={12} />}>
             {toReadLabel(toRead)}
@@ -109,7 +109,7 @@ function ReplyButtons({
   }
   if (!since) {
     return (
-      <Group gap={6} wrap="nowrap">
+      <Group gap={6} wrap="wrap">
         <Button
           size={size}
           variant="light"
@@ -125,7 +125,7 @@ function ReplyButtons({
     );
   }
   return (
-    <Group gap={6} wrap="nowrap">
+    <Group gap={6} wrap="wrap">
       {!compact && (
         <Badge color="grape" variant="light" leftSection={<IconHourglass size={12} />}>
           {waitingLabel(since)}
