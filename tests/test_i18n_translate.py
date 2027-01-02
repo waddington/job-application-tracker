@@ -198,3 +198,5 @@ def test_a_one_form_can_say_the_number_when_the_other_form_does():
     assert problems(english, russian) == []
     assert problems(english, {**russian, "a_one": "{{count}} отклик"})
     assert problems({"b_one": "One", "b_other": "Several"}, {"b_one": "{{count}}", "b_other": "Много"})
+    counted = {"c_one": "{{count}} day", "c_other": "{{count}} days"}
+    assert problems(counted, {"c_one": "{{count}} {{count}} день", "c_other": "{{count}} дня"})

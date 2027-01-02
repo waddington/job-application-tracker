@@ -8,10 +8,14 @@ import {
   formatDateLocal,
   formatDateTimeLocal,
   formatDay,
+  formatDecimal,
   formatMoney,
   formatNumber,
   formatShortWeekday,
+  moneyBox,
+  percentBox,
   type DatePattern,
+  wholeAmount,
   withCurrency,
 } from "./format";
 import { formatDate, formatDateTime } from "./time";
@@ -240,5 +244,49 @@ describe("Russian (docs/rfc/ru.md)", () => {
 
   it("starts the week on Monday", () => {
     expect(firstDayOfWeek("ru")).toBe(1);
+  });
+});
+
+describe("number boxes and decimals", () => {
+  afterEach(() => localStorage.clear());
+
+  it("a money box is grouped the language's way", () => {
+    const shown = (lang: string) => [moneyBox(lang).thousandSeparator, moneyBox(lang).decimalSeparator];
+    for (const lang of ["en", "en-XA", "zh-CN", "es"]) expect(shown(lang), lang).toEqual([",", "."]);
+    expect(shown("ru")).toEqual(["\u00a0", ","]);
+    saveFormats("es-ES");
+    expect(shown("es")).toEqual([".", ","]);
+  });
+
+  it("a mark with three or more digits after it is a thousands mark; any other decimal is left alone", () => {
+    for (const [held, amount] of [
+      ["85.000", 85000],
+      [85.123, 85123],
+      ["1250.000", 1250000],
+      ["1.000000", 1000000],
+      ["85.0000", 850000],
+      ["085.000", 85000],
+      [85000, 85000],
+      ["85000.50", "85000.50"],
+      ["85.00", "85.00"],
+      ["0.500", "0.500"],
+      ["", ""],
+    ] as const)
+      expect(wholeAmount(held), String(held)).toBe(amount);
+  });
+
+  it("a percentage box takes a point or a comma, and shows the language's", () => {
+    expect(percentBox("en")).toEqual({ decimalSeparator: ".", allowedDecimalSeparators: [".", ","] });
+    expect(percentBox("ru").decimalSeparator).toBe(",");
+  });
+
+  it("writes a decimal as toFixed does, with the language's mark", () => {
+    for (const n of [1.45, 2.25, 1234.56, 0.05]) expect(formatDecimal(n, "en", 1)).toBe(n.toFixed(1));
+    expect(formatDecimal(2.5, "ru", 1)).toBe("2,5");
+    expect(formatDecimal(5.5, "ru")).toBe("5,5");
+    expect(formatDecimal(6, "en")).toBe("6");
+    expect(formatDecimal(2.5, "es", 1)).toBe("2.5");
+    saveFormats("es-ES");
+    expect(formatDecimal(0.045, "es", 3)).toBe("0,045");
   });
 });

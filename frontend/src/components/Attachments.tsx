@@ -31,6 +31,7 @@ import {
 } from "../api/attachmentHooks";
 import { i18n } from "../i18n";
 import text from "../text.module.css";
+import { formatDecimal } from "../utils/format";
 import { formatDate, formatDateTime } from "../utils/time";
 import { bothQueries, QueryState, type QueryLike } from "./QueryState";
 
@@ -49,7 +50,7 @@ function AttachmentIcon({ att }: { att: AttachmentItem }) {
 export function humanSize(bytes: number): string {
   if (bytes < 1024) return i18n.t("files:size.bytes", { size: bytes });
   if (bytes < 1024 * 1024) return i18n.t("files:size.kb", { size: Math.round(bytes / 1024) });
-  return i18n.t("files:size.mb", { size: (bytes / (1024 * 1024)).toFixed(1) });
+  return i18n.t("files:size.mb", { size: formatDecimal(bytes / (1024 * 1024), i18n.language, 1) });
 }
 
 interface EmailMeta {

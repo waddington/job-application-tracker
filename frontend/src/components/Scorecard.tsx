@@ -8,6 +8,7 @@ import { TableSkeleton } from "./PageSkeleton";
 import { Loading } from "./QueryState";
 import { useScorecard, type Score } from "../api/insightHooks";
 import { i18n } from "../i18n";
+import { formatDecimal } from "../utils/format";
 import { ago } from "../utils/time";
 
 type View = "recruiters" | "agencies";
@@ -21,7 +22,7 @@ export function daysText(days: number | null | undefined) {
   if (days < 1) return i18n.t("insights:scorecard.sameDay");
   return i18n.t("insights:scorecard.days", {
     count: days,
-    value: days % 1 === 0 ? days : days.toFixed(1),
+    value: days % 1 === 0 ? days : formatDecimal(days, i18n.language, 1),
   });
 }
 
