@@ -180,7 +180,7 @@ PR.** PRs that only touch internal files (`CLAUDE.md`, `.claude/settings.json`,
 
 ## Languages: keep them in step
 - **A PR that adds or changes UI text adds or updates every switched-on language's text in the same
-  PR** (`LANGUAGES` in `frontend/src/i18n/language.ts`: zh-CN and es today, in `frontend/src/locales/<code>/`),
+  PR** (`LANGUAGES` in `frontend/src/i18n/language.ts`: zh-CN, es and ru today, in `frontend/src/locales/<code>/`),
   translated in context (read where the key shows) and following its glossary, `docs/i18n/<code>.md`. The
   catalog test fails on a missing or extra key, but not on changed English under the same key: retranslate
   that line too.

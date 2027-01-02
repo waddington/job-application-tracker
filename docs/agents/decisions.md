@@ -131,7 +131,8 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
   is "Отклик отправлен", kept whole like Spanish. The 17 files go in as a stack of four PRs (the alternative: one
   each, which Kai first asked for, before the files were translated side by side). Two of the judges' wordings weren't
   taken: a role's empty files box keeps "материалы от рекрутера" (theirs: "бриф"), and a mark with no details on the
-  timeline is "Отмечено вручную".
+  timeline is "Отмечено вручную". The layout check went in with the switch-on, as for Spanish. The
+  switch-on doesn't wait for a role's rounded pay to follow the language (it reads "80k", as in Spanish today).
 - The app's name, Job Application Tracker, stays English in every language, Chinese included (Kai, 2026-12-17):
   the tab title, the sidebar and the README; text that only describes it ("the tracker") is translated. Retaking the
   Chinese screenshots, the demo GIF and the website's Chinese hero is its own task, `i18n-zh-cn-screenshots-name`, after

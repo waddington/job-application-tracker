@@ -4,7 +4,7 @@
 
 # 🎯 Job Application Tracker
 
-[English](README.md) · [简体中文](README.zh-CN.md) · Español · Русский (próximamente)
+[English](README.md) · [简体中文](README.zh-CN.md) · Español · Русский
 
 **Lleva el control de tus postulaciones de trabajo en tu propio equipo. Hecho para quienes desarrollan software.<br>
 Sin IA. Sin nube. Sin cuenta. Sin rastreo.**
@@ -173,7 +173,7 @@ Versión 1.0: lista y en uso diario en una búsqueda de trabajo real. Consulta l
 - 📊 **Análisis:** a dónde va tu búsqueda, qué CV funciona y qué reclutadores cumplen.
 - 💷 **Ofertas:** salarios y tarifas diarias lado a lado, con lo que vale cada una al año.
 - 🔒 **Privado y con respaldo:** tu propia carpeta, instantáneas en git y un zip en un clic.
-- 🌐 **En tu idioma:** español, inglés y 简体中文.
+- 🌐 **En tu idioma:** español, inglés, Русский y 简体中文.
 
 <details>
 <summary><b>Todas las funciones</b>, en detalle</summary>
@@ -208,7 +208,7 @@ Versión 1.0: lista y en uso diario en una búsqueda de trabajo real. Consulta l
 | 🏅 | **Resultados por reclutador**: puestos enviados, tasa de entrevistas, cómo terminaron, tiempo hasta la primera novedad y último contacto, por reclutador y por agencia |
 | 💷 | **Comparación de ofertas**: salario, bono, acciones, pensión y vacaciones, o tarifa diaria, IR35 y duración en los contratos, lado a lado y con su valor anual; las respuestas pendientes se ven en Hoy |
 | 🔎 | **Búsqueda en todo**: un solo cuadro (presiona <kbd>/</kbd>) encuentra postulaciones, personas con sus correos y teléfonos, conclusiones de entrevistas, llamadas y reuniones, ofertas, entradas de la cronología, notas en Markdown, CV, archivos, correos y enlaces |
-| 🌐 | **Úsala en tu idioma**: español, inglés y 简体中文 (chino simplificado), desde el menú de idioma o según el idioma de tu navegador, con fechas y números a la manera local; tus propios datos quedan como los escribiste (consulta [Idiomas](#-idiomas)) |
+| 🌐 | **Úsala en tu idioma**: español, inglés, Русский (ruso) y 简体中文 (chino simplificado), desde el menú de idioma o según el idioma de tu navegador, con fechas y números a la manera local; tus propios datos quedan como los escribiste (consulta [Idiomas](#-idiomas)) |
 | 💾 | **Copias de seguridad incluidas**: instantáneas automáticas en git de tu carpeta privada de datos, exportación legible en JSON Lines, un zip de todo en un clic (o `jat archive`) y restauración con un solo comando |
 
 </details>
@@ -218,14 +218,14 @@ con un solo comando.
 
 ## 🌐 Idiomas
 
-La interfaz de la app está en **español**, **inglés** y **简体中文** (chino simplificado): sus páginas, botones, mensajes
-y fechas. Usa el idioma de tu navegador, y el menú de idioma del encabezado lo cambia (recuerda lo que eliges). En
+La interfaz de la app está en **español**, **inglés**, **Русский** (ruso) y **简体中文** (chino simplificado): sus
+páginas, botones, mensajes y fechas. Usa el idioma de tu navegador, y el menú de idioma del encabezado lo cambia (recuerda lo que eliges). En
 español puedes elegir entre los formatos de números y montos de Latinoamérica y los de España. Los datos que escribes
 quedan tal como los escribiste.
 
 <img src="docs/screenshots/language-menu.png" alt="El menú de idioma del encabezado, abierto, con los idiomas de la app y un enlace para agregar otro" width="420">
 
-**El ruso (Русский) es el siguiente**, y vendrán más. Las traducciones están hechas con IA, así que si algo suena mal en
+**Hay más idiomas en camino.** Las traducciones están hechas con IA, así que si algo suena mal en
 tu idioma, [abre un issue](https://github.com/waddington/job-application-tracker/issues) o un pull request. Para agregar
 un idioma, consulta [cómo agregar un idioma](docs/guide/adding-a-language.md) (en inglés).
 

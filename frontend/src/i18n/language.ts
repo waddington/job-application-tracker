@@ -3,13 +3,14 @@
 // including the pseudo-language.
 
 /** Languages the app ships. A language moves here from DRAFT_LANGUAGES when every namespace is translated. */
-export const LANGUAGES = ["en", "zh-CN", "es"] as const;
+export const LANGUAGES = ["en", "zh-CN", "es", "ru"] as const;
 export type Language = (typeof LANGUAGES)[number];
 /** Each language's name in itself, as the switch lists it: never translated. */
 export const LANGUAGE_NAMES: Record<Language, string> = {
   en: "English",
   "zh-CN": "简体中文",
   es: "Español",
+  ru: "Русский",
 };
 /**
  * Languages still being translated, by code, each with its name in itself. A draft is offered to
@@ -18,7 +19,7 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
  * English. Move it to LANGUAGES when every namespace is translated (catalog.test.ts checks this;
  * docs/guide/adding-a-language.md "Translating in parts").
  */
-export const DRAFT_LANGUAGES: Readonly<Record<string, string>> = { ru: "Русский" };
+export const DRAFT_LANGUAGES: Readonly<Record<string, string>> = {};
 export const FALLBACK: Language = "en";
 /** The guide the switch links to. A test checks the file is there, so don't move it without this. */
 export const ADD_LANGUAGE_GUIDE =
