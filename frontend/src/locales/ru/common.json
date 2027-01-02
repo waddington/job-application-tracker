@@ -1,0 +1,152 @@
+{
+  "app": {
+    "name": "Job Application Tracker",
+    "homeLabel": "Job Application Tracker: Сегодня"
+  },
+  "header": {
+    "search": "Поиск по всему",
+    "help": "Как это работает",
+    "newApplication": "Добавить отклик"
+  },
+  "nav": {
+    "label": "Основная навигация",
+    "more": "Ещё",
+    "placeholder": {
+      "comingSoon": "Скоро",
+      "roadmapTask": "Задача из плана разработки: <task/>"
+    },
+    "groups": {
+      "today": "Сегодня",
+      "applications": "Ваши отклики",
+      "people": "Люди и компании",
+      "files": "Файлы и заметки",
+      "review": "Обзор"
+    },
+    "items": {
+      "today": "Сегодня",
+      "roles": "Вакансии",
+      "applications": "Отклики",
+      "recruiters": "Рекрутеры",
+      "companies": "Компании",
+      "interviews": "Собеседования",
+      "offers": "Офферы",
+      "documents": "Документы",
+      "notes": "Заметки",
+      "insights": "Аналитика",
+      "timeline": "Хронология"
+    }
+  },
+  "language": {
+    "label": "Язык",
+    "current": "Язык: {{name}}",
+    "comingSoon": "Скоро появятся другие",
+    "pseudo": "Псевдоязык (для разработки)",
+    "draft": "{{name}} (черновик)",
+    "addYours": "Нет вашего языка?",
+    "addYoursLabel": "Нет вашего языка? Откроется руководство на GitHub в новой вкладке."
+  },
+  "theme": {
+    "toDark": "Включить тёмную тему",
+    "toLight": "Включить светлую тему"
+  },
+  "footer": {
+    "localFirst": "Данные хранятся на вашем компьютере и никуда не отправляются",
+    "backup": "Скачать резервную копию",
+    "backupHint": "Всё в одном zip-архиве: ваши данные, заметки и файлы. Распакуйте его и выполните `jat init` для распакованной папки (команда всё восстановит)."
+  },
+  "api": {
+    "connecting": "Подключение…",
+    "connectingHint": "Проверка локального API",
+    "offline": "API недоступен",
+    "offlineHint": "Запустите его командой `uv run jat serve`",
+    "connected": "Подключено",
+    "detailsBackups": "v{{version}} · schema {{schema}} · снимки включены",
+    "detailsNoGit": "v{{version}} · schema {{schema}} · папка данных не является репозиторием git"
+  },
+  "version": {
+    "short": "v{{version}}",
+    "linkLabel": "v{{version}}: список изменений на GitHub (откроется в новой вкладке).",
+    "serverOlder": "Версия сервера: v{{server}}, версия страницы: v{{page}}. Чтобы обновить трекер, перезапустите его.",
+    "pageOlder": "Версия сервера: v{{server}}, версия страницы: v{{page}}. Чтобы перейти на новую версию, перезагрузите страницу."
+  },
+  "time": {
+    "today": "сегодня",
+    "yesterday": "вчера",
+    "tomorrow": "завтра",
+    "daysAgo_one": "{{count}} день назад",
+    "daysAgo_few": "{{count}} дня назад",
+    "daysAgo_many": "{{count}} дней назад",
+    "daysAgo_other": "{{count}} дня назад",
+    "weeksAgo_one": "{{count}} неделю назад",
+    "weeksAgo_few": "{{count}} недели назад",
+    "weeksAgo_many": "{{count}} недель назад",
+    "weeksAgo_other": "{{count}} недели назад",
+    "monthsAgo_one": "{{count}} месяц назад",
+    "monthsAgo_few": "{{count}} месяца назад",
+    "monthsAgo_many": "{{count}} месяцев назад",
+    "monthsAgo_other": "{{count}} месяца назад",
+    "inDays_one": "через {{count}} день",
+    "inDays_few": "через {{count}} дня",
+    "inDays_many": "через {{count}} дней",
+    "inDays_other": "через {{count}} дня",
+    "inWeeks_one": "через {{count}} неделю",
+    "inWeeks_few": "через {{count}} недели",
+    "inWeeks_many": "через {{count}} недель",
+    "inWeeks_other": "через {{count}} недели",
+    "inMonths_one": "через {{count}} месяц",
+    "inMonths_few": "через {{count}} месяца",
+    "inMonths_many": "через {{count}} месяцев",
+    "inMonths_other": "через {{count}} месяца",
+    "dueToday": "срок сегодня",
+    "overdueBy_one": "просрочено на {{count}} день",
+    "overdueBy_few": "просрочено на {{count}} дня",
+    "overdueBy_many": "просрочено на {{count}} дней",
+    "overdueBy_other": "просрочено на {{count}} дня",
+    "sinceToday": "с сегодняшнего дня",
+    "forDays_one": "уже {{count}} день",
+    "forDays_few": "уже {{count}} дня",
+    "forDays_many": "уже {{count}} дней",
+    "forDays_other": "уже {{count}} дня"
+  },
+  "notFound": {
+    "title": "Страница не найдена",
+    "body": "По этому адресу ничего нет.",
+    "back": "Вернуться на «Сегодня»"
+  },
+  "actions": {
+    "cancel": "Отмена",
+    "save": "Сохранить",
+    "delete": "Удалить",
+    "deleteNamed": "Удалить: {{name}}",
+    "undo": "Отменить"
+  },
+  "load": {
+    "failed": "Не удалось загрузить данные.",
+    "retry": "Повторить"
+  },
+  "editName": {
+    "name": "Название",
+    "website": "Сайт",
+    "websitePlaceholder": "https://…",
+    "needsName": "Укажите название",
+    "websiteExample": "Например, https://contoso.example.com"
+  },
+  "select": {
+    "add": "+ Добавить «{{name}}»"
+  },
+  "duplicates": {
+    "roleAt": "{{company}} · {{role}}",
+    "via": "через: {{name}}",
+    "viaRecruiter": "через рекрутера",
+    "byReferral": "по рекомендации",
+    "directly": "напрямую",
+    "howOn": "{{how}}, {{date}}",
+    "now": "сейчас: {{stage}}",
+    "archived": "в архиве",
+    "similarTitle": "похожая должность",
+    "separator": " · "
+  },
+  "recruiterLine": "<line/> · <person/>",
+  "listSeparator": ", ",
+  "twoSentences": "{{first}} {{second}}"
+}
