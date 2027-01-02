@@ -351,7 +351,11 @@ def unsend_document(app_id: str, link_id: str, session: SessionDep):
 
 
 # Files that look like a CV: by name, or the same file in two or more places.
-CV_NAME = re.compile(r"(?<![a-z])(cv|resume|résumé|curriculum)(?![a-z])", re.IGNORECASE)
+# The words are those people use in the app's languages, whichever one it's shown in.
+CV_NAME = re.compile(
+    r"(?<![a-zа-яё])(cv|resume|résumé|curr[ií]cul(um|o)|hoja[ _-]+de[ _-]+vida|резюме)(?![a-zа-яё])|简历",
+    re.IGNORECASE,
+)
 CV_TYPES = frozenset(
     {
         "application/pdf",

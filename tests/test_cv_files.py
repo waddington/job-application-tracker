@@ -90,9 +90,22 @@ def test_adopting_needs_a_document_and_a_known_file(client, seeded):
         ("CV2026.pdf", True),
         ("my cv.pdf", True),
         ("Résumé.pdf", True),
+        ("Currículum 2026.pdf", True),
+        ("CURRÍCULUM.pdf", True),
+        ("Curri\u0301culum.pdf", True),  # the accent as its own character, as macOS can write it
+        ("Currículo_Ana.pdf", True),
+        ("Hoja de vida.pdf", True),
+        ("hoja_de_vida_2026.pdf", True),
+        ("Резюме 2026.pdf", True),
+        ("резюме_бэкенд.pdf", True),
+        ("简历 2026.pdf", True),
+        ("我的简历.pdf", True),
         ("xcv-notes.pdf", False),
         ("Job description.pdf", False),
         ("Recovery plan.pdf", False),
+        ("Hoja de ruta.pdf", False),
+        ("Описание вакансии.pdf", False),
+        ("职位描述.pdf", False),
     ],
 )
 def test_names_that_look_like_a_cv(name, looks):
