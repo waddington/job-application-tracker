@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.29.4 (2027-01-02)
+
+- Fixed: on a phone, the buttons for someone you're waiting on were cut short on their page and ran off their card on Today. They now go onto a second line (#489).
+
 ## 1.29.3 (2027-01-02)
 
 - Russian: the buttons for someone you're waiting on no longer run off their card on Today, and the timeline's period and the applications list's "Активность" heading fit their space (#493).
