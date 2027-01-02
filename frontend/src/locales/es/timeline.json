@@ -1,6 +1,6 @@
 {
   "title": "Cronología",
-  "description": "Todo lo que pasó: llamadas, puestos propuestos, postulaciones, entrevistas y ofertas. Carriles muestra una fila por puesto, desde que te lo propusieron hasta el resultado.",
+  "description": "Todo lo que pasó: llamadas, puestos propuestos, postulaciones, entrevistas y ofertas. En “Carriles” hay una fila por puesto, de la propuesta al resultado.",
   "views": {
     "label": "Vista",
     "list": "Lista",
@@ -15,7 +15,7 @@
   },
   "about": {
     "label": "Sobre",
-    "placeholder": "Cualquier persona o tema",
+    "placeholder": "Cualquier persona o empresa",
     "companies": "Empresas",
     "agencies": "Agencias",
     "people": "Personas"
@@ -65,7 +65,7 @@
     },
     "added": {
       "label": "Empresas, agencias y personas agregadas",
-      "one": "Alta"
+      "one": "Agregado"
     },
     "other": {
       "label": "Otros",
@@ -107,7 +107,7 @@
     "note": "Nota: {{note}}"
   },
   "allDay": "Todo el día",
-  "dateTime": "{{date}} {{time}}",
+  "dateTime": "{{date}}, {{time}}",
   "day": {
     "today": "Hoy · {{date}}",
     "yesterday": "Ayer · {{date}}",
@@ -142,7 +142,7 @@
     "showAll_one": "Mostrar la única fila",
     "showAll_many": "Mostrar las {{count}} filas",
     "showAll_other": "Mostrar las {{count}} filas",
-    "legend": "Los puntos huecos son lo que está por venir; la línea discontinua es el momento actual."
+    "legend": "Los puntos huecos son lo que está por venir; la línea discontinua marca el momento actual."
   },
   "empty": {
     "nothingTicked": "Marca al menos un tipo de actividad para mostrar.",
