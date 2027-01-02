@@ -16,6 +16,24 @@ test.describe("a browser set to Russian", () => {
   test("every page is in Russian, with no English of the app's own left", async ({ page, request }) => {
     expect(await englishLeft(page, request, "ru")).toEqual({});
   });
+
+  for (const width of [1600, 1280, 375]) {
+    test(`the buttons for someone you're waiting on stay inside their card, ${width} px wide`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 1100 });
+      await page.goto("/");
+      const last = page.getByRole("button", { name: /неинтересно/i });
+      await expect(last.first()).toBeVisible();
+      const over = await last.evaluateAll((buttons) =>
+        buttons.map((b) => {
+          const card = b.closest("main li, main .mantine-Paper-root, main .mantine-Card-root")!;
+          return Math.round(b.getBoundingClientRect().right - card.getBoundingClientRect().right);
+        }),
+      );
+      expect(Math.max(...over)).toBeLessThanOrEqual(0);
+    });
+  }
 });
 
 test.describe("an English browser", () => {
