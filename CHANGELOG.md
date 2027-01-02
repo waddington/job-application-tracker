@@ -7,7 +7,7 @@ Numbers in brackets are pull requests.
 
 ## 1.29.5 (2027-01-02)
 
-- Fixed: Documents finds attached CV files by their name in every language the app has: "Currículum", "Hoja de vida", "Резюме" and "简历" as well as "CV", "Resume" and "Curriculum" (#PRNUM).
+- Fixed: Documents finds attached CV files by their name in every language the app has: "Currículum", "Hoja de vida", "Резюме" and "简历" as well as "CV", "Resume" and "Curriculum" (#494).
 
 ## 1.29.4 (2027-01-02)
 
