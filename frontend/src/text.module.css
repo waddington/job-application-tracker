@@ -17,8 +17,7 @@
 /*
  * Chinese has no capitals, and capitals turn the Latin words it borrows into shouting
  * ("已获 OFFER" for "已获 Offer"), so these and Mantine's badges, capitals by default, are left
- * as written. With the Russian rule below, the only places a
- * language gets its own CSS here (docs/rfc/zh-cn.md).
+ * as written. Only this and the Russian rule below give a language its own CSS here (docs/rfc/zh-cn.md).
  */
 :lang(zh) .caps,
 :lang(zh) :global(.mantine-Badge-root) {
