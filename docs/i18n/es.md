@@ -79,9 +79,11 @@ viene sea un nombre propio o una etiqueta de la interfaz que empieza con mayúsc
   *Retirada*, *Cerrada*. Los de un puesto concuerdan con **puesto** (masculino): *Descartado*.
 
 **Texto para lectores de pantalla** (claves cuyo comentario dice "read out by screen readers", o que terminan en
-`…Label`). Escríbelo como oraciones completas y naturales con punto final, por ejemplo `"{{card}} movida a
-{{column}}."`. Los nombres de columna (`{{column}}`, `{{title}}`) no van entre comillas en estos textos; en textos
-visibles sí (ver *Comillas*). Las etiquetas de una acción sobre un elemento siguen el patrón "Acción: {{label}}"
+`…Label`). Los anuncios y las instrucciones son oraciones completas y naturales con punto final, por ejemplo
+`"{{card}} movida a {{column}}."`. Los nombres de botones, enlaces y regiones son frases nominales o acciones sin punto
+(*Descartar: {{role}}*), como en inglés. Los nombres de columna (`{{column}}`, `{{title}}`) no van entre comillas en
+estos textos; en textos visibles sí (ver *Comillas*). Las etiquetas de una acción sobre un elemento siguen el patrón
+"Acción: {{label}}"
 (`Más acciones: {{label}}`), no "Acciones de {{label}}", porque `{{label}}` puede ser largo o tener dos puntos.
 Las instrucciones de teclado usan *presiona* (España: *pulsa*): *Presiona Espacio para soltar*.
 
@@ -91,6 +93,8 @@ Las instrucciones de teclado usan *presiona* (España: *pulsa*): *Presiona Espac
 - **Comillas: usa las comillas inglesas tipográficas “…”**, no las latinas «…» ni las rectas "…". Son las habituales
   en las interfaces latinoamericanas, la RAE las admite, y no chocan con las comillas rectas que delimitan los
   textos en el código (no hace falta escapar nada). Las comillas simples ‘…’ solo para una cita dentro de otra.
+  También van entre “…” los nombres de grupos, botones y marcas que se citan en una frase visible (*en “Te toca”*, *como
+  “Sin movimiento”*) y los valores de código (*“http”*). Los nombres de páginas (*Hoy*, *Cronología*) van sin comillas.
 - **Puntos suspensivos:** donde el inglés usa el carácter único "…", usa también "…" (*Mover a…*, *Buscar empresas,
   puestos, reclutadores…*). Sin espacio antes.
 - **Dos puntos:** sin espacio antes y con un espacio después, como en inglés: `"<b>Canal:</b> <route/>"`.
@@ -132,8 +136,9 @@ lleva `{{count}}` (*a day*), puedes escribir *un día* o *1 día*, lo que suene 
 (por ejemplo "12 de oct de 2026", "$85,000" o "85.000 €"). **No agregues "de", nombres de mes, símbolos de moneda
 ni separadores de miles**; traduce solo el texto alrededor. Como las fechas empiezan con un número, usa *el*:
 `"Applied on {{date}}"` → `"Enviada el {{date}}"`, `"Reply by {{date}}"` → `"Responder antes del {{date}}"`. Los
-montos: `"{{rate}} a day"` → `"{{rate}} al día"`, `"{{amount}} a year"` → `"{{amount}} al año"`. El salario se
-registra anual (no se modelan las 14 pagas de España ni el aguinaldo de México); no lo menciones en la interfaz salvo
+montos: no pongas *unos* ni *unas* delante de `{{amount}}`, porque la moneda puede ser femenina (*libras*): "about
+{{amount}}" → *cerca de {{amount}}*. `"{{rate}} a day"` → `"{{rate}} al día"`, `"{{amount}} a year"` →
+`"{{amount}} al año"`. El salario se registra anual (no se modelan las 14 pagas de España ni el aguinaldo de México); no lo menciones en la interfaz salvo
 que el inglés lo haga.
 
 **Tiempo relativo** (`common.time`): *hoy*, *ayer*, *mañana*, *hace {{count}} días*, *en {{count}} días*, *hace
@@ -163,7 +168,9 @@ corta, sobre todo en botones, columnas del tablero, pestañas y menús.
 | application | postulación | La ficha de una búsqueda en una empresa. España: *candidatura*. *New application* → *Agregar postulación*; la página *Applications* → *Postulaciones* |
 | apply / applied (verb) | postularse / te postulaste | España: *presentar candidatura*. *Applied on* (campo) → *Fecha de envío*; *How did you apply?* → *¿Cómo te postulaste?* No uses *aplicar* (anglicismo) |
 | role | puesto | Un puesto en una empresa; puede existir antes de postularse. La página *Roles* → *Puestos*. No *rol* (eso es *As*, abajo) ni *vacante* |
-| job title | nombre del puesto | |
+| job title (of a role or an application) | nombre del puesto | El de un contacto es su *cargo* |
+| job title (of a person) | cargo | El de un reclutador o entrevistador en su empresa o agencia |
+| mobile (phone) | celular | En España, *móvil* |
 | job ad / job ad link | anuncio del puesto / enlace al anuncio | Nunca *oferta de empleo*: *oferta* es la oferta que te hacen (offer) |
 | job description | descripción del puesto | No *JD* |
 | company | empresa | No *compañía* |
@@ -176,12 +183,12 @@ corta, sobre todo en botones, columnas del tablero, pestañas y menús.
 | interviewer | entrevistador | Masculino genérico |
 | referrer | referente | Invariable. En frases: *quien te refirió* |
 | person / people / contact | persona / personas / contacto | Grupo del menú *People and companies* → *Personas y empresas*; *New person* → *Agregar persona*; *Unknown contact* → *Contacto desconocido*; sin empresa: *Empresa desconocida* (no un "?" suelto) |
-| route | canal | Cómo llegó la postulación. *Any route* → *Cualquier canal* |
+| route | canal | Cómo llegó la postulación. *Any route* → *Cualquier canal*. En los filtros estrechos de Postulaciones: *Canal: todos* y *Agencia: todas* |
 | Direct (route label) | Directo | Etiqueta corta de listas y tarjetas (concuerda con *canal*) |
-| Directly / Applied directly | Directamente / Postulación directa | En formularios y frases |
+| Directly / Applied directly | Directamente / Postulación directa | En formularios y frases. *Directly, via <person/> at <company/>* → *Directamente, con <person/>, de <company/>, como contacto* |
 | Through a recruiter / Through an agency | A través de un reclutador / A través de una agencia | *Through <person/> at <agency/>* → *A través de <person/>, de <agency/>* |
 | Recruiter / Agency (route label) | Reclutador / Agencia | Valores del canal en filtros y listas |
-| Referral | Referido | España: *Recomendación*. Usa *Referido* |
+| Referral | Referido | España: *Recomendación*. Usa *Referido* en listas y filtros, y *Por referido* como respuesta a *¿Cómo te postulaste?* |
 | stage | etapa | *All stages* → *Todas las etapas*; *Show closed stages* → *Mostrar etapas cerradas* |
 | closed (stage) | cerrada | Concuerda con *postulación* |
 | active | activa | *Active applications by stage* → *Postulaciones activas por etapa* |
@@ -207,10 +214,10 @@ corta, sobre todo en botones, columnas del tablero, pestañas y menús.
 | a call's notes (its "How did it go?" text) | observaciones | No *notas* (esa es la función de notas en Markdown). *Delete this call and its notes?* → *¿Eliminar esta llamada y sus observaciones?* |
 | Join link / Meeting link | Enlace para unirse / Enlace de la reunión | *link* → *enlace* siempre |
 | booked / not booked yet | programada / sin programar | |
-| Happened / Didn't happen | Se hizo / No se hizo | |
+| Happened / Didn't happen | Se hizo / No se hizo | También el botón *Done* de una ronda en Hoy. El estado de la ronda sigue siendo *Hecha* |
 | Reschedule / Rescheduled | Reprogramar / Reprogramada | |
 | Needs a new time | Falta nueva fecha | |
-| who needed the change: you / they / you both / not down to either of you | Por tu parte / Por la otra parte / Por ambas partes / Por ninguna de las partes | Para reprogramaciones y *Needs a new time*. No *Tú necesitabas…*: suena a reproche |
+| who needed the change: you / they / you both / not down to either of you | Por tu parte / Por la otra parte / Por ambas partes / Por ninguna de las partes | Para reprogramaciones y *Needs a new time*. No *Tú necesitabas…*: suena a reproche. Como opción que elige la persona (*Me*): *Por mi parte*. Dentro de una frase se nombra el cambio: *falta nueva fecha (el cambio fue por tu parte)*, porque *falta nueva fecha (por tu parte)* se lee como que aún la debes; *neither* → *el cambio no se debió a ninguna de las partes* |
 | No figures yet (an offer without pay) | Sin cifras aún | |
 | Set new time (button) | Fijar nueva fecha | Usa la misma expresión cuando otro texto mencione este botón |
 | version label (a version's name, e.g. v3 (fintech)) | nombre de la versión | No *etiqueta* (eso es *tag*). El campo *Version* sigue siendo *Versión* |
@@ -230,7 +237,7 @@ corta, sobre todo en botones, columnas del tablero, pestañas y menús.
 | Length (a contract's or fixed term's) | Duración | En el formulario *Duración (meses)*; el valor *{{count}} meses* |
 | Notes (an offer's own text field) | Observaciones | No *notas* (función de notas en Markdown) |
 | Offers to answer | Ofertas por responder | |
-| Reply by | Plazo para responder | *Reply by {{date}}* → *Responder antes del {{date}}* |
+| Reply by | Plazo para responder | *Reply by {{date}}* → *Responder antes del {{date}}*. *Reply was due {{date}}* → *El plazo venció el {{date}}* |
 | salary / base salary / day rate | salario / salario base / tarifa diaria | *{{rate}} a day* → *{{rate}} al día*; *{{amount}} a year* → *{{amount}} al año*. No *sueldo* (más coloquial) |
 | pay (what a job pays: a salary or a day rate) | remuneración | No *pago* (un pago es una transferencia) |
 | bonus / equity / employer pension / holiday / benefits | bono / acciones / aporte del empleador a la pensión / vacaciones / beneficios | España: *bonus*, *aportación a la pensión*. México: *prestaciones* para *benefits*; usa *beneficios* |
@@ -240,8 +247,8 @@ corta, sobre todo en botones, columnas del tablero, pestañas y menús.
 | IR35 / Outside / Inside | IR35 / Fuera de IR35 / Dentro de IR35 | Norma fiscal británica: no se traduce. Bajo una etiqueta que ya dice IR35, solo *Fuera / Dentro / Desconocido*. La opción *Not sure* → *No lo sé* (no *No estoy seguro*, que marca género) |
 | Remote / Hybrid / In office | Remoto / Híbrido / Presencial | En minúscula donde el inglés va en minúscula (`line.workModes`) |
 | track | llevar el control | Registrar la búsqueda. No *seguimiento* (eso es *follow up*) |
-| follow up | seguimiento / dar seguimiento | España: *hacer seguimiento*. *Follow up on {{date}}* → *Seguimiento el {{date}}*; *Remind me to follow up* → *Recordarme dar seguimiento*. En el grupo de seguimientos, *due {{date}}* también es *Seguimiento el {{date}}*: es una fecha prevista, no un vencimiento |
-| chase / chased | insistir / insististe | Volver a escribir cuando no responden. *time to chase* → *hora de insistir*; *{{count}} to chase* → *{{count}} por insistir*; *chased on {{date}}* → *insististe el {{date}}* |
+| follow up | seguimiento / dar seguimiento | España: *hacer seguimiento*. *Follow up on {{date}}* → *Seguimiento el {{date}}*; *Remind me to follow up* → *Recordarme dar seguimiento*. En el grupo de seguimientos, *due {{date}}* también es *Seguimiento el {{date}}*: es una fecha prevista, no un vencimiento. Como título de grupo en Hoy: *Seguimientos*. El botón que fija la fecha: *Programar seguimiento…* |
+| chase / chased | insistir / insististe | Volver a escribir cuando no responden. *time to chase* → *hora de insistir*; *{{count}} to chase* → *{{count}} por insistir*; *chased on {{date}}* → *insististe el {{date}}*. Botón *Chased* → *Ya insistí* (*Insistí* solo también es imperativo de *vos*) |
 | Needs chasing | Hay que insistir | Filtro y marca; distinto de *seguimiento* |
 | Snooze / Snoozed until | Posponer / Pospuesta hasta | Lo que se pospone es la postulación |
 | Gone quiet / stale | Sin movimiento | |
@@ -255,10 +262,13 @@ corta, sobre todo en botones, columnas del tablero, pestañas y menús.
 | Usually replies within {{count}} working days | Suele responder en {{count}} días hábiles | España dice *laborables*; *hábiles* se entiende en ambas |
 | archived / archive | archivada / archivar | Ocultar sin borrar |
 | Delete vs Remove vs Archive | Eliminar / Quitar / Archivar | *Eliminar* borra para siempre; *Quitar* solo deshace un vínculo; *Archivar* oculta y se puede deshacer |
-| Merge | Combinar | Unir dos personas o empresas duplicadas |
+| Merge | Combinar | Unir dos personas o empresas duplicadas. *Merge into {{name}}* → *Combinar en la ficha de {{name}}*, no *con*: la otra ficha se elimina y el texto debe decir cuál queda |
 | Favourite / star | favorito | *Mark as a favourite* → *Marcar como favorito* |
 | Pass (on a role) / Passed | Descartar / Descartado | Distinto de *Retirada*. *Reconsider* → *Reconsiderar* |
-| pitch / pitched (a recruiter putting a role to you) | proponer / propuesto | *{{person}} pitched {{role}} at {{company}}* → *{{person}} te propuso {{role}} en {{company}}*; *Roles pitched or passed* → *Puestos propuestos o descartados*; *Roles through <agency>* → *Puestos propuestos por {{name}}* |
+| pitch / pitched (a recruiter putting a role to you) | proponer / propuesto | *{{person}} pitched {{role}} at {{company}}* → *{{person}} te propuso {{role}} en {{company}}*; *Roles pitched or passed* → *Puestos propuestos o descartados*; *Roles through <agency>* → *Puestos propuestos por {{name}}*; *from {{person}}* (bajo un puesto) → *propuesto por {{person}}*, no *de {{person}}* |
+| the role's person (who told you about it) | el contacto del puesto | No *la persona del puesto*: parece quien lo ocupa |
+| on the role (a change made on the role's record) | (cambio hecho en el puesto) | En la cronología de una postulación |
+| brief | el enunciado de una prueba / un resumen que te hayan enviado | De una prueba técnica / de un puesto. Nunca *un enunciado* a secas |
 | To decide / Roles to decide | Por decidir / Puestos por decidir | |
 | board | tablero | *A column per interview round* → *Una columna por ronda de entrevistas* |
 | list | lista | |
@@ -308,7 +318,7 @@ corta, sobre todo en botones, columnas del tablero, pestañas y menús.
 | move along (a card advancing through rounds) | avanzar | *avanza con ella* |
 | View (List/Board switch) | Vista | El control que alterna *Lista* y *Tablero* |
 | Picked up / drop (keyboard drag-and-drop) | tomada / soltar | Lector de pantalla: *Tomaste {{card}}.*, *Presiona Espacio para soltarla.*, *Soltaste {{card}}.* |
-| Sent on | Fecha de envío | En una línea con fecha: *enviado el {{date}}* |
+| Sent on | Fecha de envío | En una línea con fecha: *enviado el {{date}}*; si el género del documento varía, *se envió el {{date}}* |
 | As (relation of a contact to an application) | Rol | Etiqueta del selector de relación (*Entrevistador*, *Responsable de contratación*, *Reclutador de agencia*…). Por eso *role* (el trabajo) es *puesto* y nunca *rol* |
 | The whole picture (Insights tab and section) | Panorama completo | Pestaña y título de sección de *Análisis*. No *Resumen* (eso es *At a glance*) |
 | Sankey diagram | diagrama de Sankey | Lector de pantalla: *Diagrama de Sankey de {{count}} postulaciones…* |
