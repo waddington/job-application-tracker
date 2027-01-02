@@ -1,22 +1,27 @@
 ---
-// Languages (docs/rfc/website-redesign.md §11, part 5): one line on English, Español and 简体中文, and the rest of what's in
+// Languages (docs/rfc/website-redesign.md §11, part 5): one line on English, Español, Русский and 简体中文, and the rest of what's in
 // the box as glass chips.
-import { MARQUEE, README_ES, README_ZH } from "../../data";
+import { MARQUEE, README_ES, README_RU, README_ZH } from "../../data";
 ---
 
 <section class="langs" id="languages" data-tint="apricot" aria-labelledby="lang-h">
   <div class="two">
     <p class="eyebrow">
       <span>
-        English, <span lang="es">Español</span> and <span lang="zh-CN">简体中文</span>
+        English, <span lang="es">Español</span>, <span lang="ru">Русский</span> and{" "}
+        <span lang="zh-CN">简体中文</span>
       </span>
     </p>
     <div>
       <h2 class="lead" id="lang-h">
-        The whole app in English, <span lang="es">Español</span> and <span lang="zh-CN">简体中文</span>, from
-        buttons to dates. It follows your browser, and you can switch in the header. The README is{" "}
+        The whole app in English, <span lang="es">Español</span>, <span lang="ru">Русский</span> and{" "}
+        <span lang="zh-CN">简体中文</span>, from buttons to dates. It follows your browser, and you can switch
+        in the header. The README is{" "}
         <a href={README_ES}>
           in <span lang="es">Español</span>
+        </a>{", "}
+        <a href={README_RU}>
+          in <span lang="ru">Русский</span>
         </a>{" "}
         and{" "}
         <a href={README_ZH}>
