@@ -243,7 +243,7 @@ To suggest a better term, open an issue or a pull request.*
 | Needs chasing | Пора напомнить о себе | Фильтр и пометка |
 | Snooze / Snoozed until | Отложить / Отложен до | Откладывается отклик |
 | Gone quiet / stale | Затишье | |
-| reply to read / Replies to read | непрочитанный ответ / Непрочитанные ответы | |
+| reply to read / Replies to read | непрочитанный ответ / Непрочитанные ответы | На узкой карточке доски: *Новый ответ* |
 | They've replied | Вам ответили | |
 | Read it | Прочитано | |
 | I've replied, waiting | Мой ответ отправлен |  |
