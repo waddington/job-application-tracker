@@ -41,7 +41,7 @@ import type { Schemas } from "../api/client";
 import { i18n } from "../i18n";
 import { beforeApplied } from "../utils/applied";
 import { callLabel } from "../utils/calls";
-import { formatDay, withCurrency } from "../utils/format";
+import { formatDay, moneyBox, withCurrency } from "../utils/format";
 import { joinList } from "../utils/list";
 import { stageName } from "../utils/stageName";
 import { useFavourite, useGhosted } from "./GhostMark";
@@ -316,7 +316,7 @@ export function RoleFormModal({
               <NumberInput
                 label={t("form.dayRate")}
                 min={0}
-                thousandSeparator=","
+                {...moneyBox(i18n.language)}
                 {...form.getInputProps("dayRate")}
               />
               <Select
@@ -335,13 +335,13 @@ export function RoleFormModal({
               <NumberInput
                 label={t("form.salaryFrom")}
                 min={0}
-                thousandSeparator=","
+                {...moneyBox(i18n.language)}
                 {...form.getInputProps("salaryMin")}
               />
               <NumberInput
                 label={t("form.salaryTo")}
                 min={0}
-                thousandSeparator=","
+                {...moneyBox(i18n.language)}
                 {...form.getInputProps("salaryMax")}
               />
             </Group>

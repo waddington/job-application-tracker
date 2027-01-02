@@ -36,6 +36,7 @@ import {
 } from "../api/offerHooks";
 import { useRoles } from "../api/hooks";
 import { i18n } from "../i18n";
+import { formatDecimal, moneyBox, percentBox } from "../utils/format";
 import { formatDate } from "../utils/time";
 import { Pending } from "./QueryState";
 
@@ -165,7 +166,7 @@ export function OfferFormModal({
               <NumberInput
                 label={t("form.dayRate")}
                 min={0}
-                thousandSeparator=","
+                {...moneyBox(i18n.language)}
                 data-autofocus
                 {...form.getInputProps("dayRate")}
               />
@@ -193,14 +194,14 @@ export function OfferFormModal({
                 <NumberInput
                   label={t("form.salary")}
                   min={0}
-                  thousandSeparator=","
+                  {...moneyBox(i18n.language)}
                   data-autofocus
                   {...form.getInputProps("salary")}
                 />
                 <NumberInput
                   label={t("form.bonus")}
                   min={0}
-                  thousandSeparator=","
+                  {...moneyBox(i18n.language)}
                   {...form.getInputProps("bonus")}
                 />
                 <NumberInput
@@ -208,6 +209,7 @@ export function OfferFormModal({
                   min={0}
                   max={100}
                   decimalScale={1}
+                  {...percentBox(i18n.language)}
                   {...form.getInputProps("pensionPercent")}
                 />
               </SimpleGrid>
@@ -221,7 +223,7 @@ export function OfferFormModal({
                   label={t("form.equityWorth")}
                   description={t("form.equityWorthHint")}
                   min={0}
-                  thousandSeparator=","
+                  {...moneyBox(i18n.language)}
                   {...form.getInputProps("equityValue")}
                 />
                 <NumberInput
@@ -284,7 +286,10 @@ export function offerFacts(o: Offer): string[] {
     if (o.ir35) facts.push(ir35Fact(o.ir35));
   } else {
     if (o.bonus) facts.push(i18n.t("offers:facts.bonus", { amount: money(o.bonus, o.currency) }));
-    if (o.pension_percent != null) facts.push(i18n.t("offers:facts.pension", { percent: o.pension_percent }));
+    if (o.pension_percent != null)
+      facts.push(
+        i18n.t("offers:facts.pension", { percent: formatDecimal(o.pension_percent, i18n.language) }),
+      );
     if (o.equity) facts.push(i18n.t("offers:facts.equity", { equity: o.equity }));
     if (o.holiday_days != null) facts.push(i18n.t("offers:facts.holiday", { count: o.holiday_days }));
   }

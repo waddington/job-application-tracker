@@ -234,6 +234,34 @@ export function formatNumber(n: number, lang: string): string {
   return n.toLocaleString(numberLocale(lang));
 }
 
+/** How a language's numbers are written: its thousands separator and decimal mark (85,000.5 / 85.000,5). */
+function separators(lang: string): { group: string; decimal: string } {
+  const parts = new Intl.NumberFormat(numberLocale(lang)).formatToParts(1234567.5);
+  const mark = (type: string, fallback: string) => parts.find((p) => p.type === type)?.value ?? fallback;
+  return { group: mark("group", ","), decimal: mark("decimal", ".") };
+}
+
+/** "2.5", or "2,5" where that's the decimal mark: toFixed(digits), or as many as it has. Not grouped. */
+export function formatDecimal(n: number, lang: string, digits?: number): string {
+  return (digits === undefined ? String(n) : n.toFixed(digits)).replace(".", separators(lang).decimal);
+}
+
+/**
+ * A money box's separators, as formatNumber writes the amount: "85,000", "85.000" in Spain's
+ * formats, "85 000" in Russian. Only the language's own decimal mark makes a decimal: a point
+ * typed in Spain's "85.000" is its thousands, and reading it as a decimal would save 85.
+ */
+export function moneyBox(lang: string) {
+  const { group, decimal } = separators(lang);
+  return { thousandSeparator: group, decimalSeparator: decimal, allowedDecimalSeparators: [decimal] };
+}
+
+/** A percentage box: shown with the language's decimal mark, typed with a point or a comma (it has no thousands). */
+export const percentBox = (lang: string) => ({
+  decimalSeparator: separators(lang).decimal,
+  allowedDecimalSeparators: [".", ","],
+});
+
 const SYMBOLS = new Map([
   ["GBP", "£"],
   ["USD", "$"],

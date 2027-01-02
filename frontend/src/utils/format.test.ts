@@ -8,9 +8,12 @@ import {
   formatDateLocal,
   formatDateTimeLocal,
   formatDay,
+  formatDecimal,
   formatMoney,
   formatNumber,
   formatShortWeekday,
+  moneyBox,
+  percentBox,
   type DatePattern,
   withCurrency,
 } from "./format";
@@ -240,5 +243,37 @@ describe("Russian (docs/rfc/ru.md)", () => {
 
   it("starts the week on Monday", () => {
     expect(firstDayOfWeek("ru")).toBe(1);
+  });
+});
+
+describe("number boxes and decimals", () => {
+  afterEach(() => localStorage.clear());
+
+  const box = (group: string, decimal: string) => ({
+    thousandSeparator: group,
+    decimalSeparator: decimal,
+    allowedDecimalSeparators: [decimal],
+  });
+
+  it("a money box reads only the language's own decimal mark, so 85,000 isn't 85", () => {
+    for (const lang of ["en", "en-XA", "zh-CN", "es"]) expect(moneyBox(lang), lang).toEqual(box(",", "."));
+    expect(moneyBox("ru")).toEqual(box("\u00a0", ","));
+    saveFormats("es-ES");
+    expect(moneyBox("es")).toEqual(box(".", ","));
+  });
+
+  it("a percentage box takes a point or a comma, and shows the language's", () => {
+    expect(percentBox("en")).toEqual({ decimalSeparator: ".", allowedDecimalSeparators: [".", ","] });
+    expect(percentBox("ru").decimalSeparator).toBe(",");
+  });
+
+  it("writes a decimal as toFixed does, with the language's mark", () => {
+    for (const n of [1.45, 2.25, 1234.56, 0.05]) expect(formatDecimal(n, "en", 1)).toBe(n.toFixed(1));
+    expect(formatDecimal(2.5, "ru", 1)).toBe("2,5");
+    expect(formatDecimal(5.5, "ru")).toBe("5,5");
+    expect(formatDecimal(6, "en")).toBe("6");
+    expect(formatDecimal(2.5, "es", 1)).toBe("2.5");
+    saveFormats("es-ES");
+    expect(formatDecimal(0.045, "es", 3)).toBe("0,045");
   });
 });

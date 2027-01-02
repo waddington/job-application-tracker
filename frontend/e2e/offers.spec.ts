@@ -146,6 +146,40 @@ test.describe("adding an offer", () => {
     });
   });
 
+  // Typed a key at a time, as a person does: fill() would skip the box's own reading of each key.
+  const english = { add: "Add offer", salary: "Base salary", pension: "Employer pension (%)" };
+  const spanish = {
+    add: "Agregar oferta",
+    salary: "Salario base",
+    pension: "Aporte del empleador a la pensión (%)",
+  };
+  for (const { name, language, formats, labels, salary, pension } of [
+    { name: "English", language: "en", formats: "", labels: english, salary: "85,000", pension: "5.5" },
+    { name: "Spanish", language: "es", formats: "es-419", labels: spanish, salary: "85,000", pension: "5.5" },
+    { name: "Spain", language: "es", formats: "es-ES", labels: spanish, salary: "85.000", pension: "5,5" },
+  ])
+    test(`a salary typed with its thousands separator is kept whole: ${name}`, async ({ page, request }) => {
+      const app = await application(request, `Typed ${name} Co`);
+      await page.addInitScript(
+        ([lang, choice]) => {
+          localStorage.setItem("jat.language", lang!);
+          if (choice) localStorage.setItem("jat.formats", choice);
+        },
+        [language, formats],
+      );
+      await page.goto(`/applications/${app.id}`);
+      await page.getByRole("button", { name: labels.add }).first().click();
+      const dialog = page.getByRole("dialog");
+      await dialog.getByLabel(labels.salary).pressSequentially(salary);
+      await expect(dialog.getByLabel(labels.salary)).toHaveValue(salary);
+      const box = dialog.getByLabel(labels.pension);
+      await box.pressSequentially("5,5");
+      await expect(box).toHaveValue(pension);
+      await dialog.getByRole("button", { name: labels.add }).click();
+      await expect(dialog).toBeHidden();
+      expect((await offersOf(request, app.id))[0]).toMatchObject({ salary: 85000, pension_percent: 5.5 });
+    });
+
   test("contract: a day rate, IR35 and a length, and no salary fields", async ({ page, request }) => {
     const app = await application(request, "Contract Offer Co");
     await openApplication(page, app.id);
