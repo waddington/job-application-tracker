@@ -120,11 +120,15 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
   shared code (number and date formats, the language menu). The translation PRs, which only add the draft's text, get
   no release; the switch-on is a minor.
 - Russian is next (Kai, 2027-01-01), run by the documented process in full, one file per PR (Kai, 2027-01-02:
-  `scripts/i18n/translate/README.md`); the plan is `docs/rfc/ru.md`.
+  `scripts/i18n/translate/README.md`); the plan is `docs/rfc/ru.md`. Agents run side by side, and
+  Claude judges the Russian pictures and GIF and merges them if they meet the standards (Kai, 2027-01-02).
 - Russian, proposed by Claude, pending Kai's OK (2027-01-02): one language-menu entry with one set of formats; date boxes
   show and read "05.03.2026" (the alternative: "5 мар. 2026", as elsewhere on the page); roubles show as "₽" in Russian
   only; "вы" rather than "ты"; "Ghosted" is "Пропали", and "Не отвечает" for a person ("Игнор" beside a name reads as "ignore them"); "Applied"
-  is "Отклик отправлен", kept whole like Spanish; the workflows' agents run one at a time.
+  is "Отклик отправлен", kept whole like Spanish. The 17 files go in as a stack of four PRs (the alternative: one
+  each, which Kai first asked for, before the files were translated side by side). Two of the judges' wordings weren't
+  taken: a role's empty files box keeps "материалы от рекрутера" (theirs: "бриф"), and a mark with no details on the
+  timeline is "Отмечено вручную".
 - The app's name, Job Application Tracker, stays English in every language, Chinese included (Kai, 2026-12-17):
   the tab title, the sidebar and the README; text that only describes it ("the tracker") is translated. Retaking the
   Chinese screenshots, the demo GIF and the website's Chinese hero is its own task, `i18n-zh-cn-screenshots-name`, after

@@ -18,14 +18,16 @@ Judgement calls unless marked:
   …) gets it. No other language's browser does.
 - **One set of formats.** Russian writes numbers and dates the same way wherever it's used, so there's one entry in the
   language menu, unlike Spanish.
-- **The documented process, in full** (Kai, 2027-01-02): `scripts/i18n/translate/README.md` and its three workflows, one
-  string file per PR. Translators work from the code and English screenshots; a consistency pass follows; Sonnet and Opus
+- **The documented process, in full** (Kai, 2027-01-02): `scripts/i18n/translate/README.md` and its three workflows. Translators work from the code and English screenshots; a consistency pass follows; Sonnet and Opus
   review each screen area separately; an Opus judge settles it; changed strings are reviewed again until no `must_fix` is
   left. Spanish had one reviewer over batched files instead.
-- **One agent at a time**, as Kai asked for Spanish: the workflows' steps run in turn, not side by side.
+- **Four pull requests, not seventeen.** With every file translated side by side, the reviewers could compare wording
+  across files, so the files go in as a stack of four PRs of up to about 1,000 lines.
+- **Agents side by side** (Kai, 2027-01-02), several files at once, where Spanish ran one at a time.
 - **Everything else as for Spanish and Chinese:** AI translation with no native-speaker review, a draft until every file
   is in, no release for the translation PRs (this groundwork changes shared code, so it's a patch), no screenshots in the
-  PRs, English unchanged by layout fixes unless Kai says yes, and the README's screenshots shown to Kai before they merge.
+  PRs, English unchanged by layout fixes unless Kai says yes, except the README's pictures and
+  GIF: Kai trusts Claude to judge those and merge them if they meet the same standards as Spanish's (Kai, 2027-01-02).
 
 ## What Russian needs beyond the strings
 
@@ -61,7 +63,7 @@ Judgement calls unless marked:
 | # | Task | What |
 |---|------|------|
 | 1 | `i18n-ru-foundation` | This plan; `ru` registered as a draft (dev server only); the glossary; dates, numbers, money and typed dates. |
-| 2–18 | `i18n-ru-<file>` | One per string file, smallest first: stages, files, todos, calls, events, documents, notes, offers, timeline, common, roles, today, interviews, applications, people, errors, insights. |
+| 2–18 | `i18n-ru-<file>` | Four stacked PRs for the 17 string files (above), smallest files first: stages, files, todos, calls, events, documents, notes, offers, timeline, common, roles, today, interviews, applications, people, errors, insights. |
 | 19 | `i18n-ru-layout` | Clipped or badly wrapped labels, checked on every page at desktop width and 375 px. |
 | 20 | `i18n-ru-switch-on` | Minor release: `LANGUAGES`, production builds, a browser test that finds no English left, README and guide. |
-| 21–25 | `i18n-ru-demo-data`, `-readme`, `-website`, `-listing`, `-screenshots` | As for Spanish; the screenshots wait for Kai. |
+| 21–25 | `i18n-ru-demo-data`, `-readme`, `-website`, `-listing`, `-screenshots` | As for Spanish; Claude judges the pictures (above). |
