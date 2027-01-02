@@ -27,26 +27,29 @@ describe("new_language.mjs", () => {
   const written = (code: string, name: string) =>
     JSON.parse(readFileSync(join(out, code, `${name}.json`), "utf8"));
 
-  // Polish has four plural forms, Spanish three and Chinese one: more, other and fewer than English's two.
-  it.each([["pl"], ["es"], ["zh-CN"]])("writes every namespace but selftest, complete, for %s", (code) => {
-    const result = run(code, out);
-    expect(result.status, result.stderr).toBe(0);
-    const names = Object.keys(namespaces).sort();
-    expect(readdirSync(join(out, code)).sort()).toEqual(
-      [...names.map((name) => `${name}.json`), "index.ts"].sort(),
-    );
-    for (const [name, text] of Object.entries(namespaces)) {
-      expect({ name, ...compare(text, written(code, name), code) }).toEqual({
-        name,
-        missing: [],
-        extra: [],
-        placeholders: [],
-        pluralForms: [],
-      });
-    }
-    const index = readFileSync(join(out, code, "index.ts"), "utf8");
-    for (const name of names) expect(index).toContain(`import ${name} from "./${name}.json";`);
-  });
+  // Polish and Russian have four plural forms, Spanish three and Chinese one: more, other and fewer than English's two.
+  it.each([["pl"], ["ru"], ["es"], ["zh-CN"]])(
+    "writes every namespace but selftest, complete, for %s",
+    (code) => {
+      const result = run(code, out);
+      expect(result.status, result.stderr).toBe(0);
+      const names = Object.keys(namespaces).sort();
+      expect(readdirSync(join(out, code)).sort()).toEqual(
+        [...names.map((name) => `${name}.json`), "index.ts"].sort(),
+      );
+      for (const [name, text] of Object.entries(namespaces)) {
+        expect({ name, ...compare(text, written(code, name), code) }).toEqual({
+          name,
+          missing: [],
+          extra: [],
+          placeholders: [],
+          pluralForms: [],
+        });
+      }
+      const index = readFileSync(join(out, code, "index.ts"), "utf8");
+      for (const name of names) expect(index).toContain(`import ${name} from "./${name}.json";`);
+    },
+  );
 
   it("marks every line, and keeps the English beside it", () => {
     expect(run("pl", out).status).toBe(0);
@@ -67,16 +70,18 @@ describe("new_language.mjs", () => {
     expect(keys.filter((key) => key.endsWith("_one"))).toEqual([]);
   });
 
-  it("gives Spanish exactly one, many and other for each count", () => {
-    expect(run("es", out).status).toBe(0);
+  it.each([
+    ["es", ["many", "one", "other"]],
+    ["ru", ["few", "many", "one", "other"]],
+  ])("gives %s exactly its own forms for each count", (code, own) => {
+    expect(run(code, out).status).toBe(0);
     const forms = new Map<string, string[]>();
-    for (const key of Object.keys(flatten(written("es", "common")))) {
+    for (const key of Object.keys(flatten(written(code, "common")))) {
       const [, base, form] = key.match(/^(.*)_(zero|one|two|few|many|other)$/) ?? [];
       if (base && form) forms.set(base, [...(forms.get(base) ?? []), form]);
     }
     expect(forms.size).toBeGreaterThan(0);
-    for (const [base, found] of forms)
-      expect({ base, forms: found.sort() }).toEqual({ base, forms: ["many", "one", "other"] });
+    for (const [base, found] of forms) expect({ base, forms: found.sort() }).toEqual({ base, forms: own });
   });
 
   it("takes a code with a region", () => {

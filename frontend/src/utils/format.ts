@@ -14,6 +14,7 @@
 
 import dayjs, { type ConfigType } from "dayjs";
 import "dayjs/locale/es";
+import "dayjs/locale/ru";
 import "dayjs/locale/zh-cn";
 
 import { chosenFormats, FALLBACK } from "../i18n/language";
@@ -110,6 +111,32 @@ const PATTERNS = new Map<string, Patterns>([
     },
   ],
   [
+    // Russian: "чт, 5 мар. 2026". Weekdays are dayjs's two-letter ones ("dd"), as Russian shortens
+    // them; its three-letter ones ("чтв") aren't used. A date box is all digits, as Russian forms are.
+    "ru",
+    {
+      weekdayDayMonth: "dddd, D MMMM",
+      shortWeekdayDayMonth: "dd, D MMM",
+      shortWeekdayDayMonthTime: "dd, D MMM, HH:mm",
+      shortWeekdayDayMonthYearTime: "dd, D MMM YYYY, HH:mm",
+      shortWeekdayDayMonthYear: "dd, D MMM YYYY",
+      dayMonth: "D MMM",
+      dayMonthYear: "D MMM YYYY",
+      dayMonthYearTime: "D MMM YYYY, HH:mm",
+      monthYear: "MMM YYYY",
+      dayMonthTime: "D MMM, HH:mm",
+      time: "HH:mm",
+      monthNameYear: "MMMM YYYY",
+      monthName: "MMMM",
+      shortWeekday: "dd",
+      dayOfMonth: "D",
+      minWeekday: "dd",
+      yearOnly: "YYYY",
+      pickerDate: "DD.MM.YYYY",
+      pickerDateTime: "DD.MM.YYYY HH:mm",
+    },
+  ],
+  [
     "zh-cn",
     {
       weekdayDayMonth: "M[月]D[日] dddd",
@@ -139,6 +166,7 @@ const PATTERNS = new Map<string, Patterns>([
 const NUMBER_LOCALE = new Map<string, string>([
   ["en", "en-GB"],
   ["es", "es-419"],
+  ["ru", "ru-RU"],
   ["zh-cn", "zh-CN"],
 ]);
 
@@ -166,6 +194,20 @@ export type DatePattern = keyof Patterns;
 
 /** The dayjs pattern itself, for components that format dates themselves (date pickers). */
 export const datePattern = (pattern: DatePattern, lang: string): string => lookup(PATTERNS, lang)[pattern];
+
+/**
+ * The only ways a date is read from a date box, besides YYYY-MM-DD, for a language where the
+ * browser's own guess would be wrong: "05.03.2026" is 5 March in Russian, and a browser makes it
+ * 3 May. Slashes, dashes and spaces count as dots. No two-digit years: the box reads as you type,
+ * so "05.03.20" on the way to 2026 would be 2020.
+ */
+const TYPED_DATES = new Map<string, readonly string[]>([
+  ["ru", ["DD.MM.YYYY", "D.M.YYYY", "D.MM.YYYY", "DD.M.YYYY", "D MMM YYYY"]],
+]);
+
+/** A language's own typed shapes (theme.ts typedDate), or none: then the browser's parser is used too. */
+export const typedDatePatterns = (lang: string): readonly string[] =>
+  TYPED_DATES.get(lang.toLowerCase().split("-")[0]!) ?? [];
 
 /** A date (or date-time) in one of the app's fixed shapes, e.g. formatDay(at, "dayMonth", lang). */
 export function formatDay(value: ConfigType, pattern: DatePattern, lang: string): string {
@@ -198,6 +240,12 @@ const SYMBOLS = new Map([
   ["EUR", "€"],
 ]);
 
+/** Symbols only one language's readers would expect: "85 000 ₽" in Russian, "85,000 RUB" elsewhere. */
+const OWN_SYMBOLS = new Map([["ru RUB", "₽"]]);
+
+/** Languages with one set of formats (no FORMAT_CHOICES) whose money follows them: "85 000 €" in Russian. */
+const MONEY_LOCALE = new Map([["ru", "ru-RU"]]);
+
 const symbolFirst = new Map<string, boolean | null>();
 
 /**
@@ -221,14 +269,16 @@ function writesSymbolFirst(locale: string, code: string): boolean | null {
 /**
  * An amount already written out ("85,000", "80k") with its currency: "£85,000", "80k CHF". In a
  * language with format choices (Spanish), the symbol or code goes where those formats put it:
- * "85.000 €" in Spain's, "€85,000" and "CHF 85,000" in Latin America's. Every other language
- * keeps a symbol in front and a code after.
+ * "85.000 €" in Spain's, "€85,000" and "CHF 85,000" in Latin America's. Russian writes the amount
+ * first ("85 000 €"). Every other language keeps a symbol in front and a code after.
  */
 export function withCurrency(amount: string, currency: string | null | undefined, lang?: string): string {
-  const symbol = SYMBOLS.get((currency ?? "").toUpperCase());
-  const locale = lang && chosenFormats(lang);
+  const code = (currency ?? "").toUpperCase();
+  const base = lang?.toLowerCase().split("-")[0];
+  const symbol = SYMBOLS.get(code) ?? OWN_SYMBOLS.get(`${base} ${code}`);
+  const locale = lang && (chosenFormats(lang) ?? MONEY_LOCALE.get(base!));
   if (locale && currency) {
-    const first = writesSymbolFirst(locale, currency.toUpperCase());
+    const first = writesSymbolFirst(locale, code);
     // A no-break space, so the amount and its currency never wrap apart.
     if (first === true) return symbol ? `${symbol}${amount}` : `${currency}\u00a0${amount}`;
     if (first === false) return `${amount}\u00a0${symbol ?? currency}`;
@@ -237,7 +287,7 @@ export function withCurrency(amount: string, currency: string | null | undefined
 }
 
 /** "£85,000", "85,000 CHF", or "—" with no amount (api/offerHooks.ts money()). The currency is
- *  the offer's own; the digits, and in Spanish the symbol's place, follow the language. */
+ *  the offer's own; the digits, and in Spanish and Russian the symbol's place, follow the language. */
 export function formatMoney(n: number | null | undefined, currency: string | null | undefined, lang: string) {
   if (n == null) return "—";
   return withCurrency(formatNumber(n, lang), currency, lang);
