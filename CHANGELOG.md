@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.29.5 (2027-01-02)
+
+- Fixed: Documents finds attached CV files by their name in every language the app has: "Currículum", "Hoja de vida", "Резюме" and "简历" as well as "CV", "Resume" and "Curriculum" (#PRNUM).
+
 ## 1.29.4 (2027-01-02)
 
 - Fixed: on a phone, the buttons for someone you're waiting on were cut short on their page and ran off their card on Today. They now go onto a second line (#489).

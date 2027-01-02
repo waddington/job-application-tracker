@@ -748,8 +748,8 @@ the window (up to four), one on a phone.
 **CV files you've attached.** If you've been attaching your CV as a plain file (to an
 application, to a role, or to a person, like the CV you sent a recruiter), the Documents page
 finds them: PDF and Word files (`.pdf`, `.doc`, `.docx`) named like a CV (*cv*, *resume*,
-*résumé*, *curriculum*, *currículum*, *currículo*, *hoja de vida*, *резюме*, *简历*, e.g. `Resume_2026.pdf`) or where the very same file is attached in two
-or more places (a role and its own application count as one place, so a job ad on both isn't
+*résumé*, *curriculum*, *currículum*, *currículo*, *hoja de vida*, *резюме* or *简历*, e.g.
+`Resume_2026.pdf`) or where the very same file is attached in two or more places (a role and its own application count as one place, so a job ad on both isn't
 taken for a CV). Identical files are one entry (the app compares their contents, not their
 names), saying where it's attached and which applications it counts for:
 
