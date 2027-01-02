@@ -7,7 +7,6 @@ import { useTranslation } from "react-i18next";
 import { useUpdateApplication } from "../api/hooks";
 import { useSetPersonReply } from "../api/peopleHooks";
 import { i18n } from "../i18n";
-import text from "../text.module.css";
 
 /** Whole days since `since` (a YYYY-MM-DD in your time zone). */
 export function daysWaiting(since: string): number {
@@ -88,7 +87,7 @@ function ReplyButtons({
   );
   if (toRead) {
     return (
-      <Group gap={6} wrap="nowrap" className={text.chaseButtons}>
+      <Group gap={6} wrap="wrap">
         {!compact && (
           <Badge color="orange" variant="light" leftSection={<IconMailExclamation size={12} />}>
             {toReadLabel(toRead)}
@@ -110,7 +109,7 @@ function ReplyButtons({
   }
   if (!since) {
     return (
-      <Group gap={6} wrap="nowrap" className={text.chaseButtons}>
+      <Group gap={6} wrap="wrap">
         <Button
           size={size}
           variant="light"
@@ -126,7 +125,7 @@ function ReplyButtons({
     );
   }
   return (
-    <Group gap={6} wrap="nowrap" className={text.chaseButtons}>
+    <Group gap={6} wrap="wrap">
       {!compact && (
         <Badge color="grape" variant="light" leftSection={<IconHourglass size={12} />}>
           {waitingLabel(since)}
