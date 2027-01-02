@@ -116,6 +116,9 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
   translated in context by the lead and checked by one reviewer, instead of one file per PR with several reviewers;
   the layout fixes went in with the switch-on; the demo data is set in Mexico, in pesos (the alternative: Spain, in
   euros, or a mix of countries).
+- Spanish had a second review with the `i18n-review` workflow (Kai, 2027-01-02), all 17 files in one PR. Proposed by
+  Claude, pending Kai's OK: when neither side caused a round's new time, the history says "el cambio no se debió a
+  ninguna de las partes" (the judges' wording was changed so every line says it the same way).
 - The Spanish groundwork (#463) was a patch release though Spanish stays a draft (Kai OK'd, 2026-12-21): it changed
   shared code (number and date formats, the language menu). The translation PRs, which only add the draft's text, get
   no release; the switch-on is a minor.
