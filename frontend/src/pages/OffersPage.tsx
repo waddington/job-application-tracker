@@ -24,6 +24,7 @@ import { Pending } from "../components/QueryState";
 import { RecruiterLine } from "../components/RecruiterLine";
 import { SideScroll } from "../components/SideScroll";
 import { i18n } from "../i18n";
+import { formatDecimal } from "../utils/format";
 import { formatDate } from "../utils/time";
 
 const dash = (
@@ -58,7 +59,10 @@ function rows(t: TFunction<"offers">): { label: string; cell: (o: Offer) => Reac
     { label: t("page.rows.bonus"), cell: (o) => (o.bonus ? money(o.bonus, o.currency) : dash) },
     {
       label: t("page.rows.pension"),
-      cell: (o) => (o.pension_percent != null ? t("page.percent", { percent: o.pension_percent }) : dash),
+      cell: (o) =>
+        o.pension_percent != null
+          ? t("page.percent", { percent: formatDecimal(o.pension_percent, i18n.language) })
+          : dash,
     },
     {
       label: t("page.rows.equity"),

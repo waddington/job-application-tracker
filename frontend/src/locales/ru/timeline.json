@@ -115,7 +115,7 @@
   },
   "comingUp": "Впереди",
   "context": {
-    "roleAt": "{{role}} · {{company}}",
+    "roleAt": "{{company}} · {{role}}",
     "via": "через агентство {{agency}}",
     "archived": "В архиве"
   },
