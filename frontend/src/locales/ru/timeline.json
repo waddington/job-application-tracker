@@ -1,0 +1,155 @@
+{
+  "title": "Хронология",
+  "description": "Всё, что произошло: созвоны, предложенные вакансии, отклики, собеседования и офферы. На дорожках у каждой вакансии своя строка: от момента, когда её предложили, до результата.",
+  "views": {
+    "label": "Вид",
+    "list": "Список",
+    "lanes": "Дорожки"
+  },
+  "period": {
+    "label": "Период",
+    "days30": "Последние 30 дней",
+    "days90": "Последние 3 месяца",
+    "days365": "Последний год",
+    "all": "Всё время"
+  },
+  "about": {
+    "label": "О ком или о чём",
+    "placeholder": "Обо всех и обо всём",
+    "companies": "Компании",
+    "agencies": "Агентства",
+    "people": "Люди"
+  },
+  "show": {
+    "label": "Показывать",
+    "everything": "Всё",
+    "usual": "По умолчанию",
+    "none": "Ничего"
+  },
+  "categories": {
+    "stage": {
+      "label": "Смены этапа",
+      "one": "Этап"
+    },
+    "message": {
+      "label": "Сообщения",
+      "one": "Сообщение"
+    },
+    "meeting": {
+      "label": "Созвоны и встречи",
+      "one": "Созвон"
+    },
+    "interview": {
+      "label": "Собеседования",
+      "one": "Раунд"
+    },
+    "offer": {
+      "label": "Офферы",
+      "one": "Оффер"
+    },
+    "role": {
+      "label": "Предложенные и неподходящие вакансии",
+      "one": "Вакансия"
+    },
+    "note": {
+      "label": "Заметки и комментарии",
+      "one": "Заметка"
+    },
+    "document": {
+      "label": "Отправленные документы",
+      "one": "Документ"
+    },
+    "file": {
+      "label": "Файлы",
+      "one": "Файл"
+    },
+    "added": {
+      "label": "Добавленные компании, агентства и люди",
+      "one": "Добавлено"
+    },
+    "other": {
+      "label": "Другое",
+      "one": "Другое"
+    }
+  },
+  "titles": {
+    "bareCall": "Созвон",
+    "bareEmail": "Письмо",
+    "bareMessage": "Сообщение",
+    "bareNote": "Комментарий",
+    "bareFile": "Файл",
+    "bareInterview": "Собеседование",
+    "bareManual": "Отмечено вручную",
+    "pitched": "Вакансию «{{role}}» в компании {{company}} предлагает {{person}}",
+    "pitchedNoCompany": "Вакансию «{{role}}» в компании ? предлагает {{person}}",
+    "roleAdded": "Добавлена вакансия «{{role}}» в компании {{company}}",
+    "roleAddedNoCompany": "Добавлена вакансия «{{role}}» в компании ?",
+    "rolePassed": "Не подходит: «{{role}}» в компании {{company}}",
+    "rolePassedNoCompany": "Не подходит: «{{role}}» в компании ?",
+    "company": "Добавлена компания {{company}}",
+    "agency": "Добавлено агентство {{agency}}",
+    "contact": "Добавлен контакт: {{person}}",
+    "contactWaiting": "{{person}}: вы ответили; ожидание ответа",
+    "contactChased": "{{person}}: напоминание отправлено",
+    "contactToRead": "{{person}}: непрочитанный ответ",
+    "contactGhosted": "{{person}}: не отвечает",
+    "contactNotInterested": "{{person}}: неинтересно",
+    "stageMoved": "{{from}} → {{to}}",
+    "stageAdded": "Добавлен на этап «{{stage}}»",
+    "roundBooked": "{{label}} (назначено)",
+    "roundDue": "{{label}} (срок сдачи)",
+    "roundDone": "{{label}} (проведено)",
+    "offerReplyYear": "Срок ответа на оффер ({{money}} в год)",
+    "offerReplyDay": "Срок ответа на оффер ({{money}} в день)",
+    "offerReplyNoFigures": "Срок ответа на оффер (сумм пока нет)",
+    "callBooked": "{{label}} (назначено)",
+    "callDone": "{{label}} (проведено)",
+    "note": "Заметка: {{note}}"
+  },
+  "allDay": "Весь день",
+  "dateTime": "{{date}}, {{time}}",
+  "day": {
+    "today": "Сегодня · {{date}}",
+    "yesterday": "Вчера · {{date}}",
+    "tomorrow": "Завтра · {{date}}"
+  },
+  "comingUp": "Впереди",
+  "context": {
+    "roleAt": "{{role}} · {{company}}",
+    "via": "через агентство {{agency}}",
+    "archived": "В архиве"
+  },
+  "lanes": {
+    "rowPer": "В каждой строке",
+    "by": {
+      "role": "Вакансия",
+      "person": "Человек",
+      "company": "Компания",
+      "agency": "Агентство"
+    },
+    "empty": {
+      "role": "Здесь ничего не связано с вакансиями.",
+      "person": "Здесь ничего не связано с людьми.",
+      "company": "Здесь ничего не связано с компаниями.",
+      "agency": "Здесь ничего не связано с агентствами."
+    },
+    "roleRow": "{{company}} · {{role}}",
+    "dot": "{{when}} · {{kind}}: {{title}}",
+    "dotHover": "{{when}} · {{title}}",
+    "showRecent_one": "Показать {{count}} последнюю",
+    "showRecent_few": "Показать {{count}} последние",
+    "showRecent_many": "Показать {{count}} последних",
+    "showRecent_other": "Показать {{count}} последней",
+    "showAll_one": "Показать все строки: {{count}}",
+    "showAll_few": "Показать все строки: {{count}}",
+    "showAll_many": "Показать все строки: {{count}}",
+    "showAll_other": "Показать все строки: {{count}}",
+    "legend": "Незакрашенные точки: то, что ещё впереди; пунктирная линия: текущий момент."
+  },
+  "empty": {
+    "nothingTicked": "Отметьте хотя бы один тип событий.",
+    "title": "Здесь пока ничего нет",
+    "filtered": "Выберите период подольше, отметьте больше типов событий или сбросьте фильтр.",
+    "start": "Добавьте отклик или созвон, и он появится здесь."
+  }
+}
