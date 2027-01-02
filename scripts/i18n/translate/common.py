@@ -69,11 +69,19 @@ def problems(english: dict[str, str], translated: dict[str, str]) -> list[str]:
     found = [f"missing: {k}" for k in english if k not in translated]
     found += [f"not in English: {k}" for k in translated if k not in english]
     found += [f"still marked: {k}" for k, v in translated.items() if "[TRANSLATE]" in v]
+
+    def allowed(key: str) -> str:
+        """The English to compare with. A _one form can say the number even if the English one doesn't:
+        in Russian it's also used for 21, 31 and so on. So it may use what _other uses."""
+        other = english.get(key.removesuffix("_one") + "_other", "")
+        says_number = "{{count}}" in translated[key].replace(" ", "") and "{{count}}" in other.replace(" ", "")
+        return f"{english[key]} {{{{count}}}}" if key.endswith("_one") and says_number else english[key]
+
     found += [
         f"placeholders or tags differ in {k}: {sorted(tokens(english[k]).elements())} vs "
         f"{sorted(tokens(translated[k]).elements())}"
         for k in english
-        if k in translated and tokens_differ(english[k], translated[k])
+        if k in translated and tokens_differ(allowed(k), translated[k])
     ]
     return found
 

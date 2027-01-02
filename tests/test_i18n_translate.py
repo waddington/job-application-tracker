@@ -190,3 +190,11 @@ def test_review_table_escapes_pipes_and_says_who():
     assert "| `a` | nit | kept: x/y | both | fine |" in md
     assert "| `b` | must_fix | changed: z | only Opus | wrong |" in md
     assert apply_review.table([]) == "No findings.\n"
+
+
+def test_a_one_form_can_say_the_number_when_the_other_form_does():
+    english = {"a_one": "{{name}} has an application", "a_other": "{{name}} has {{count}} applications"}
+    russian = {"a_one": "{{name}}: {{count}} отклик", "a_other": "{{name}}: {{count}} отклика"}
+    assert problems(english, russian) == []
+    assert problems(english, {**russian, "a_one": "{{count}} отклик"})
+    assert problems({"b_one": "One", "b_other": "Several"}, {"b_one": "{{count}}", "b_other": "Много"})
