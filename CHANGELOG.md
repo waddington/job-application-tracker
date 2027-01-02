@@ -7,7 +7,7 @@ Numbers in brackets are pull requests.
 
 ## 1.29.2 (2027-01-02)
 
-- The website says the app is in Russian too, and links the Russian README (#PRNUM).
+- The website says the app is in Russian too, and links the Russian README (#492).
 
 ## 1.29.1 (2027-01-02)
 
