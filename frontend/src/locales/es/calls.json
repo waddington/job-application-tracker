@@ -25,7 +25,7 @@
   "happenedWho": "Se hizo: {{label}}",
   "reschedule": {
     "was": "Programada para el {{when}}.",
-    "hint": "Quién y por qué se guardan con la llamada, y en la cronología de su postulación si trata de una.",
+    "hint": "El motivo y por parte de quién fue el cambio se guardan con la llamada y, si es sobre una postulación, también en su cronología.",
     "choiceHint": "La llamada conserva su fecha anterior y se muestra con la marca “Falta nueva fecha”.",
     "todoHint": "El pendiente queda abierto hasta que la llamada tenga su nueva fecha. Ponerla, con Fijar nueva fecha o Editar, cuenta como el cambio desde la fecha anterior y marca el pendiente como hecho."
   },
@@ -35,7 +35,7 @@
   "card": {
     "title": "Llamadas y reuniones",
     "book": "Programar llamada",
-    "empty": "Aún no hay llamadas con {{name}}. Programa una o registra una que ya tuviste.",
+    "empty": "Aún no hay llamadas con {{name}}. Programa una o registra una que ya hayas tenido.",
     "addRoles": "Agregar puestos de esta llamada"
   },
   "form": {
@@ -58,11 +58,11 @@
     "linkOptional": "Enlace (opcional)",
     "linkPlaceholder": "https://…",
     "application": "Sobre una postulación (opcional)",
-    "applicationHint": "Si trata de un puesto al que te postulaste, aparece con esa postulación en la cronología.",
-    "applicationPlaceholder": "No trata de una postulación",
+    "applicationHint": "Si trata de un puesto al que te postulaste, aparece con esa postulación en Cronología.",
+    "applicationPlaceholder": "No trata de una postulación en particular",
     "applicationOption": "{{company}} · {{role}}",
     "agenda": "Temas",
-    "agendaHint": "Qué preguntar, qué contarles. Puedes usar Markdown.",
+    "agendaHint": "Qué preguntar y qué contarle. Puedes usar Markdown.",
     "howDidItGo": "¿Cómo te fue?",
     "howDidItGoHint": "De qué hablaron y los próximos pasos. En la página de la persona, agrega desde la llamada los puestos que mencionó, para postularte a cada uno o descartarlo. Puedes usar Markdown.",
     "log": "Registrar llamada",

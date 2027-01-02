@@ -119,14 +119,14 @@
       "fewerThanMonth_one": "{{count}} ronda menos que en {{month}}",
       "fewerThanMonth_many": "{{count}} rondas menos que en {{month}}",
       "fewerThanMonth_other": "{{count}} rondas menos que en {{month}}",
-      "sameAsMonth": "Las mismas rondas que en {{month}}",
+      "sameAsMonth": "Tantas rondas como en {{month}}",
       "moreThanYear_one": "{{count}} ronda más que en {{year}}",
       "moreThanYear_many": "{{count}} rondas más que en {{year}}",
       "moreThanYear_other": "{{count}} rondas más que en {{year}}",
       "fewerThanYear_one": "{{count}} ronda menos que en {{year}}",
       "fewerThanYear_many": "{{count}} rondas menos que en {{year}}",
       "fewerThanYear_other": "{{count}} rondas menos que en {{year}}",
-      "sameAsYear": "Las mismas rondas que en {{year}}"
+      "sameAsYear": "Tantas rondas como en {{year}}"
     }
   },
   "card": {
@@ -180,7 +180,7 @@
     "badgeTimes": "Reprogramada {{times}} veces",
     "movedFrom": "Antes: {{when}}",
     "where": "{{company}} · {{role}}",
-    "whereWas": "{{company}} · {{role}} · antes: {{when}}",
+    "whereWas": "{{company}} · {{role}} · programada para el {{when}}",
     "newTime": "Nueva fecha",
     "who": "¿Por parte de quién fue el cambio?",
     "whoRequired": "Elige por parte de quién fue el cambio",
@@ -196,9 +196,9 @@
     "broughtForward_one": "Se adelantó {{count}} día en total.",
     "broughtForward_many": "Se adelantó {{count}} días en total.",
     "broughtForward_other": "Se adelantó {{count}} días en total.",
-    "notCounted_one": "{{count}} cambio más no tiene fechas guardadas, así que no se cuenta.",
-    "notCounted_many": "{{count}} cambios más no tienen fechas guardadas, así que no se cuentan.",
-    "notCounted_other": "{{count}} cambios más no tienen fechas guardadas, así que no se cuentan.",
+    "notCounted_one": "Hay {{count}} cambio más sin fechas guardadas, así que no se cuenta.",
+    "notCounted_many": "Hay {{count}} cambios más sin fechas guardadas, así que no se cuentan.",
+    "notCounted_other": "Hay {{count}} cambios más sin fechas guardadas, así que no se cuentan.",
     "why": "¿Por qué? (opcional)",
     "whyPlaceholder": "Les coincidía con otra cosa, pediste cambiarla…",
     "move": {
@@ -219,7 +219,7 @@
     }
   },
   "needsNewTime": {
-    "choice": "Aún no se acordó una nueva fecha",
+    "choice": "Aún no hay una nueva fecha acordada",
     "choiceHint": "La ronda conserva su fecha anterior y se muestra con la marca “Falta nueva fecha”.",
     "addTodo": "Agregar un pendiente para programar la nueva fecha",
     "todoDue": "Fecha límite del pendiente",
@@ -231,21 +231,21 @@
       "me": "Era el {{when}}. El cambio fue por tu parte.",
       "them": "Era el {{when}}. El cambio fue por la otra parte.",
       "mutual": "Era el {{when}}. El cambio fue por ambas partes.",
-      "neither": "Era el {{when}}. El cambio no fue por ninguna de las partes.",
+      "neither": "Era el {{when}}. El cambio no se debió a ninguna de las partes.",
       "unsaid": "Era el {{when}}."
     },
     "noTime": {
       "me": "Ahora no tiene fecha. El cambio fue por tu parte.",
       "them": "Ahora no tiene fecha. El cambio fue por la otra parte.",
       "mutual": "Ahora no tiene fecha. El cambio fue por ambas partes.",
-      "neither": "Ahora no tiene fecha. El cambio no fue por ninguna de las partes.",
+      "neither": "Ahora no tiene fecha. El cambio no se debió a ninguna de las partes.",
       "unsaid": "Ahora no tiene fecha."
     },
     "marked": "{{label}}: falta nueva fecha.",
     "setAction": "Fijar nueva fecha",
     "setNamed": "Fijar nueva fecha: {{label}}",
-    "setHint": "Fijarla cuenta como el cambio desde la fecha anterior y marca como hecho el pendiente que se creó para programarla.",
+    "setHint": "Fijarla cuenta como el cambio desde la fecha anterior y marca como hecho cualquier pendiente creado para programar la nueva.",
     "keepOld": "Mantener la fecha anterior",
-    "editHint": "Poner aquí una nueva fecha cuenta como el cambio desde la anterior y marca como hecho el pendiente que se creó para programarla."
+    "editHint": "Poner aquí una nueva fecha cuenta como el cambio desde la anterior y marca como hecho cualquier pendiente creado para programar la nueva."
   }
 }

@@ -11,7 +11,7 @@
     "label": "Canal",
     "any": "Cualquier canal",
     "direct": "Directo",
-    "agency": "A través de una agencia",
+    "agency": "Agencia",
     "referral": "Referido"
   },
   "tabs": {
@@ -23,8 +23,8 @@
   },
   "rejectionRounds": {
     "heading": "Tras qué ronda llegaron los rechazos",
-    "intro": "Todos los rechazos vigentes, con feedback o sin él, según la última ronda a la que llegaste antes de que te rechazaran.",
-    "introPeriod": "Los rechazos de este período, con feedback o sin él, según la última ronda a la que llegaste antes de que te rechazaran.",
+    "intro": "Todos los rechazos vigentes, con feedback o sin él, según la última ronda a la que llegó cada postulación antes de que te rechazaran.",
+    "introPeriod": "Los rechazos de este período, con feedback o sin él, según la última ronda a la que llegó cada postulación antes de que te rechazaran.",
     "loadFailed": "No se pudo cargar tras qué ronda llegaron los rechazos. Si acabas de actualizar la app, reiníciala.",
     "none": "Sin rechazos aún.",
     "noneInPeriod": "Sin rechazos en este período.",
@@ -88,17 +88,17 @@
     "count_other": "{{count}} postulaciones tienen feedback.",
     "title": "{{company}} · {{role}}",
     "itemLabel": "{{company}}: {{role}}",
-    "rejectedFrom": "Rechazada desde “{{stage}}” el {{date}}.",
+    "rejectedFrom": "Rechazada en la etapa “{{stage}}” el {{date}}.",
     "addedAt": "Agregada como rechazada el {{date}}.",
     "nowAt": "Ahora está en “{{stage}}”.",
     "undone": "Se deshizo su paso a “Rechazada”. Ahora está en “{{stage}}”."
   },
   "flow": {
     "title": "A dónde van las postulaciones",
-    "intro_one": "{{count}} postulación por la fecha en que se agregó. Si vuelve a una etapa anterior, cuenta como si siguiera en la más avanzada a la que llegó.",
-    "intro_many": "{{count}} postulaciones por la fecha en que se agregaron. Si una vuelve a una etapa anterior, cuenta como si siguiera en la más avanzada a la que llegó.",
-    "intro_other": "{{count}} postulaciones por la fecha en que se agregaron. Si una vuelve a una etapa anterior, cuenta como si siguiera en la más avanzada a la que llegó.",
-    "introLoading": "… por la fecha en que se agregaron. Si una vuelve a una etapa anterior, cuenta como si siguiera en la más avanzada a la que llegó.",
+    "intro_one": "{{count}} postulación según la fecha en que se agregó. Si vuelve a una etapa anterior, cuenta como si siguiera en la más avanzada a la que llegó.",
+    "intro_many": "{{count}} postulaciones según la fecha en que se agregaron. Si una vuelve a una etapa anterior, cuenta como si siguiera en la más avanzada a la que llegó.",
+    "intro_other": "{{count}} postulaciones según la fecha en que se agregaron. Si una vuelve a una etapa anterior, cuenta como si siguiera en la más avanzada a la que llegó.",
+    "introLoading": "… según la fecha en que se agregaron. Si una vuelve a una etapa anterior, cuenta como si siguiera en la más avanzada a la que llegó.",
     "loadFailed": "No se pudo cargar el flujo.",
     "notMoved": "Ninguna postulación ha pasado aún de su primera etapa. Vuelve cuando haya movimiento.",
     "noMatch": "Ninguna postulación coincide con estos filtros.",
@@ -106,15 +106,15 @@
   },
   "rounds": {
     "toggle": "Mostrar rondas de entrevistas",
-    "hint": "“Entrevistas” se divide en las rondas a las que llegó cada postulación antes de avanzar: Ronda 1, Ronda 2, etc. Una ronda cuenta cuando ya pasó o está hecha.",
+    "hint": "“Entrevistas” se divide en las rondas a las que llegó cada postulación antes de avanzar: Ronda 1, Ronda 2, etc. Una ronda cuenta cuando ya tuvo lugar o está hecha.",
     "olderServer": "Para mostrar las rondas hay que reiniciar la app después de la actualización."
   },
   "whole": {
     "title": "Panorama completo",
-    "intro_one": "{{count}} puesto por la fecha en que se agregó: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una postulación volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
-    "intro_many": "{{count}} puestos por la fecha en que se agregaron: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una postulación volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
-    "intro_other": "{{count}} puestos por la fecha en que se agregaron: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una postulación volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
-    "introLoading": "… por la fecha en que se agregaron: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una postulación volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
+    "intro_one": "{{count}} puesto según la fecha en que se agregó: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una postulación volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
+    "intro_many": "{{count}} puestos según la fecha en que se agregaron: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una postulación volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
+    "intro_other": "{{count}} puestos según la fecha en que se agregaron: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una postulación volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
+    "introLoading": "… según la fecha en que se agregaron: de dónde vino cada uno y luego si lo descartaste, lo estás decidiendo o te postulaste, y hasta dónde llegó. Justo después de cada etapa, lo que sigue esperando ahí (si una postulación volvió atrás, cuenta en la etapa más avanzada a la que llegó); a la derecha, cómo terminó todo. Un puesto al que te postulaste dos veces cuenta dos veces.",
     "loadFailed": "No se pudo cargar el panorama completo.",
     "empty": "Aún no hay nada aquí: agrega un puesto o una postulación y aparecerá.",
     "chart_one": "Diagrama de Sankey de {{count}} puesto, desde su origen hasta donde está ahora",
@@ -123,7 +123,7 @@
   },
   "stages": {
     "title": "Etapa por etapa",
-    "intro": "“Avanzaron” significa llegar a una etapa posterior que no sea cerrada. El tiempo en la etapa cuenta cada estancia terminada, incluidas las anteriores a un retroceso.",
+    "intro": "“Avanzaron” significa llegar a una etapa posterior que no sea una de las cerradas. El tiempo en la etapa cuenta cada estancia terminada, incluidas las anteriores a un retroceso.",
     "stage": "Etapa",
     "reached": "Llegaron",
     "movedOn": "Avanzaron",
@@ -133,9 +133,9 @@
     "days_one": "{{value}} día",
     "days_many": "{{value}} días",
     "days_other": "{{value}} días",
-    "from_one": "de {{count}} estancia",
-    "from_many": "de {{count}} estancias",
-    "from_other": "de {{count}} estancias"
+    "from_one": "según {{count}} estancia",
+    "from_many": "según {{count}} estancias",
+    "from_other": "según {{count}} estancias"
   },
   "routeTable": {
     "title": "Directo o con reclutador",
@@ -177,13 +177,13 @@
     "nodes": {
       "source_recruiter": "A través de un reclutador",
       "source_referral": "Por referido",
-      "source_found": "Lo encontraste por tu cuenta",
+      "source_found": "Lo encontraste tú",
       "deciding": "Decidiendo si postularte",
       "passed": "Decidiste no postularte",
       "holding_applied": "Esperando respuesta",
       "holding_screen": "Aún en filtro",
       "holding_interviewing": "Aún en entrevistas",
-      "holding_final": "En rondas finales",
+      "holding_final": "En la ronda final",
       "holding_offer": "Decidiendo sobre la oferta",
       "holding_one": "Aún en “{{stage}}”",
       "holding_many": "Aún en “{{stage}}”",
@@ -214,16 +214,16 @@
     "nodeReachedStill_one": "{{name}}: llegó {{count}} postulación; aún ahí: {{still}}",
     "nodeReachedStill_many": "{{name}}: llegaron {{count}} postulaciones; aún ahí: {{still}}",
     "nodeReachedStill_other": "{{name}}: llegaron {{count}} postulaciones; aún ahí: {{still}}",
-    "linkApplications_one": "{{source}} → {{target}}: {{count}} postulación ({{share}}% de {{source}})",
-    "linkApplications_many": "{{source}} → {{target}}: {{count}} postulaciones ({{share}}% de {{source}})",
-    "linkApplications_other": "{{source}} → {{target}}: {{count}} postulaciones ({{share}}% de {{source}})",
-    "linkRoles_one": "{{source}} → {{target}}: {{count}} puesto ({{share}}% de {{source}})",
-    "linkRoles_many": "{{source}} → {{target}}: {{count}} puestos ({{share}}% de {{source}})",
-    "linkRoles_other": "{{source}} → {{target}}: {{count}} puestos ({{share}}% de {{source}})"
+    "linkApplications_one": "{{source}} → {{target}}: {{count}} postulación ({{share}}% de “{{source}}”)",
+    "linkApplications_many": "{{source}} → {{target}}: {{count}} postulaciones ({{share}}% de “{{source}}”)",
+    "linkApplications_other": "{{source}} → {{target}}: {{count}} postulaciones ({{share}}% de “{{source}}”)",
+    "linkRoles_one": "{{source}} → {{target}}: {{count}} puesto ({{share}}% de “{{source}}”)",
+    "linkRoles_many": "{{source}} → {{target}}: {{count}} puestos ({{share}}% de “{{source}}”)",
+    "linkRoles_other": "{{source}} → {{target}}: {{count}} puestos ({{share}}% de “{{source}}”)"
   },
   "rescheduling": {
     "title": "Reprogramaciones",
-    "intro": "Rondas de las postulaciones agregadas en este período, sin importar cuándo se movieron. Una ronda programada tiene fecha ahora o se ha movido.",
+    "intro": "Rondas de las postulaciones agregadas en este período, sin importar cuándo se movieron. Cuenta como programada toda ronda que ahora tiene fecha o que se ha movido.",
     "loadFailed": "No se pudieron cargar los números de las reprogramaciones.",
     "noneBooked": "Sin rondas programadas en las postulaciones agregadas en este período.",
     "noneMoved_one": "Tu única ronda programada no se ha movido.",
@@ -267,16 +267,16 @@
     "intro": "Pasan muchas cosas antes de una postulación: llamadas con personas y los puestos que proponen. Las llamadas cuentan por la fecha en que ocurren; los puestos, por la fecha en que los agregaste.",
     "stats": {
       "callsHeld": "Llamadas hechas",
-      "booked": "{{booked}} por delante",
+      "booked": "Programadas: {{booked}}",
       "people": "Personas",
-      "peopleHint": "hablaste con ellas o te propusieron un puesto",
+      "peopleHint": "con quienes hablaste o que te propusieron puestos",
       "pitched": "Puestos propuestos",
       "applied": "Postulaciones enviadas",
       "appliedHint": "{{percent}} de los puestos decididos",
       "passed": "Descartados",
       "deciding": "Aún por decidir",
       "interviews": "Entrevistas",
-      "interviewsHint": "puestos propuestos que llegaron a una",
+      "interviewsHint": "puestos propuestos que llegaron a entrevista",
       "offers": "Ofertas",
       "offersHint": "de puestos propuestos",
       "time": "Tiempo para decidir",
@@ -301,7 +301,7 @@
     "noPitched": "Sin puestos propuestos en este período. En la página de alguien, usa <b>Agregar puestos de esta llamada</b> con cada puesto que mencione.",
     "who": {
       "title": "Con quién hablas",
-      "intro": "Las llamadas hechas y los puestos que propuso cada persona: a cuántos te postulaste, cuántos descartaste o sigues decidiendo, y a dónde llegaron las postulaciones. La tasa de postulación es sobre los puestos que ya decidiste.",
+      "intro": "Las llamadas hechas y los puestos que propuso cada persona o agencia: a cuántos te postulaste, cuántos descartaste, cuántos siguen por decidir y a dónde llegaron las postulaciones. La tasa de postulación se calcula sobre los puestos que ya decidiste.",
       "by": "Conversaciones por",
       "people": "Personas",
       "agencies": "Agencias",
@@ -314,7 +314,7 @@
       "pitched": "Propuestos",
       "applied": "Postulaciones enviadas",
       "passed": "Descartados",
-      "deciding": "Decidiendo",
+      "deciding": "Por decidir",
       "applyRate": "Tasa de postulación",
       "interviews": "Entrevistas",
       "applications": "Postulaciones",
@@ -340,12 +340,12 @@
       "ghosted_other": "{{count}} con ghosting"
     },
     "passed": {
-      "title": "Por qué los descartaste",
+      "title": "Por qué descartaste puestos",
       "intro": "Los motivos que diste para descartar puestos propuestos, los más recientes primero.",
       "company": "{{company}}",
-      "companyFrom": "{{company}} · de {{person}}",
+      "companyFrom": "{{company}} · propuesto por {{person}}",
       "companyDate": "{{company}} · {{date}}",
-      "companyFromDate": "{{company}} · de {{person}} · {{date}}"
+      "companyFromDate": "{{company}} · propuesto por {{person}} · {{date}}"
     }
   },
   "documents": {
@@ -366,14 +366,14 @@
     },
     "kind": "Tipo de documento",
     "version": "{{document}} · {{version}}",
-    "toSort_one": "{{count}} archivo de CV que adjuntaste aún no es una versión, así que no se compara aquí. <place>Ordénalo en Documentos</place>.",
-    "toSort_many": "{{count}} archivos de CV que adjuntaste aún no son versiones, así que no se comparan aquí. <place>Ordénalos en Documentos</place>.",
-    "toSort_other": "{{count}} archivos de CV que adjuntaste aún no son versiones, así que no se comparan aquí. <place>Ordénalos en Documentos</place>.",
-    "intro_one": "Tu única postulación enviada (por la fecha en que se agregó), según la versión que llevó. <b>Filtro o entrevista</b> es la que hay que mirar: es lo que te abre la puerta.",
-    "intro_many": "Tus {{count}} postulaciones enviadas (por la fecha en que se agregaron), según la versión que llevó cada una. <b>Filtro o entrevista</b> es la que hay que mirar: es lo que te abre la puerta.",
-    "intro_other": "Tus {{count}} postulaciones enviadas (por la fecha en que se agregaron), según la versión que llevó cada una. <b>Filtro o entrevista</b> es la que hay que mirar: es lo que te abre la puerta.",
+    "toSort_one": "{{count}} archivo de CV que adjuntaste aún no es una versión, así que no se compara aquí. <place>Revísalo en Documentos</place>.",
+    "toSort_many": "{{count}} archivos de CV que adjuntaste aún no son versiones, así que no se comparan aquí. <place>Revísalos en Documentos</place>.",
+    "toSort_other": "{{count}} archivos de CV que adjuntaste aún no son versiones, así que no se comparan aquí. <place>Revísalos en Documentos</place>.",
+    "intro_one": "{{count}} postulación enviada (según la fecha en que se agregó) y la versión que llevó. <b>Filtro o entrevista</b> es la medida clave: es lo que te abre la puerta.",
+    "intro_many": "Tus {{count}} postulaciones enviadas (según la fecha en que se agregaron), agrupadas por la versión que llevó cada una. <b>Filtro o entrevista</b> es la medida clave: es lo que te abre la puerta.",
+    "intro_other": "Tus {{count}} postulaciones enviadas (según la fecha en que se agregaron), agrupadas por la versión que llevó cada una. <b>Filtro o entrevista</b> es la medida clave: es lo que te abre la puerta.",
     "nothing": "Aún no hay nada que comparar. Agrega tus CV en <place>Documentos</place> (una versión nueva cada vez que cambies uno) y luego indica en cada postulación cuál enviaste (en su tarjeta <card>Documentos enviados</card>). Aquí se compararán.",
-    "explain": "<b>Hubo respuesta</b>: cualquier respuesta después de postularte, incluido un rechazo (no cuenta cerrarla por tu cuenta ni marcarla como ghosting; las llamadas y los mensajes registrados cuentan en ambos casos). <b>Filtro o entrevista</b>: pasó de “Postulación enviada” o tiene una ronda de entrevistas. <b>Confianza</b>: el punto es la tasa de filtro o entrevista, y la barra, dónde está probablemente en realidad (un intervalo del 95%); con pocas postulaciones es ancha. También varían otras cosas (los puestos, el canal, el mercado), así que compara casos parecidos: elige un canal y cambia una sola cosa a la vez.",
+    "explain": "<b>Hubo respuesta</b>: cualquier respuesta después de postularte, incluido un rechazo (no cuenta que cierres tú la postulación ni que la marques como “Ghosting”; las llamadas y los mensajes registrados cuentan siempre, sean tuyos o de la otra parte). <b>Filtro o entrevista</b>: la postulación avanzó más allá de “Postulación enviada” o tiene una ronda de entrevistas. <b>Confianza</b>: el punto es la tasa de filtro o entrevista, y la barra, dónde está probablemente en realidad (un intervalo del 95%); con pocas postulaciones es ancha. También varían otras cosas (los puestos, el canal, el mercado), así que compara casos parecidos: elige un canal y cambia una sola cosa a la vez.",
     "range": "Probablemente entre {{low}}% y {{high}}% (intervalo del 95%)",
     "rangeShort": "Probablemente entre {{low}}% y {{high}}%",
     "table": {
@@ -383,7 +383,7 @@
       "sure": "Confianza",
       "offers": "Ofertas",
       "outcomes": "Abiertas · ghosting · cerradas",
-      "reply": "Respuesta típica"
+      "reply": "Tiempo de respuesta típico"
     },
     "compare": {
       "onlyOne": "Solo hay una por ahora: envía otra versión (o registra postulaciones sin ninguna) para comparar.",
@@ -402,13 +402,13 @@
         "offers": "{{name}}: oferta en {{hits}} de {{sent}} ({{percent}})"
       },
       "verdict": {
-        "tooFew": "Aún son muy pocas para saberlo: envía cada una con al menos {{min}} postulaciones (mejor 10 o más) antes de sacar conclusiones. Por ahora: {{first}} y {{second}}.",
-        "same": "Sin diferencia real por ahora: {{first}} y {{second}} podrían deberse al azar. Sigue enviando ambas o prueba un cambio mayor.",
+        "tooFew": "Aún hay muy pocos datos para saberlo: envía cada una con al menos {{min}} postulaciones (mejor 10 o más) antes de sacar conclusiones. Por ahora, {{first}} y {{second}}.",
+        "same": "Sin diferencia real por ahora: {{first}} y {{second}}. La diferencia bien podría deberse al azar. Sigue enviando ambas o prueba un cambio mayor.",
         "hint": "Un indicio, aún no una prueba: {{first}} y {{second}}. Sigue enviando ambas y mira si se mantiene.",
         "likely": "Probablemente una diferencia real: {{first}} y {{second}}."
       },
       "titles": {
-        "tooFew": "Muy pocas para saberlo",
+        "tooFew": "Muy pocos datos para saberlo",
         "likely": "Probablemente real",
         "hint": "Un indicio",
         "same": "Podría ser azar"
@@ -419,18 +419,18 @@
   },
   "scorecard": {
     "title": "Resultados por reclutador",
-    "intro": "Para los puestos a los que te presentó cada reclutador. La primera novedad es el tiempo mediano desde que agregas una postulación hasta la primera llamada, correo, mensaje o cambio de etapa.",
+    "intro": "Para los puestos a los que te presentó cada reclutador o agencia. La primera novedad es el tiempo mediano desde que agregas una postulación hasta la primera llamada, correo, mensaje o cambio de etapa.",
     "by": "Resultados por",
     "recruiters": "Reclutadores",
     "agencies": "Agencias",
-    "loadFailed": "No se pudieron cargar los resultados por reclutador.",
+    "loadFailed": "No se pudieron cargar los resultados.",
     "noneRecruiters": "Sin puestos de reclutadores en este período. Agrega un reclutador o una agencia a una postulación para verlo aquí.",
     "noneAgencies": "Sin puestos de agencias en este período. Agrega un reclutador o una agencia a una postulación para verla aquí.",
     "recruiter": "Reclutador",
     "agency": "Agencia",
     "roles": "Puestos",
     "interviewed": "Con entrevista",
-    "now": "Cómo están ahora",
+    "now": "Estado actual",
     "firstUpdate": "Primera novedad",
     "lastContact": "Último contacto",
     "sameDay": "el mismo día",

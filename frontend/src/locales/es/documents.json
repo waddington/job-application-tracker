@@ -7,7 +7,7 @@
   "page": {
     "title": "Documentos",
     "new": "Agregar documento",
-    "empty": "Agrega aquí tu CV y tus cartas de presentación, con una versión nueva cada vez que adaptes uno. Luego, desde cada postulación, registra qué versión enviaste."
+    "empty": "Agrega aquí tu CV y tus cartas de presentación, con una versión nueva cada vez que adaptes uno de ellos. Luego, desde cada postulación, registra qué versión enviaste."
   },
   "newDocument": {
     "title": "Agregar documento",
@@ -26,7 +26,7 @@
     "changedPlaceholder": "Destaca la experiencia en pagos",
     "chooseFile": "Elegir archivo",
     "changeFile": "Cambiar archivo",
-    "fileOptional": "Opcional, pero práctico",
+    "fileOptional": "Opcional, pero útil",
     "file": "{{name}} ({{size}})",
     "add": "Agregar versión"
   },
@@ -40,7 +40,7 @@
     "deleteNamed": "Eliminar: {{label}}"
   },
   "used": {
-    "none": "Aún no se envió con ninguna postulación.",
+    "none": "Aún no se ha enviado con ninguna postulación.",
     "application": "{{company}} · {{role}}",
     "versionDateStage": "{{version}} · {{date}} · {{stage}}",
     "versionStage": "{{version}} · {{stage}}"
@@ -55,7 +55,7 @@
     "whereUsed": "Dónde se usó ({{sent}})"
   },
   "cvFiles": {
-    "title": "Archivos de CV que adjuntaste",
+    "title": "Archivos de CV adjuntos",
     "intro": "Archivos que parecen un CV (por su nombre, o porque el mismo archivo está en varios lugares) adjuntos a postulaciones, puestos o personas, como un CV que enviaste a un reclutador. Convierte cada uno en una versión para que Análisis pueda comparar sus resultados; el mismo archivo cuenta como la misma versión.",
     "thisIs": "Este es {{document}} · {{version}}.",
     "onRole": "En el puesto <where/>",

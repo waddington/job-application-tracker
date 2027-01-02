@@ -1,6 +1,6 @@
 {
   "title": "Puestos",
-  "intro": "Puestos que podrían interesarte, antes de postularte: postúlate a cada uno, marca que te interesa o descártalo.",
+  "intro": "Puestos que podrían interesarte, antes de postularte: con cada uno puedes postularte, marcar que te interesa o descartarlo.",
   "add": "Agregar puesto",
   "views": {
     "label": "Mostrar",
@@ -13,7 +13,7 @@
   },
   "empty": {
     "to_decide": "Nada por decidir. Después de una llamada con un reclutador, agrega aquí los puestos que mencionó (o desde la llamada en su página) y luego postúlate a cada uno o descártalo.",
-    "interested": "No hay puestos que te interesen y a los que aún no te hayas postulado. Presiona Me interesa en un puesto para llevar el control.",
+    "interested": "No hay puestos que te interesen y a los que aún no te hayas postulado. Presiona “Me interesa” en un puesto para llevar el control.",
     "applied": "Aún no te has postulado a ningún puesto desde aquí.",
     "closed": "No hay puestos cerrados antes de postularte (por ejemplo, retirados cuando solo te interesaban).",
     "passed": "No has descartado ningún puesto.",
@@ -51,8 +51,8 @@
       "hybrid": "híbrido",
       "office": "presencial"
     },
-    "from": "de {{person}}",
-    "fromAgency": "de {{person}} ({{agency}})",
+    "from": "propuesto por {{person}}",
+    "fromAgency": "propuesto por {{person}} ({{agency}})",
     "passed": "descartado: {{reason}}",
     "files_one": "{{count}} archivo en {{role}}",
     "files_many": "{{count}} archivos en {{role}}",
@@ -69,14 +69,14 @@
     "company": "Empresa",
     "companyPlaceholder": "Elige una o escribe una nueva",
     "role": "Puesto",
-    "rolePlaceholder": "Ingeniería de plataforma",
+    "rolePlaceholder": "Platform Engineer",
     "who": "Quién te habló del puesto",
     "whoPlaceholder": "Nadie: lo encontraste por tu cuenta",
     "call": "En qué llamada",
     "notFromCall": "No fue en una llamada",
-    "pickWhoFirst": "Primero elige quién",
+    "pickWhoFirst": "Primero elige una persona",
     "callOption": "{{call}} · {{date}}",
-    "newPersonHint": "Al guardar, las postulaciones abiertas de este puesto también pasan a la nueva persona cuando encaja con cómo te postulaste (a través de su agencia, o alguien de la empresa si fue directa), y queda anotado en sus cronologías; las demás conservan la suya.",
+    "newPersonHint": "Al guardar, la nueva persona también queda como contacto en las postulaciones abiertas de este puesto si corresponde a cómo te postulaste (a través de su agencia, o alguien de la empresa si fue directa), y se anota en sus cronologías; las demás conservan su contacto.",
     "jobAd": "Enlace al anuncio",
     "jobAdPlaceholder": "https://…",
     "location": "Ubicación",
@@ -130,7 +130,7 @@
   "pass": {
     "title": "Descartar {{role}} en {{company}}",
     "why": "¿Por qué? (opcional)",
-    "whyPlaceholder": "Oficina cinco días a la semana, muy júnior, tarifa muy baja…",
+    "whyPlaceholder": "Oficina cinco días a la semana, demasiado júnior, tarifa demasiado baja…",
     "pass": "Descartar"
   },
   "page": {
@@ -164,8 +164,8 @@
     "fromPersonAgencyCall": "<person/>, de <agency/> · <call/>",
     "passedYes": "Sí",
     "passedWhy": "{{when}}: {{reason}}",
-    "whatTheySaid": "Qué te contaron",
-    "noDescription": "Con Editar puedes agregar qué te contaron: equipo, stack, por qué está abierto.",
+    "whatTheySaid": "Lo que te contaron",
+    "noDescription": "Con “Editar” puedes agregar lo que te contaron: equipo, stack, por qué está abierto.",
     "yourApplication": "Tu postulación",
     "applications": "Postulaciones",
     "applicationName": "{{company}} · {{role}}",
@@ -173,6 +173,6 @@
     "viaApplied": "a través de <person/> · enviada el {{date}}",
     "direct": "Directo",
     "directApplied": "Directo · enviada el {{date}}",
-    "filesEmpty": "Suelta aquí la descripción del puesto o un enunciado. Los archivos de aquí también aparecerán en la postulación cuando te postules."
+    "filesEmpty": "Suelta aquí la descripción del puesto o un resumen que te hayan enviado. Estos archivos también aparecerán en la postulación cuando te postules."
   }
 }
