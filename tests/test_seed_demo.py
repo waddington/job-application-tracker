@@ -33,6 +33,11 @@ def spanish(tmp_path_factory):
     return seed(tmp_path_factory.mktemp("demo-es") / "es", "--lang", "es")
 
 
+@pytest.fixture(scope="module")
+def russian(tmp_path_factory):
+    return seed(tmp_path_factory.mktemp("demo-ru") / "ru", "--lang", "ru")
+
+
 def rows(folder: Path, sql: str) -> list:
     with sqlite3.connect(folder / "tracker.sqlite3") as con:
         return con.execute(sql).fetchall()
@@ -92,10 +97,10 @@ def test_the_english_demo_has_what_the_browser_tests_rely_on(demos):
     ]
 
 
-@pytest.mark.parametrize("lang", ["zh-CN", "es"])
-def test_a_translated_demo_has_the_english_ones_shape(demos, spanish, lang):
+@pytest.mark.parametrize("lang", ["zh-CN", "es", "ru"])
+def test_a_translated_demo_has_the_english_ones_shape(demos, spanish, russian, lang):
     en, zh = demos
-    other = spanish if lang == "es" else zh
+    other = {"zh-CN": zh, "es": spanish, "ru": russian}[lang]
     assert tables(other) == tables(en)
     for table in tables(en):
         assert rows(other, f"select count(*) from '{table}'") == rows(en, f"select count(*) from '{table}'"), table
@@ -160,24 +165,43 @@ def test_the_spanish_demo_opens_in_the_app_in_spanish_with_made_up_addresses(dem
     assert_addresses_are_made_up(spanish)
 
 
-def test_demo_phone_numbers_cant_ring_anyone(demos, spanish):
+def test_the_russian_demo_opens_in_the_app_in_russian_with_made_up_addresses(demos, russian, tmp_path):
+    client = TestClient(base_url="http://127.0.0.1", app=create_app(russian, dist=tmp_path / "no-dist"))
+    assert "Снегирь Пэй" in [c["name"] for c in client.get("/api/v1/companies").json()]
+    assert len(client.get("/api/v1/applications").json()) == 11
+    # Nothing left in English: every name, role and to-do has Russian in it ("Team Lead (бэкенд)" is how ads put it).
+    for sql in [
+        "select name from companies",
+        "select name from agencies",
+        "select name from contacts",
+        "select title from roles",
+        "select text from todos",
+    ]:
+        assert names(russian, sql) and not [n for n in names(russian, sql) if not re.search("[а-яё]", n)], sql
+    assert set(names(russian, "select currency from offers")) == {"RUB"}
+    assert_addresses_are_made_up(russian)
+
+
+def test_demo_phone_numbers_cant_ring_anyone(demos, spanish, russian):
     # English: Ofcom's range kept for drama (07700 900xxx). Chinese has none, so a 000 that no
-    # number starts with; a real-looking 138 would be a China Mobile number. Mexico has none either,
-    # and no area code there starts with 0.
+    # number starts with; a real-looking 138 would be a China Mobile number. Mexico and Russia have
+    # none either, and no area code in either starts with 0.
     en, zh = demos
     sql = "select value from contact_details where kind = 'phone'"
     assert names(en, sql) and all(re.fullmatch(r"\+44 7700 900\d{3}", p) for p in names(en, sql))
     assert names(zh, sql) and all(re.fullmatch(r"\+86 000 0000 \d{4}", p) for p in names(zh, sql))
     assert names(spanish, sql) and all(re.fullmatch(r"\+52 00 0000 \d{4}", p) for p in names(spanish, sql))
+    assert names(russian, sql) and all(re.fullmatch(r"\+7 000 000-00-\d{2}", p) for p in names(russian, sql))
 
 
-def test_demo_contact_detail_labels_are_in_the_demos_language(demos, spanish):
+def test_demo_contact_detail_labels_are_in_the_demos_language(demos, spanish, russian):
     # Labels are free text, so the demo writes them; English keeps work and mobile (the browser tests use them).
     en, zh = demos
     sql = "select kind, label from contact_details order by rowid"
     assert set(rows(en, sql)) == {("email", "work"), ("phone", "mobile")}
     assert set(rows(zh, sql)) == {("email", "工作"), ("phone", "手机")}
     assert set(rows(spanish, sql)) == {("email", "trabajo"), ("phone", "celular")}
+    assert set(rows(russian, sql)) == {("email", "работа"), ("phone", "мобильный")}
 
 
 def test_every_language_has_the_same_demo_keys():
