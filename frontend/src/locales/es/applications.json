@@ -13,13 +13,13 @@
     "route": "Canal",
     "anyRoute": "Canal: todos",
     "agency": "Agencia",
-    "anyAgency": "Cualquier agencia",
+    "anyAgency": "Agencia: todas",
     "needsChasing": "Hay que insistir",
     "archived": "Archivadas"
   },
   "empty": {
     "noMatch": "Ninguna postulación coincide con estos filtros",
-    "clearFilter": "Intenta quitar un filtro.",
+    "clearFilter": "Prueba quitando un filtro.",
     "none": "Sin postulaciones aún",
     "addFirst": "Agrega la primera: empresa, puesto y cómo te postulaste.",
     "newApplication": "Agregar postulación"
@@ -50,11 +50,11 @@
     "card": "{{company}}: {{role}}",
     "replyToRead": "Respuesta por leer",
     "roundsInOrder": "Las rondas van en orden",
-    "roundFromInterviews": "La ronda de una tarjeta viene de sus entrevistas: agrega o termina una ronda en la postulación para que avance.",
-    "dropOnNoRound": "Suéltala en “{{column}}”; avanza a medida que agregas sus rondas de entrevistas.",
+    "roundFromInterviews": "La ronda de una tarjeta depende de sus entrevistas: agrega una ronda o marca una como hecha en la postulación para que avance.",
+    "dropOnNoRound": "Suéltala en “{{column}}”; avanzará a medida que agregues sus rondas de entrevistas.",
     "notAllowed": "Ese movimiento no está permitido",
     "cantGo": "No se puede pasar de “{{from}}” a “{{to}}”.",
-    "moved": "{{company}}: movida a “{{stage}}”",
+    "moved": "{{company}}: postulación movida a “{{stage}}”",
     "drag": {
       "application": "Postulación",
       "pickedUp": "Tomaste {{card}}. Usa las flechas para moverla y presiona Espacio para soltarla.",
@@ -78,7 +78,7 @@
     "route": "<b>Canal:</b> <route/>",
     "appliedOn": "<b>Fecha de envío:</b> {{date}}",
     "lastActivity": "<b>Última actividad:</b> {{ago}}",
-    "followUpOn": "<b>Seguimiento:</b> {{date}}",
+    "followUpOn": "<b>Fecha de seguimiento:</b> {{date}}",
     "openFullPage": "Abrir página completa",
     "loadFailed": "No se pudo cargar esta postulación",
     "somethingWrong": "Algo salió mal."
@@ -88,7 +88,7 @@
     "moveConfirm": "Mover a “{{stage}}”",
     "where": "{{role}} en {{company}}",
     "label": "¿Qué te dijeron?",
-    "description": "Opcional: déjalo vacío para moverla sin feedback. Puedes agregarlo o cambiarlo después.",
+    "description": "Opcional: déjalo vacío para mover la postulación sin feedback. Puedes agregarlo o cambiarlo después.",
     "placeholder": "Sus motivos, lo que les gustó, qué mejorar…",
     "heading": "Feedback del rechazo",
     "none": "Sin feedback aún.",
@@ -106,7 +106,7 @@
     "throughOne": "A través de <who/>",
     "referral": "Referido",
     "directly": "Postulación directa",
-    "directlyVia": "Directamente, a través de <person/>, de <company/>"
+    "directlyVia": "Directamente, con <person/>, de <company/>, como contacto"
   },
   "log": {
     "title": "Registrar actividad",
@@ -141,7 +141,7 @@
   },
   "page": {
     "back": "Todas las postulaciones",
-    "deleteConfirm": "¿Eliminar tu postulación a {{company}} ({{role}})? Se eliminan también sus entrevistas, su oferta, su cronología y el registro de documentos enviados; las notas y los archivos se conservan. Si quieres conservarla pero ocultarla, archívala.",
+    "deleteConfirm": "¿Eliminar tu postulación a {{company}} ({{role}})? Se eliminan también sus entrevistas, su oferta, su cronología y el registro de documentos enviados; las notas y los archivos se conservan. Si solo quieres ocultar la postulación, mejor archívala.",
     "deleteName": "{{company}} · {{role}}",
     "fromRole": "Del puesto"
   },
@@ -149,9 +149,9 @@
     "title": "Detalles",
     "appliedOn": "Fecha de envío",
     "followUpOn": "Fecha de seguimiento",
-    "followUpHint": "Ese día aparece en Hoy, en el grupo Te toca",
+    "followUpHint": "Ese día aparece en Hoy, en “Te toca”",
     "snoozeUntil": "Posponer hasta",
-    "snoozeHint": "Hasta entonces no se marcará como sin movimiento",
+    "snoozeHint": "Hasta entonces no se marcará como “Sin movimiento”",
     "tags": "Etiquetas",
     "archived": "Archivada",
     "save": "Guardar detalles"
@@ -174,21 +174,21 @@
     "removeConfirm": "¿Quitar a {{name}} de esta postulación? Seguirá entre tus contactos.",
     "removeUnknownConfirm": "¿Quitar este contacto de esta postulación? Seguirá entre tus contactos.",
     "relationEmail": "{{relation}} · {{email}}",
-    "add": "Agregar una persona",
+    "add": "Contacto existente",
     "choose": "Elige un contacto",
     "as": "Rol",
     "link": "Vincular persona",
     "newPerson": "Agregar persona",
-    "newHint": "¿Alguien nuevo? <b>Agregar persona</b> la crea (en <company/>, salvo que lo cambies) y la vincula con el rol elegido arriba."
+    "newHint": "¿Alguien nuevo? <b>Agregar persona</b> crea el contacto (en <company/>, salvo que elijas otra empresa) y lo vincula con el rol elegido arriba."
   },
   "sent": {
     "title": "Documentos enviados",
     "open": "abrir",
-    "kindSent": "{{kind}} · fecha de envío: {{date}}",
-    "notSent": "No se envió con esta",
+    "kindSent": "{{kind}} · se envió el {{date}}",
+    "notSent": "Quitar: no se envió con esta postulación",
     "remove": "Quitar: {{document}} {{version}}",
     "removeConfirm": "¿Quitar {{document}} {{version}} de lo que enviaste con esta postulación? El documento se conserva.",
-    "none": "Registra qué CV y qué carta de presentación enviaste, para saber qué han visto.",
+    "none": "Registra qué CV y qué carta de presentación enviaste, para saber qué ha visto la empresa.",
     "addFirst": "Primero <docs>agrega tu CV en la página Documentos</docs>.",
     "group": "{{document}} ({{kind}})",
     "option": "{{document}} · {{version}}",
@@ -213,7 +213,7 @@
     "routes": {
       "direct": "Directamente",
       "agency": "A través de un reclutador",
-      "referral": "Referido"
+      "referral": "Por referido"
     },
     "whoReachedOut": "¿Quién te contactó? (opcional)",
     "newPersonAtCompany": "Persona nueva en la empresa",

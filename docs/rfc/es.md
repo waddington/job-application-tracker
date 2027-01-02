@@ -33,6 +33,9 @@ Kai, 2026-12-17, unless marked as a judgement call:
   translates each file in context with the glossary, the same scripts check it (keys, placeholders, tags, plurals), and
   one Opus reviewer reads it against the code. A judgement call: the 17 files go in as a few PRs of several files
   rather than one each, and screenshots are checked once, in the layout PR.
+- **Reviewed again by the workflows** (Kai, 2027-01-02), after the switch-on: all 17 files went through the
+  `i18n-review` workflow (two models check each area, a judge decides), then `i18n-rereview` on what changed, until no
+  must_fix was left.
 - **The go for the later steps** (Kai, 2027-01-01): the switch-on, demo data, README, website and GitHub
   listing are merged when ready; the screenshots wait for Kai.
 
