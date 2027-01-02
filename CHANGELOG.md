@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.29.0 (2027-01-02)
+
+- Russian (Русский) is switched on: choose it from the language menu, or get it automatically from a browser set to Russian. Dates, numbers and money are written the Russian way, and date boxes take "05.03.2026" (#PRNUM).
+
 ## 1.28.7 (2027-01-02)
 
 - Better Spanish: the whole translation has had a second, closer review, which improved about 200 lines. Among them: merging two people now says which one is kept, a round that needs a new time no longer reads as if you still owed one, and labels that were cut off are shorter (#484).

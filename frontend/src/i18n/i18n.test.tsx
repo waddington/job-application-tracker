@@ -357,6 +357,13 @@ describe("pickLanguage", () => {
     for (const code of ["en", "pt-BR", "eu", "ca-ES", "est"]) expect(isSpanish(code), code).toBe(false);
   });
 
+  it("gives Russian to a browser asking for it, from any country, and not to other Cyrillic languages", () => {
+    for (const code of ["ru", "ru-RU", "ru-BY", "ru-KZ"])
+      expect(pickLanguage({ browser: [code] }), code).toBe("ru");
+    for (const code of ["uk-UA", "be-BY", "bg-BG"]) expect(pickLanguage({ browser: [code] }), code).toBe("en");
+    expect(pickLanguage({ stored: "ru", browser: ["en-GB"] })).toBe("ru");
+  });
+
   it("gives Spanish to a browser asking for it, from any region", () => {
     for (const code of ["es", "es-MX", "es-ES", "es-419", "es_AR", "es-US"]) {
       expect(pickLanguage({ browser: [code] }), code).toBe("es");

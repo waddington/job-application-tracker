@@ -53,8 +53,9 @@ Judgement calls unless marked:
 - **Week start.** Monday, already the default.
 - **Fonts.** Inter and JetBrains Mono both include Cyrillic, and the app already bundles those files. Browsers fetch
   them only when Russian is shown.
-- **Length.** Russian runs about a quarter longer than English with longer words, so the layout PR checks every page at
-  desktop width and 375 px.
+- **Length.** Russian runs about a quarter longer than English with longer words, so every page was checked at desktop width
+  and 375 px. One label needed a shorter text (the unread-reply badge on a board card). A person's buttons running past
+  a phone's edge turned out to happen in English too, so that's a fix of its own.
 - **Glossary.** `docs/i18n/ru.md`, written in Russian for its translators: «вы» in lower case, and the words Russian
   developers use (*отклик*, *оффер*, *созвон*).
 
@@ -64,6 +65,6 @@ Judgement calls unless marked:
 |---|------|------|
 | 1 | `i18n-ru-foundation` | This plan; `ru` registered as a draft (dev server only); the glossary; dates, numbers, money and typed dates. |
 | 2–18 | `i18n-ru-<file>` | Four stacked PRs for the 17 string files (above), smallest files first: stages, files, todos, calls, events, documents, notes, offers, timeline, common, roles, today, interviews, applications, people, errors, insights. |
-| 19 | `i18n-ru-layout` | Clipped or badly wrapped labels, checked on every page at desktop width and 375 px. |
+| 19 | `i18n-ru-layout` (with 20) | Clipped or badly wrapped labels, checked on every page at desktop width and 375 px. |
 | 20 | `i18n-ru-switch-on` | Minor release: `LANGUAGES`, production builds, a browser test that finds no English left, README and guide. |
 | 21–25 | `i18n-ru-demo-data`, `-readme`, `-website`, `-listing`, `-screenshots` | As for Spanish; Claude judges the pictures (above). |

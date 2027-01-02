@@ -140,6 +140,7 @@ test.describe("language", () => {
       "es-419",
     );
     await expect(page.getByRole("menuitem", { name: "Español (España)" })).toHaveAttribute("lang", "es-ES");
+    await expect(page.getByRole("menuitem", { name: "Русский" })).toHaveAttribute("lang", "ru");
     await expect(page.getByRole("menuitem", { name: "More coming soon" })).toBeDisabled();
     // Each language, More coming soon and the link to the guide: no more than those.
     await expect(page.getByRole("menuitem")).toHaveCount(LANGUAGE_ENTRIES + 2);
