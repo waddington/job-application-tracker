@@ -34,7 +34,7 @@
     "sentTimes": "envíos: {{times}}",
     "dateNotes": "{{date}} · {{notes}}",
     "file": "{{name}} ({{size}})",
-    "sentBlocks": "Enviada con postulaciones: quítala primero de ellas",
+    "sentBlocks": "Enviada con postulaciones: primero quítala de ellas",
     "delete": "Eliminar versión",
     "deleteConfirm": "¿Eliminar {{label}}?",
     "deleteNamed": "Eliminar: {{label}}"
@@ -47,7 +47,7 @@
   },
   "card": {
     "newVersion": "Agregar versión",
-    "sentBlocks": "Enviado con postulaciones: quítalo primero de ellas",
+    "sentBlocks": "Enviado con postulaciones: primero quítalo de ellas",
     "delete": "Eliminar documento",
     "deleteConfirm": "¿Eliminar {{name}} y todas sus versiones?",
     "deleteNamed": "Eliminar: {{name}}",

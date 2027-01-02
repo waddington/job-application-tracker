@@ -7,7 +7,7 @@ Numbers in brackets are pull requests.
 
 ## 1.28.7 (2027-01-02)
 
-- Better Spanish: the whole translation has had a second, closer review, which improved about 200 lines. Among them: merging two people now says which one is kept, a round that needs a new time no longer reads as if you still owed one, and labels that didn't fit a phone are shorter (#484).
+- Better Spanish: the whole translation has had a second, closer review, which improved about 200 lines. Among them: merging two people now says which one is kept, a round that needs a new time no longer reads as if you still owed one, and labels that were cut off are shorter (#484).
 
 ## 1.28.6 (2027-01-02)
 

@@ -121,7 +121,7 @@
     "allPeople": "Todas las personas",
     "edit": "Editar",
     "editWho": "Editar: {{name}}",
-    "deleteConfirm": "¿Eliminar a {{name}}? Se quita de las postulaciones y entrevistas donde figura, y se eliminan sus llamadas; las postulaciones se conservan. ¿Dos fichas de la misma persona? Mejor usa Combinar: conserva todo.",
+    "deleteConfirm": "¿Eliminar a {{name}}? Se quita de las postulaciones y entrevistas donde figura, y se eliminan sus llamadas; las postulaciones se conservan. ¿Dos fichas de la misma persona? Mejor usa “Combinar”: conserva todo.",
     "deleteConfirmShort": "¿Eliminar a {{name}}? Se quita de las postulaciones y entrevistas donde figura, y se eliminan sus llamadas; las postulaciones se conservan.",
     "rolesTitle": "Puestos que mencionó",
     "rolesEmpty": "Sin puestos de {{name}} aún. Agrega los que mencione y luego postúlate a cada uno o descártalo.",

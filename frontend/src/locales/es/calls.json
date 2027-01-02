@@ -27,7 +27,7 @@
     "was": "Programada para el {{when}}.",
     "hint": "El motivo y por parte de quién fue el cambio se guardan con la llamada y, si es sobre una postulación, también en su cronología.",
     "choiceHint": "La llamada conserva su fecha anterior y se muestra con la marca “Falta nueva fecha”.",
-    "todoHint": "El pendiente queda abierto hasta que la llamada tenga su nueva fecha. Ponerla, con Fijar nueva fecha o Editar, cuenta como el cambio desde la fecha anterior y marca el pendiente como hecho."
+    "todoHint": "El pendiente queda abierto hasta que la llamada tenga su nueva fecha. Ponerla, con “Fijar nueva fecha” o “Editar”, cuenta como el cambio desde la fecha anterior y marca el pendiente como hecho."
   },
   "moreFor": "Más acciones: {{label}}",
   "edit": "Editar",

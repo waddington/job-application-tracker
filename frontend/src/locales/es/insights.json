@@ -253,7 +253,7 @@
       "neither": "Por ninguna de las partes",
       "notRecorded": "Sin registrar"
     },
-    "notRecordedHint": "“Sin registrar” significa que la app no sabe por parte de quién fue: el cambio se hizo en el formulario Editar de la ronda, o antes de que la app lo preguntara.",
+    "notRecordedHint": "“Sin registrar” significa que la app no sabe por parte de quién fue: el cambio se hizo en el formulario “Editar” de la ronda, o antes de que la app lo preguntara.",
     "listHint_one": "Aquí solo aparecen las empresas y los reclutadores con al menos {{count}} ronda movida, como simples recuentos: con menos podría parecer un patrón sin serlo.",
     "listHint_many": "Aquí solo aparecen las empresas y los reclutadores con al menos {{count}} rondas movidas, como simples recuentos: con menos podría parecer un patrón sin serlo.",
     "listHint_other": "Aquí solo aparecen las empresas y los reclutadores con al menos {{count}} rondas movidas, como simples recuentos: con menos podría parecer un patrón sin serlo.",
@@ -295,7 +295,7 @@
       "waiting_one": "{{count}} llamada espera una nueva fecha: cuenta como movida, pero no como hecha ni programada.",
       "waiting_many": "{{count}} llamadas esperan una nueva fecha: cada una cuenta como movida, pero no como hecha ni programada.",
       "waiting_other": "{{count}} llamadas esperan una nueva fecha: cada una cuenta como movida, pero no como hecha ni programada.",
-      "notRecordedHint": "“Sin registrar” significa que la app no sabe por parte de quién fue: la fecha se cambió en el formulario Editar de la llamada."
+      "notRecordedHint": "“Sin registrar” significa que la app no sabe por parte de quién fue: la fecha se cambió en el formulario “Editar” de la llamada."
     },
     "flow": "A dónde van los puestos propuestos",
     "noPitched": "Sin puestos propuestos en este período. En la página de alguien, usa <b>Agregar puestos de esta llamada</b> con cada puesto que mencione.",

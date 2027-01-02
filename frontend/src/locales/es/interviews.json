@@ -224,7 +224,7 @@
     "addTodo": "Agregar un pendiente para programar la nueva fecha",
     "todoDue": "Fecha límite del pendiente",
     "todoText": "Programar nueva fecha: {{label}}",
-    "todoHint": "El pendiente queda abierto hasta que la ronda tenga su nueva fecha. Ponerla, con Fijar nueva fecha o Editar, cuenta como el cambio desde la fecha anterior y marca el pendiente como hecho.",
+    "todoHint": "El pendiente queda abierto hasta que la ronda tenga su nueva fecha. Ponerla, con “Fijar nueva fecha” o “Editar”, cuenta como el cambio desde la fecha anterior y marca el pendiente como hecho.",
     "save": "Guardar: falta nueva fecha",
     "badge": "Falta nueva fecha",
     "was": {

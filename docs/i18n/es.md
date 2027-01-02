@@ -81,8 +81,9 @@ viene sea un nombre propio o una etiqueta de la interfaz que empieza con mayúsc
 **Texto para lectores de pantalla** (claves cuyo comentario dice "read out by screen readers", o que terminan en
 `…Label`). Los anuncios y las instrucciones son oraciones completas y naturales con punto final, por ejemplo
 `"{{card}} movida a {{column}}."`. Los nombres de botones, enlaces y regiones son frases nominales o acciones sin punto
-(*Descartar: {{role}}*), como en inglés. Los nombres de columna (`{{column}}`, `{{title}}`) no van entre comillas en estos textos; en textos
-visibles sí (ver *Comillas*). Las etiquetas de una acción sobre un elemento siguen el patrón "Acción: {{label}}"
+(*Descartar: {{role}}*), como en inglés. Los nombres de columna (`{{column}}`, `{{title}}`) no van entre comillas en
+estos textos; en textos visibles sí (ver *Comillas*). Las etiquetas de una acción sobre un elemento siguen el patrón
+"Acción: {{label}}"
 (`Más acciones: {{label}}`), no "Acciones de {{label}}", porque `{{label}}` puede ser largo o tener dos puntos.
 Las instrucciones de teclado usan *presiona* (España: *pulsa*): *Presiona Espacio para soltar*.
 
@@ -136,8 +137,8 @@ lleva `{{count}}` (*a day*), puedes escribir *un día* o *1 día*, lo que suene 
 ni separadores de miles**; traduce solo el texto alrededor. Como las fechas empiezan con un número, usa *el*:
 `"Applied on {{date}}"` → `"Enviada el {{date}}"`, `"Reply by {{date}}"` → `"Responder antes del {{date}}"`. Los
 montos: no pongas *unos* ni *unas* delante de `{{amount}}`, porque la moneda puede ser femenina (*libras*): "about
-{{amount}}" → *cerca de {{amount}}*. `"{{rate}} a day"` → `"{{rate}} al día"`, `"{{amount}} a year"` → `"{{amount}} al año"`. El salario se
-registra anual (no se modelan las 14 pagas de España ni el aguinaldo de México); no lo menciones en la interfaz salvo
+{{amount}}" → *cerca de {{amount}}*. `"{{rate}} a day"` → `"{{rate}} al día"`, `"{{amount}} a year"` →
+`"{{amount}} al año"`. El salario se registra anual (no se modelan las 14 pagas de España ni el aguinaldo de México); no lo menciones en la interfaz salvo
 que el inglés lo haga.
 
 **Tiempo relativo** (`common.time`): *hoy*, *ayer*, *mañana*, *hace {{count}} días*, *en {{count}} días*, *hace
