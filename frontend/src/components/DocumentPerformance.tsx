@@ -25,6 +25,7 @@ import {
 } from "../api/insightHooks";
 import { i18n } from "../i18n";
 import { TOO_FEW, verdict } from "../utils/abtest";
+import { formatDecimal } from "../utils/format";
 import { useCvFilesToSort } from "./CvFiles";
 import { Loading } from "./QueryState";
 import { daysText } from "./Scorecard";
@@ -294,7 +295,7 @@ function Compare({ rows }: { rows: Row[] }) {
             <Text size="xs" c="dimmed" mt={4}>
               {result.p < 0.001
                 ? t("documents.compare.fisherSmall")
-                : t("documents.compare.fisher", { p: result.p.toFixed(3) })}
+                : t("documents.compare.fisher", { p: formatDecimal(result.p, i18n.language, 3) })}
             </Text>
           )}
         </Alert>

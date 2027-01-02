@@ -36,7 +36,9 @@ import {
 } from "../api/offerHooks";
 import { useRoles } from "../api/hooks";
 import { i18n } from "../i18n";
+import { formatDecimal, percentBox } from "../utils/format";
 import { formatDate } from "../utils/time";
+import { MoneyInput } from "./MoneyInput";
 import { Pending } from "./QueryState";
 
 type Kind = "permanent" | "contract" | "fixed_term";
@@ -162,13 +164,7 @@ export function OfferFormModal({
           </Group>
           {contract ? (
             <SimpleGrid cols={{ base: 1, sm: 3 }}>
-              <NumberInput
-                label={t("form.dayRate")}
-                min={0}
-                thousandSeparator=","
-                data-autofocus
-                {...form.getInputProps("dayRate")}
-              />
+              <MoneyInput label={t("form.dayRate")} data-autofocus {...form.getInputProps("dayRate")} />
               <Select
                 label={t("form.ir35")}
                 placeholder={t("form.ir35Placeholder")}
@@ -190,24 +186,14 @@ export function OfferFormModal({
           ) : (
             <>
               <SimpleGrid cols={{ base: 1, sm: 3 }}>
-                <NumberInput
-                  label={t("form.salary")}
-                  min={0}
-                  thousandSeparator=","
-                  data-autofocus
-                  {...form.getInputProps("salary")}
-                />
-                <NumberInput
-                  label={t("form.bonus")}
-                  min={0}
-                  thousandSeparator=","
-                  {...form.getInputProps("bonus")}
-                />
+                <MoneyInput label={t("form.salary")} data-autofocus {...form.getInputProps("salary")} />
+                <MoneyInput label={t("form.bonus")} {...form.getInputProps("bonus")} />
                 <NumberInput
                   label={t("form.pension")}
                   min={0}
                   max={100}
                   decimalScale={1}
+                  {...percentBox(i18n.language)}
                   {...form.getInputProps("pensionPercent")}
                 />
               </SimpleGrid>
@@ -217,11 +203,9 @@ export function OfferFormModal({
                   placeholder={t("form.equityPlaceholder")}
                   {...form.getInputProps("equity")}
                 />
-                <NumberInput
+                <MoneyInput
                   label={t("form.equityWorth")}
                   description={t("form.equityWorthHint")}
-                  min={0}
-                  thousandSeparator=","
                   {...form.getInputProps("equityValue")}
                 />
                 <NumberInput
@@ -284,7 +268,10 @@ export function offerFacts(o: Offer): string[] {
     if (o.ir35) facts.push(ir35Fact(o.ir35));
   } else {
     if (o.bonus) facts.push(i18n.t("offers:facts.bonus", { amount: money(o.bonus, o.currency) }));
-    if (o.pension_percent != null) facts.push(i18n.t("offers:facts.pension", { percent: o.pension_percent }));
+    if (o.pension_percent != null)
+      facts.push(
+        i18n.t("offers:facts.pension", { percent: formatDecimal(o.pension_percent, i18n.language) }),
+      );
     if (o.equity) facts.push(i18n.t("offers:facts.equity", { equity: o.equity }));
     if (o.holiday_days != null) facts.push(i18n.t("offers:facts.holiday", { count: o.holiday_days }));
   }

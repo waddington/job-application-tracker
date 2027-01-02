@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.28.6 (2027-01-02)
+
+- Fixed: a salary, bonus, equity worth or day rate typed or pasted with a thousands mark ("85,000") was saved as 85. Either mark works now, in every language, and the boxes are written the way your language writes numbers, as are averages and file sizes (#483).
+
 ## 1.28.5 (2027-01-02)
 
 - Security: updated js-yaml and minimatch in the frontend's development tools, for two Dependabot alerts. The API docs page's prebuilt Swagger UI still includes the older js-yaml, with no newer one out yet; it reads only the app's own API description (#482).

@@ -234,6 +234,41 @@ export function formatNumber(n: number, lang: string): string {
   return n.toLocaleString(numberLocale(lang));
 }
 
+/** How a language's numbers are written: its thousands separator and decimal mark (85,000.5 / 85.000,5). */
+function separators(lang: string): { group: string; decimal: string } {
+  const parts = new Intl.NumberFormat(numberLocale(lang)).formatToParts(1234567.5);
+  const mark = (type: string, fallback: string) => parts.find((p) => p.type === type)?.value ?? fallback;
+  return { group: mark("group", ","), decimal: mark("decimal", ".") };
+}
+
+/** "2.5", or "2,5" where that's the decimal mark: toFixed(digits), or as many as it has. Not grouped. */
+export function formatDecimal(n: number, lang: string, digits?: number): string {
+  return (digits === undefined ? String(n) : n.toFixed(digits)).replace(".", separators(lang).decimal);
+}
+
+/** A money box's separators (components/MoneyInput.tsx): grouped the language's way, and either mark can be typed. */
+export function moneyBox(lang: string) {
+  const { group, decimal } = separators(lang);
+  return { thousandSeparator: group, decimalSeparator: decimal, allowedDecimalSeparators: [".", ","] };
+}
+
+/**
+ * What a money box holds, with a thousands mark that was read as a decimal one put right: "85,000"
+ * or "85.000" reaches here as 85.000, and pay has no thousandths, so it's 85000 (and 1.000000, from
+ * retyping a mark in 1,000,000, is a million). Other decimals
+ * (85000.50) are left as they are, for the API to refuse rather than be saved as something else.
+ */
+export function wholeAmount(value: number | string): number | string {
+  const thousands = /^0*([1-9]\d*)\.(\d{3,})$/.exec(String(value));
+  return thousands ? Number(thousands[1]! + thousands[2]!) : value;
+}
+
+/** A percentage box: shown with the language's decimal mark, typed with a point or a comma (it has no thousands). */
+export const percentBox = (lang: string) => ({
+  decimalSeparator: separators(lang).decimal,
+  allowedDecimalSeparators: [".", ","],
+});
+
 const SYMBOLS = new Map([
   ["GBP", "£"],
   ["USD", "$"],
