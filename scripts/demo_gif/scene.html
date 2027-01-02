@@ -59,8 +59,9 @@
 </head>
 <body>
 <script>
-  // ?lang=zh-CN: the Chinese screenshots (docs/screenshots/zh-CN/) and captions (ZH, below).
-  const LANG = new URLSearchParams(location.search).get("lang") === "zh-CN" ? "zh-CN" : "en";
+  // ?lang=zh-CN or es: that language's screenshots (docs/screenshots/<lang>/) and captions (ZH and ES, below).
+  const asked = new URLSearchParams(location.search).get("lang");
+  const LANG = ["zh-CN", "es"].includes(asked) ? asked : "en";
   if (LANG !== "en") document.documentElement.lang = LANG;
   const S = LANG === "en" ? "../../docs/screenshots/" : `../../docs/screenshots/${LANG}/`;
   // Each scene: a caption, and which part of which screenshot to show (x, y, width in the
@@ -98,12 +99,31 @@
       y: 312 }, // the filters above it take one line fewer in Chinese
     { title: "什么都找得到", sub: "申请、联系人、笔记、复盘、邮件和链接：按 / 即可搜索" },
   ];
+  // The Spanish tour, the same way (glossary: docs/i18n/es.md).
+  const ES = [
+    {},
+    { title: "A quién insistirle, de un vistazo", sub: "Respuestas por leer, pendientes, seguimientos y lo que quedó sin movimiento, todo en Hoy" },
+    { title: "Todas tus postulaciones en un tablero", sub: "Arrastra entre cualquier etapa y otra; todo queda con fecha y hora, y se deshace con un clic" },
+    { title: "Reclutadores, llamadas y puestos propuestos", sub: "Programa o registra una llamada, y luego postúlate a cada puesto o descártalo" },
+    { title: "Una página para cada puesto", sub: "Remuneración, condiciones, quién lo propuso, tus pendientes y la descripción" },
+    { title: "Compara ofertas lado a lado", sub: "Salario, bono, acciones y pensión, o tarifa diaria, y cuánto vale cada una al año" },
+    { title: "Toda tu búsqueda en un diagrama", sub: "Un diagrama de Sankey: de dónde vino cada puesto y cómo terminó" },
+    { title: "Una sola cronología para todo", sub: "Cada mensaje, llamada, entrevista y oferta, por día o en carriles",
+      y: 456 }, // the heading and filters above it take more lines in Spanish
+    { title: "Encuentra lo que sea", sub: "Postulaciones, personas, notas, conclusiones, correos y enlaces: presiona /" },
+  ];
+  if (LANG === "es") ES.forEach((o, i) => Object.assign(SCENES[i], o));
   if (LANG === "zh-CN") ZH.forEach((o, i) => Object.assign(SCENES[i], o));
   const TEXT = {
     en: {
       name: "Job Application Tracker", title: "Job Application<br/>Tracker", badge: "Open source · Self-hosted · Local-first",
       tag: "Every application, recruiter, interview and offer in one place, with what to chase next.",
       chips: ["Kanban board", "Recruiter CRM", "Today", "Offer comparison"],
+    },
+    es: {
+      name: "Job Application Tracker", title: "Job Application<br/>Tracker", badge: "Código abierto · Autoalojada · Local-first",
+      tag: "Cada postulación, reclutador, entrevista y oferta en un solo lugar, y a quién insistirle ahora.",
+      chips: ["Tablero Kanban", "CRM de reclutadores", "Hoy", "Comparar ofertas"],
     },
     "zh-CN": {
       name: "Job Application Tracker", title: "Job Application<br/>Tracker", badge: "开源 · 自托管 · 本地优先",

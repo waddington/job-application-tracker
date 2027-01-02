@@ -184,7 +184,7 @@
 
 应用界面提供 **English**、**Español**（西班牙语）和**简体中文**三种语言：页面、按钮、提示信息和日期都已翻译。界面会跟随浏览器的语言，也可以用页眉里的语言菜单切换（你的选择会被记住）。你录入的数据保持你写的原样。
 
-<img src="docs/screenshots/language-menu.png" alt="页眉中打开的语言菜单（英文界面）：English、简体中文、More coming soon（更多语言即将推出），以及 Don't see your language?（找不到你的语言？）" width="420">
+<img src="docs/screenshots/language-menu.png" alt="页眉中打开的语言菜单（英文界面）：English、简体中文、Español (Latinoamérica)、Español (España)、More coming soon（更多语言即将推出），以及 Don't see your language?（找不到你的语言？）" width="420">
 
 **接下来是俄语（Русский）**，更多语言也会陆续推出。翻译由 AI 完成，所以如果某处中文读起来不对，欢迎[提交 issue](https://github.com/waddington/job-application-tracker/issues) 或 pull request（PR）。想添加一种语言，请看[添加语言](docs/guide/adding-a-language.md)（英文）。
 

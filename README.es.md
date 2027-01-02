@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/screenshots/readme-hero.svg" width="100%" alt="Job Application Tracker: lleva el control de cada postulación, reclutador y entrevista. Un reclutador te propuso un puesto, te postulaste y se programó una entrevista. Una app para tu búsqueda de trabajo que corre en tu propio equipo. Sin IA. Sin nube. Sin cuenta. Sin rastreo.">
+<img src="docs/screenshots/es/readme-hero.svg" width="100%" alt="Job Application Tracker: postulaciones, entrevistas y reclutadores, en orden. Un reclutador te propuso un puesto, te postulaste y se programó una entrevista. Una app para tu búsqueda de trabajo que corre en tu propio equipo. Sin IA. Sin nube. Sin cuenta. Sin rastreo.">
 
 # 🎯 Job Application Tracker
 
@@ -54,7 +54,7 @@ tecnología:
   conversión y el tiempo de cada etapa, los resultados directos frente a los de reclutadores y los números de cada
   reclutador y agencia.
 
-<img src="docs/screenshots/readme-stages.svg" width="100%" alt="Cómo avanza una postulación: Me interesa, Postulación enviada, Filtro, Entrevistas, Final, Oferta, Aceptada; o termina rechazada, retirada, con la oferta declinada o en ghosting. De cualquier etapa a cualquier otra, cada movimiento con fecha y hora, y se puede deshacer.">
+<img src="docs/screenshots/es/readme-stages.svg" width="100%" alt="Cómo avanza una postulación: Me interesa, Postulación enviada, Filtro, Entrevistas, Final, Oferta, Aceptada; o termina rechazada, retirada, con la oferta declinada o en ghosting. De cualquier etapa a cualquier otra, cada movimiento con fecha y hora, y se puede deshacer.">
 
 ## 🔒 Tuyo, y solo tuyo
 
@@ -70,23 +70,22 @@ tecnología:
   `jat archive`, para tener un solo zip.
 - **Sin scraping.** Lleva el control de las postulaciones que haces *tú*; no es un buscador de empleo.
 
-<img src="docs/screenshots/readme-data.svg" width="100%" alt="Dónde viven tus datos: tu navegador habla con la app en 127.0.0.1, que lo guarda todo en tu carpeta (tracker.sqlite3, export/*.jsonl, notes/*.md, files/), todo en tu equipo; jat push lo copia a tu remoto privado, solo si tú quieres.">
+<img src="docs/screenshots/es/readme-data.svg" width="100%" alt="Dónde viven tus datos: tu navegador habla con la app en 127.0.0.1, que lo guarda todo en tu carpeta (tracker.sqlite3, export/*.jsonl, notes/*.md, files/), todo en tu equipo; jat push lo copia a tu remoto privado, solo si tú quieres.">
 
 ## 📸 Capturas de pantalla
 
-*Todos los nombres y empresas son datos de demostración inventados (`scripts/seed_demo.py`). Las capturas están en
-inglés por ahora; la app está en español.*
+*Todos los nombres y empresas son datos de demostración inventados (`scripts/seed_demo.py --lang es`).*
 
-![Un recorrido rápido: la página de inicio, a quién insistirle, el tablero Kanban, un reclutador con sus llamadas y los puestos que propuso, la página de un puesto, ofertas lado a lado, el diagrama de Sankey, la cronología y la búsqueda](docs/screenshots/demo.gif)
+![Un recorrido rápido: la página de inicio, a quién insistirle, el tablero Kanban, un reclutador con sus llamadas y los puestos que propuso, la página de un puesto, ofertas lado a lado, el diagrama de Sankey, la cronología y la búsqueda](docs/screenshots/es/demo.gif)
 
 **Hoy, la página de inicio:** lo que te toca, lo que viene y de quién esperas respuesta.
 
-![Hoy: postulaciones activas, entrevistas y ofertas en una línea con las etapas; lo que te toca, con respuestas por leer, ofertas, una llamada por marcar y pendientes; lo que viene; y de quién esperas respuesta](docs/screenshots/overview.png)
+![Hoy: postulaciones activas, entrevistas y ofertas en una línea con las etapas; lo que te toca, con respuestas por leer, ofertas, una llamada por marcar y pendientes; lo que viene; y de quién esperas respuesta](docs/screenshots/es/overview.png)
 
 <table>
 <tr>
-<td width="50%"><b>Tablero</b>: arrastra entre etapas y ve qué quedó sin movimiento<br><img src="docs/screenshots/board.png" width="100%" alt="Tablero Kanban de postulaciones por etapa, con la ronda de entrevistas de cada una"></td>
-<td width="50%"><b>Análisis</b>: toda tu búsqueda en una sola imagen<br><img src="docs/screenshots/insights.png" width="100%" alt="Diagrama de Sankey de toda una búsqueda de trabajo: puestos de reclutadores, por referido o encontrados por cuenta propia, que pasan por las etapas hasta una oferta, un rechazo, una retirada o el ghosting, o que siguen en espera"></td>
+<td width="50%"><b>Tablero</b>: arrastra entre etapas y ve qué quedó sin movimiento<br><img src="docs/screenshots/es/board.png" width="100%" alt="Tablero Kanban de postulaciones por etapa, con la ronda de entrevistas de cada una"></td>
+<td width="50%"><b>Análisis</b>: toda tu búsqueda en una sola imagen<br><img src="docs/screenshots/es/insights.png" width="100%" alt="Diagrama de Sankey de toda una búsqueda de trabajo: puestos de reclutadores, por referido o encontrados por cuenta propia, que pasan por las etapas hasta una oferta, un rechazo, una retirada o el ghosting, o que siguen en espera"></td>
 </tr>
 </table>
 
@@ -97,64 +96,64 @@ inglés por ahora; la app está en español.*
 permite la etapa, con lo que suele tardar cada persona), y las postulaciones sin movimiento. Anota que
 respondieron, da seguimiento, pospón o marca como ghosting en un clic.
 
-![De quién esperas respuesta: tres personas, una en rojo porque ya es hora de insistir y un reclutador que tarda más de lo habitual, y dos postulaciones sin movimiento; la tarjeta bajo el cursor muestra sus botones](docs/screenshots/next-actions.png)
+![De quién esperas respuesta: tres personas, una en rojo porque ya es hora de insistir y un reclutador que tarda más de lo habitual, y dos postulaciones sin movimiento; la tarjeta bajo el cursor muestra sus botones](docs/screenshots/es/next-actions.png)
 
 **Reclutadores, sus llamadas y los puestos que proponen.** Programa una llamada con sus temas, anota cómo te fue, agrega
 los puestos que mencionaron y luego postúlate, márcalos como de interés o descártalos. Cada persona tiene una página
 así, y su botón de **cronología** muestra sus llamadas, propuestas, postulaciones y notas a lo largo del tiempo.
 
-![La página de un reclutador: cómo van las cosas y cuánto suele tardar en responder, los botones de cronología, editar y combinar, una videollamada programada con sus temas, una llamada pasada con los tres puestos que surgieron y los puestos que mencionó](docs/screenshots/person.png)
+![La página de un reclutador: cómo van las cosas y cuánto suele tardar en responder, los botones de cronología, editar y combinar, una videollamada programada con sus temas, una llamada pasada con los tres puestos que surgieron y los puestos que mencionó](docs/screenshots/es/person.png)
 
 **Puestos por decidir.** Todo a lo que podrías postularte, antes de hacerlo. Al postularte se crea la postulación a
 través de quien te propuso el puesto; marcarlo como de interés lo sigue sin postularte aún; descartarlo guarda tu
 motivo. Cada puesto tiene su propia página: suelta ahí la descripción del puesto y lo acompañará hasta tu postulación.
 
-![Puestos por decidir: tres puestos propuestos con su origen, la remuneración cuando se sabe y botones para postularte, marcar interés o descartar](docs/screenshots/roles.png)
+![Puestos por decidir: tres puestos propuestos con su origen, la remuneración cuando se sabe y botones para postularte, marcar interés o descartar](docs/screenshots/es/roles.png)
 
-![La página de un puesto: remuneración y condiciones, el reclutador y la llamada de donde vino, notas, pendientes, archivos y enlaces](docs/screenshots/role.png)
+![La página de un puesto: remuneración y condiciones, el reclutador y la llamada de donde vino, notas, pendientes, archivos y enlaces](docs/screenshots/es/role.png)
 
 **Cronología de todo.** Llamadas, puestos propuestos y descartados, cambios de etapa, mensajes, entrevistas, ofertas y
 notas, en una lista por día o en carriles a lo largo del tiempo: una fila por puesto, para leer cada uno desde la
 llamada en que surgió hasta su desenlace.
 
-![La cronología en carriles: una fila por puesto, con puntos para llamadas, propuestas, cambios de etapa, entrevistas y ofertas](docs/screenshots/timeline.png)
+![La cronología en carriles: una fila por puesto, con puntos para llamadas, propuestas, cambios de etapa, entrevistas y ofertas](docs/screenshots/es/timeline.png)
 
 **Todo sobre una postulación en un solo lugar.** Un resumen dice qué necesita y hace cuánto pasaron las cosas (12 días
 sin actividad, enviada hace 3 semanas). Debajo: las rondas de entrevistas con tus propias palabras (“Ronda 3 · Prueba de
 diseño de sistemas”), la versión del CV que enviaste, notas en Markdown, enlaces, archivos y correos exportados, y todo
 el historial con fecha y hora.
 
-![La página de una postulación: un resumen (lo que viene y las fechas clave), y luego las rondas de entrevistas, el CV enviado, notas, enlaces y archivos](docs/screenshots/application.png)
+![La página de una postulación: un resumen (lo que viene y las fechas clave), y luego las rondas de entrevistas, el CV enviado, notas, enlaces y archivos](docs/screenshots/es/application.png)
 
 **Conversión, tiempo en cada etapa, directo o con reclutador, y resultados por reclutador.** En qué etapas te atascas,
 si te va mejor con agencias o postulándote directo, y qué reclutadores envían puestos que llegan a algo.
 
-![Conversión y tiempo mediano etapa por etapa, resultados directos o con reclutador y resultados por reclutador](docs/screenshots/insights-stats.png)
+![Conversión y tiempo mediano etapa por etapa, resultados directos o con reclutador y resultados por reclutador](docs/screenshots/es/insights-stats.png)
 
 **Conversaciones con reclutadores: lo que pasa antes de una postulación.** Las llamadas hechas, los puestos que propuso
 cada reclutador, a cuáles te postulaste o cuáles descartaste (y por qué), y a dónde llegaron las postulaciones, en
 números, en un diagrama de Sankey y en una tabla por persona o agencia.
 
-![Conversaciones con reclutadores: llamadas hechas, puestos propuestos, a cuáles te postulaste y cuáles descartaste, un diagrama de Sankey de a dónde van los puestos propuestos, quién los propone y por qué los descartaste](docs/screenshots/conversations.png)
+![Conversaciones con reclutadores: llamadas hechas, puestos propuestos, a cuáles te postulaste y cuáles descartaste, un diagrama de Sankey de a dónde van los puestos propuestos, quién los propone y por qué los descartaste](docs/screenshots/es/conversations.png)
 
 **¿Qué CV funciona mejor?** Una prueba A/B de tus versiones de CV y carta de presentación: con cuántas hubo respuesta,
 cuántas llegaron a un filtro, una entrevista o una oferta, y qué tan seguro es cada número. Elige dos para comparar y te
 dice si la diferencia probablemente es real o podría ser azar. ¿Adjuntaste tu CV como archivo suelto a postulaciones,
 puestos o reclutadores? Detecta los que son idénticos y convierte cada uno en una versión.
 
-![CV comparados: las postulaciones enviadas con cada versión, las que tuvieron respuesta, los filtros o entrevistas con un intervalo del 95%, las ofertas y el tiempo típico de respuesta, y una comparación de dos versiones que dice si la diferencia podría ser azar](docs/screenshots/cv-insights.png)
+![CV comparados: las postulaciones enviadas con cada versión, las que tuvieron respuesta, los filtros o entrevistas con un intervalo del 95%, las ofertas y el tiempo típico de respuesta, y una comparación de dos versiones que dice si la diferencia podría ser azar](docs/screenshots/es/cv-insights.png)
 
 <table>
 <tr>
-<td width="50%"><b>Lista de postulaciones</b> con filtros por canal, etapa, ronda y tiempo sin actividad<br><img src="docs/screenshots/list.png" width="100%" alt="Lista de postulaciones con filtros"></td>
-<td width="50%"><b>CRM de reclutadores</b>: agencias, reclutadores y todas las formas de contactarlos<br><img src="docs/screenshots/recruiters.png" width="100%" alt="Reclutadores en tarjetas, de la A a la Z, con su agencia y sus datos de contacto"></td>
+<td width="50%"><b>Lista de postulaciones</b> con filtros por canal, etapa, ronda y tiempo sin actividad<br><img src="docs/screenshots/es/list.png" width="100%" alt="Lista de postulaciones con filtros"></td>
+<td width="50%"><b>CRM de reclutadores</b>: agencias, reclutadores y todas las formas de contactarlos<br><img src="docs/screenshots/es/recruiters.png" width="100%" alt="Reclutadores en tarjetas, de la A a la Z, con su agencia y sus datos de contacto"></td>
 </tr>
 <tr>
-<td width="50%"><b>Versiones de CV y carta de presentación</b>, y a dónde enviaste cada una<br><img src="docs/screenshots/documents.png" width="100%" alt="Documentos en tarjetas: un CV con dos versiones, una carta de presentación, un portafolio y los archivos de CV que adjuntaste"></td>
-<td width="50%"><b>Ofertas lado a lado</b>: un paquete salarial frente a una tarifa diaria por contrato, con el valor anual primero<br><img src="docs/screenshots/offers.png" width="100%" alt="Dos ofertas comparadas: un paquete salarial por contrato indefinido y una tarifa diaria por contrato"></td>
+<td width="50%"><b>Versiones de CV y carta de presentación</b>, y a dónde enviaste cada una<br><img src="docs/screenshots/es/documents.png" width="100%" alt="Documentos en tarjetas: un CV con dos versiones, una carta de presentación, un portafolio y los archivos de CV que adjuntaste"></td>
+<td width="50%"><b>Ofertas lado a lado</b>: un paquete salarial frente a una tarifa diaria por contrato, con el valor anual primero<br><img src="docs/screenshots/es/offers.png" width="100%" alt="Dos ofertas comparadas: un paquete salarial por contrato indefinido y una tarifa diaria por contrato"></td>
 </tr>
 <tr>
-<td width="50%"><b>Búsqueda en todo</b> (presiona <kbd>/</kbd>): postulaciones, personas, notas, conclusiones, llamadas y correos<br><img src="docs/screenshots/search.png" width="100%" alt="Resultados de búsqueda de Alex: una persona, una nota, entradas de la cronología, postulaciones y un enlace"></td>
+<td width="50%"><b>Búsqueda en todo</b> (presiona <kbd>/</kbd>): postulaciones, personas, notas, conclusiones, llamadas y correos<br><img src="docs/screenshots/es/search.png" width="100%" alt="Resultados de búsqueda de Lucía: una persona, una nota, entradas de la cronología, postulaciones y un enlace"></td>
 <td width="50%"></td>
 </tr>
 </table>

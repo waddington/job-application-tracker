@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.28.3 (2027-01-01)
+
+- The Spanish README has Spanish pictures and its own demo GIF, and the picture of the language menu shows Spanish (#480).
+
 ## 1.28.2 (2027-01-01)
 
 - Website: it says the app comes in Spanish too, and links the Spanish README (#479).
