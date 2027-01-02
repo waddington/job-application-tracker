@@ -7,7 +7,7 @@ Numbers in brackets are pull requests.
 
 ## 1.28.4 (2027-01-02)
 
-- Security: updated the frontend's development tools so js-yaml and minimatch get their fixes, for two Dependabot alerts. The app itself doesn't contain them (#PRNUM).
+- Security: updated the frontend's development tools so js-yaml and minimatch get their fixes, for two Dependabot alerts. The app itself doesn't contain them (#482).
 
 ## 1.28.3 (2027-01-01)
 
