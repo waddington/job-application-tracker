@@ -225,7 +225,7 @@ quedan tal como los escribiste.
 
 <img src="docs/screenshots/language-menu.png" alt="El menú de idioma del encabezado, abierto, con los idiomas de la app y un enlace para agregar otro" width="420">
 
-**Vienen más idiomas en camino.** Las traducciones están hechas con IA, así que si algo suena mal en
+**Hay más idiomas en camino.** Las traducciones están hechas con IA, así que si algo suena mal en
 tu idioma, [abre un issue](https://github.com/waddington/job-application-tracker/issues) o un pull request. Para agregar
 un idioma, consulta [cómo agregar un idioma](docs/guide/adding-a-language.md) (en inglés).
 
