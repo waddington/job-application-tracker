@@ -96,6 +96,8 @@ def test_adopting_needs_a_document_and_a_known_file(client, seeded):
         ("Currículo_Ana.pdf", True),
         ("Hoja de vida.pdf", True),
         ("hoja_de_vida_2026.pdf", True),
+        ("HojaDeVida.pdf", True),
+        ("CVИванов.pdf", True),
         ("Резюме 2026.pdf", True),
         ("резюме_бэкенд.pdf", True),
         ("简历 2026.pdf", True),
@@ -104,6 +106,7 @@ def test_adopting_needs_a_document_and_a_known_file(client, seeded):
         ("Job description.pdf", False),
         ("Recovery plan.pdf", False),
         ("Hoja de ruta.pdf", False),
+        ("Resumen.pdf", False),  # a summary
         ("Описание вакансии.pdf", False),
         ("职位描述.pdf", False),
     ],
