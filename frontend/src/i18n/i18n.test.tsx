@@ -360,7 +360,8 @@ describe("pickLanguage", () => {
   it("gives Russian to a browser asking for it, from any country, and not to other Cyrillic languages", () => {
     for (const code of ["ru", "ru-RU", "ru-BY", "ru-KZ"])
       expect(pickLanguage({ browser: [code] }), code).toBe("ru");
-    for (const code of ["uk-UA", "be-BY", "bg-BG"]) expect(pickLanguage({ browser: [code] }), code).toBe("en");
+    for (const code of ["uk-UA", "be-BY", "bg-BG"])
+      expect(pickLanguage({ browser: [code] }), code).toBe("en");
     expect(pickLanguage({ stored: "ru", browser: ["en-GB"] })).toBe("ru");
   });
 
