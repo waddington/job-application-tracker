@@ -360,11 +360,14 @@ test.describe("dragging with the mouse", () => {
     const dialog = page.getByRole("dialog", { name: "Moving to Rejected: any feedback?" });
     await expect(dialog.getByText("Drag Reject at Drag Reject Ltd")).toBeVisible();
     expect(moves).toEqual([]); // nothing saved yet
-    // The dialog moves the focus into its box as it opens; text typed before that can be dropped.
+    // The dialog moves the focus into its box as it opens. For 50 ms after a drop, dnd-kit clears any text
+    // selection, which drops text filled in that fast (nobody types that soon): fill again until it stays.
     const said = dialog.getByLabel("What did they say?");
     await expect(said).toBeFocused();
-    await said.fill("  Wanted more Go ✓\nNice take-home.");
-    await expect(said).toHaveValue("  Wanted more Go ✓\nNice take-home.");
+    await expect(async () => {
+      await said.fill("  Wanted more Go ✓\nNice take-home.");
+      await expect(said).toHaveValue("  Wanted more Go ✓\nNice take-home.", { timeout: 100 });
+    }).toPass({ timeout: 8000 });
     await dialog.getByRole("button", { name: "Move to Rejected" }).click();
     await expect(dialog).toBeHidden();
     await expect(page.getByText("Drag Reject Ltd moved to Rejected")).toBeVisible();
