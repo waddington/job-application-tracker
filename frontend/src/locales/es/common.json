@@ -121,7 +121,7 @@
     "website": "Sitio web",
     "websitePlaceholder": "https://…",
     "needsName": "Ponle un nombre",
-    "websiteExample": "Como https://contoso.example.com"
+    "websiteExample": "P. ej., https://contoso.example.com"
   },
   "select": {
     "add": "+ Agregar “{{name}}”"
@@ -135,7 +135,7 @@
     "howOn": "{{how}} el {{date}}",
     "now": "ahora en “{{stage}}”",
     "archived": "archivada",
-    "similarTitle": "nombre del puesto similar",
+    "similarTitle": "puesto con nombre similar",
     "separator": " · "
   },
   "recruiterLine": "<line/> · <person/>",

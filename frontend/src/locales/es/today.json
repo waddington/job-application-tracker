@@ -1,6 +1,6 @@
 {
   "title": "Hoy",
-  "loadFailed": "No se pudo cargar lo que sigue. ¿La app sigue en marcha?",
+  "loadFailed": "No se pudo cargar lo que sigue. ¿La app está en marcha?",
   "gettingStarted": {
     "title": "Primeros pasos",
     "body": "Sin postulaciones aún. Empieza con la primera: solo necesitas una empresa y un puesto."
@@ -19,7 +19,7 @@
     "peopleAdded_other": "{{count}} personas agregadas",
     "listJoiner": ", ",
     "applyForRole": "Postúlate a uno de los puestos y se convierte en una postulación.",
-    "addOne": "Agrega una cuando te interese un puesto: solo necesitas la empresa y el nombre del puesto."
+    "addOne": "Agrega una postulación cuando te postules a un puesto: solo necesitas la empresa y el nombre del puesto."
   },
   "numbers": {
     "active_one": "<b>{{count}}</b> activa",
@@ -41,14 +41,14 @@
   "groupBadge_other": "{{count}} en {{group}}",
   "yourMove": {
     "title": "Te toca",
-    "hint": "Cosas para hacer ahora",
+    "hint": "Lo que hay que hacer ahora",
     "caughtUp": "Todo al día",
     "caughtUpBody": "Nada requiere tu atención ahora. Aquí aparecen las respuestas, los seguimientos y tus pendientes."
   },
   "comingUp": {
     "title": "Próximos",
-    "hint": "Entrevistas, llamadas y pendientes por fecha; aún no hay nada que hacer",
-    "none": "Sin entrevistas, llamadas ni pendientes con fecha por delante."
+    "hint": "Entrevistas, llamadas y pendientes por fecha; aún no te toca",
+    "none": "No hay entrevistas, llamadas ni pendientes programados."
   },
   "waitingOn": {
     "title": "Les toca a ellos",
@@ -61,15 +61,15 @@
     "offers": "Ofertas por responder",
     "offersHint": "Hay que responder en las próximas dos semanas",
     "outcome": "¿Cómo te fue?",
-    "outcomeHint": "Su hora ya pasó",
+    "outcomeHint": "Rondas y llamadas que ya pasaron",
     "needsNewTime": "Falta nueva fecha",
     "needsNewTimeHint": "Rondas y llamadas que no pueden hacerse en su fecha; fija la nueva cuando la acuerden",
     "todos": "Pendientes",
     "todosHint": "Tus propios recordatorios; márcalos como hechos cuando termines",
-    "followUp": "Dar seguimiento",
+    "followUp": "Seguimientos",
     "followUpHint": "La fecha de seguimiento es hoy o ya pasó",
     "roles": "Puestos por decidir",
-    "rolesHint": "Postúlate a cada uno, marca que te interesa o descártalo",
+    "rolesHint": "Para cada uno: postúlate, marca que te interesa o descártalo",
     "waiting": "Esperando respuesta",
     "waitingHint": "Respondiste; el rojo indica que es hora de insistir",
     "stale": "Sin movimiento",
@@ -81,7 +81,7 @@
     "due": "Vence el {{when}}",
     "notBooked": "Sin programar",
     "replyBy": "Responder antes del {{date}}",
-    "replyWasDue": "Había que responder antes del {{date}}",
+    "replyWasDue": "El plazo venció el {{date}}",
     "followUpDue": "Seguimiento el {{date}}",
     "timeToChase": " · hora de insistir",
     "followedUp": "Hecho"
@@ -103,16 +103,16 @@
     "moveTitle": "Hazla avanzar",
     "move": "Arrástrala por el tablero en <b>Postulaciones</b>, o usa los botones de etapa de su página, a medida que te postulas, recibes respuesta y haces entrevistas.",
     "logTitle": "Registra lo que pasa",
-    "log": "En la página de la postulación: llamadas, correos, notas, entrevistas, ofertas y archivos. Cuando ya respondiste y les toca a ellos, presiona <b>Ya respondí, esperando</b>.",
+    "log": "En la página de la postulación: llamadas, correos, notas, entrevistas, ofertas y archivos. Cuando ya hayas respondido y les toque a ellos, presiona <b>Ya respondí, esperando</b>.",
     "startTitle": "Empieza por Hoy",
-    "startFromToday": "<b>Te toca</b> es lo que hay que hacer ahora (respuestas por leer, seguimientos del día, tus pendientes), <b>Próximos</b> es lo que está programado y <b>Les toca a ellos</b> muestra con quién hay que insistir.",
+    "startFromToday": "<b>Te toca</b> es lo que hay que hacer ahora (respuestas por leer, seguimientos para hoy o atrasados, tus pendientes), <b>Próximos</b> es lo que está programado y <b>Les toca a ellos</b> muestra con quién hay que insistir.",
     "lookBackTitle": "Mira hacia atrás",
     "lookBack": "<b>Cronología</b> muestra todo lo que pasó, por día o con una fila por puesto desde la primera llamada hasta el resultado; <b>Análisis</b> muestra cómo va la búsqueda, incluida la versión del CV que mejor funciona.",
-    "noRole": "¿Alguien te contactó sin un puesto concreto? Agrega a esa persona en <b>Reclutadores</b> (reclutadores de agencia) o en la página de la empresa (personas que trabajan ahí), y luego usa <b>Programar llamada</b> en su página. Después de la llamada, agrega los puestos que mencionó y decide sobre cada uno en <b>Puestos</b>."
+    "noRole": "¿Alguien te contactó sin un puesto concreto? Agrega a esa persona en <b>Reclutadores</b> (reclutadores de agencia) o en la página de la empresa (personas que trabajan ahí), y luego usa <b>Programar llamada</b> en la página de esa persona. Después de la llamada, agrega los puestos que mencionó y decide sobre cada uno en <b>Puestos</b>."
   },
   "chase": {
-    "followUpOn": "Seguimiento el…",
-    "followUpOnWho": "Dar seguimiento: {{company}}",
+    "followUpOn": "Programar seguimiento…",
+    "followUpOnWho": "Programar seguimiento: {{company}}",
     "remindMe": "Recordarme dar seguimiento",
     "tomorrow": "Mañana",
     "in3Days": "En 3 días",
@@ -135,12 +135,12 @@
     "marked": "Marcaste {{company}} como “{{stage}}”"
   },
   "outcome": {
-    "done": "Hecha",
-    "doneWho": "Hecha: {{label}}",
+    "done": "Se hizo",
+    "doneWho": "Se hizo: {{label}}",
     "didntHappen": "No se hizo",
     "didntHappenWho": "No se hizo: {{label}}",
     "howDidItGo": "{{label}}: ¿cómo te fue?",
-    "didntHappenTitle": "{{label}}: no se hizo",
+    "didntHappenTitle": "No se hizo: {{label}}",
     "debrief": "Conclusiones",
     "debriefPlaceholder": "Cómo te fue, a quién conociste, qué sigue",
     "questions": "Preguntas que te hicieron",
@@ -150,15 +150,15 @@
     "callPlaceholder": "La cancelaron, pasó a la próxima semana…",
     "callSubtitle": "Queda registrada con la marca “No se hizo”.",
     "markDone": "Marcar como hecha",
-    "markDidntHappen": "Marcar como no realizada"
+    "markDidntHappen": "Marcar como “No se hizo”"
   },
   "glance": {
     "title": "Resumen",
     "loading": "Cargando…",
     "archived": "Archivada",
-    "nothingToChase": "{{what}}: no hay que insistir.",
+    "nothingToChase": "{{what}}: no hace falta insistir.",
     "needsAttention": "Requiere atención",
-    "nothingNeeded": "No hay nada que hacer ahora.",
+    "nothingNeeded": "Nada por hacer ahora.",
     "comingUp": "Próximos",
     "keyDates": "Fechas clave",
     "toRead": "Te respondieron: lee la respuesta",
@@ -173,9 +173,9 @@
     "followUp": "Dar seguimiento",
     "followUpOn": "Seguimiento el {{date}}",
     "goneQuiet": "Sin movimiento",
-    "goneQuietAfter_one": "Sin movimiento (“{{stage}}” se considera así después de {{count}} día)",
-    "goneQuietAfter_many": "Sin movimiento (“{{stage}}” se considera así después de {{count}} días)",
-    "goneQuietAfter_other": "Sin movimiento (“{{stage}}” se considera así después de {{count}} días)",
+    "goneQuietAfter_one": "Sin movimiento (en “{{stage}}” se marca así después de {{count}} día)",
+    "goneQuietAfter_many": "Sin movimiento (en “{{stage}}” se marca así después de {{count}} días)",
+    "goneQuietAfter_other": "Sin movimiento (en “{{stage}}” se marca así después de {{count}} días)",
     "noActivity_one": "sin actividad desde hace {{count}} día",
     "noActivity_many": "sin actividad desde hace {{count}} días",
     "noActivity_other": "sin actividad desde hace {{count}} días",
