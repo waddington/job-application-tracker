@@ -1,11 +1,15 @@
 export const meta = {
   name: 'i18n-review',
   description: 'Review one translated string file: per area and per screenshot by Sonnet and Opus separately, then an Opus judge per area (scripts/i18n/translate/README.md)',
-  whenToUse: 'After assemble.py and the translated screenshots. args: {lang, language, ns, wt, areas, shots}',
+  whenToUse: 'After assemble.py and the translated screenshots. args: {lang, language, ns, wt, areas, shots, inTurn?}',
   phases: [{ title: 'Review' }, { title: 'Judge' }],
 }
 // args: lang, language, ns, wt, areas (areas.json), shots (the page names from pages.json).
 const { lang, language, ns, wt, areas } = args
+// One agent at a time with inTurn: true (slower, the same steps); else side by side.
+const all = args.inTurn
+  ? async jobs => { const out = []; for (const job of jobs) out.push(await job().catch(() => null)); return out }
+  : parallel
 const shots = args.shots ?? areas[0]?.shots ?? []
 const W = `${wt}/var/i18n/${lang}/${ns}`
 const MODELS = ['sonnet', 'opus']
@@ -42,7 +46,7 @@ const shotJobs = shots.flatMap(s => MODELS.map(m => () => agent(`${COMMON}
 Review this screen in place: Read ${W}/shots-${lang}/${s}.png (translated) and ${W}/shots-en/${s}.png (English). Look only at text from the "${ns}" file (search the translated file for text you see to find its key). Check: clipped, truncated or overlapping text; awkward line breaks; labels that read wrongly next to what's beside them; anything unfinished. Report only with a key and a full replacement string. If a problem is layout only (no wording would fix it), use severity nit, start problem with "LAYOUT:", and give the current string as the suggestion. If nothing from "${ns}" is visible, return no findings and say so.`,
   { label: `screen:${s}:${m}`, phase: 'Review', model: m, schema: FIND })))
 
-const reviews = await parallel([...textJobs, ...shotJobs])
+const reviews = await all([...textJobs, ...shotJobs])
 const textRes = reviews.slice(0, textJobs.length)
 const shotRes = reviews.slice(textJobs.length)
 if (reviews.some(r => !r)) log(`${reviews.filter(r => !r).length} reviewers returned nothing`)
@@ -68,7 +72,7 @@ const JUDGE = {
   },
   required: ['decisions'],
 }
-const judged = await parallel(areas.map((a, ai) => () => {
+const judged = await all(areas.map((a, ai) => () => {
   const byModel = MODELS.map((m, mi) => ({ model: m, text: textRes[ai * MODELS.length + mi] }))
   const screen = shotRes.flatMap((r, i) => (r?.findings || []).filter(f => areaOf(f.key) === a.id).map(f => ({ ...f, model: MODELS[i % MODELS.length], screen: shots[Math.floor(i / MODELS.length)] })))
   if (!byModel.some(b => b.text?.findings?.length) && !screen.length) return Promise.resolve({ area: a.id, decisions: [], glossary_changes: [] })

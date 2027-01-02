@@ -123,7 +123,7 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
   `scripts/i18n/translate/README.md`); the plan is `docs/rfc/ru.md`.
 - Russian, proposed by Claude, pending Kai's OK (2027-01-02): one language-menu entry with one set of formats; date boxes
   show and read "05.03.2026" (the alternative: "5 мар. 2026", as elsewhere on the page); roubles show as "₽" in Russian
-  only; "вы" rather than "ты"; "Ghosted" is "Игнор" (the alternative: "Без ответа", too close to "Ждём ответа"); "Applied"
+  only; "вы" rather than "ты"; "Ghosted" is "Пропали", and "Не отвечает" for a person ("Игнор" beside a name reads as "ignore them"); "Applied"
   is "Отклик отправлен", kept whole like Spanish; the workflows' agents run one at a time.
 - The app's name, Job Application Tracker, stays English in every language, Chinese included (Kai, 2026-12-17):
   the tab title, the sidebar and the README; text that only describes it ("the tracker") is translated. Retaking the

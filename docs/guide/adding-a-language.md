@@ -202,7 +202,8 @@ any other starts on Monday. Dates still come from your one `PATTERNS` row.
 
 **If your language has one way of writing numbers but puts the currency after the amount**, as Russian does
 (`85 000 €`), add it to `MONEY_LOCALE` in `utils/format.ts` instead. And if people type dates as `05.03.2026`, add
-those shapes to `TYPED_DATES` there, as Russian does: a browser would otherwise read that as 3 May.
+every shape they type to `TYPED_DATES` there, as Russian does: a browser would otherwise read that as 3 May. A
+language listed there is read only in those shapes and as `2026-03-05`, never by the browser's own guess.
 
 Spanish's choice looks like this:
 

@@ -1,12 +1,16 @@
 export const meta = {
   name: 'i18n-translate',
   description: 'Translate one string file in context: one translator per screen area, then a consistency pass (scripts/i18n/translate/README.md)',
-  whenToUse: 'After scripts/i18n/translate/prepare.py and the English screenshots. args: {lang, language, ns, wt, areas}',
+  whenToUse: 'After scripts/i18n/translate/prepare.py and the English screenshots. args: {lang, language, ns, wt, areas, inTurn?}',
   phases: [{ title: 'Translate' }, { title: 'Consistency' }],
 }
 // args: lang ("zh-CN"), language ("Simplified Chinese (mainland China)"), ns ("stages"),
 // wt (the checkout's absolute path), areas (the contents of var/i18n/<lang>/<ns>/areas.json).
 const { lang, language, ns, wt, areas } = args
+// One agent at a time with inTurn: true (slower, the same steps); else side by side.
+const all = args.inTurn
+  ? async jobs => { const out = []; for (const job of jobs) out.push(await job().catch(() => null)); return out }
+  : parallel
 const W = `${wt}/var/i18n/${lang}/${ns}`
 const COMMON = `You are translating the UI of an open-source, self-hosted job application tracker for software engineers into ${language} (${lang}). Reader: a software engineer tracking their own job search, in their own language. Repo checkout: ${wt} (read-only for you: do NOT edit any file).
 Follow the glossary and style rules in ${wt}/docs/i18n/${lang}.md exactly (Read it first). Files already translated, for consistency: ${wt}/frontend/src/locales/${lang}/*.json (the ${ns} one is still all [TRANSLATE] markers: ignore it).
@@ -23,7 +27,7 @@ const TR = {
 }
 
 phase('Translate')
-const results = await parallel(areas.map(a => () => agent(`${COMMON}
+const results = await all(areas.map(a => () => agent(`${COMMON}
 
 Your area: ${a.desc} (${a.count} keys of the "${ns}" namespace).
 1. Keys and English: ${W}/areas/${a.id}.json (dotted key -> English).

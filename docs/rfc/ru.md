@@ -38,10 +38,14 @@ Judgement calls unless marked:
   but *март 2026*). Weekdays use its two-letter names, since its three-letter ones ("чтв") aren't how Russian shortens
   them. There's no "г." after the year.
 - **Date boxes** show and read "05.03.2026", the usual way in a Russian form. A browser's own parser would take that as
-  3 May, so Russian has its own list of typed shapes (`typedDatePatterns`), and a dotted date that fits none of them is
-  refused rather than guessed.
+  3 May, so Russian is read only in its own typed shapes (`typedDatePatterns`) and as YYYY-MM-DD; anything else is
+  refused rather than guessed. A two-digit year is refused too, because the box reads as you type and "05.03.20" would
+  be 2020 on the way to 2026.
 - **Numbers and money.** `ru-RU`: "85 000,5", the amount before the currency ("85 000 €"), with no-break spaces. Roubles
   show as "₽" in Russian and stay "RUB" in every other language.
+- **Numbers that don't follow the language yet**, for Spain's formats too: the number boxes ("85,000" in the offer and
+  role forms), one-decimal averages ("1.5") and a role's rounded pay ("80k"). They're recorded as bugs, and the
+  switch-on waits for a decision on them.
 - **Pay.** Pay is entered per year, while Russian job ads quote it per month. That isn't modelled, so the labels keep
   the word "год" wherever English says "a year".
 - **Week start.** Monday, already the default.
@@ -50,7 +54,7 @@ Judgement calls unless marked:
 - **Length.** Russian runs about a quarter longer than English with longer words, so the layout PR checks every page at
   desktop width and 375 px.
 - **Glossary.** `docs/i18n/ru.md`, written in Russian for its translators: «вы» in lower case, and the words Russian
-  developers use (*отклик*, *оффер*, *скрининг*).
+  developers use (*отклик*, *оффер*, *созвон*).
 
 ## The PRs, in order
 

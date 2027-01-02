@@ -196,14 +196,16 @@ export type DatePattern = keyof Patterns;
 export const datePattern = (pattern: DatePattern, lang: string): string => lookup(PATTERNS, lang)[pattern];
 
 /**
- * Other ways a date is typed into a date box, for a language whose usual one the browser reads
- * wrongly: "05.03.2026" is 5 March in Russian, and a browser's own parser makes it 3 May.
+ * The only ways a date is read from a date box, besides YYYY-MM-DD, for a language where the
+ * browser's own guess would be wrong: "05.03.2026" is 5 March in Russian, and a browser makes it
+ * 3 May. Slashes, dashes and spaces count as dots. No two-digit years: the box reads as you type,
+ * so "05.03.20" on the way to 2026 would be 2020.
  */
 const TYPED_DATES = new Map<string, readonly string[]>([
-  ["ru", ["DD.MM.YYYY", "D.M.YYYY", "D.MM.YYYY", "DD.M.YYYY", "DD.MM.YY", "D.M.YY", "D.MM.YY", "DD.M.YY"]],
+  ["ru", ["DD.MM.YYYY", "D.M.YYYY", "D.MM.YYYY", "DD.M.YYYY", "D MMM YYYY"]],
 ]);
 
-/** The extra typed shapes for a language (theme.ts typedDate), or none. */
+/** A language's own typed shapes (theme.ts typedDate), or none: then the browser's parser is used too. */
 export const typedDatePatterns = (lang: string): readonly string[] =>
   TYPED_DATES.get(lang.toLowerCase().split("-")[0]!) ?? [];
 

@@ -51,21 +51,24 @@ const today = { defaultProps: { highlightToday: true }, classNames: { day: class
  * Reads a date typed into a date box: first exactly as the box writes it ("2026年3月5日", "5 Mar
  * 2026"), then as before this existed, whatever dayjs and the browser make of it ("2026-03-05",
  * "March 5, 2026"). So English reads typed dates as it always did, and Chinese can be typed too.
- * A language with its own typed shapes (Russian's "5.3.2026") never leaves a date with dots to the
- * browser, which reads the month first: one that fits no shape is no date.
+ * A language with its own typed shapes (Russian's "5.3.2026") is read only by those and YYYY-MM-DD:
+ * the browser reads the month first, and would also turn a half-typed "05" into 2001.
  */
-export const typedDate =
-  (pattern: string, lang: string) =>
-  (text: string): string | null => {
-    const others = typedDatePatterns(lang);
-    for (const shape of [pattern, ...others]) {
-      const exact = dayjs(text.trim(), shape, dayjsLocale(lang), true);
-      if (exact.isValid()) return exact.format("YYYY-MM-DD");
+export const typedDate = (pattern: string, lang: string) => {
+  const read = (text: string, shape: string) => dayjs(text, shape, dayjsLocale(lang), true);
+  const own = typedDatePatterns(lang);
+  return (text: string): string | null => {
+    if (own.length) {
+      const typed = text.trim();
+      const dotted = typed.replace(/\s*[/.\-\s]\s*/g, ".");
+      const day = [read(typed, "YYYY-MM-DD"), ...own.flatMap((s) => [read(typed, s), read(dotted, s)])];
+      return day.find((d) => d.isValid())?.format("YYYY-MM-DD") ?? null;
     }
-    if (others.length && /^\s*\d+\./.test(text)) return null;
-    const day = dayjs(text);
+    const exact = read(text, pattern);
+    const day = exact.isValid() ? exact : dayjs(text);
     return day.isValid() ? day.format("YYYY-MM-DD") : null;
   };
+};
 
 // The look (docs/rfc/app-redesign.md §2): the website's plum and pastels, Inter and JetBrains Mono
 // (bundled in main.tsx, never fetched), big radii and soft shadows. The values behind the colours
