@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.29.1 (2027-01-02)
+
+- The README is in Russian too (`README.ru.md`), and so is the demo data: `uv run python scripts/seed_demo.py <folder> --lang ru` fills a new folder with made-up Russian companies, recruiters and notes (#491).
+
 ## 1.29.0 (2027-01-02)
 
 - Russian (Русский) is switched on: choose it from the language menu, or get it automatically from a browser set to Russian. Dates, numbers and money are written the Russian way, and date boxes take "05.03.2026" (#490).

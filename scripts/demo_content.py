@@ -368,4 +368,132 @@ ES = {
     ),
 }
 
-CONTENT = {"en": EN, "es": ES, "zh-CN": ZH_CN}
+# Russian, as a software engineer job-hunting in Russia would write it (terms from the glossary,
+# docs/i18n/ru.md). Pay is in RUB a year before tax, as the app stores it, though people there name it by the month.
+RU = {
+    "currency": "RUB",
+    "companies": {
+        "contoso": ("Снегирь Пэй", "https://snegir.example.com"),
+        "fabrikam": ("Кулик Облако", "https://kulik.example.com"),
+        "tailspin": ("Волчок Геймс", "https://volchok.example.com"),
+        "wideworld": ("Дальний Причал", "https://prichal.example.com"),
+        "adventure": ("Высокая Тропа", "https://tropa.example.com"),
+        "litware": ("Чернила Софт", "https://chernila.example.com"),
+        "proseware": ("Русло Дата", "https://ruslo.example.com"),
+        "northwind": ("Сиверко Трейд", "https://siverko.example.com"),
+        "coho": ("Сады Мирабели", "https://mirabel.example.com"),
+        "alpine": ("Приют Снежный", "https://priyut.example.com"),
+        "startup": ("Сиверко Пэй", "https://pay.siverko.example.com"),
+    },
+    "agencies": {"northwind": ("Маяк Кадры", "mayak"), "blue": ("Горизонт Подбор", "gorizont")},
+    "recruiters": {
+        "alex": ("Алина Вересова", "alina.veresova"),
+        "sam": ("Тимур Лагунов", "timur.lagunov"),
+        "jordan": ("Вера Ольхина", "vera.olkhina"),
+    },
+    "recruiter_title": "Старший консультант",
+    "phone": "+7 000 000-00-{n:02d}",
+    "detail_labels": ("работа", "мобильный"),
+    "apps": {
+        "contoso": ("Senior бэкенд-разработчик (Python)", ["python", "финтех"]),
+        "fabrikam": ("Staff-инженер платформы", ["kubernetes"]),
+        "tailspin": ("Руководитель разработки", ["управление"]),
+        "wideworld": ("Senior Python-разработчик", ["python", "удалёнка"]),
+        "adventure": ("Бэкенд-разработчик (Go)", ["go"]),
+        "litware": ("Старший разработчик", ["python"]),
+        "proseware": ("Инженер платформы данных", ["данные"]),
+        "northwind": ("Team Lead (бэкенд)", ["лидерство"]),
+        "coho": ("Fullstack-разработчик", ["typescript", "react"]),
+        "coho_direct": ("Senior Fullstack-разработчик", ["typescript"]),
+        "alpine": ("SRE-инженер", ["sre"]),
+    },
+    "locations": {
+        "contoso": "Москва",
+        "fabrikam": "Санкт-Петербург",
+        "tailspin": "Казань",
+        "wideworld": "Удалённо",
+        "adventure": "Екатеринбург",
+        "litware": "Москва",
+        "proseware": "Новосибирск",
+        "northwind": "Москва",
+        "coho": "Нижний Новгород",
+        "coho_direct": "Нижний Новгород",
+        "alpine": "Санкт-Петербург",
+    },
+    "rounds": {
+        "screen": "Скрининг с рекрутером",
+        "interviewing": "Разговор с руководителем разработки",
+        "final": "Финал с CTO",
+        "system_design": "Системный дизайн",
+    },
+    "intro_call": "Первый созвон: {name}",
+    "move_reasons": ("Их руководитель в отъезде", "Накладка с другим собеседованием"),
+    "notes": [
+        (
+            "Созвон с Алиной: Снегирь Пэй",
+            "## Вакансия\n\n- Платёжная платформа, **Python + Kafka**\n- Гибрид, 2 дня в неделю в офисе в Москве\n\n"
+            "## Деньги\n\n| | |\n|---|---|\n| Вилка в месяц | 380 000–430 000 ₽ до налогов |\n"
+            "| Премия | Раз в год, до 10% |\n\n"
+            "- [ ] Отправить свежее резюме\n- [x] Сказать, когда могу выйти\n",
+        ),
+        (
+            "План поиска",
+            "В приоритете **финтех** и **платформенные** команды.\n\n"
+            "1. Пять откликов в неделю\n2. Молчат 7 дней: напомнить о себе\n",
+        ),
+    ],
+    "offer_permanent": dict(
+        salary=4_800_000,
+        bonus=480_000,
+        equity="Опционы, вестинг 4 года",
+        equity_value=250_000,
+        holiday_days=28,
+        benefits="ДМС со стоматологией, 60 000 ₽ в год на обучение",
+    ),
+    "offer_contract": dict(day_rate=25_000),
+    "offer_declined": dict(salary=4_200_000, holiday_days=28, notes="Пять дней в неделю в офисе"),
+    "offer_withdrawn": dict(salary=5_400_000),
+    "catch_up": (
+        "Что на рынке",
+        "Рынок контрактов оживает. Стоит посмотреть три вакансии: **Кулик Облако**, **Русло Дата** и финтех-стартап.",
+    ),
+    "role_contract": dict(
+        title="Платформенный инженер (контракт)", employment_type="contract", day_rate=27_000, currency="RUB"
+    ),
+    "role_founding": dict(
+        title="Первый бэкенд-разработчик", salary_min=4_500_000, salary_max=5_700_000, currency="RUB"
+    ),
+    "role_passed": dict(title="Дата-инженер", decision_reason="В основном BI, а я ищу другое"),
+    "role_sre": dict(title="SRE на контракт", decision_reason="Пять дней в неделю в офисе заказчика"),
+    "role_frontend": dict(title="Senior фронтенд-разработчик"),
+    "earlier_catch_up": ("Знакомство", "Познакомились, резюме уже у Алины."),
+    "new_year": (
+        "Вакансии на новый год",
+        "- Дневные ставки для платформенных инженеров\n- Есть что-то полностью на удалёнке?",
+    ),
+    "sam_call": "Вакансии на контракт",
+    "jordan_call": "Знакомство",
+    "feedback_call": "Обратная связь по финалу",
+    "todos": (
+        "Алина написала в Telegram: ответить",
+        "Разобраться, что делает Сиверко Пэй: нравится ли мне продукт?",
+        "Узнать, кто в платформенной команде",
+        "Обновить сайт с портфолио",
+    ),
+    "cv": ("Резюме (бэкенд)", "v2", "v3 (сначала результаты)", "Достижения в цифрах на первом месте"),
+    "letter": ("Короткое сопроводительное письмо", "базовая"),
+    "portfolio": "Портфолио",
+    "files": {
+        "cv": ("Резюме 2026.pdf", "CV"),
+        "jd": ("Описание вакансии.pdf", "Job description"),
+        "rates": ("Ставки по контрактам.pdf", "Rates"),
+    },
+    "links": (
+        ("https://careers.snegir.example.com/jobs/1234", "Объявление о вакансии"),
+        ("https://pay.siverko.example.com/careers", None),
+        ("https://snegir.example.com/engineering", "Блог разработчиков"),
+        ("https://mayak.example.com/team/alina-veresova", "Профиль"),
+    ),
+}
+
+CONTENT = {"en": EN, "es": ES, "ru": RU, "zh-CN": ZH_CN}

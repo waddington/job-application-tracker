@@ -2,7 +2,8 @@
 
     uv run python scripts/seed_demo.py /tmp/jat-demo
     uv run python scripts/seed_demo.py --lang zh-CN /tmp/jat-demo-zh   # the same demo in Chinese
-    uv run python scripts/seed_demo.py --lang es /tmp/jat-demo-es      # and in Spanish
+    uv run python scripts/seed_demo.py --lang es /tmp/jat-demo-es      # in Spanish
+    uv run python scripts/seed_demo.py --lang ru /tmp/jat-demo-ru      # and in Russian
     uv run jat --data-dir /tmp/jat-demo serve
 
 Every name here is invented; example.com addresses only. Refuses any directory that isn't
