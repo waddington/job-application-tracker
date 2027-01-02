@@ -225,7 +225,7 @@ The app's interface comes in **English**, **Español** (Spanish), **Русски
 (Simplified Chinese): its pages, buttons, messages and dates. It picks your browser's language, and the language menu in the header switches it (your
 choice is remembered). Spanish comes with Latin America's number and money formats or Spain's. The data you type in stays as you wrote it.
 
-<img src="docs/screenshots/language-menu.png" alt="The language menu in the header, open: English, 简体中文, Español (Latinoamérica), Español (España), More coming soon, and Don't see your language?" width="420">
+<img src="docs/screenshots/language-menu.png" alt="The language menu in the header, open: English, 简体中文, Español (Latinoamérica), Español (España), Русский, More coming soon, and Don't see your language?" width="420">
 
 **More languages are on the way.** The translations are made with AI, so if something reads wrong in your language, please
 [open an issue](https://github.com/waddington/job-application-tracker/issues) or a pull request.
