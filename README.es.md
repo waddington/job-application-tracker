@@ -4,7 +4,7 @@
 
 # 🎯 Job Application Tracker
 
-[English](README.md) · [简体中文](README.zh-CN.md) · Español · Русский
+[English](README.md) · [简体中文](README.zh-CN.md) · Español · [Русский](README.ru.md)
 
 **Lleva el control de tus postulaciones de trabajo en tu propio equipo. Hecho para quienes desarrollan software.<br>
 Sin IA. Sin nube. Sin cuenta. Sin rastreo.**
