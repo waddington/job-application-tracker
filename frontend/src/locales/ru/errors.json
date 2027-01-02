@@ -99,7 +99,7 @@
     "contact_id_not_found": "contact_id: контакт {{id}} не найден",
     "contact_not_found": "Контакт {{id}} не найден",
     "data_conflict": "Конфликт с существующими данными: {{reason}}",
-    "direct_has_agency": "В отклике напрямую нельзя указать агентство. Сначала измените канал.",
+    "direct_has_agency": "Если отклик отправлен напрямую, агентство указать нельзя. Сначала измените канал.",
     "direct_recruiter_has_agency": "{{name}} работает в агентстве, поэтому это не отклик напрямую. Измените канал.",
     "interview_not_found": "Собеседование {{id}} не найдено",
     "interviewer_not_found": "interviewer_ids: контакт {{id}} не найден",
