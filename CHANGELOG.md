@@ -7,7 +7,7 @@ Numbers in brackets are pull requests.
 
 ## 1.29.6 (2027-01-02)
 
-- The Spanish README's screenshots and demo GIF show the app's reviewed Spanish text, and the Russian and Chinese ones show the CV files Documents now finds (#PRNUM).
+- The Spanish README's screenshots and demo GIF show the app's reviewed Spanish text, and the Russian and Chinese ones show the CV files Documents now finds (#495).
 
 ## 1.29.5 (2027-01-02)
 
