@@ -28,7 +28,7 @@
     "companyRole": "Компания / вакансия",
     "route": "Канал",
     "stage": "Этап",
-    "lastActivity": "Последнее событие",
+    "lastActivity": "Активность",
     "tags": "Теги"
   },
   "openRow": "Открыть отклик: «{{role}}» в компании {{company}}",

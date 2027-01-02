@@ -59,9 +59,9 @@
 </head>
 <body>
 <script>
-  // ?lang=zh-CN or es: that language's screenshots (docs/screenshots/<lang>/) and captions (ZH and ES, below).
+  // ?lang=zh-CN, es or ru: that language's screenshots (docs/screenshots/<lang>/) and captions (ZH, ES and RU, below).
   const asked = new URLSearchParams(location.search).get("lang");
-  const LANG = ["zh-CN", "es"].includes(asked) ? asked : "en";
+  const LANG = ["zh-CN", "es", "ru"].includes(asked) ? asked : "en";
   if (LANG !== "en") document.documentElement.lang = LANG;
   const S = LANG === "en" ? "../../docs/screenshots/" : `../../docs/screenshots/${LANG}/`;
   // Each scene: a caption, and which part of which screenshot to show (x, y, width in the
@@ -112,6 +112,20 @@
       y: 456 }, // the heading and filters above it take more lines in Spanish
     { title: "Encuentra lo que sea", sub: "Postulaciones, personas, notas, conclusiones, correos y enlaces: presiona /" },
   ];
+  // The Russian tour, the same way (glossary: docs/i18n/ru.md).
+  const RU = [
+    {},
+    { title: "Сразу видно, кому пора напомнить о себе", sub: "Непрочитанные ответы, дела, намеченные даты и те, от кого давно нет вестей, на странице «Сегодня»" },
+    { title: "Все отклики на канбан-доске", sub: "Перетаскивайте между любыми этапами: каждый шаг с датой, отмена в один клик" },
+    { title: "Рекрутеры, созвоны и их вакансии", sub: "Назначьте или добавьте созвон, затем откликнитесь на вакансию или откажитесь от неё" },
+    { title: "У каждой вакансии своя страница", sub: "Деньги, условия, кто предложил, ваши дела и описание вакансии" },
+    { title: "Сравните офферы бок о бок", sub: "Оклад, бонус, опционы и отпуск или дневная ставка, и сколько выходит за год" },
+    { title: "Весь поиск на одной диаграмме", sub: "Диаграмма Санкей: откуда пришла каждая вакансия и чем всё закончилось" },
+    { title: "Одна хронология для всего", sub: "Каждое сообщение, созвон, собеседование и оффер, по дням или по дорожкам",
+      y: 456 }, // the heading and filters above it take more lines in Russian
+    { title: "Найдётся всё", sub: "Отклики, люди, заметки, письма и ссылки: нажмите /" },
+  ];
+  if (LANG === "ru") RU.forEach((o, i) => Object.assign(SCENES[i], o));
   if (LANG === "es") ES.forEach((o, i) => Object.assign(SCENES[i], o));
   if (LANG === "zh-CN") ZH.forEach((o, i) => Object.assign(SCENES[i], o));
   const TEXT = {
@@ -124,6 +138,11 @@
       name: "Job Application Tracker", title: "Job Application<br/>Tracker", badge: "Código abierto · Autoalojada · Local-first",
       tag: "Cada postulación, reclutador, entrevista y oferta en un solo lugar, y a quién insistirle ahora.",
       chips: ["Tablero Kanban", "CRM de reclutadores", "Hoy", "Comparar ofertas"],
+    },
+    ru: {
+      name: "Job Application Tracker", title: "Job Application<br/>Tracker", badge: "Открытый код · На вашем компьютере",
+      tag: "Все отклики, рекрутеры, собеседования и офферы в одном месте, и сразу видно, кому пора напомнить о себе.",
+      chips: ["Канбан-доска", "База рекрутеров", "Сегодня", "Сравнение офферов"],
     },
     "zh-CN": {
       name: "Job Application Tracker", title: "Job Application<br/>Tracker", badge: "开源 · 自托管 · 本地优先",

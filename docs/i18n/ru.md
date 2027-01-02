@@ -307,7 +307,7 @@ To suggest a better term, open an issue or a pull request.*
 | tag | тег | |
 | Today (page, nav) | Сегодня | |
 | Coming up | Впереди | Группа и состояние раунда. Не *Скоро* (это *Coming soon*) |
-| Recent activity / Last activity | Последние события / Последнее событие | |
+| Recent activity / Last activity | Последние события / Последнее событие | Заголовок столбца в списке откликов: *Активность*, полная фраза переносится на вторую строку |
 | At a glance | Коротко | |
 | Key dates | Важные даты | |
 | Needs attention / All caught up | Требует внимания / Всё разобрано | |

@@ -54,8 +54,10 @@ Judgement calls unless marked:
 - **Fonts.** Inter and JetBrains Mono both include Cyrillic, and the app already bundles those files. Browsers fetch
   them only when Russian is shown.
 - **Length.** Russian runs about a quarter longer than English with longer words, so every page was checked at desktop width
-  and 375 px. One label needed a shorter text (the unread-reply badge on a board card). A person's buttons running past
-  a phone's edge turned out to happen in English too, so that's a fix of its own.
+  and 375 px. A few labels needed a shorter text (the unread-reply badge on a board card, the applications list's
+  "Активность" heading, the timeline's periods). The buttons for someone you're waiting on wrap onto a second line in
+  Russian only (`:lang(ru)` in `text.module.css`); in English they can still run past a phone's edge, which is a fix of
+  its own.
 - **Glossary.** `docs/i18n/ru.md`, written in Russian for its translators: «вы» in lower case, and the words Russian
   developers use (*отклик*, *оффер*, *созвон*).
 

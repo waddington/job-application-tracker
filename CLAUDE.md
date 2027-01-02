@@ -185,8 +185,8 @@ PR.** PRs that only touch internal files (`CLAUDE.md`, `.claude/settings.json`,
   catalog test fails on a missing or extra key, but not on changed English under the same key: retranslate
   that line too.
 - **A PR that changes `README.md` changes `README.zh-CN.md`, `README.es.md` and `README.ru.md` to match:** the same
-  sections (the Russian one shows the English screenshots until it has its own), and a new or retaken screenshot gets
-  its Chinese and Spanish ones under `docs/screenshots/zh-CN/` and `docs/screenshots/es/`
+  sections, and a new or retaken screenshot gets its Chinese, Spanish and Russian ones under
+  `docs/screenshots/zh-CN/`, `docs/screenshots/es/` and `docs/screenshots/ru/`
   (`language-menu.png` stays shared). `tests/test_readme_parity.py` checks the sections and images.
 - The guide (`docs/guide/`), `llms.txt`, the CLI and the API docs stay English (`docs/rfc/i18n.md` §14, as `docs/rfc/zh-cn.md` amends it).
 

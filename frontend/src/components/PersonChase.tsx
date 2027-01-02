@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import type { Contact } from "../api/client";
 import { useSetPersonReply } from "../api/peopleHooks";
 import { i18n } from "../i18n";
+import text from "../text.module.css";
 import { formatDate } from "../utils/time";
 
 /** "Ghosted" or "Not interested"; anything else is shown as stored. */
@@ -77,7 +78,7 @@ export function PersonChase({ contact, compact }: { contact: Contact; compact?: 
   const { act, pending } = useAct(contact);
   const size = compact ? "compact-xs" : "xs";
   return (
-    <Group gap={4} wrap="nowrap">
+    <Group gap={4} wrap="nowrap" className={text.chaseButtons}>
       <Tooltip label={t("chase.chasedHint")}>
         <Button
           size={size}

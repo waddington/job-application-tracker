@@ -3,7 +3,7 @@
 A light check, not a translation check: the same number of ## sections, and the same images, the
 Chinese README's from docs/screenshots/zh-CN/ wherever there's a Chinese one. Skipped until
 README.zh-CN.md exists. README.es.md is checked the same way, with the images in docs/screenshots/es/,
-and README.ru.md with the English images until there are Russian ones.
+and README.ru.md with those in docs/screenshots/ru/.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ SPANISH = ROOT / "README.es.md"
 RUSSIAN = ROOT / "README.ru.md"
 ZH_SHOTS = "docs/screenshots/zh-CN/"
 ES_SHOTS = "docs/screenshots/es/"
+RU_SHOTS = "docs/screenshots/ru/"
 # Images the other READMEs may show in English: the language menu lists each language in itself.
 SHARED = {"docs/screenshots/language-menu.png"}
 
@@ -81,7 +82,9 @@ def test_the_spanish_readme_matches():
 def test_the_russian_readme_matches():
     english, russian = (p.read_text(encoding="utf-8") for p in (ENGLISH, RUSSIAN))
     assert len(sections(russian)) == len(sections(english)), HINT
-    assert sorted(images(russian)) == sorted(images(english)), HINT
+    want = [p if p in SHARED else p.replace("docs/screenshots/", RU_SHOTS, 1) for p in images(english)]
+    assert sorted(images(russian)) == sorted(want), HINT
+    assert not [p for p in want if not (ROOT / p).exists()]
 
 
 EN = """# Title
