@@ -37,12 +37,32 @@ for (const [locale, notInterested] of Object.entries(LANGUAGES)) {
         await expect(page.getByRole("button", { name: notInterested }).first()).toBeVisible();
         expect(await cut(page)).toEqual([]);
 
-        const people = (await (await request.get("/api/v1/contacts")).json()) as { id: number; name: string }[];
+        const people = (await (await request.get("/api/v1/contacts")).json()) as {
+          id: number;
+          name: string;
+        }[];
         await page.goto(`/people/${people.find((p) => p.name === "Alex Morgan")!.id}`);
         await expect(page.getByRole("button", { name: notInterested }).first()).toBeVisible();
         expect(await cut(page)).toEqual([]);
-        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+        ).toBeLessThanOrEqual(0);
       });
     }
+
+    test("nor for someone you've marked not interested, at 375 px", async ({ page, request }) => {
+      const made = await request.post("/api/v1/contacts", { data: { name: `Closed ${locale}` } });
+      const { id } = (await made.json()) as { id: number };
+      await request.patch(`/api/v1/contacts/${id}`, {
+        data: { closed_as: "not_interested", closed_on: "2026-09-28" },
+      });
+      await page.setViewportSize({ width: 375, height: 1000 });
+      await page.goto(`/people/${id}`);
+      await expect(page.getByText(/2026/).first()).toBeVisible();
+      expect(await cut(page)).toEqual([]);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+      ).toBeLessThanOrEqual(0);
+    });
   });
 }
