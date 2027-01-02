@@ -43,7 +43,7 @@ Judgement calls unless marked:
   be 2020 on the way to 2026.
 - **Numbers and money.** `ru-RU`: "85 000,5", the amount before the currency ("85 000 €"), with no-break spaces. Roubles
   show as "₽" in Russian and stay "RUB" in every other language.
-- **Number boxes and decimals** follow the language (`moneyBox`, `percentBox` and `formatDecimal` in `format.ts`):
+- **Number boxes and decimals** follow the language (`MoneyInput`, and `percentBox` and `formatDecimal` in `format.ts`):
   "85 000" in a money box, "5,5" in the pension box, "2,5 дня" in an average. A role's rounded pay is still "80k".
 - **Pay.** Pay is entered per year, while Russian job ads quote it per month. That isn't modelled, so the labels keep
   the word "год" wherever English says "a year".

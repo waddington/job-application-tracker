@@ -7,7 +7,6 @@ import {
   FileInput,
   Group,
   Modal,
-  NumberInput,
   Select,
   Stack,
   Text,
@@ -41,12 +40,13 @@ import type { Schemas } from "../api/client";
 import { i18n } from "../i18n";
 import { beforeApplied } from "../utils/applied";
 import { callLabel } from "../utils/calls";
-import { formatDay, moneyBox, withCurrency } from "../utils/format";
+import { formatDay, withCurrency } from "../utils/format";
 import { joinList } from "../utils/list";
 import { stageName } from "../utils/stageName";
 import { useFavourite, useGhosted } from "./GhostMark";
 import { CreatableSelect } from "./CreatableSelect";
 import { DeleteButton } from "./DeleteButton";
+import { MoneyInput } from "./MoneyInput";
 import { QueryState } from "./QueryState";
 import { AddTodo, TodoLine } from "./Todos";
 
@@ -313,12 +313,7 @@ export function RoleFormModal({
           </Group>
           {contract ? (
             <Group grow align="flex-start">
-              <NumberInput
-                label={t("form.dayRate")}
-                min={0}
-                {...moneyBox(i18n.language)}
-                {...form.getInputProps("dayRate")}
-              />
+              <MoneyInput label={t("form.dayRate")} {...form.getInputProps("dayRate")} />
               <Select
                 label={t("form.ir35")}
                 clearable
@@ -332,18 +327,8 @@ export function RoleFormModal({
             </Group>
           ) : (
             <Group grow align="flex-start">
-              <NumberInput
-                label={t("form.salaryFrom")}
-                min={0}
-                {...moneyBox(i18n.language)}
-                {...form.getInputProps("salaryMin")}
-              />
-              <NumberInput
-                label={t("form.salaryTo")}
-                min={0}
-                {...moneyBox(i18n.language)}
-                {...form.getInputProps("salaryMax")}
-              />
+              <MoneyInput label={t("form.salaryFrom")} {...form.getInputProps("salaryMin")} />
+              <MoneyInput label={t("form.salaryTo")} {...form.getInputProps("salaryMax")} />
             </Group>
           )}
           <Textarea

@@ -246,14 +246,20 @@ export function formatDecimal(n: number, lang: string, digits?: number): string 
   return (digits === undefined ? String(n) : n.toFixed(digits)).replace(".", separators(lang).decimal);
 }
 
-/**
- * A money box's separators, as formatNumber writes the amount: "85,000", "85.000" in Spain's
- * formats, "85 000" in Russian. Only the language's own decimal mark makes a decimal: a point
- * typed in Spain's "85.000" is its thousands, and reading it as a decimal would save 85.
- */
+/** A money box's separators (components/MoneyInput.tsx): grouped the language's way, and either mark can be typed. */
 export function moneyBox(lang: string) {
   const { group, decimal } = separators(lang);
-  return { thousandSeparator: group, decimalSeparator: decimal, allowedDecimalSeparators: [decimal] };
+  return { thousandSeparator: group, decimalSeparator: decimal, allowedDecimalSeparators: [".", ","] };
+}
+
+/**
+ * What a money box holds, with a thousands mark that was read as a decimal one put right: "85,000"
+ * or "85.000" reaches here as 85.000, and pay has no thousandths, so it's 85000. Other decimals
+ * (85000.50) are left as they are, for the API to refuse rather than be saved as something else.
+ */
+export function wholeAmount(value: number | string): number | string {
+  const thousands = /^([1-9]\d*)\.(\d{3})$/.exec(String(value));
+  return thousands ? Number(thousands[1]! + thousands[2]!) : value;
 }
 
 /** A percentage box: shown with the language's decimal mark, typed with a point or a comma (it has no thousands). */

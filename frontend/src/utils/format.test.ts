@@ -15,6 +15,7 @@ import {
   moneyBox,
   percentBox,
   type DatePattern,
+  wholeAmount,
   withCurrency,
 } from "./format";
 import { formatDate, formatDateTime } from "./time";
@@ -249,17 +250,26 @@ describe("Russian (docs/rfc/ru.md)", () => {
 describe("number boxes and decimals", () => {
   afterEach(() => localStorage.clear());
 
-  const box = (group: string, decimal: string) => ({
-    thousandSeparator: group,
-    decimalSeparator: decimal,
-    allowedDecimalSeparators: [decimal],
+  it("a money box is grouped the language's way", () => {
+    const shown = (lang: string) => [moneyBox(lang).thousandSeparator, moneyBox(lang).decimalSeparator];
+    for (const lang of ["en", "en-XA", "zh-CN", "es"]) expect(shown(lang), lang).toEqual([",", "."]);
+    expect(shown("ru")).toEqual(["\u00a0", ","]);
+    saveFormats("es-ES");
+    expect(shown("es")).toEqual([".", ","]);
   });
 
-  it("a money box reads only the language's own decimal mark, so 85,000 isn't 85", () => {
-    for (const lang of ["en", "en-XA", "zh-CN", "es"]) expect(moneyBox(lang), lang).toEqual(box(",", "."));
-    expect(moneyBox("ru")).toEqual(box("\u00a0", ","));
-    saveFormats("es-ES");
-    expect(moneyBox("es")).toEqual(box(".", ","));
+  it("a mark with three digits after it is a thousands mark; any other decimal is left alone", () => {
+    for (const [held, amount] of [
+      ["85.000", 85000],
+      [85.123, 85123],
+      ["1250.000", 1250000],
+      [85000, 85000],
+      ["85000.50", "85000.50"],
+      ["85.00", "85.00"],
+      ["0.500", "0.500"],
+      ["", ""],
+    ] as const)
+      expect(wholeAmount(held), String(held)).toBe(amount);
   });
 
   it("a percentage box takes a point or a comma, and shows the language's", () => {

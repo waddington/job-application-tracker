@@ -36,8 +36,9 @@ import {
 } from "../api/offerHooks";
 import { useRoles } from "../api/hooks";
 import { i18n } from "../i18n";
-import { formatDecimal, moneyBox, percentBox } from "../utils/format";
+import { formatDecimal, percentBox } from "../utils/format";
 import { formatDate } from "../utils/time";
+import { MoneyInput } from "./MoneyInput";
 import { Pending } from "./QueryState";
 
 type Kind = "permanent" | "contract" | "fixed_term";
@@ -163,13 +164,7 @@ export function OfferFormModal({
           </Group>
           {contract ? (
             <SimpleGrid cols={{ base: 1, sm: 3 }}>
-              <NumberInput
-                label={t("form.dayRate")}
-                min={0}
-                {...moneyBox(i18n.language)}
-                data-autofocus
-                {...form.getInputProps("dayRate")}
-              />
+              <MoneyInput label={t("form.dayRate")} data-autofocus {...form.getInputProps("dayRate")} />
               <Select
                 label={t("form.ir35")}
                 placeholder={t("form.ir35Placeholder")}
@@ -191,19 +186,8 @@ export function OfferFormModal({
           ) : (
             <>
               <SimpleGrid cols={{ base: 1, sm: 3 }}>
-                <NumberInput
-                  label={t("form.salary")}
-                  min={0}
-                  {...moneyBox(i18n.language)}
-                  data-autofocus
-                  {...form.getInputProps("salary")}
-                />
-                <NumberInput
-                  label={t("form.bonus")}
-                  min={0}
-                  {...moneyBox(i18n.language)}
-                  {...form.getInputProps("bonus")}
-                />
+                <MoneyInput label={t("form.salary")} data-autofocus {...form.getInputProps("salary")} />
+                <MoneyInput label={t("form.bonus")} {...form.getInputProps("bonus")} />
                 <NumberInput
                   label={t("form.pension")}
                   min={0}
@@ -219,11 +203,9 @@ export function OfferFormModal({
                   placeholder={t("form.equityPlaceholder")}
                   {...form.getInputProps("equity")}
                 />
-                <NumberInput
+                <MoneyInput
                   label={t("form.equityWorth")}
                   description={t("form.equityWorthHint")}
-                  min={0}
-                  {...moneyBox(i18n.language)}
                   {...form.getInputProps("equityValue")}
                 />
                 <NumberInput

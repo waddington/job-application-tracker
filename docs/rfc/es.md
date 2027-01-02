@@ -44,7 +44,8 @@ Kai, 2026-12-17, unless marked as a judgement call:
   shorter forms), with lowercase month and day names as Spanish writes them.
 - **Numbers.** `NUMBER_LOCALE`: `es-419` by default, `es-ES` with Spain's formats (`FORMAT_CHOICES` in
   `i18n/language.ts`, saved in the browser as `jat.formats`). Spain's formats leave a four-digit number ungrouped
-  (`8500`, but `85.000`), as `Intl` and the RAE write it.
+  (`8500`, but `85.000`), as `Intl` and the RAE write it. The boxes pay is typed into do group it
+  ("8.500"), and take either mark: three digits after one make it a thousands mark.
 - **Money.** `withCurrency` puts the symbol first ("€85,000"). Spanish writes the amount first in Spain ("85.000 €") and
   the symbol first in Latin America ("€85,000", and a code too: "CHF 85,000"). The position comes from
   `Intl.NumberFormat` for the chosen formats, with a no-break space where there's a gap, so English and Chinese stay
