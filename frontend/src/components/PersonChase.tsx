@@ -148,7 +148,7 @@ export function PersonClosed({ contact }: { contact: Contact }) {
   const { act, pending } = useAct(contact);
   if (!contact.closed_as) return null;
   return (
-    <Group gap={6} wrap="nowrap">
+    <Group gap={6} wrap="wrap">
       <Badge color="gray" variant="light" style={{ textTransform: "none" }}>
         {contact.closed_on
           ? t("chase.closedOn", { what: closedLabel(contact.closed_as), date: formatDate(contact.closed_on) })

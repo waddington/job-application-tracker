@@ -135,8 +135,9 @@ Product decisions Kai has made or accepted. Don't re-litigate them; change one o
   switch-on doesn't wait for a role's rounded pay to follow the language (it reads "80k", as in Spanish today).
   The demo is set in Russia: yearly pay in roubles, obviously made-up phone numbers, and Telegram in place of LinkedIn
   in one to-do (the alternative: another country or currency). The README goes in with the demo data, showing the English
-  pictures until the Russian ones land. The buttons for someone you're
-  waiting on wrap onto a second line in every language, English on a phone included (Kai OK'd it, 2027-01-02).
+  pictures until the Russian ones land.
+- The buttons for someone you're waiting on wrap onto a second line in every language, English on a phone included
+  (Kai OK'd it, 2027-01-02).
 - The app's name, Job Application Tracker, stays English in every language, Chinese included (Kai, 2026-12-17):
   the tab title, the sidebar and the README; text that only describes it ("the tracker") is translated. Retaking the
   Chinese screenshots, the demo GIF and the website's Chinese hero is its own task, `i18n-zh-cn-screenshots-name`, after
