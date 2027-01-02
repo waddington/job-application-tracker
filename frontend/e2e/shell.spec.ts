@@ -164,6 +164,8 @@ test.describe("language", () => {
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");
     expect(toGitHub).toEqual([]);
 
+    // The menu takes the focus a few milliseconds after it shows; a key pressed before that is lost.
+    await page.evaluate(() => new Promise((done) => setTimeout(done, 100)));
     // Down from the button, past the languages, skipping the greyed-out More coming soon.
     for (let i = 0; i <= LANGUAGE_ENTRIES; i++) await page.keyboard.press("ArrowDown");
     await expect(link).toBeFocused();
