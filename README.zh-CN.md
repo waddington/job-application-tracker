@@ -116,7 +116,7 @@
 <td width="50%"><b>招聘顾问 CRM</b>：猎头公司、招聘顾问，以及联系他们的每一种方式<br><img src="docs/screenshots/zh-CN/recruiters.png" width="100%" alt="按名字排序的招聘顾问卡片，带猎头公司标签和联系方式"></td>
 </tr>
 <tr>
-<td width="50%"><b>简历和求职信的版本</b>，以及每个版本发给了哪里<br><img src="docs/screenshots/zh-CN/documents.png" width="100%" alt="卡片形式的文档：一份有两个版本的简历、一封求职信和一份作品集"></td>
+<td width="50%"><b>简历和求职信的版本</b>，以及每个版本发给了哪里<br><img src="docs/screenshots/zh-CN/documents.png" width="100%" alt="卡片形式的文档：一份有两个版本的简历、一封求职信、一份作品集，以及你附加的简历文件"></td>
 <td width="50%"><b>Offer 并排对比</b>：正式岗的薪资方案对比合同工的日薪，年度总值排在最前<br><img src="docs/screenshots/zh-CN/offers.png" width="100%" alt="两个 Offer 的对比：一个正式岗薪资方案和一个合同工日薪"></td>
 </tr>
 <tr>
