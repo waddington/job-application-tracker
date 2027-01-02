@@ -7,8 +7,8 @@ Numbers in brackets are pull requests.
 
 ## 1.29.3 (2027-01-02)
 
-- Russian: the buttons for someone you're waiting on no longer run off their card on Today, and the timeline's period and the applications list's "Активность" heading fit their space (#PRNUM).
-- The Russian README has Russian pictures and its own demo GIF, and the picture of the language menu shows Russian (#PRNUM).
+- Russian: the buttons for someone you're waiting on no longer run off their card on Today, and the timeline's period and the applications list's "Активность" heading fit their space (#493).
+- The Russian README has Russian pictures and its own demo GIF, and the picture of the language menu shows Russian (#493).
 
 ## 1.29.2 (2027-01-02)
 
