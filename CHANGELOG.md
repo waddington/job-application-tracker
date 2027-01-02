@@ -5,9 +5,13 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.28.5 (2027-01-02)
+
+- Security: updated js-yaml and minimatch in the frontend's development tools, for two Dependabot alerts. The API docs page's prebuilt Swagger UI still includes the older js-yaml, with no newer one out yet; it reads only the app's own API description (#482).
+
 ## 1.28.4 (2027-01-02)
 
-- Security: updated the frontend's development tools so js-yaml and minimatch get their fixes, for two Dependabot alerts. The app itself doesn't contain them (#482).
+- Groundwork for Russian: dates, typed dates, numbers and money, ready for the translation (developers only until it's switched on) (#481).
 
 ## 1.28.3 (2027-01-01)
 
