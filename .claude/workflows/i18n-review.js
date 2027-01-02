@@ -8,7 +8,7 @@ export const meta = {
 const { lang, language, ns, wt, areas } = args
 // One agent at a time with inTurn: true (slower, the same steps); else side by side.
 const all = args.inTurn
-  ? async jobs => { const out = []; for (const job of jobs) out.push(await job().catch(() => null)); return out }
+  ? async jobs => { const out = []; for (const job of jobs) { try { out.push(await job()) } catch { out.push(null) } } return out }
   : parallel
 const shots = args.shots ?? areas[0]?.shots ?? []
 const W = `${wt}/var/i18n/${lang}/${ns}`

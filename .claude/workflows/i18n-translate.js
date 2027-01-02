@@ -9,7 +9,7 @@ export const meta = {
 const { lang, language, ns, wt, areas } = args
 // One agent at a time with inTurn: true (slower, the same steps); else side by side.
 const all = args.inTurn
-  ? async jobs => { const out = []; for (const job of jobs) out.push(await job().catch(() => null)); return out }
+  ? async jobs => { const out = []; for (const job of jobs) { try { out.push(await job()) } catch { out.push(null) } } return out }
   : parallel
 const W = `${wt}/var/i18n/${lang}/${ns}`
 const COMMON = `You are translating the UI of an open-source, self-hosted job application tracker for software engineers into ${language} (${lang}). Reader: a software engineer tracking their own job search, in their own language. Repo checkout: ${wt} (read-only for you: do NOT edit any file).

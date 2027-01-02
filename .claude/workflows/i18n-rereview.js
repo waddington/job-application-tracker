@@ -7,7 +7,7 @@ export const meta = {
 const { lang, language, ns, wt } = args
 // One agent at a time with inTurn: true (slower, the same steps); else side by side.
 const all = args.inTurn
-  ? async jobs => { const out = []; for (const job of jobs) out.push(await job().catch(() => null)); return out }
+  ? async jobs => { const out = []; for (const job of jobs) { try { out.push(await job()) } catch { out.push(null) } } return out }
   : parallel
 const W = `${wt}/var/i18n/${lang}/${ns}`
 const P = `You are re-reviewing strings of a ${language} (${lang}) translation of a job application tracker's UI, changed after a first review. Do NOT edit files. Glossary and style rules: ${wt}/docs/i18n/${lang}.md. English with comments: ${wt}/frontend/src/locales/en/${ns}.ts; translation: ${wt}/frontend/src/locales/${lang}/${ns}.json. The changed strings, with the English and why each changed: ${W}/changed.json. Check each in its code context (grep its key under ${wt}/frontend/src) and, where visible, in ${W}/shots-${lang}/*.png. Other text on screen may still be English (a draft). Severity: must_fix = wrong meaning, broken placeholder, ungrammatical, contradicts glossary; should_fix = clearly unnatural; nit = polish. Report only real problems.`
