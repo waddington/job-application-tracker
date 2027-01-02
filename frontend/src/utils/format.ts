@@ -254,11 +254,12 @@ export function moneyBox(lang: string) {
 
 /**
  * What a money box holds, with a thousands mark that was read as a decimal one put right: "85,000"
- * or "85.000" reaches here as 85.000, and pay has no thousandths, so it's 85000. Other decimals
+ * or "85.000" reaches here as 85.000, and pay has no thousandths, so it's 85000 (and 1.000000, from
+ * retyping a mark in 1,000,000, is a million). Other decimals
  * (85000.50) are left as they are, for the API to refuse rather than be saved as something else.
  */
 export function wholeAmount(value: number | string): number | string {
-  const thousands = /^([1-9]\d*)\.(\d{3})$/.exec(String(value));
+  const thousands = /^0*([1-9]\d*)\.(\d{3,})$/.exec(String(value));
   return thousands ? Number(thousands[1]! + thousands[2]!) : value;
 }
 

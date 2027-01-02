@@ -94,6 +94,56 @@ for (const { name, language, formats, group, add, salary } of LANGUAGES) {
         await clear();
       }
 
+    // Set directly and checked: Home and End don't move the cursor in a box on a Mac, and the box
+    // may still be putting its own cursor back.
+    const caretAt = (place: number | "end") =>
+      expect(async () => {
+        const put = () =>
+          box.evaluate((input: HTMLInputElement, at) => {
+            const to = at === "end" ? input.value.length : at;
+            if (input.selectionStart === to && input.selectionEnd === to) return true;
+            input.setSelectionRange(to, to);
+            return false;
+          }, place);
+        await put();
+        await page.waitForTimeout(50);
+        expect(await put()).toBe(true);
+      }).toPass({ timeout: 8_000 });
+
+    // Changing an amount that's already there, with the mark the language doesn't use.
+    const other = group === "," ? "." : ",";
+    const over = async (text: string) => {
+      await expect(async () => {
+        await box.press("ControlOrMeta+a");
+        expect(await box.evaluate((i: HTMLInputElement) => i.selectionEnd! - i.selectionStart!)).toBe(
+          (await box.inputValue()).length,
+        );
+      }).toPass({ timeout: 8_000 });
+      await paste(page, box, text);
+    };
+    await box.pressSequentially("85000");
+    await over(`85${other}000`);
+    await expect(box, "pasted over the same amount").toHaveValue(shows("85,000", group));
+    await caretAt("end");
+    await box.press("0");
+    await expect(box, "then one more digit").toHaveValue(shows("850,000", group));
+    await over(`85${other}000`);
+    await caretAt("end");
+    await box.press("Backspace");
+    await expect(box, "then one fewer").toHaveValue(shows("8,500", group));
+    for (const [whole, steps] of [
+      ["85000", 2],
+      ["1000000", 1],
+    ] as const) {
+      await clear();
+      await box.pressSequentially(whole);
+      await caretAt(steps);
+      await box.press(other);
+      const amount = Number(whole).toLocaleString("en-GB");
+      await expect(box, `a mark typed inside ${amount}`).toHaveValue(shows(amount, group));
+    }
+    await clear();
+
     // And what's saved is what was typed, with a mark the language doesn't use.
     await box.pressSequentially(group === "," ? "85.000" : "85,000");
     const pension = dialog.locator('input[inputmode="decimal"], input[inputmode="numeric"]').nth(2);
@@ -106,19 +156,26 @@ for (const { name, language, formats, group, add, salary } of LANGUAGES) {
   });
 }
 
-test("the role form's pay boxes, and editing an amount already there", async ({ page }) => {
+test("the role form's pay boxes keep amounts whole, and save them", async ({ page, request }) => {
   await page.goto("/roles");
   await page.getByRole("button", { name: "Add role" }).first().click();
   const dialog = page.getByRole("dialog");
-  for (const label of [/^Salary from/, /^Salary to/]) {
-    const box = dialog.getByLabel(label);
-    await box.pressSequentially("85,000");
-    await expect(box).toHaveValue("85,000");
-    // One more digit, and one fewer: still the same number, regrouped.
-    await box.pressSequentially("5");
-    await expect(box).toHaveValue("850,005");
-    await box.press("Backspace");
-    await box.press("Backspace");
-    await expect(box).toHaveValue("8,500");
-  }
+  await dialog.getByLabel("Company").first().click();
+  await page.getByRole("option", { name: "Contoso", exact: true }).click();
+  await dialog.getByPlaceholder("Platform Engineer").fill("Paid Engineer");
+  const from = dialog.getByLabel(/^Salary from/);
+  await from.pressSequentially("85,000");
+  await expect(from).toHaveValue("85,000");
+  await from.press("5"); // one more digit, and two fewer: regrouped each time
+  await expect(from).toHaveValue("850,005");
+  await from.press("Backspace");
+  await expect(from).toHaveValue("85,000");
+  await dialog.getByLabel(/^Salary to/).pressSequentially("95.000");
+  await dialog.getByRole("button", { name: "Add role" }).click();
+  await expect(dialog).toBeHidden();
+  const roles = (await (await request.get("/api/v1/roles")).json()) as { title: string }[];
+  expect(roles.find((role) => role.title === "Paid Engineer")).toMatchObject({
+    salary_min: 85000,
+    salary_max: 95000,
+  });
 });

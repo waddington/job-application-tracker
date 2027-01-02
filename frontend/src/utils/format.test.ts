@@ -258,11 +258,14 @@ describe("number boxes and decimals", () => {
     expect(shown("es")).toEqual([".", ","]);
   });
 
-  it("a mark with three digits after it is a thousands mark; any other decimal is left alone", () => {
+  it("a mark with three or more digits after it is a thousands mark; any other decimal is left alone", () => {
     for (const [held, amount] of [
       ["85.000", 85000],
       [85.123, 85123],
       ["1250.000", 1250000],
+      ["1.000000", 1000000],
+      ["85.0000", 850000],
+      ["085.000", 85000],
       [85000, 85000],
       ["85000.50", "85000.50"],
       ["85.00", "85.00"],
