@@ -67,6 +67,9 @@ const drag = async (page: Page, from: Locator, title: string, company: string) =
     await expect(said(page)).toContainText(`${company} is over ${title}.`, { timeout: 300 });
   }).toPass({ timeout: 6_000 });
   await page.mouse.up();
+  // For 50 ms after a drop, dnd-kit swallows clicks and clears any text selection (which drops text filled
+  // in). Nobody is that quick, so wait it out; timed in the page, so a busy machine can't cut it short.
+  await page.evaluate(() => new Promise((done) => setTimeout(done, 60)));
 };
 
 // Wide enough for every column, so the board's autoscroll doesn't move a target under the

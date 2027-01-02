@@ -5,8 +5,9 @@ export const REPO = "https://github.com/waddington/job-application-tracker";
 export const SITE_URL = "https://waddington.github.io/job-application-tracker/";
 // The user guide lives on GitHub; the site links to it.
 export const GUIDE = `${REPO}/blob/main/docs/guide/`;
-// The README in Spanish and in Simplified Chinese, for their readers.
+// The README in Spanish, Russian and Simplified Chinese, for their readers.
 export const README_ES = `${REPO}/blob/main/README.es.md`;
+export const README_RU = `${REPO}/blob/main/README.ru.md`;
 export const README_ZH = `${REPO}/blob/main/README.zh-CN.md`;
 // The <title> and meta description: the words people search for first ("free", "private", "job application
 // tracker" in the title and the h1, "job search tracker" in the description), then what sets it apart. Keep the
@@ -170,7 +171,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Is it available in my language?",
-    a: `It comes in English, Spanish and 简体中文 (Simplified Chinese), the whole app from buttons to dates. It follows your browser's language, and you can switch in the header. More languages are welcome: ask in an issue, or add one in a pull request with [the guide to adding a language](${GUIDE}adding-a-language.md). The README is also [in Spanish](${README_ES}) and [in 简体中文](${README_ZH}).`,
+    a: `It comes in English, Spanish, Russian and 简体中文 (Simplified Chinese), the whole app from buttons to dates. It follows your browser's language, and you can switch in the header. More languages are welcome: ask in an issue, or add one in a pull request with [the guide to adding a language](${GUIDE}adding-a-language.md). The README is also [in Spanish](${README_ES}), [in Russian](${README_RU}) and [in 简体中文](${README_ZH}).`,
   },
   {
     q: "Can I import my spreadsheet?",

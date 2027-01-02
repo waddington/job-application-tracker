@@ -1,7 +1,7 @@
 {
   "name": "jat-website",
   "private": true,
-  "version": "1.28.7",
+  "version": "1.29.3",
   "type": "module",
   "engines": {
     "node": ">=22.23.4"

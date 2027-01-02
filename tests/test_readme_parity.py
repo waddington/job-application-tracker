@@ -2,7 +2,8 @@
 
 A light check, not a translation check: the same number of ## sections, and the same images, the
 Chinese README's from docs/screenshots/zh-CN/ wherever there's a Chinese one. Skipped until
-README.zh-CN.md exists. README.es.md is checked the same way, with the images in docs/screenshots/es/.
+README.zh-CN.md exists. README.es.md is checked the same way, with the images in docs/screenshots/es/,
+and README.ru.md with those in docs/screenshots/ru/.
 """
 
 from __future__ import annotations
@@ -16,16 +17,18 @@ ROOT = Path(__file__).resolve().parent.parent
 ENGLISH = ROOT / "README.md"
 CHINESE = ROOT / "README.zh-CN.md"
 SPANISH = ROOT / "README.es.md"
+RUSSIAN = ROOT / "README.ru.md"
 ZH_SHOTS = "docs/screenshots/zh-CN/"
 ES_SHOTS = "docs/screenshots/es/"
+RU_SHOTS = "docs/screenshots/ru/"
 # Images the other READMEs may show in English: the language menu lists each language in itself.
 SHARED = {"docs/screenshots/language-menu.png"}
 
 IMAGE = re.compile(r"!\[[^\]]*\]\(\s*<?([^)\s>]+)|<img\b[^>]*\bsrc=[\"']([^\"']+)", re.IGNORECASE)
 FENCE = re.compile(r"^(```|~~~).*?^\1", re.MULTILINE | re.DOTALL)
 HINT = (
-    "A PR that changes README.md changes README.zh-CN.md and README.es.md to match, and the other way round "
-    "(CLAUDE.md, CONTRIBUTING.md 'Pull requests')."
+    "A PR that changes README.md changes README.zh-CN.md, README.es.md and README.ru.md to match, "
+    "and the other way round (CLAUDE.md, CONTRIBUTING.md 'Pull requests')."
 )
 
 
@@ -73,6 +76,14 @@ def test_the_spanish_readme_matches():
     assert len(sections(spanish)) == len(sections(english)), HINT
     want = [p if p in SHARED else p.replace("docs/screenshots/", ES_SHOTS, 1) for p in images(english)]
     assert sorted(images(spanish)) == sorted(want), HINT
+    assert not [p for p in want if not (ROOT / p).exists()]
+
+
+def test_the_russian_readme_matches():
+    english, russian = (p.read_text(encoding="utf-8") for p in (ENGLISH, RUSSIAN))
+    assert len(sections(russian)) == len(sections(english)), HINT
+    want = [p if p in SHARED else p.replace("docs/screenshots/", RU_SHOTS, 1) for p in images(english)]
+    assert sorted(images(russian)) == sorted(want), HINT
     assert not [p for p in want if not (ROOT / p).exists()]
 
 

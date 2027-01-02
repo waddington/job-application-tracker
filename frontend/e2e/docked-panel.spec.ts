@@ -131,6 +131,9 @@ test.describe("on the Applications list", () => {
     await page.keyboard.press("Enter");
     const screen = page.getByRole("menuitem", { name: "Screen" });
     await expect(screen).toBeVisible();
+    // The menu takes the focus a few milliseconds after it shows, and a key pressed before that is lost.
+    // Nobody is that quick, so wait it out; timed in the page, so a busy machine can't cut it short.
+    await page.evaluate(() => new Promise((done) => setTimeout(done, 100)));
     await page.keyboard.press("ArrowDown"); // the first of the usual next stages
     await expect(screen).toBeFocused();
     await page.keyboard.press("Enter");

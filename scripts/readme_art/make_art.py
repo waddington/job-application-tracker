@@ -1,9 +1,10 @@
-"""Build the README's artwork: three SVGs, each in English, Spanish and Simplified Chinese.
+"""Build the README's artwork: three SVGs, each in English, Spanish, Russian and Simplified Chinese.
 
     uv run --with 'fonttools[woff]' --with uharfbuzz python scripts/readme_art/make_art.py [--lang es]
 
 Writes docs/screenshots/readme-hero.svg, readme-stages.svg and readme-data.svg, and their twins under
-docs/screenshots/es/ and docs/screenshots/zh-CN/ (where tests/test_readme_parity.py looks for them).
+docs/screenshots/es/, docs/screenshots/ru/ and docs/screenshots/zh-CN/ (where tests/test_readme_parity.py
+looks for them).
 --lang builds one language only; only Chinese needs the Noto fonts below.
 
 - Original art in the website's palette (docs/rfc/website-redesign.md). Light only.
@@ -36,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FONTS = ROOT / "frontend" / "node_modules" / "@fontsource-variable"
 NOTO = os.environ.get("NOTO_CJK", "/usr/share/fonts/opentype/noto/NotoSansCJK-{}.ttc")
 SHOTS = ROOT / "docs" / "screenshots"
-OUT = {"en": SHOTS, "es": SHOTS / "es", "zh": SHOTS / "zh-CN"}
+OUT = {"en": SHOTS, "es": SHOTS / "es", "ru": SHOTS / "ru", "zh": SHOTS / "zh-CN"}
 
 C = dict(
     page="#f4f1fb",
@@ -118,6 +119,38 @@ WORDS = {
         "(tracker.sqlite3, export/*.jsonl, notes/*.md, files/), todo en tu equipo; jat push lo copia a tu remoto "
         "privado, solo si tú quieres.",
     ),
+    "ru": dict(
+        name="Job Application Tracker",
+        head=("Весь поиск работы", "в одном трекере."),
+        sub="Отклики, рекрутеры и собеседования на вашем компьютере.",
+        nos=["Без ИИ.", "Без облака.", "Без аккаунта.", "Без слежки."],
+        rec=("АВ", "Алина Вересова", "Маяк Кадры · 3 вакансии"),
+        app=("С", "Снегирь Пэй", "Senior бэкенд-разработчик"),
+        stage_now="Собеседования",
+        intv=("24", "Раунд 3 · Алгоритмы", "вт 14:00"),
+        links=("вакансия", "назначено"),
+        flow="Как движется отклик",
+        ends="или завершается",
+        stages=["Интересно", "Отклик отправлен", "Скрининг", "Собеседования", "Финал", "Оффер", "Оффер принят"],
+        ended=["Оффер отклонён", "Отказ", "Отклик отозван", "Пропали"],
+        anyway="С любого этапа на любой. Каждый шаг с датой и отменой.",
+        data="Где хранятся ваши данные",
+        browser="Ваш браузер",
+        the_app="Приложение",
+        folder="Ваша папка",
+        remote="Приватный репозиторий",
+        optional="только если захотите",
+        local="всё на вашем компьютере",
+        alt_hero="Job Application Tracker: весь поиск работы в одном трекере. Рекрутер предложил вакансию, "
+        "вы откликнулись, собеседование назначено. Отклики, рекрутеры и собеседования на вашем компьютере. "
+        "Без ИИ. Без облака. Без аккаунта. Без слежки.",
+        alt_stages="Как движется отклик: Интересно, Отклик отправлен, Скрининг, Собеседования, Финал, Оффер, Оффер "
+        "принят; или завершается: Оффер отклонён, Отказ, Отклик отозван, Пропали. С любого этапа на любой, каждый "
+        "шаг с датой и временем, и его можно отменить.",
+        alt_data="Где хранятся ваши данные: браузер обращается к приложению на 127.0.0.1, а оно хранит всё в вашей "
+        "папке (tracker.sqlite3, export/*.jsonl, notes/*.md, files/), всё на вашем компьютере; jat push копирует "
+        "данные в ваш приватный репозиторий, только если захотите.",
+    ),
     "zh": dict(
         name="Job Application Tracker",
         head=("申请、招聘顾问、面试，", "全都记在一处。"),
@@ -188,6 +221,13 @@ SANS = {w: variable("inter/files/inter-latin-wght-normal.woff2", w) for w in (30
 MONO = variable("jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2", 500)
 
 
+@cache
+def cyrillic(weight: int, mono: bool) -> Face:
+    """The same fonts' Russian letters, which come in files of their own."""
+    name = "jetbrains-mono" if mono else "inter"
+    return variable(f"{name}/files/{name}-cyrillic-wght-normal.woff2", 500 if mono else weight)
+
+
 class Svg:
     def __init__(self, w: int, h: int, lang: str):
         self.w, self.h, self.lang, self.t = w, h, lang, WORDS[lang]
@@ -206,11 +246,16 @@ class Svg:
         return self.ids[key]
 
     def shape(self, text: str, size: float, weight: int = 400, mono: bool = False):
-        """Glyphs placed along a line: Latin in Inter (or JetBrains Mono), the rest in Noto Sans CJK."""
+        """Glyphs placed along a line: Latin and Russian in Inter (or JetBrains Mono), the rest in Noto Sans CJK."""
         main = MONO if mono else SANS[weight]
         runs: list[list] = []
         for ch in text:
-            face = main if ord(ch) in main.cmap else cjk("Bold" if weight >= 600 else "Regular")
+            if ord(ch) in main.cmap:
+                face = main
+            elif "\u0400" <= ch <= "\u04ff":
+                face = cyrillic(weight, mono)
+            else:
+                face = cjk("Bold" if weight >= 600 else "Regular")
             if runs and runs[-1][0] is face:
                 runs[-1][1] += ch
             else:

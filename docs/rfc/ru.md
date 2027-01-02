@@ -18,14 +18,17 @@ Judgement calls unless marked:
   …) gets it. No other language's browser does.
 - **One set of formats.** Russian writes numbers and dates the same way wherever it's used, so there's one entry in the
   language menu, unlike Spanish.
-- **The documented process, in full** (Kai, 2027-01-02): `scripts/i18n/translate/README.md` and its three workflows, one
-  string file per PR. Translators work from the code and English screenshots; a consistency pass follows; Sonnet and Opus
-  review each screen area separately; an Opus judge settles it; changed strings are reviewed again until no `must_fix` is
-  left. Spanish had one reviewer over batched files instead.
-- **One agent at a time**, as Kai asked for Spanish: the workflows' steps run in turn, not side by side.
+- **The documented process, in full** (Kai, 2027-01-02): `scripts/i18n/translate/README.md` and its three
+  workflows. Translators work from the code and English screenshots; a consistency pass follows; Sonnet and Opus review
+  each screen area separately; an Opus judge settles it; changed strings are reviewed again until no `must_fix` is left.
+  Spanish had one reviewer over batched files instead.
+- **Four pull requests, not seventeen.** With every file translated side by side, the reviewers could compare wording
+  across files, so the files go in as a stack of four PRs of up to about 1,000 lines.
+- **Agents side by side** (Kai, 2027-01-02), several files at once, where Spanish ran one at a time.
 - **Everything else as for Spanish and Chinese:** AI translation with no native-speaker review, a draft until every file
   is in, no release for the translation PRs (this groundwork changes shared code, so it's a patch), no screenshots in the
-  PRs, English unchanged by layout fixes unless Kai says yes, and the README's screenshots shown to Kai before they merge.
+  PRs, English unchanged by layout fixes unless Kai says yes. The README's pictures and GIF don't wait for Kai:
+  Claude judges them and merges them if they meet the same standards as Spanish's (Kai, 2027-01-02).
 
 ## What Russian needs beyond the strings
 
@@ -50,8 +53,11 @@ Judgement calls unless marked:
 - **Week start.** Monday, already the default.
 - **Fonts.** Inter and JetBrains Mono both include Cyrillic, and the app already bundles those files. Browsers fetch
   them only when Russian is shown.
-- **Length.** Russian runs about a quarter longer than English with longer words, so the layout PR checks every page at
-  desktop width and 375 px.
+- **Length.** Russian runs about a quarter longer than English with longer words, so every page was checked at desktop width
+  and 375 px. A few labels needed a shorter text (the unread-reply badge on a board card, the applications list's
+  "Активность" heading, the timeline's periods). The buttons for someone you're waiting on wrap onto a second line in
+  Russian only (`:lang(ru)` in `text.module.css`); in English they can still run past a phone's edge, which is a fix of
+  its own.
 - **Glossary.** `docs/i18n/ru.md`, written in Russian for its translators: «вы» in lower case, and the words Russian
   developers use (*отклик*, *оффер*, *созвон*).
 
@@ -60,7 +66,7 @@ Judgement calls unless marked:
 | # | Task | What |
 |---|------|------|
 | 1 | `i18n-ru-foundation` | This plan; `ru` registered as a draft (dev server only); the glossary; dates, numbers, money and typed dates. |
-| 2–18 | `i18n-ru-<file>` | One per string file, smallest first: stages, files, todos, calls, events, documents, notes, offers, timeline, common, roles, today, interviews, applications, people, errors, insights. |
-| 19 | `i18n-ru-layout` | Clipped or badly wrapped labels, checked on every page at desktop width and 375 px. |
+| 2–18 | `i18n-ru-<file>` | Four stacked PRs for the 17 string files (above), smallest files first: stages, files, todos, calls, events, documents, notes, offers, timeline, common, roles, today, interviews, applications, people, errors, insights. |
+| 19 | `i18n-ru-layout` (with 20) | Clipped or badly wrapped labels, checked on every page at desktop width and 375 px. |
 | 20 | `i18n-ru-switch-on` | Minor release: `LANGUAGES`, production builds, a browser test that finds no English left, README and guide. |
-| 21–25 | `i18n-ru-demo-data`, `-readme`, `-website`, `-listing`, `-screenshots` | As for Spanish; the screenshots wait for Kai. |
+| 21–25 | `i18n-ru-demo-data` (with the README), `-website`, `-listing`, `-screenshots` | As for Spanish; Claude judges the pictures (above). |

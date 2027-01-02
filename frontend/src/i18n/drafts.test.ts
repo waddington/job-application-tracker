@@ -22,7 +22,7 @@ describe("draft languages' text", () => {
     vi.stubEnv("DEV", false);
     vi.stubEnv("PROD", true);
     const languages = await loaded();
-    expect(languages).toEqual(expect.arrayContaining(["en", "zh-CN", "es"]));
+    expect(languages).toEqual(expect.arrayContaining(["en", "zh-CN", "es", "ru"]));
     for (const draft of Object.keys(DRAFT_LANGUAGES)) expect(languages).not.toContain(draft);
   });
 });

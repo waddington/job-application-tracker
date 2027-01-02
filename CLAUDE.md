@@ -180,12 +180,13 @@ PR.** PRs that only touch internal files (`CLAUDE.md`, `.claude/settings.json`,
 
 ## Languages: keep them in step
 - **A PR that adds or changes UI text adds or updates every switched-on language's text in the same
-  PR** (`LANGUAGES` in `frontend/src/i18n/language.ts`: zh-CN and es today, in `frontend/src/locales/<code>/`),
+  PR** (`LANGUAGES` in `frontend/src/i18n/language.ts`: zh-CN, es and ru today, in `frontend/src/locales/<code>/`),
   translated in context (read where the key shows) and following its glossary, `docs/i18n/<code>.md`. The
   catalog test fails on a missing or extra key, but not on changed English under the same key: retranslate
   that line too.
-- **A PR that changes `README.md` changes `README.zh-CN.md` and `README.es.md` to match:** the same sections, and a new or
-  retaken screenshot gets its Chinese and Spanish ones under `docs/screenshots/zh-CN/` and `docs/screenshots/es/`
+- **A PR that changes `README.md` changes `README.zh-CN.md`, `README.es.md` and `README.ru.md` to match:** the same
+  sections, and a new or retaken screenshot gets its Chinese, Spanish and Russian ones under
+  `docs/screenshots/zh-CN/`, `docs/screenshots/es/` and `docs/screenshots/ru/`
   (`language-menu.png` stays shared). `tests/test_readme_parity.py` checks the sections and images.
 - The guide (`docs/guide/`), `llms.txt`, the CLI and the API docs stay English (`docs/rfc/i18n.md` §14, as `docs/rfc/zh-cn.md` amends it).
 

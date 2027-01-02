@@ -38,7 +38,7 @@ git clone https://github.com/waddington/job-application-tracker.git
 cd job-application-tracker
 uv sync
 pnpm --dir frontend install
-uv run python scripts/seed_demo.py /tmp/jat-demo     # made-up demo data (--lang zh-CN: in Chinese, es: in Spanish)
+uv run python scripts/seed_demo.py /tmp/jat-demo     # made-up demo data (--lang zh-CN: in Chinese, es: in Spanish, ru: in Russian)
 ```
 
 Run the API with reloading, and the web UI with hot reloading, in two terminals:
@@ -167,8 +167,9 @@ pnpm --dir frontend gen:api
 
 ## Text in the UI (translations)
 
-The app comes in English, Simplified Chinese and Spanish; the plan is in [`docs/rfc/i18n.md`](docs/rfc/i18n.md),
-[`docs/rfc/zh-cn.md`](docs/rfc/zh-cn.md) and [`docs/rfc/es.md`](docs/rfc/es.md). The UI's own text goes through the translation layer. Events
+The app comes in English, Simplified Chinese, Spanish and Russian; the plan is in
+[`docs/rfc/i18n.md`](docs/rfc/i18n.md), [`docs/rfc/zh-cn.md`](docs/rfc/zh-cn.md), [`docs/rfc/es.md`](docs/rfc/es.md)
+and [`docs/rfc/ru.md`](docs/rfc/ru.md). The UI's own text goes through the translation layer. Events
 saved before their message existed, and your own words, stay as saved. A server error shows the text
 for its code, and a 422's problems are worded from Pydantic's `type` and `ctx`
 (`api/validationText.ts`). A problem whose `type` has no text there shows Pydantic's English.
@@ -199,9 +200,9 @@ a test and the type check fail until it does.
   `eventMessages.cases.json`. The frontend never sends a key: for English it wants saved, it names an allowed
   `app_text` or `app_note` in the query, and the server holds the words and the key.
 - **Every language the app ships gets the change too,** in the same pull request: a new or changed English
-  line needs its Chinese and Spanish lines in `locales/<code>/<namespace>.json`, translated for where it shows and
+  line needs its Chinese, Spanish and Russian lines in `locales/<code>/<namespace>.json`, translated for where it shows and
   following that language's glossary (`docs/i18n/<code>.md`). Can't write one of them? Leave it and say so in the pull
-  request: the catalog test lists the missing keys, and the maintainer adds them before merging. Both are
+  request: the catalog test lists the missing keys, and the maintainer adds them before merging. They are
   AI-translated, so corrections by issue or pull request are welcome.
 - **Values** go in `{{placeholders}}`, never glued on with `+` or a template string, so a
   translation can put them anywhere in the sentence.
@@ -326,10 +327,12 @@ is in [docs/rfc/website-redesign.md](docs/rfc/website-redesign.md).
   anything a user can see or configure, the README's feature table and `llms.txt` for new
   features, and `CHANGELOG.md`.
 - If the change is visible in a README screenshot, retake it with the demo data.
-- `README.zh-CN.md` and `README.es.md` mirror `README.md`: change all three the same way, with the same sections and images (the
-  Chinese and Spanish screenshots are in `docs/screenshots/zh-CN/` and `docs/screenshots/es/`; `uv run pytest tests/test_readme_parity.py` checks).
-  If you can't write Chinese or Spanish, change the English only and say so; the maintainer updates the others
-  before merging. The [user guide](docs/guide/README.md) is English only.
+- `README.zh-CN.md`, `README.es.md` and `README.ru.md` mirror `README.md`: change all four the same way, with the same
+  sections and images (the Chinese, Spanish and Russian screenshots are in `docs/screenshots/zh-CN/`,
+  `docs/screenshots/es/` and `docs/screenshots/ru/`;
+  `uv run pytest tests/test_readme_parity.py` checks).
+  If you can't write Chinese, Spanish or Russian, change the English only and say so; the maintainer updates the
+  others before merging. The [user guide](docs/guide/README.md) is English only.
 
 By contributing, you agree that your contributions are licensed under the
 [Apache-2.0 licence](LICENSE).

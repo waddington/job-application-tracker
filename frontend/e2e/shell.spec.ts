@@ -140,6 +140,7 @@ test.describe("language", () => {
       "es-419",
     );
     await expect(page.getByRole("menuitem", { name: "Español (España)" })).toHaveAttribute("lang", "es-ES");
+    await expect(page.getByRole("menuitem", { name: "Русский" })).toHaveAttribute("lang", "ru");
     await expect(page.getByRole("menuitem", { name: "More coming soon" })).toBeDisabled();
     // Each language, More coming soon and the link to the guide: no more than those.
     await expect(page.getByRole("menuitem")).toHaveCount(LANGUAGE_ENTRIES + 2);
@@ -163,6 +164,8 @@ test.describe("language", () => {
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");
     expect(toGitHub).toEqual([]);
 
+    // The menu takes the focus a few milliseconds after it shows; a key pressed before that is lost.
+    await page.evaluate(() => new Promise((done) => setTimeout(done, 100)));
     // Down from the button, past the languages, skipping the greyed-out More coming soon.
     for (let i = 0; i <= LANGUAGE_ENTRIES; i++) await page.keyboard.press("ArrowDown");
     await expect(link).toBeFocused();
