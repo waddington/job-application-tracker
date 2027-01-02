@@ -40,6 +40,7 @@ import { dayjsLocale } from "./utils/format";
 test.each([
   ["en", "5 Mar 2026", "5 Mar 2026 09:07"],
   ["zh-CN", "2026年3月5日", "2026年3月5日 09:07"],
+  ["ru", "05.03.2026", "05.03.2026 09:07"],
 ])("date pickers write the date the %s way", (lang, day, dayTime) => {
   render(
     <MantineProvider theme={themeFor(lang)}>
@@ -57,6 +58,23 @@ test("a date typed in Chinese is read", () => {
   expect(typedDate("YYYY[年]M[月]D[日]", "zh-CN")("2026年3月5日")).toBe("2026-03-05");
   expect(typedDate("YYYY[年]M[月]D[日]", "zh-CN")("2026-03-05")).toBe("2026-03-05");
   expect(typedDate("YYYY[年]M[月]D[日]", "zh-CN")("不是日期")).toBeNull();
+});
+
+test("a date typed in Russian is day, month, year, never the browser's month first", () => {
+  const read = typedDate("DD.MM.YYYY", "ru");
+  for (const text of [
+    "05.03.2026",
+    "5.3.2026",
+    "5.03.2026",
+    "05.3.2026",
+    "05.03.26",
+    "5.3.26",
+    " 05.03.2026 ",
+  ])
+    expect(read(text), text).toBe("2026-03-05");
+  expect(read("2026-03-05")).toBe("2026-03-05");
+  for (const text of ["31.02.2026", "05.13.2026", "05.03", "5.", "не дата", ""])
+    expect(read(text), text).toBeNull();
 });
 
 test("a date typed in English is read exactly as before (dayjs and the browser alone)", () => {

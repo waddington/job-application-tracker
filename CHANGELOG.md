@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.28.4 (2027-01-02)
+
+- Groundwork for Russian: dates, typed dates, numbers and money, ready for the translation (developers only until it's switched on) (#PRNUM).
+
 ## 1.28.3 (2027-01-01)
 
 - The Spanish README has Spanish pictures and its own demo GIF, and the picture of the language menu shows Spanish (#480).

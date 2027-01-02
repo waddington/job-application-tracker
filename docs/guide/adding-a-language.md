@@ -198,7 +198,13 @@ name in the language switch. The switch then lists one entry per region, all sho
 translation. The chosen locale decides how numbers are written, which side of the amount the currency
 goes (`85.000 €` in Spain, as `Intl.NumberFormat` writes it), and the week's first day. For a region
 whose week starts on Sunday, add its locale to `FIRST_DAY` in `utils/format.ts` (as `["es-419", 0]`);
-any other starts on Monday. Dates still come from your one `PATTERNS` row:
+any other starts on Monday. Dates still come from your one `PATTERNS` row.
+
+**If your language has one way of writing numbers but puts the currency after the amount**, as Russian does
+(`85 000 €`), add it to `MONEY_LOCALE` in `utils/format.ts` instead. And if people type dates as `05.03.2026`, add
+those shapes to `TYPED_DATES` there, as Russian does: a browser would otherwise read that as 3 May.
+
+Spanish's choice looks like this:
 
 ```ts
 export const FORMAT_CHOICES: Readonly<Record<string, readonly FormatChoice[]>> = {

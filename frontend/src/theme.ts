@@ -38,7 +38,7 @@ import customParseFormat from "dayjs/plugin/customParseFormat";
 import { FALLBACK } from "./i18n/language";
 import classes from "./theme.module.css";
 import { foldedOptionsFilter } from "./utils/fold";
-import { datePattern, dayjsLocale } from "./utils/format";
+import { datePattern, dayjsLocale, typedDatePatterns } from "./utils/format";
 
 dayjs.extend(customParseFormat);
 
@@ -51,12 +51,19 @@ const today = { defaultProps: { highlightToday: true }, classNames: { day: class
  * Reads a date typed into a date box: first exactly as the box writes it ("2026年3月5日", "5 Mar
  * 2026"), then as before this existed, whatever dayjs and the browser make of it ("2026-03-05",
  * "March 5, 2026"). So English reads typed dates as it always did, and Chinese can be typed too.
+ * A language with its own typed shapes (Russian's "5.3.2026") never leaves a date with dots to the
+ * browser, which reads the month first: one that fits no shape is no date.
  */
 export const typedDate =
   (pattern: string, lang: string) =>
   (text: string): string | null => {
-    const exact = dayjs(text, pattern, dayjsLocale(lang), true);
-    const day = exact.isValid() ? exact : dayjs(text);
+    const others = typedDatePatterns(lang);
+    for (const shape of [pattern, ...others]) {
+      const exact = dayjs(text.trim(), shape, dayjsLocale(lang), true);
+      if (exact.isValid()) return exact.format("YYYY-MM-DD");
+    }
+    if (others.length && /^\s*\d+\./.test(text)) return null;
+    const day = dayjs(text);
     return day.isValid() ? day.format("YYYY-MM-DD") : null;
   };
 

@@ -206,3 +206,39 @@ describe("Spanish (docs/rfc/es.md)", () => {
     expect(firstDayOfWeek("es")).toBe(1);
   });
 });
+
+describe("Russian (docs/rfc/ru.md)", () => {
+  it("writes dates day first, the month in the case a day needs, and two-letter weekdays", () => {
+    expect(formatDay(AT, "dayMonthYear", "ru")).toBe("5 мар. 2026");
+    expect(formatDay(AT, "dayMonthYearTime", "ru")).toBe("5 мар. 2026, 09:07");
+    expect(formatDay(AT, "weekdayDayMonth", "ru")).toBe("четверг, 5 марта");
+    expect(formatDay(AT, "shortWeekdayDayMonth", "ru")).toBe("чт, 5 мар.");
+    expect(formatDay(AT, "shortWeekday", "ru")).toBe("чт");
+    expect(formatDay("2026-05-09", "dayMonth", "ru")).toBe("9 мая");
+    // With no day, the month stands alone: "март", not "марта".
+    expect(formatDay(AT, "monthNameYear", "ru")).toBe("март 2026");
+    expect(formatDay(AT, "monthName", "ru")).toBe("март");
+    expect(formatDay("2026-05-09", "monthYear", "ru")).toBe("май 2026");
+    expect(formatDay(AT, "pickerDate", "ru")).toBe("05.03.2026");
+    expect(formatDay(AT, "dayMonth", "ru-RU")).toBe("5 мар.");
+  });
+
+  it("groups thousands with a no-break space, with a decimal comma", () => {
+    expect(formatNumber(85000, "ru")).toBe("85\u00a0000");
+    expect(formatNumber(1234.5, "ru")).toBe("1\u00a0234,5");
+  });
+
+  it("puts the currency after the amount, and roubles have their symbol", () => {
+    expect(formatMoney(85000, "EUR", "ru")).toBe("85\u00a0000\u00a0€");
+    expect(formatMoney(85000, "CHF", "ru")).toBe("85\u00a0000\u00a0CHF");
+    expect(formatMoney(3600000, "RUB", "ru")).toBe("3\u00a0600\u00a0000\u00a0₽");
+    expect(withCurrency("80k", "USD", "ru")).toBe("80k\u00a0$");
+    expect(withCurrency("80k", "Bitcoin", "ru")).toBe("80k Bitcoin");
+    expect(withCurrency("80k", null, "ru")).toBe("80k");
+    expect(formatMoney(85000, "RUB", "en")).toBe("85,000 RUB");
+  });
+
+  it("starts the week on Monday", () => {
+    expect(firstDayOfWeek("ru")).toBe(1);
+  });
+});
