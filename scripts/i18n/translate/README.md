@@ -54,7 +54,7 @@ From the repo root, with `<lang>` such as `zh-CN` and `<ns>` such as `stages`:
 9. The usual checks and review for the pull request (CLAUDE.md *Git*). Its body lists the agents and tokens used and
    the tables.
 
-Add `inTurn: true` to a workflow's arguments to run its agents one at a time (Russian): the same steps, slower, and
+Add `inTurn: true` to a workflow's arguments to run its agents one at a time: the same steps, slower, and
 easier on usage limits.
 
 The pilot (`applications`, #239) used about 3.1 million tokens for 190 strings, about 70% of it on the review.
