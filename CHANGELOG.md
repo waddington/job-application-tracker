@@ -7,7 +7,7 @@ Numbers in brackets are pull requests.
 
 ## 1.28.4 (2027-01-02)
 
-- Groundwork for Russian: dates, typed dates, numbers and money, ready for the translation (developers only until it's switched on) (#PRNUM).
+- Groundwork for Russian: dates, typed dates, numbers and money, ready for the translation (developers only until it's switched on) (#481).
 
 ## 1.28.3 (2027-01-01)
 
