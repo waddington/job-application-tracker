@@ -67,4 +67,4 @@ Judgement calls unless marked:
 | 2–18 | `i18n-ru-<file>` | Four stacked PRs for the 17 string files (above), smallest files first: stages, files, todos, calls, events, documents, notes, offers, timeline, common, roles, today, interviews, applications, people, errors, insights. |
 | 19 | `i18n-ru-layout` (with 20) | Clipped or badly wrapped labels, checked on every page at desktop width and 375 px. |
 | 20 | `i18n-ru-switch-on` | Minor release: `LANGUAGES`, production builds, a browser test that finds no English left, README and guide. |
-| 21–25 | `i18n-ru-demo-data`, `-readme`, `-website`, `-listing`, `-screenshots` | As for Spanish; Claude judges the pictures (above). |
+| 21–25 | `i18n-ru-demo-data` (with the README), `-website`, `-listing`, `-screenshots` | As for Spanish; Claude judges the pictures (above). |

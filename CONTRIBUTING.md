@@ -38,7 +38,7 @@ git clone https://github.com/waddington/job-application-tracker.git
 cd job-application-tracker
 uv sync
 pnpm --dir frontend install
-uv run python scripts/seed_demo.py /tmp/jat-demo     # made-up demo data (--lang zh-CN: in Chinese, es: in Spanish)
+uv run python scripts/seed_demo.py /tmp/jat-demo     # made-up demo data (--lang zh-CN: in Chinese, es: in Spanish, ru: in Russian)
 ```
 
 Run the API with reloading, and the web UI with hot reloading, in two terminals:
@@ -327,10 +327,12 @@ is in [docs/rfc/website-redesign.md](docs/rfc/website-redesign.md).
   anything a user can see or configure, the README's feature table and `llms.txt` for new
   features, and `CHANGELOG.md`.
 - If the change is visible in a README screenshot, retake it with the demo data.
-- `README.zh-CN.md` and `README.es.md` mirror `README.md`: change all three the same way, with the same sections and images (the
-  Chinese and Spanish screenshots are in `docs/screenshots/zh-CN/` and `docs/screenshots/es/`; `uv run pytest tests/test_readme_parity.py` checks).
-  If you can't write Chinese or Spanish, change the English only and say so; the maintainer updates the others
-  before merging. The [user guide](docs/guide/README.md) is English only.
+- `README.zh-CN.md`, `README.es.md` and `README.ru.md` mirror `README.md`: change all four the same way, with the same
+  sections and images (the Chinese and Spanish screenshots are in `docs/screenshots/zh-CN/` and
+  `docs/screenshots/es/`, and the Russian README shows the English ones until it has its own;
+  `uv run pytest tests/test_readme_parity.py` checks).
+  If you can't write Chinese, Spanish or Russian, change the English only and say so; the maintainer updates the
+  others before merging. The [user guide](docs/guide/README.md) is English only.
 
 By contributing, you agree that your contributions are licensed under the
 [Apache-2.0 licence](LICENSE).
