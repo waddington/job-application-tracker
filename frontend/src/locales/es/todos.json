@@ -25,7 +25,7 @@
     "companyRole": "{{company}} · {{role}}"
   },
   "new": "Agregar pendiente",
-  "newPlaceholder": "Responder su mensaje, investigar la empresa…",
+  "newPlaceholder": "Responder a su mensaje, investigar la empresa…",
   "dueOptional": "Fecha límite (opcional)",
   "byOptional": "Fecha (opcional)",
   "add": "Agregar",

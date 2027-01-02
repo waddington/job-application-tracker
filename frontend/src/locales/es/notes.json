@@ -4,11 +4,11 @@
     "new": "Agregar nota",
     "searchPlaceholder": "Buscar en títulos y texto",
     "search": "Buscar notas",
-    "which": "Qué notas",
+    "which": "Qué notas mostrar",
     "all": "Todas las notas",
     "general": "Solo notas generales",
     "noMatches": "Sin coincidencias.",
-    "none": "Sin notas aún. Las notas son archivos Markdown en la carpeta notes/ de tu carpeta de datos."
+    "none": "Sin notas aún. Las notas son archivos Markdown en la subcarpeta notes/ de tu carpeta de datos."
   },
   "card": {
     "title": "Notas",

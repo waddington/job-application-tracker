@@ -5,6 +5,10 @@ changes, a minor version for new features, a major version for anything that bre
 use it. Each version has a [GitHub release](https://github.com/waddington/job-application-tracker/releases).
 Numbers in brackets are pull requests.
 
+## 1.28.7 (2027-01-02)
+
+- Better Spanish: the whole translation has had a second, closer review, which improved about 200 lines. Among them: merging two people now says which one is kept, a round that needs a new time no longer reads as if you still owed one, and labels that were cut off are shorter (#484).
+
 ## 1.28.6 (2027-01-02)
 
 - Fixed: a salary, bonus, equity worth or day rate typed or pasted with a thousands mark ("85,000") was saved as 85. Either mark works now, in every language, and the boxes are written the way your language writes numbers, as are averages and file sizes (#483).
